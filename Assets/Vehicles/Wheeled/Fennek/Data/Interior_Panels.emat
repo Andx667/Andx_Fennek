@@ -1,3 +1,6 @@
 MatPBRBasic {
- Color 1 1 1 1
+ BCRMap "{CF86CCBDCF656844}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Interior_Panels_BCR.edds"
+ EmissiveMap "{AB33523B12961455}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Interior_Panels_EM.edds"
+ Emissive 1 1 1 1
+ EmissiveLV 2
 }

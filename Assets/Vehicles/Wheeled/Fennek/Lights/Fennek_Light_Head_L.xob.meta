@@ -1,0 +1,35 @@
+MetaFileClass {
+ Name "{4C0BFBF29B1EECAA}Assets/Vehicles/Wheeled/Fennek/Lights/Fennek_Light_Head_L.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Light_Head_L.fbx"
+   MergeMeshes 0
+   MaterialAssigns {
+    MaterialAssignClass "{1A2F37AAD70F41FB}" {
+     SourceMaterial "Vehicle_Parts"
+     AssignedMaterial "{6A3BCB72BB327577}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_White.emat"
+    }
+   }
+   Common TXOCommonClass "{21DD3412ADD39A30}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{6402023A11285B9E}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{0435D6361F12C480}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{2CA985E9FBAB5A85}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{94AF247D45A79DB1}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

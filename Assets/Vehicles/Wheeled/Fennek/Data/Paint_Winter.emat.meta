@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

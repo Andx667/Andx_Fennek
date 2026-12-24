@@ -1,0 +1,57 @@
+MetaFileClass {
+ Name "{4895E1C063C2E07F}Assets/Vehicles/Wheeled/Fennek/VehParts/Wheels/Fennek_Wheel.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Wheel.fbx"
+   MergeMeshes 0
+   MaterialAssigns {
+    MaterialAssignClass "{B246BC6E61713E55}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
+    }
+    MaterialAssignClass "{5F4BD24E13807164}" {
+     SourceMaterial "Vehicle_Parts"
+     AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Wheel {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_VC_Wheel {
+     LayerPreset "VehicleComplex"
+     SurfaceProperties {
+      "{C2BF4F9689827271}Common/Materials/Game/RubberTire/rubber_tire_4mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{B4374710E5730151}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{F27EC86F9C0E070A}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{AFC2FFF3CA28345B}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{4692877933B74C8D}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{442BFAD160F3F9E9}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

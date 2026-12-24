@@ -1,0 +1,18 @@
+GenericEntity : "{8DB4EEC64B2C8A08}Prefabs/Vehicles/Core/VehicleWheel_base.et" {
+ ID "D4D58843A8FCC90C"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{4895E1C063C2E07F}Assets/Vehicles/Wheeled/Fennek/VehParts/Wheels/Fennek_Wheel.xob"
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_WheelHitZone Wheel : "{47C1960CC52E85C0}Prefabs/Vehicles/Core/Configs/HitZones/Wheel_Offroad.conf" {
+     HZDefault 1
+     m_pDestructionHandler SCR_DestructionBaseHandler "{960D3941C943B2B9}" {
+      m_bAllowHideWreck 0
+     }
+    }
+   }
+  }
+ }
+}

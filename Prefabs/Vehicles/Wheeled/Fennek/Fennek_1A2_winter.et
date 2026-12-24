@@ -1,0 +1,18 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "F1BB4A819AC81FEA"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{03E24DC56B6BA38E}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fennek (winter)"
+   }
+  }
+ }
+}

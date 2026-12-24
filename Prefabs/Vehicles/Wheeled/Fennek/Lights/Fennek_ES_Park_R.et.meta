@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3C674FF402B4AC0A}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Park_R.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

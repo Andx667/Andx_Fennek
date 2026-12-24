@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "E2A36DF61EF8D266"
+ components {
+  MeshObject "{2B5A7A55660B32B1}" {
+   Object "{4DA2417DC1DF0BA0}Assets/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret.xob"
+  }
+  Hierarchy "{A4AD8836D9544272}" {
+  }
+  SlotManagerComponent "{ED36CD75068E02BE}" {
+   Slots {
+    EntitySlotInfo Weapon {
+     PivotID "v_weapon_slot"
+     Prefab "{847DD7F474500ADD}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_GMW_static.et"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "BD37221243D2B497"
+ components {
+  MeshObject "{30DA0FBE89C02808}" {
+   Object "{4650601366222D1E}Assets/Vehicles/Wheeled/Fennek/Cover/Fennek_Cover_Door_L.xob"
+  }
+  Hierarchy "{18A064BCE4BBBD2E}" {
+  }
+ }
+}

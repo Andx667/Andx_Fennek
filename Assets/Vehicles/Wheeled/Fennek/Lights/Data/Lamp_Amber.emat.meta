@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{15F47496410AE0EB}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_Amber.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

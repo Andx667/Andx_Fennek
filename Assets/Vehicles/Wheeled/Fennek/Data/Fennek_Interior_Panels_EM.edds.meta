@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{AB33523B12961455}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Interior_Panels_EM.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_Interior_Panels_EM.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

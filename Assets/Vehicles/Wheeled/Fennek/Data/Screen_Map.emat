@@ -1,5 +1,7 @@
 MatPBRBasic {
- Color 0.02 0.02 0.02 1
+ Color 0.01 0.01 0.01 1
+ RoughnessScale 0.3
+ EmissiveMap "{83D407C19E66182D}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Map_EM.edds"
  Emissive 1 1 1 1
- EmissiveLV 6
+ EmissiveLV 4
 }

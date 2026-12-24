@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

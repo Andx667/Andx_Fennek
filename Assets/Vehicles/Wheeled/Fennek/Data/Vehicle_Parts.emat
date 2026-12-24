@@ -1,3 +1,4 @@
 MatPBRBasic {
- Color 1 1 1 1
+ BCRMap "{CABF4D0457A4D252}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_BCR.edds"
+ NMOMap "{EA3E7625F2E4EADC}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_NMO.edds"
 }

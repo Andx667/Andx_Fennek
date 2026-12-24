@@ -1,3 +1,7 @@
 MatPBRBasic {
- Color 1 1 1 1
+ BCRMap "{4053D740C0AEE254}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_BCA.edds"
+ NMOMap "{25F6917BF06E3E83}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_NMO.edds"
+ OpacityMap "{4053D740C0AEE254}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_BCA.edds"
+ AlphaTest 0.5
+ Cull none
 }

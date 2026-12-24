@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "DA47A3B92725F373"
+ components {
+  MeshObject "{C113F4F7669365FD}" {
+   Object "{1AE9D15C42931FBA}Assets/Vehicles/Wheeled/Fennek/Weapons/Fennek_MG3.xob"
+  }
+  Hierarchy "{AB0C24093CC64AA6}" {
+  }
+ }
+}

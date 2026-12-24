@@ -1,0 +1,855 @@
+Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
+ ID "01276B24D4085690"
+ components {
+  BaseLightManagerComponent "{51E210F17D2534F7}" {
+   LightSlots {
+    SCR_LightSlot "{2A738FB208CB63DE}" : "{89853FD0B72E39A1}Prefabs/Vehicles/Core/Lights/Light_Head.conf" {
+     LightPositionInfo EntitySlotInfo "{ABC3938DA66223BA}" {
+      PivotID "v_light_FL"
+      Offset 0 0 0
+      Angles -8 -3 0
+     }
+     ParentSurface "Light_Head_L"
+    }
+    SCR_LightSlot "{4260E07862637949}" : "{FCCBB28A48232EE4}Prefabs/Vehicles/Core/Lights/Light_HiBeam.conf" {
+     LightPositionInfo EntitySlotInfo "{B2E22EE881EEE5CC}" {
+      PivotID "v_light_FL"
+      Offset 0 0 0
+      Angles -2 -1.5 0
+     }
+     ParentSurface "Light_Head_L"
+    }
+    SCR_LightSlot "{0C0F8D422AC3A4C6}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{D6615EE40B19462B}" {
+      PivotID "v_light_RL"
+      Offset 0 0 0
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_L"
+    }
+    SCR_LightSlot "{BDC45A9BEA7C14BE}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{EC3854F3F0CAA29C}" {
+      PivotID "v_light_RL"
+      Offset 0 0 0
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_L"
+    }
+    SCR_LightSlot "{E963E0E3190635BA}" : "{52D07EA07DAD27F4}Prefabs/Vehicles/Core/Lights/Light_Reverse.conf" {
+     LightPositionInfo EntitySlotInfo "{BAF0754FCECE57B3}" {
+      Offset -0.965 1.355 -2.755
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Reverse_L"
+    }
+    SCR_LightSlot "{7CB555A22D334EBB}" : "{2F2322478D3C2660}Prefabs/Vehicles/Core/Lights/Light_HazardLeft.conf" {
+     LightPositionInfo EntitySlotInfo "{C6BA3C8B06C18276}" {
+      Offset -1.079 0.873 1.991
+      Angles 0 0 0
+     }
+     ParentSurface "Light_Indicator_FL"
+     m_sLightOnEventName "SOUND_TURNSIGNAL_ON"
+     m_sLightOffEventName "SOUND_TURNSIGNAL_OFF"
+    }
+    SCR_LightSlot "{94C3DE4AA34555CE}" : "{2F2322478D3C2660}Prefabs/Vehicles/Core/Lights/Light_HazardLeft.conf" {
+     LightPositionInfo EntitySlotInfo "{8BBFE7F07C15E910}" {
+      Offset -1.115 1.355 -2.755
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Indicator_RL"
+    }
+    SCR_LightSlot "{CDA025C7866049CB}" : "{89853FD0B72E39A1}Prefabs/Vehicles/Core/Lights/Light_Head.conf" {
+     LightPositionInfo EntitySlotInfo "{8BDFB0796996AFA8}" {
+      PivotID "v_light_FR"
+      Offset 0 0 0
+      Angles -8 3 0
+     }
+     ParentSurface "Light_Head_R"
+    }
+    SCR_LightSlot "{E5C899A41958CFEF}" : "{FCCBB28A48232EE4}Prefabs/Vehicles/Core/Lights/Light_HiBeam.conf" {
+     LightPositionInfo EntitySlotInfo "{83843EB01B3149ED}" {
+      PivotID "v_light_FR"
+      Offset 0 0 0
+      Angles -2 1.5 0
+     }
+     ParentSurface "Light_Head_R"
+    }
+    SCR_LightSlot "{57A80963A60E464F}" : "{88DADCB91DCE5E4A}Prefabs/Vehicles/Core/Lights/Light_Rear.conf" {
+     LightPositionInfo EntitySlotInfo "{56911375C38E6492}" {
+      PivotID "v_light_RR"
+      Offset 0 0 0
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_R"
+    }
+    SCR_LightSlot "{A8409FA6409BEC54}" : "{3F796555FD10152A}Prefabs/Vehicles/Core/Lights/Light_Brake.conf" {
+     LightPositionInfo EntitySlotInfo "{4FEE5122C264CBA5}" {
+      PivotID "v_light_RR"
+      Offset 0 0 0
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Rear_R"
+    }
+    SCR_LightSlot "{6679B1439A41D6DF}" : "{52D07EA07DAD27F4}Prefabs/Vehicles/Core/Lights/Light_Reverse.conf" {
+     LightPositionInfo EntitySlotInfo "{9DC5794BE9A87B8B}" {
+      Offset 0.965 1.355 -2.755
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Reverse_R"
+    }
+    SCR_LightSlot "{BCF0410BAAE6DDDE}" : "{40762EC709F75183}Prefabs/Vehicles/Core/Lights/Light_HazardRight.conf" {
+     LightPositionInfo EntitySlotInfo "{641AAAF2AE4AA8A1}" {
+      Offset 1.079 0.873 1.991
+      Angles 0 0 0
+     }
+     ParentSurface "Light_Indicator_FR"
+    }
+    SCR_LightSlot "{6D906D203420D758}" : "{40762EC709F75183}Prefabs/Vehicles/Core/Lights/Light_HazardRight.conf" {
+     LightPositionInfo EntitySlotInfo "{688AFD43BC0CB482}" {
+      Offset 1.115 1.355 -2.755
+      Angles 0 180 0
+     }
+     ParentSurface "Light_Indicator_RR"
+    }
+   }
+   EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot Light_Fog {
+     Prefab "{6C3CE02CFBD654A6}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Fog.et"
+     RegisterDamage 1
+     LightType 18
+     EmissiveOnMultiplier 60
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Head_L {
+     Prefab "{72C253A3A0A49106}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Head_L.et"
+     RegisterDamage 1
+     LightType 514
+     EmissiveOnMultiplier 120
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Head_R {
+     Prefab "{D75B0E333B868794}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Head_R.et"
+     RegisterDamage 1
+     LightType 514
+     EmissiveOnMultiplier 120
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_FL {
+     Prefab "{DA8F4990477EE0F8}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Indicator_FL.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 0
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_FR {
+     Prefab "{8B73ECE533006BAA}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Indicator_FR.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 1
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RL {
+     Prefab "{B8F1C32326E35920}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Indicator_RL.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 0
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Indicator_RR {
+     Prefab "{056CFD69F42E54F7}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Indicator_RR.et"
+     RegisterDamage 1
+     LightType 256
+     LightSide 1
+     EmissiveOnMultiplier 15
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Park_L {
+     Prefab "{A2CFE0FB0C2F7F59}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Park_L.et"
+     RegisterDamage 1
+     LightType 2
+     EmissiveOnMultiplier 10
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Park_R {
+     Prefab "{3C674FF402B4AC0A}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Park_R.et"
+     RegisterDamage 1
+     LightType 2
+     EmissiveOnMultiplier 10
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_L {
+     Prefab "{2FECE82D302A9C64}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Rear_L.et"
+     RegisterDamage 1
+     LightType 82
+     EmissiveOnMultiplier 30
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Rear_R {
+     Prefab "{FFE4D7BF6CC03791}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Rear_R.et"
+     RegisterDamage 1
+     LightType 82
+     EmissiveOnMultiplier 30
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Reverse_L {
+     Prefab "{CEA04D9261AB46FD}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Reverse_L.et"
+     RegisterDamage 1
+     LightType 32
+     EmissiveOnMultiplier 60
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Reverse_R {
+     Prefab "{18FD05BC84215ADD}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Reverse_R.et"
+     RegisterDamage 1
+     LightType 32
+     EmissiveOnMultiplier 60
+    }
+   }
+  }
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Object "{F61098A294C5F4D0}Assets/Vehicles/Wheeled/Fennek/Fennek_Body.xob"
+  }
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 10000
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{C95424D113A0F69F}" {
+     AnimDoorIndex 0
+     ContextName "door_l01"
+     OpenDoorAction SCR_OpenVehicleDoorUserAction "{47B3BE35CF054300}" {
+      ParentContextList {
+       "door_l01" "door_l01_int"
+      }
+      UIInfo SCR_ActionUIInfo "{9B75975ED48891FE}" : "{6404F19156C91DC4}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Open.conf" {
+      }
+      "Sort Priority" 5
+     }
+     CloseDoorAction SCR_CloseVehicleDoorUserAction "{16139750BDA9AA3F}" {
+      ParentContextList {
+       "door_l01" "door_l01_int"
+      }
+      UIInfo SCR_ActionUIInfo "{627DAE5E15FD4CED}" : "{9D90716578926759}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Close.conf" {
+      }
+      "Sort Priority" 5
+     }
+     EntryPositionInfo PointInfo "{0BFFBAB62C363B7B}" {
+      PivotID "driver_getin"
+     }
+     ExitPositionInfo PointInfo "{E9FD0A9596FCB29B}" {
+      PivotID "driver_getin"
+     }
+     AccessibilitySettings CompartmentAccessibilityContext "{8D438095E9766706}" {
+      BBHalfExtents 0.4 0.4 0.005
+      TraceOffset 0 0.7 1
+      ExcludePhysicsLayer 262144
+     }
+    }
+    CompartmentDoorInfo "{71343FD0300DE2D3}" {
+     AnimDoorIndex 1
+     ContextName "door_r01"
+     OpenDoorAction SCR_OpenVehicleDoorUserAction "{609C938378C758C7}" {
+      ParentContextList {
+       "door_r01" "door_r01_int"
+      }
+      UIInfo SCR_ActionUIInfo "{3FA82A1CD83EF47E}" : "{6404F19156C91DC4}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Open.conf" {
+      }
+      "Sort Priority" 5
+     }
+     CloseDoorAction SCR_CloseVehicleDoorUserAction "{1E9C3282FB8523DD}" {
+      ParentContextList {
+       "door_r01" "door_r01_int"
+      }
+      UIInfo SCR_ActionUIInfo "{E8B1CBF15E93D9B5}" : "{9D90716578926759}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Close.conf" {
+      }
+      "Sort Priority" 5
+     }
+     EntryPositionInfo PointInfo "{CA4F26FCD0A8AFFA}" {
+      PivotID "passengerr_getin"
+     }
+     ExitPositionInfo PointInfo "{E8FA39D2E20CBE1B}" {
+      PivotID "passengerr_getin"
+     }
+     AccessibilitySettings CompartmentAccessibilityContext "{320EDDAD373036FA}" {
+      BBHalfExtents 0.4 0.4 0.005
+      TraceOffset 0 0.7 1
+      ExcludePhysicsLayer 262144
+     }
+    }
+   }
+   CompartmentSlots {
+    PilotCompartmentSlot PilotCompartment {
+     CompartmentAction SCR_GetInUserAction "{E046E235275647AD}" {
+      ParentContextList {
+       "door_l01" "driver_idle"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{B0F479ABCA52543B}" {
+      ParentContextList {
+       "door_l01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{55759EDD73A0327F}" {
+      ParentContextList {
+       "driver_idle"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
+      PivotID "driver_idle"
+     }
+     DoorInfoList {
+      0
+     }
+    }
+    CargoCompartmentSlot Observer : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{C6C9CEEE20A2915C}" {
+      ParentContextList {
+       "door_l01" "passenger_l"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{49DA00A7989223B8}" {
+      ParentContextList {
+       "door_l01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{C0AE926E2B89F92A}" {
+      ParentContextList {
+       "passenger_l"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{2DFE96F25322E890}" {
+      PivotID "passengerl_idle"
+     }
+     ForcedFreeLook 1
+     SeatType 2
+     DoorInfoList {
+      0
+     }
+     UIInfo UIInfo "{BC1AE999B01FE947}" {
+      Name "#AR-VehiclePosition_LeftSeat"
+     }
+     ContextName "passenger_l"
+    }
+    CargoCompartmentSlot Commander : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{BDE4D49A798D6126}" {
+      ParentContextList {
+       "door_r01" "passenger_r"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{1C795B3A551B8DD0}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{567EBE141567B4A8}" {
+      ParentContextList {
+       "passenger_r"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{4CB5B9034B2774CB}" {
+      PivotID "passengerr_idle"
+     }
+     ForcedFreeLook 1
+     SeatType 3
+     DoorInfoList {
+      1
+     }
+     UIInfo UIInfo "{136D61B7B021A4F2}" {
+      Name "#AR-VehiclePosition_RightSeat"
+     }
+     ContextName "passenger_r"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fennek"
+    m_sFaction "US"
+    m_aAuthoredLabels + {
+     1001
+    }
+   }
+  }
+  SCR_FuelManagerComponent "{5622A70CD78A9E2C}" {
+   FuelNodes {
+    SCR_FuelNode "{5622A70CD4036C5A}" {
+     FuelType Diesel
+     MaxFuel 230
+     FuelCapPosition EntitySlotInfo Fuel {
+      PivotID "v_fuel_cap"
+     }
+    }
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{F4195FC9B0D3B822}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck.xob"
+      m_iWreckDelay 1
+     }
+    }
+    SCR_EngineHitZone Engine_01 : "{DB320D81F22770CA}Prefabs/Vehicles/Core/Configs/HitZones/Engine_Offroad.conf" {
+     ColliderNames {
+      "UCX_FG_Engine"
+     }
+    }
+    SCR_GearboxHitZone Gearbox_01 : "{106D4BF77CC9DA12}Prefabs/Vehicles/Core/Configs/HitZones/Gearbox_Offroad.conf" {
+     ColliderNames {
+      "UCX_FG_Gearbox"
+     }
+    }
+    SCR_FuelHitZone FuelTank_01 : "{156AA0C3CAAA880F}Prefabs/Vehicles/Core/Configs/HitZones/FuelTank_Offroad.conf" {
+     ColliderNames {
+      "UCX_FG_FuelTank"
+     }
+    }
+    SCR_BatteryHitZone Battery_01 : "{AA309D7C68080A94}Prefabs/Vehicles/Core/Configs/HitZones/Battery.conf" {
+     ColliderNames {
+      "UCX_FG_Battery"
+     }
+    }
+   }
+  }
+  VehicleWheeledSimulation "{731B26FCA2F19855}" {
+   Simulation Wheeled "{4D8B26DEA5F25978}" {
+    Engine Engine Engine {
+     Inertia 1.6
+     MaxPower 179
+     MaxTorque 900
+     RpmMaxPower 2300
+     RpmMaxTorque 1400
+     Steepness 20
+     RpmRedline 2500
+     RpmMax 2700
+    }
+    Clutch Clutch Clutch {
+     MaxClutchTorque 1800
+    }
+    Gearbox Gearbox Gearbox {
+     Forward {
+      3.43 2.01 1.42 1 0.83 0.59
+     }
+     Reverse 4.84
+     Output "Diff_Centre"
+    }
+    Differentials {
+     Differential Diff_Centre {
+      Type LSD
+      Ratio 1
+      Strength 0.8
+      Output0 "Diff_01"
+      Output1 "Diff_02"
+     }
+    }
+    Axles {
+     Axle "{BF548586904C7ABF}" {
+      TorqueShare 0.5
+      Differential Differential Diff_01 {
+       Type LSD
+       Ratio 6.5
+       Strength 0.6
+       Output0 "Wheel_L01"
+       Output1 "Wheel_R01"
+      }
+      Suspension Suspension "{5C217153B615C6A8}" {
+       MaxSteeringAngle 35
+       SpringRate 210
+       CompressionDamper 22000
+       RelaxationDamper 16000
+       MaxTravelUp 0.14
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{CD0E84BD0F3FFAC4}" {
+       Radius 0.51
+       Mass 95
+       BrakeTorque 26000
+      }
+      Tyre Tyre "{80CA34A20E91917B}" {
+       RollingResistance 0.3
+       RollingDrag 0.2
+       Tread 0.8
+      }
+      WheelPositions {
+       WheelPosition Wheel_L01 {
+       }
+       WheelPosition Wheel_R01 {
+       }
+      }
+     }
+     Axle "{B42788204EE6933A}" {
+      TorqueShare 0.5
+      Differential Differential Diff_02 {
+       Type LSD
+       Ratio 6.5
+       Strength 0.6
+       Output0 "Wheel_L02"
+       Output1 "Wheel_R02"
+      }
+      Suspension Suspension "{0A171D66F58027FF}" {
+       MaxSteeringAngle 0
+       SpringRate 210
+       CompressionDamper 22000
+       RelaxationDamper 16000
+       MaxTravelUp 0.14
+       MaxTravelDown 0.12
+      }
+      Wheel Wheel "{42535CBC8EE03FFA}" {
+       Radius 0.51
+       Mass 95
+       BrakeTorque 26000
+      }
+      Tyre Tyre "{013F471BC5639CC1}" {
+       RollingResistance 0.3
+       RollingDrag 0.2
+       Tread 0.8
+      }
+      WheelPositions {
+       WheelPosition Wheel_L02 {
+       }
+       WheelPosition Wheel_R02 {
+       }
+      }
+     }
+    }
+    Aerodynamics Aerodynamics "{EB6084AC5C43709E}" {
+     ReferenceArea 4.2
+     DragCoefficient 0.75
+    }
+    Pacejka Pacejka "{ACEA3AC7D21834C1}" : "{FE6D317BB79B59AA}Prefabs/Vehicles/Core/Configs/PacejkaTire_Offroad.conf" {
+    }
+   }
+  }
+  BaseVehicleNodeComponent "{20FB66C5B2237133}" {
+   components {
+    SCR_CarControllerComponent "{20FB66C5BC92275B}" {
+     AirIntakes {
+      PointInfo "{45B78EBFFC386F8E}" {
+       Offset 0 1.6 -1.9
+      }
+     }
+     ThrottleCurve {
+      1800 1 2400 0.6 2700 0
+     }
+     ClutchUncoupleRpm 700
+     Latency 0.3
+     UpShiftRpm 2200
+     DownShiftRpm 1200
+    }
+   }
+  }
+  CarProcAnimComponent "{A201E6A6F82F2CDA}" {
+   Parameters {
+    ProcAnimParams "{25244B6D77D26994}" {
+     ResourceName "{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"
+     BoneNames {
+      "v_wheel_l01" "v_suspension_l01" "v_rotator_l01"
+     }
+    }
+    ProcAnimParams "{5CE4F22B3EF344B8}" {
+     ResourceName "{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"
+     BoneNames {
+      "v_wheel_r01" "v_suspension_r01" "v_rotator_r01"
+     }
+    }
+    ProcAnimParams "{524714DA75741A88}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_l02"
+     }
+    }
+    ProcAnimParams "{EBFDF81B6A7E910E}" {
+     ResourceName "{21E337B6F88155D7}anims/proc/wheel.pap"
+     BoneNames {
+      "v_wheel_r02"
+     }
+    }
+    ProcAnimParams "{6D9DD00DAD924710}" {
+     ResourceName "{884B00A4BBD7B86C}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Hatch_Driver.pap"
+     BoneNames {
+      "v_hatch_driver"
+     }
+    }
+    ProcAnimParams "{9BA98DDB7BA59F67}" {
+     ResourceName "{1D7DE992D4FE8362}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Hatch_Left.pap"
+     BoneNames {
+      "v_hatch_left"
+     }
+    }
+    ProcAnimParams "{51C06579684B9514}" {
+     ResourceName "{D83960B3FCFF11D6}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Mast_Lift.pap"
+     BoneNames {
+      "v_mast_lift"
+     }
+    }
+    ProcAnimParams "{3DD1BD5C86EF1F9B}" {
+     ResourceName "{C79FCE1F4E1ADA16}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Sensor_Yaw.pap"
+     BoneNames {
+      "v_sensor_yaw"
+     }
+    }
+    ProcAnimParams "{A2EE482237ADEE39}" {
+     ResourceName "{B2E79303EE7F411D}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Sensor_Tilt.pap"
+     BoneNames {
+      "v_sensor_tilt"
+     }
+    }
+    ProcAnimParams "{FB8D2C98432B4A79}" {
+     ResourceName "{B552C9D005C1953F}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Mirror_Left.pap"
+     BoneNames {
+      "v_mirror_left"
+     }
+    }
+    ProcAnimParams "{34F973E0C74BA3C8}" {
+     ResourceName "{E885F4C0014DE595}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Mirror_Right.pap"
+     BoneNames {
+      "v_mirror_right"
+     }
+    }
+    ProcAnimParams "{2D1A16E1D8A1F801}" {
+     ResourceName "{85A6874303603ED1}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Console.pap"
+     BoneNames {
+      "v_console"
+     }
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    SCR_WheelSlotInfo Wheel_L01 {
+     PivotID "v_wheel_l01"
+     MergePhysics 1
+     Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 0
+    }
+    SCR_WheelSlotInfo Wheel_L02 {
+     PivotID "v_wheel_l02"
+     MergePhysics 1
+     Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 2
+    }
+    SCR_WheelSlotInfo Wheel_R01 {
+     PivotID "v_wheel_r01"
+     Angles 0 180 0
+     MergePhysics 1
+     Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 1
+    }
+    SCR_WheelSlotInfo Wheel_R02 {
+     PivotID "v_wheel_r02"
+     Angles 0 180 0
+     MergePhysics 1
+     Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
+     DisablePhysicsInteraction 1
+     RegisterDamage 1
+     m_iWheelIndex 3
+    }
+    RegisteringComponentSlotInfo Turret {
+     PivotID "v_turret_slot"
+     Prefab "{E2A36DF61EF8D266}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_turret_static.et"
+     DisablePhysicsInteraction 1
+     RegisterActions 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
+     RegisterCompartments 1
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{504F490F690568BD}" {
+     ContextName "door_l01"
+     Position PointInfo "{7BF09C2B341C7838}" {
+      PivotID "v_door_l01"
+      Offset -0.1 0.25 -0.55
+      Angles 0 -90 0
+     }
+     Radius 0.6
+     Omnidirectional 0
+    }
+    UserActionContext "{24005EC8F8E2D05B}" {
+     ContextName "door_r01"
+     Position PointInfo "{B867C1F8E9A126EF}" {
+      PivotID "v_door_r01"
+      Offset 0.1 0.25 -0.55
+      Angles 0 90 0
+     }
+     Radius 0.6
+     Omnidirectional 0
+    }
+    UserActionContext "{4CBFFFB0DFBDA09C}" {
+     ContextName "door_l01_int"
+     Position PointInfo "{F58C8FB1CECD4C34}" {
+      PivotID "v_door_l01"
+      Offset 0.1 0.3 -0.5
+      Angles 0 90 0
+     }
+     Radius 0.35
+     Omnidirectional 0
+    }
+    UserActionContext "{7A7DF9998D803AE8}" {
+     ContextName "door_r01_int"
+     Position PointInfo "{3E2351D8861A5F95}" {
+      PivotID "v_door_r01"
+      Offset -0.1 0.3 -0.5
+      Angles 0 -90 0
+     }
+     Radius 0.35
+     Omnidirectional 0
+    }
+    UserActionContext "{49C7BF8DEB777111}" {
+     ContextName "driver_idle"
+     Position PointInfo "{B195D2F0595BF9A1}" {
+      PivotID "driver_idle"
+      Offset 0 0.15 0.15
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{2BA2BFD8CFB2A5B2}" {
+     ContextName "passenger_l"
+     Position PointInfo "{BB69F678F44EC02D}" {
+      PivotID "passengerl_idle"
+      Offset 0 0.15 0.05
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{3F82F80F40A31121}" {
+     ContextName "passenger_r"
+     Position PointInfo "{93E224BA83554A7B}" {
+      PivotID "passengerr_idle"
+      Offset 0 0.15 0.05
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{046C5B00F2CD5033}" {
+     ContextName "hatch_driver"
+     Position PointInfo "{A3E79663A54EF20A}" {
+      PivotID "v_hatch_driver"
+      Offset 0.1 0 0.25
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{771EC0E9416651AC}" {
+     ContextName "hatch_left"
+     Position PointInfo "{41B393059D0B9619}" {
+      PivotID "v_hatch_left"
+      Offset 0 0 0.25
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{819AA458A1077E5C}" {
+     ContextName "console"
+     Position PointInfo "{A1D5F2382727D245}" {
+      PivotID "v_console"
+      Offset 0 -0.25 -0.05
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{EFC92F5CEDA588ED}" {
+     ContextName "mirror_left"
+     Position PointInfo "{DD772D8C449E27C5}" {
+      PivotID "v_mirror_left"
+      Offset -0.15 0.1 0
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{3C3A822744A23876}" {
+     ContextName "mirror_right"
+     Position PointInfo "{26ED3B335AC2FE67}" {
+      PivotID "v_mirror_right"
+      Offset 0.15 0.1 0
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{421D98EFFC53C527}" {
+     ContextName "fuel_cap"
+     Position PointInfo "{A4770E7FEDB35DF0}" {
+      PivotID "v_fuel_cap"
+      Offset 0 0 0
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{0D7D3F5427CBB32B}" {
+     ContextName "engine_repair"
+     Position PointInfo "{271AD585D9348266}" {
+      PivotID "v_body"
+      Offset 0 0.9 -2.75
+     }
+     Radius 0.6
+     Omnidirectional 1
+    }
+    UserActionContext "{9A2BA6CF824F3DAC}" {
+     ContextName "push"
+     Position PointInfo "{ADADB0735CBE0E14}" {
+      PivotID "v_body"
+      Offset 0 0.6 2.7
+     }
+     Radius 0.6
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
+     ParentContextList {
+      "push" "engine_repair"
+     }
+    }
+    TTT_FennekSignalAction "{8CB0B22369A6FEBB}" {
+     ParentContextList {
+      "hatch_driver"
+     }
+     m_sSignalName "Fennek_Hatch_Driver"
+     m_sTextOn "Open hatch"
+     m_sTextOff "Close hatch"
+    }
+    TTT_FennekSignalAction "{7D6185030E3FAC36}" {
+     ParentContextList {
+      "hatch_left"
+     }
+     m_sSignalName "Fennek_Hatch_Left"
+     m_sTextOn "Open hatch"
+     m_sTextOff "Close hatch"
+    }
+    TTT_FennekSignalAction "{70C970F0E4AEE1A8}" {
+     ParentContextList {
+      "console"
+     }
+     m_sSignalName "Fennek_Mast_Lift"
+     m_sTextOn "Raise sensor mast"
+     m_sTextOff "Lower sensor mast"
+    }
+    TTT_FennekSignalAction "{79DA6D5D55223DCC}" {
+     ParentContextList {
+      "mirror_left"
+     }
+     m_sSignalName "Fennek_Mirror_Left"
+     m_sTextOn "Fold mirror"
+     m_sTextOff "Unfold mirror"
+    }
+    TTT_FennekSignalAction "{144B6265C025817C}" {
+     ParentContextList {
+      "mirror_right"
+     }
+     m_sSignalName "Fennek_Mirror_Right"
+     m_sTextOn "Fold mirror"
+     m_sTextOff "Unfold mirror"
+    }
+    TTT_FennekSignalAction "{2BE88E228B92DCDB}" {
+     ParentContextList {
+      "console"
+     }
+     m_sSignalName "Fennek_Console"
+     m_sTextOn "Slide console right"
+     m_sTextOff "Slide console back"
+    }
+   }
+  }
+ }
+}

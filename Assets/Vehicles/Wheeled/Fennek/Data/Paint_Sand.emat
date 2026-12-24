@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{1EA463C36EBF8CC1}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_Sand_BCR.edds"
+ NMOMap "{A661033FD45243D6}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_NMO.edds"
+}

@@ -1,0 +1,26 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "1F8B1AE4E4C8B064"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fennek (camouflage cover)"
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Cover {
+     PivotID "v_root"
+     Prefab "{BA88F54640EFF231}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover.et"
+    }
+    EntitySlotInfo Cover_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{BD37221243D2B497}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L.et"
+    }
+    EntitySlotInfo Cover_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{87378C73104E1405}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R.et"
+    }
+   }
+  }
+ }
+}

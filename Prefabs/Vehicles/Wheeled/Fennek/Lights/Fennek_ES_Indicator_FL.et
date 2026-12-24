@@ -1,0 +1,8 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "DA8F4990477EE0F8"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{44045A77D2C5A0F7}Assets/Vehicles/Wheeled/Fennek/Lights/Fennek_Light_Indicator_FL.xob"
+  }
+ }
+}

@@ -1,5 +1,3 @@
 MatPBRBasic {
- Color 1 1 1 1
- RoughnessScale 0.55
- MetalnessScale 0
+ BCRMap "{D0251C601F2316A7}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Plate_BCR.edds"
 }

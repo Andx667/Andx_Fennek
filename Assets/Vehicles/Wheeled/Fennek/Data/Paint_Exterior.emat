@@ -1,5 +1,4 @@
 MatPBRBasic {
- Color 1 1 1 1
- RoughnessScale 0.8
- MetalnessScale 0
+ BCRMap "{9FD2E6AFC89CB61B}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_NATO_BCR.edds"
+ NMOMap "{A661033FD45243D6}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_NMO.edds"
 }

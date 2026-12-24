@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3C8503796EE85659}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Thermal.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
