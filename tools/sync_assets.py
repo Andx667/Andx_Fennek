@@ -14,6 +14,12 @@ FILES = {
     "Fennek_Body.fbx": "",
     "Fennek_Turret.fbx": "Turret",
     "Fennek_GMW.fbx": "Weapons",
+    "Fennek_MG3.fbx": "Weapons",
+    "Fennek_M2.fbx": "Weapons",
+    "Fennek_Wreck.fbx": "Dst",
+    "Fennek_Cover.fbx": "Cover",
+    "Fennek_Cover_Door_L.fbx": "Cover",
+    "Fennek_Cover_Door_R.fbx": "Cover",
     "Fennek_Wheel.fbx": "VehParts/Wheels",
 }
 FOLDERS = {"Lights": ("*.fbx", "Lights"), "Textures": ("*.tif", "Data")}
