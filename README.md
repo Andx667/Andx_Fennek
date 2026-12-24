@@ -50,6 +50,6 @@ The layout, prefabs and animation files are adapted from Bohemia Interactive's [
 - The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
 - With the mast lowered, the M2 barrel hits the sensor when the turret points about 120 to 135 degrees to the left, so that sector must be blocked.
 - With hatches open, the turret hits the driver's and left lids, so traverse has to be limited in game.
-- The paint tiles every 4 m, so painted parts have no unique UV layout.
+- The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
