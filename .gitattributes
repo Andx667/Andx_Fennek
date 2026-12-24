@@ -1,0 +1,5 @@
+# Workbench writes these files itself: keep line endings as they are
+* -text
+*.fbx binary
+*.xob binary
+*.edds binary

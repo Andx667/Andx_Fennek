@@ -1,0 +1,6 @@
+MatPBRBasicGlass {
+ Color 0.02 0.035 0.04 0.35
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.12
+}
