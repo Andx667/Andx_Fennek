@@ -15,7 +15,11 @@
 ![Driver's view with instruments and reversing camera screen](images/driver.jpg)
 
 - **Right screen:** live picture of the reversing camera. It switches on when you reverse and stays on for four seconds afterwards.
-- **Left panel:** [winch](winch.md) controls and lights.
+- **Left panel:** [winch](winch.md) controls on the left, light switch on the right.
+- **Right of the instruments:** hazard lights (red button) and engine (rocker switch below).
+- **Selector box, to the right of the screen:** handbrake.
+
+    Look at a switch to use it. The usual keys work as well.
 - **Convoy marker:** use **Switch convoy marker on** to light the white cross at the rear, so the next vehicle can follow you in the dark. You can also switch it at the marker itself.
 
 ![Reversing camera picture on the right screen](images/game-driver.jpg)

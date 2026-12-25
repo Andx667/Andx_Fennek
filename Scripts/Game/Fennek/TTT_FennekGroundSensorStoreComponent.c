@@ -3,6 +3,14 @@ class TTT_FennekGroundSensorStoreComponentClass : ScriptComponentClass
 {
 }
 
+//! One station outside, in a saved game
+class TTT_FennekSavedStation
+{
+	int m_iNumber;
+	vector m_vPosition;
+	float m_fYaw;
+}
+
 //! Vehicle side of the ground sensors: hands the stations out, takes them back and receives their reports.
 class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 {
@@ -60,12 +68,43 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: gives the next station into the hands of the user
-	void TakeOut(IEntity user)
+	//! Server: puts a station on the ground outside
+	protected TTT_FennekGroundSensorComponent SpawnStation(int index, vector position, float yaw)
 	{
 		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
 		Resource prefab = Resource.Load(m_sStationPrefab);
-		if (!rpl || !prefab.IsValid() || TTT_FennekCarriedComponent.IsCarrying(user))
+		if (!rpl || !prefab.IsValid())
+			return null;
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = position;
+		IEntity entity = GetGame().SpawnEntityPrefab(prefab, GetOwner().GetWorld(), params);
+		if (!entity)
+			return null;
+
+		TTT_FennekGroundSensorComponent station = TTT_FennekGroundSensorComponent.Cast(entity.FindComponent(TTT_FennekGroundSensorComponent));
+		if (!station)
+			return null;
+
+		station.SetNumber(index + 1);
+		station.Setup(rpl.Id(), position, yaw);
+		while (m_aStations.Count() <= index)
+		{
+			m_aStations.Insert(null);
+		}
+
+		m_aStations[index] = entity;
+		m_iOut |= 1 << index;
+		Replication.BumpMe();
+		return station;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: gives the next station into the hands of the user
+	void TakeOut(IEntity user)
+	{
+		if (TTT_FennekCarriedComponent.IsCarrying(user))
 			return;
 
 		for (int i = 0; i < m_iStations; i++)
@@ -73,28 +112,10 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 			if (m_iOut & (1 << i))
 				continue;
 
-			EntitySpawnParams params = new EntitySpawnParams();
-			params.TransformMode = ETransformMode.WORLD;
-			params.Transform[3] = user.GetOrigin();
-			IEntity entity = GetGame().SpawnEntityPrefab(prefab, GetOwner().GetWorld(), params);
-			if (!entity)
-				return;
+			TTT_FennekGroundSensorComponent station = SpawnStation(i, user.GetOrigin(), user.GetYawPitchRoll()[0]);
+			if (station)
+				station.PickUp(user);
 
-			TTT_FennekGroundSensorComponent station = TTT_FennekGroundSensorComponent.Cast(entity.FindComponent(TTT_FennekGroundSensorComponent));
-			if (!station)
-				return;
-
-			station.SetNumber(i + 1);
-			station.Setup(rpl.Id(), user.GetOrigin(), user.GetYawPitchRoll()[0]);
-			station.PickUp(user);
-			while (m_aStations.Count() <= i)
-			{
-				m_aStations.Insert(null);
-			}
-
-			m_aStations[i] = entity;
-			m_iOut |= 1 << i;
-			Replication.BumpMe();
 			return;
 		}
 	}
@@ -188,6 +209,46 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 			moving = f[3] + " vehicles";
 
 		return f[0] + "  Sensor " + f[1] + ", grid " + f[2] + "<br/>" + moving + " heading " + f[5] + ", " + f[4] + " km/h<br/>" + names;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: stations that stand outside, for saved games. A carried one counts as put down where its carrier is
+	void GetStationsOutside(notnull array<ref TTT_FennekSavedStation> stations)
+	{
+		foreach (int i, IEntity entity : m_aStations)
+		{
+			if (!entity)
+				continue;
+
+			TTT_FennekSavedStation saved = new TTT_FennekSavedStation();
+			saved.m_iNumber = i + 1;
+			saved.m_vPosition = entity.GetOrigin();
+			saved.m_fYaw = entity.GetYawPitchRoll()[0];
+			stations.Insert(saved);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetReports()
+	{
+		return m_sReports;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: puts the stations of a saved game back where they stood
+	void Restore(notnull array<ref TTT_FennekSavedStation> stations, string reports)
+	{
+		m_sReports = reports;
+		foreach (TTT_FennekSavedStation saved : stations)
+		{
+			int i = saved.m_iNumber - 1;
+			if (i < 0 || i >= m_iStations || (m_iOut & (1 << i)))
+				continue;
+
+			SpawnStation(i, saved.m_vPosition, saved.m_fYaw);
+		}
+
+		Replication.BumpMe();
 	}
 
 	//------------------------------------------------------------------------------------------------

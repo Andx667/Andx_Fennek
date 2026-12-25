@@ -1,4 +1,4 @@
-# Fennek hand-over, 2026-12-25
+# Fennek hand-over, 2026-12-26
 
 State: `TTT_Fennek` main is pushed (vehicle, JFST, Pionier, weapons, BoSA ground sensors, one fixed console per rear seat).
 This folder holds the model scripts, the two main Blender files and the test helpers.
@@ -11,10 +11,14 @@ This folder holds the model scripts, the two main Blender files and the test hel
 
 ## Open
 1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage and window covers: test on a server too, with players who join later. The same for the sensor on the tripod (late joiners must not see a second one on the mast) and for carrying a tripod, ground sensor or hook over long distances.
-2. Publishing the guide, the Workshop item or the repo: only when asked.
+2. Listen to the vehicle sounds (engine, horn, wheels, rain): only the files were checked. Trunk, supplies and switches in the cab: test on a server.
+3. Conflict: left out on request.
+4. Publishing the guide, the Workshop item or the repo: only when asked.
 
 ## Lessons
 An action in a vehicle is only found if the line of sight enters its sphere from outside: keep the radius smaller than the distance to the eye. Vehicles of the game carry an `InventoryItemComponent` too, so test for `Vehicle` first.
+Tests in the Workbench: the world only moves near the camera, so call `cam` after `spawn`. `drive` keeps starting the engine: do not use it for tests of the engine switch or AI drivers.
+Saved games: test with `PersistenceSystem.Save` and `RequestSpawn` (collection "Vehicle"), not with JSON, which hides a wrong reading order. `DeserializeSpawn` with JSON crashes the Workbench even for game vehicles. GM_Arland opened as a plain world has no save system: add `SCR_PersistenceSystem` from `GameMasterSystems.conf` to an override of `ChimeraSystemsConfig.conf` for the test.
 
 ## Pipeline
 `build_fennek_functional.py` -> `bake_guns.py`, `make_gun_textures.py` -> `export_fennek.py` -> `write_manifest.py`, `make_palette_texture.py`, `verify_export.py`; then in `TTT_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et`.

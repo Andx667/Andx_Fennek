@@ -1,0 +1,103 @@
+//! Saved games: camouflage and window covers.
+//! Values have to be read in the order in which they were written, all of them: the game's format has no names
+class TTT_FennekCamouflageComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return TTT_FennekCamouflageComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		return Write(TTT_FennekCamouflageComponent.Cast(component), context);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		return Read(TTT_FennekCamouflageComponent.Cast(component), context);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static ESerializeResult Write(notnull TTT_FennekCamouflageComponent camouflage, notnull SaveContext context)
+	{
+		int kind = camouflage.GetKind();
+		bool covers = camouflage.AreWindowCoversAttached();
+		context.WriteValue("version", 1);
+		context.WriteValue("kind", kind);
+		context.WriteValue("windowCovers", covers);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool Read(notnull TTT_FennekCamouflageComponent camouflage, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		int kind;
+		if (context.ReadValue("kind", kind))
+			camouflage.SetKind(kind);
+
+		bool covers;
+		if (context.ReadValue("windowCovers", covers))
+			camouflage.SetWindowCovers(covers);
+
+		return true;
+	}
+}
+
+//! Saved games: ground sensors outside and their reports
+class TTT_FennekGroundSensorStoreComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return TTT_FennekGroundSensorStoreComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		return Write(TTT_FennekGroundSensorStoreComponent.Cast(component), context);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		return Read(TTT_FennekGroundSensorStoreComponent.Cast(component), context);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static ESerializeResult Write(notnull TTT_FennekGroundSensorStoreComponent store, notnull SaveContext context)
+	{
+		array<ref TTT_FennekSavedStation> stations = {};
+		store.GetStationsOutside(stations);
+		string reports = store.GetReports();
+		if (stations.IsEmpty() && reports.IsEmpty())
+			return ESerializeResult.DEFAULT;
+
+		context.WriteValue("version", 1);
+		context.WriteValue("reports", reports);
+		bool previous = context.EnableTypeDiscriminator(false);
+		context.WriteValue("stations", stations);
+		context.EnableTypeDiscriminator(previous);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool Read(notnull TTT_FennekGroundSensorStoreComponent store, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		string reports;
+		context.ReadValue("reports", reports);
+		array<ref TTT_FennekSavedStation> stations = {};
+		bool previous = context.EnableTypeDiscriminator(false);
+		context.ReadValue("stations", stations);
+		context.EnableTypeDiscriminator(previous);
+		store.Restore(stations, reports);
+		return true;
+	}
+}

@@ -115,21 +115,28 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 
     The game's text search only knows names from its own translation tables. Use the filters instead. The Fennek is listed under the US faction, because the game has no Bundeswehr.
 
+!!! tip "With a crew"
+
+    The Fennek can be placed or filled with a crew. The soldiers are US vehicle crew, for the same reason. AI soldiers drive it and fire the weapon station.
+
 ## Your first drive
 
 1. Go to the **left door** and get in as driver.
 2. Start the engine and drive as with any other vehicle.
 3. Before you drive off, check that the **mast is lowered**, the **rear flap is closed** and the **winch hook is stowed**.
 
+The **trunk** holds field dressings, tourniquets and morphine, four of each, and has room for more. The Fennek also carries up to **120 supplies**. The actions for supplies only appear near a place that has or takes them.
+
 All special functions work like doors: look at the part and use the action that appears. Many can also be used from inside.
 
 | Where | What you can do |
 | --- | --- |
 | Roof | Open and close the hatches |
-| Doors | Get in, get out, open and close |
+| Doors | Get in, get out, open and close. From outside also the trunk, and loading or unloading supplies |
 | Observer's console (rear left) | Raise the mast, read the ground sensor reports |
 | Commander's console (rear right) | Read the ground sensor reports |
 | Mirrors | Fold and unfold |
 | Left rear flap | Take the sensor off the mast |
 | Front, at the winch | Take or stow the winch hook |
 | Winch panel, left of the steering wheel | Winch in and stop |
+| Dashboard | Lights, high beam, hazard lights, engine, handbrake. See [Driver](crew.md#driver) |

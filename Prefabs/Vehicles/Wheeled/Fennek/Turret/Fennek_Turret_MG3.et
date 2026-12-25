@@ -124,6 +124,9 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      }
      BaseCoverage 1
      AllowAiming 0
+     m_DefaultOccupantData SCR_DefaultOccupantData "{DB42E39FA270B1FB}" {
+      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+     }
     }
    }
   }

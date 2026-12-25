@@ -12,6 +12,8 @@ The 1A1 and 1A2 carry **two stations**. JFST and Pionier have none.
 2. Walk to the place you want to watch.
 3. Use **Set up ground sensor**. It unfolds and starts to watch at once.
 
+Stations that stand outside are kept in saved games.
+
 You put the station down automatically when you get into a vehicle or die. To move it, use **Fold and carry ground sensor**.
 
 !!! tip "Where to put it"

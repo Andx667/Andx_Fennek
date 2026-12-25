@@ -212,6 +212,24 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      EmissiveOnMultiplier 60
     }
    }
+   LightAction {
+    SCR_LightsPresenceUserAction "{D3C0463ACE14224A}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
+     ParentContextList {
+      "light_switch"
+     }
+    }
+    SCR_LightsHiBeamsUserAction "{2D84910613F0FA12}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
+     ParentContextList {
+      "light_switch"
+     }
+    }
+    SCR_LightsHazardUserAction "{33A3F712D451B2FD}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
+     ParentContextList {
+      "light_hazard"
+     }
+     m_eLightType Hazard
+    }
+   }
   }
   VehicleAnimationComponent "{50B803EAA459B0AF}" {
    AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
@@ -380,6 +398,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      DoorInfoList {
       0
      }
+     m_DefaultOccupantData SCR_DefaultOccupantData "{000AD9F81DA8EB40}" {
+      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+     }
     }
     CargoCompartmentSlot Observer : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
      CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
@@ -430,6 +451,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      TurnOutDoorIdx 2
      AutoConnectToTurret "SensorTurret"
      AutoConnectContextIndices 0x4 0
+     m_DefaultOccupantData SCR_DefaultOccupantData "{48E18D9658501B7A}" {
+      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+     }
     }
    }
   }
@@ -438,7 +462,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     Name "Fennek"
     m_sFaction "US"
     m_aAuthoredLabels + {
-     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_RADIO TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
+     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
     }
     m_aAutoLabels {
      FACTION_US SIZE_M
@@ -465,6 +489,162 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
     }
    }
+  }
+  SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
+   Filenames + {
+    "{295ECF25C4C37A02}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Engine.acp" "{B992B5065A62F9CA}Sounds/Vehicles/_SharedData/Crashes/APC/Vehicles_Crashes_APC.acp" "{8E7050E89B0183BC}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Horn.acp" "{EB2A9FCC4A07E073}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Rain.acp"
+   }
+   SoundPoints {
+    SoundPointInfo Engine {
+     Offset 0 1.2 -1.9
+    }
+    SoundPointInfo Horn {
+     Offset 0 0.9 2.6
+    }
+    SoundPointInfo FuelTank {
+     Offset -1 1 -1.2
+    }
+    SoundPointInfo Supplies {
+     Offset 0 1.2 -0.8
+    }
+   }
+   Wheels {
+    VehicleWheelSound L_01 {
+     Filename "{A9997E455F672798}Sounds/Vehicles/_SharedData/Wheels/Vehicles_APC_Wheel_l_1.acp"
+     SoundPoint PointInfo "{54AF151FD7443F5F}" {
+      PivotID "v_wheel_l01"
+     }
+    }
+    VehicleWheelSound R_01 {
+     Filename "{5CEAEF266CBBF0F1}Sounds/Vehicles/_SharedData/Wheels/Vehicles_APC_Wheel_r_1.acp"
+     SoundPoint PointInfo "{5096BCB31F22BE54}" {
+      PivotID "v_wheel_r01"
+     }
+    }
+    VehicleWheelSound L_02 {
+     Filename "{A764EF8E1EAC175A}Sounds/Vehicles/_SharedData/Wheels/Vehicles_APC_Wheel_l_2.acp"
+     SoundPoint PointInfo "{50770E1018E4863B}" {
+      PivotID "v_wheel_l02"
+     }
+    }
+    VehicleWheelSound R_02 {
+     Filename "{C5F456BF715CC161}Sounds/Vehicles/_SharedData/Wheels/Vehicles_APC_Wheel_r_2.acp"
+     SoundPoint PointInfo "{707FE5FF2E002040}" {
+      PivotID "v_wheel_r02"
+     }
+    }
+   }
+  }
+  SCR_MotorExhaustEffectGeneralComponent "{DE896D3C907D0294}" {
+   ParticleEffect "{97C365936C10D467}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_normal_01.ptc"
+   RPMSignal "engineRPM"
+   ThrustSignal "engineThrust"
+   MaxRPM 2700
+   EffectPosition EntitySlotInfo "{DA19EA6E4262EB69}" {
+    PivotID "v_fx_exhaust"
+    Offset 0 0 -0.12
+    Angles 0 180 0
+   }
+   m_sDamagedParticle "{838A58A1470EA1CD}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_damaged_01.ptc"
+  }
+  SCR_VehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
+   "faction affiliation" "US"
+  }
+  ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
+   components {
+    AICarMovementComponent "{61C2E46796C28D80}" {
+     "Min Prediction Distance" 4
+     "Max Prediction Distance" 6
+    }
+   }
+  }
+  SCR_VehiclePerceivableComponent "{566CD04B8A6107DD}" {
+   UnitType VehicleMedium
+  }
+  SCR_ResourceComponent "{0545C925451FB435}" {
+   m_aContainers {
+    SCR_ResourceContainer "{D98BCD07DCFA12E9}" {
+     m_eResourceRights FACTION
+     m_eStorageType CARGO_VEHICLE
+     m_fResourceValueMax 120
+    }
+   }
+   m_aConsumers {
+    SCR_ResourceConsumer "{AEE5EC95A2FDB12E}" : "{4126DC9D9F44E513}Configs/Resources/Supplies/Consumers/Consumer_VehicleLoad.conf" {
+     m_ContainerQueue SCR_ResourceConsumerContainerQueue "{5DB89936A2C600F2}" {
+      m_StoragePolicies {
+       SCR_ResourceConsumerStoragePolicy "{5DB89936A0283AA4}" {
+       }
+      }
+     }
+    }
+    SCR_ResourceConsumer "{F91F39A9AF20504C}" : "{3FF0B8C036F14239}Configs/Resources/Supplies/Consumers/Consumer_VehicleUnload.conf" {
+    }
+   }
+   m_aGenerators {
+    SCR_ResourceGenerator "{DB15F5A3AF341E9A}" : "{48782547A13061E2}Configs/Resources/Supplies/Generators/Generator_VehicleLoad.conf" {
+    }
+    SCR_ResourceGenerator "{99B96D0F282DDCC5}" : "{F8496BD9E1CE43B3}Configs/Resources/Supplies/Generators/Generator_VehicleUnload.conf" {
+     m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{5DB89936887AFD1B}" {
+      m_StoragePolicies {
+       SCR_ResourceGeneratorStoragePolicy "{5DB89936845B3E5F}" {
+       }
+      }
+     }
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{7588C52CAFC6742C}" {
+   Attributes SCR_ItemAttributeCollection "{29BF9C923B21A0BB}" {
+    ItemDisplayName SCR_InventoryUIInfo "{09C30725DE7B509C}" {
+     Name "#AR-Inventory_Trunk"
+     m_aItemHints {
+      SCR_SupplyMoveItemHintUIInfo "{10DBF5034B773116}" : "{C78AD2189E57B6E7}Configs/Inventory/ItemHints/VehicleSupplyMove_ItemHint.conf" {
+      }
+      SCR_SupplyStoredItemHintUIInfo "{E98297587347ABD2}" : "{1E7BDD22DCA4EA90}Configs/Inventory/ItemHints/VehicleSupplyStored_ItemHint.conf" {
+      }
+     }
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{27B372EA3454D909}" {
+      CameraOrbitAngles -15 -35 0
+      CameraDistanceToItem 9.5
+      CameraOffset -0.6 -1 0
+      FOV 40
+      AspectRatio 1
+     }
+     SCR_InventoryVehicleVisibilityAttribute "{0867EC785F98FEC9}" {
+      m_bShowForVehicleFactionOnly 1
+     }
+    }
+    m_Size SLOT_3x3
+    m_bStackable 0
+    m_bRefundable 0
+   }
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 100000
+   MaxItemSize 200 200 200
+   MultiSlots {
+    MultiSlotConfiguration "{6A636BB8CFAB65BC}" {
+     SlotTemplate InventoryStorageSlot Medicine_0 {
+      Prefab "{A81F501D3EF6F38E}Prefabs/Items/Medicine/FieldDressing_01/FieldDressing_US_01.et"
+     }
+     NumSlots 4
+    }
+    MultiSlotConfiguration "{CB9753A468DC7D8F}" {
+     SlotTemplate InventoryStorageSlot Medicine_1 {
+      Prefab "{D70216B1B2889129}Prefabs/Items/Medicine/Tourniquet_01/Tourniquet_US_01.et"
+     }
+     NumSlots 4
+    }
+    MultiSlotConfiguration "{1AF38788BBFD8E4E}" {
+     SlotTemplate InventoryStorageSlot Medicine_2 {
+      Prefab "{0D9A5DCF89AE7AA9}Prefabs/Items/Medicine/MorphineInjection_01/MorphineInjection_01.et"
+     }
+     NumSlots 4
+    }
+   }
+   m_fMaxWeight 1000
   }
   BaseFlattenGrassComponent "{55FCDD8048D3AE17}" {
    ParametersCollection {
@@ -1022,9 +1202,45 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      ContextName "winch_panel"
      Position PointInfo "{495F215DD11D98C2}" {
       PivotID "v_body"
-      Offset -0.45 0.68 1.45
+      Offset -0.46 0.66 1.46
      }
-     Radius 0.25
+     Radius 0.08
+     Omnidirectional 1
+    }
+    UserActionContext "{F75C887C782657EB}" {
+     ContextName "light_switch"
+     Position PointInfo "{01CBC8CDFFE01E40}" {
+      PivotID "v_body"
+      Offset -0.335 0.69 1.48
+     }
+     Radius 0.06
+     Omnidirectional 1
+    }
+    UserActionContext "{81BFA3578CE68693}" {
+     ContextName "light_hazard"
+     Position PointInfo "{79A0913E6BD5AB41}" {
+      PivotID "v_body"
+      Offset 0.21 0.72 1.53
+     }
+     Radius 0.05
+     Omnidirectional 1
+    }
+    UserActionContext "{4DCD2331C0201B35}" {
+     ContextName "starter_switch"
+     Position PointInfo "{57D5A1A205C35C9D}" {
+      PivotID "v_body"
+      Offset 0.23 0.63 1.53
+     }
+     Radius 0.05
+     Omnidirectional 1
+    }
+    UserActionContext "{716E9EEFA6A95B11}" {
+     ContextName "handbrake"
+     Position PointInfo "{7A6F29BD13AB40E1}" {
+      PivotID "v_body"
+      Offset 0.585 0.76 1.31
+     }
+     Radius 0.1
      Omnidirectional 1
     }
     UserActionContext "{421D98EFFC53C527}" {
@@ -1108,6 +1324,28 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
      ParentContextList {
       "push" "engine_repair"
+     }
+    }
+    SCR_EngineAction "{20968154CD116D93}" : "{FEEF05EC7DFE19F2}Prefabs/Vehicles/Core/Configs/Actions/EngineOnAction.conf" {
+
+    }
+    SCR_EngineAction "{2F2AB7ABCF802052}" : "{B67160046438840C}Prefabs/Vehicles/Core/Configs/Actions/EngineOffAction.conf" {
+
+    }
+    SCR_OpenVehicleStorageAction "{EFE41B8439B49FD7}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+     ParentContextList {
+      "door_l01" "door_r01"
+     }
+     "Sort Priority" 16
+    }
+    SCR_ResourceContainerVehicleLoadAction "{D71B3278C5E8599C}" : "{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf" {
+     ParentContextList {
+      "door_l01" "door_r01"
+     }
+    }
+    SCR_ResourceContainerVehicleUnloadAction "{AE0B8E66CC3345B1}" : "{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf" {
+     ParentContextList {
+      "door_l01" "door_r01"
      }
     }
     TTT_FennekSignalAction "{8CB0B22369A6FEBB}" {

@@ -649,7 +649,26 @@ AdditionalActions {{
 }}'''
 
 
-ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
+def game_action(cls, key, conf, contexts=(), more=""):
+    """Action as the game's vehicles have it"""
+    where = f"ParentContextList {{\n  " + " ".join(f'"{c}"' for c in contexts) + "\n }" if contexts else ""
+    return f'''{cls} {I("gameaction" + key)} : {conf} {{
+{" " + where if where else ""}{more}
+}}'''
+
+
+CORE = "Prefabs/Vehicles/Core/"
+LIGHT_ACTIONS = [      # work only inside the light component
+    game_action("SCR_LightsPresenceUserAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]),
+    game_action("SCR_LightsHiBeamsUserAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
+    game_action("SCR_LightsHazardUserAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard")]
+GAME_ACTIONS = [
+    game_action("SCR_EngineAction", "engineon", f'"{{FEEF05EC7DFE19F2}}{CORE}Configs/Actions/EngineOnAction.conf"'),
+    game_action("SCR_EngineAction", "engineoff", f'"{{B67160046438840C}}{CORE}Configs/Actions/EngineOffAction.conf"'),
+    game_action("SCR_OpenVehicleStorageAction", "trunk", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_l01", "door_r01"], '\n "Sort Priority" 16'),
+    game_action("SCR_ResourceContainerVehicleLoadAction", "supplyload", '"{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf"', ["door_l01", "door_r01"]),
+    game_action("SCR_ResourceContainerVehicleUnloadAction", "supplyunload", '"{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf"', ["door_l01", "door_r01"])]
+ACTIONS = [*GAME_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "TTT_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "TTT_FennekReelFlapAction"),
@@ -694,10 +713,17 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
             context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3), context("console_r", "socket_console_commander", "0 0 0", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
-            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
+            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.46 0.66 1.46", 0.08), context("light_switch", "v_body", "-0.335 0.69 1.48", 0.06), context("light_hazard", "v_body", "0.21 0.72 1.53", 0.05), context("starter_switch", "v_body", "0.23 0.63 1.53", 0.05), context("handbrake", "v_body", "0.585 0.76 1.31", 0.1), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
             context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4),
             context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0"),
             context("window_covers_l", "v_body", "-1.2 1.3 1.3", 0.4, "0 -90 0"), context("window_covers_r", "v_body", "1.2 1.3 1.3", 0.4, "0 90 0")]
+
+
+def occupant(key):
+    """Soldier for this seat when the Game Master places the vehicle with its crew or fills it. US like the rest: the game has no Bundeswehr."""
+    return f'''m_DefaultOccupantData SCR_DefaultOccupantData {I("occupant" + key)} {{
+ m_sDefaultOccupantPrefab "{{E1CB513B8B9B08F4}}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+}}'''
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
@@ -715,6 +741,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
   Name "{label}"
  }}
  ContextName "{ctx}"{extra}
+{indent(occupant(key), 1)}
 }}'''
 
 
@@ -1367,6 +1394,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
    CompartmentSlots {{
     TurretCompartmentSlot TurretCompartment {{
 {indent(GUNNER, 5)}
+{indent(occupant("gunner"), 5)}
     }}
    }}
   }}
@@ -1663,6 +1691,138 @@ OBSERVER_SEAT = '''
  TurnOutDoorIdx 2
  AutoConnectToTurret "SensorTurret"
  AutoConnectContextIndices 0x4 0'''
+# what the systems of the game need: sounds and smoke of comparable vehicles, side, threat level for AI soldiers, trunk and supplies
+WHEEL_SOUNDS = (("L_01", "l01", "{A9997E455F672798}", "l_1"), ("R_01", "r01", "{5CEAEF266CBBF0F1}", "r_1"), ("L_02", "l02", "{A764EF8E1EAC175A}", "l_2"), ("R_02", "r02", "{C5F456BF715CC161}", "r_2"))
+wheel_sounds = nl.join(f'''VehicleWheelSound {n} {{
+ Filename "{g}Sounds/Vehicles/_SharedData/Wheels/Vehicles_APC_Wheel_{f}.acp"
+ SoundPoint PointInfo {I("wheelsound" + n)} {{
+  PivotID "v_wheel_{b}"
+ }}
+}}''' for n, b, g, f in WHEEL_SOUNDS)
+MEDICINE = (("A81F501D3EF6F38E", "FieldDressing_01/FieldDressing_US_01"), ("D70216B1B2889129", "Tourniquet_01/Tourniquet_US_01"), ("0D9A5DCF89AE7AA9", "MorphineInjection_01/MorphineInjection_01"))
+medicine = nl.join(f'''MultiSlotConfiguration {I("trunkslot%d" % i)} {{
+ SlotTemplate InventoryStorageSlot Medicine_{i} {{
+  Prefab "{{{g}}}Prefabs/Items/Medicine/{p}.et"
+ }}
+ NumSlots 4
+}}''' for i, (g, p) in enumerate(MEDICINE))
+# the path of an AI driver begins at the seat, here on the centre line: with the game's 2 to 4 m ahead the driver kept going back and forth over that first point
+SYSTEMS = f'''SCR_VehicleSoundComponent "{{55C2E66AD4EF2CA6}}" {{
+ Filenames + {{
+  "{{295ECF25C4C37A02}}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Engine.acp" "{{B992B5065A62F9CA}}Sounds/Vehicles/_SharedData/Crashes/APC/Vehicles_Crashes_APC.acp" "{{8E7050E89B0183BC}}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Horn.acp" "{{EB2A9FCC4A07E073}}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Rain.acp"
+ }}
+ SoundPoints {{
+  SoundPointInfo Engine {{
+   Offset 0 1.2 -1.9
+  }}
+  SoundPointInfo Horn {{
+   Offset 0 0.9 2.6
+  }}
+  SoundPointInfo FuelTank {{
+   Offset -1 1 -1.2
+  }}
+  SoundPointInfo Supplies {{
+   Offset 0 1.2 -0.8
+  }}
+ }}
+ Wheels {{
+{indent(wheel_sounds, 2)}
+ }}
+}}
+SCR_MotorExhaustEffectGeneralComponent {I("exhaust")} {{
+ ParticleEffect "{{97C365936C10D467}}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_normal_01.ptc"
+ RPMSignal "engineRPM"
+ ThrustSignal "engineThrust"
+ MaxRPM 2700
+ EffectPosition EntitySlotInfo {I("exhaustpos")} {{
+  PivotID "v_fx_exhaust"
+  Offset 0 0 -0.12
+  Angles 0 180 0
+ }}
+ m_sDamagedParticle "{{838A58A1470EA1CD}}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_damaged_01.ptc"
+}}
+SCR_VehicleFactionAffiliationComponent "{{5882CBD9AC741CEC}}" {{
+ "faction affiliation" "US"
+}}
+ChimeraAIVehicleControlComponent "{{61C2E46781A66E82}}" {{
+ components {{
+  AICarMovementComponent "{{61C2E46796C28D80}}" {{
+   "Min Prediction Distance" 4
+   "Max Prediction Distance" 6
+  }}
+ }}
+}}
+SCR_VehiclePerceivableComponent "{{566CD04B8A6107DD}}" {{
+ UnitType VehicleMedium
+}}
+SCR_ResourceComponent {I("supplies")} {{
+ m_aContainers {{
+  SCR_ResourceContainer {I("suppliescontainer")} {{
+   m_eResourceRights FACTION
+   m_eStorageType CARGO_VEHICLE
+   m_fResourceValueMax 120
+  }}
+ }}
+ m_aConsumers {{
+  SCR_ResourceConsumer {I("suppliesload")} : "{{4126DC9D9F44E513}}Configs/Resources/Supplies/Consumers/Consumer_VehicleLoad.conf" {{
+   m_ContainerQueue SCR_ResourceConsumerContainerQueue "{{5DB89936A2C600F2}}" {{
+    m_StoragePolicies {{
+     SCR_ResourceConsumerStoragePolicy "{{5DB89936A0283AA4}}" {{
+     }}
+    }}
+   }}
+  }}
+  SCR_ResourceConsumer {I("suppliesunload")} : "{{3FF0B8C036F14239}}Configs/Resources/Supplies/Consumers/Consumer_VehicleUnload.conf" {{
+  }}
+ }}
+ m_aGenerators {{
+  SCR_ResourceGenerator {I("suppliesloadgen")} : "{{48782547A13061E2}}Configs/Resources/Supplies/Generators/Generator_VehicleLoad.conf" {{
+  }}
+  SCR_ResourceGenerator {I("suppliesunloadgen")} : "{{F8496BD9E1CE43B3}}Configs/Resources/Supplies/Generators/Generator_VehicleUnload.conf" {{
+   m_ContainerQueue SCR_ResourceGeneratorContainerQueue "{{5DB89936887AFD1B}}" {{
+    m_StoragePolicies {{
+     SCR_ResourceGeneratorStoragePolicy "{{5DB89936845B3E5F}}" {{
+     }}
+    }}
+   }}
+  }}
+ }}
+}}
+SCR_UniversalInventoryStorageComponent {I("trunk")} {{
+ Attributes SCR_ItemAttributeCollection {I("trunkattributes")} {{
+  ItemDisplayName SCR_InventoryUIInfo {I("trunkname")} {{
+   Name "#AR-Inventory_Trunk"
+   m_aItemHints {{
+    SCR_SupplyMoveItemHintUIInfo {I("trunkhintmove")} : "{{C78AD2189E57B6E7}}Configs/Inventory/ItemHints/VehicleSupplyMove_ItemHint.conf" {{
+    }}
+    SCR_SupplyStoredItemHintUIInfo {I("trunkhintstored")} : "{{1E7BDD22DCA4EA90}}Configs/Inventory/ItemHints/VehicleSupplyStored_ItemHint.conf" {{
+    }}
+   }}
+  }}
+  CustomAttributes {{
+   PreviewRenderAttributes {I("trunkpreview")} {{
+    CameraOrbitAngles -15 -35 0
+    CameraDistanceToItem 9.5
+    CameraOffset -0.6 -1 0
+    FOV 40
+    AspectRatio 1
+   }}
+   SCR_InventoryVehicleVisibilityAttribute {I("trunkvisibility")} {{
+    m_bShowForVehicleFactionOnly 1
+   }}
+  }}
+  m_Size SLOT_3x3
+  m_bStackable 0
+  m_bRefundable 0
+ }}
+ UseCapacityCoefficient 0
+ MaxCumulativeVolume 100000
+ MaxItemSize 200 200 200
+ MultiSlots {{
+{indent(medicine, 2)}
+ }}
+ m_fMaxWeight 1000
+}}'''
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -1672,6 +1832,9 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
    EmissiveSurfaceSlots {{
 {indent(nl.join(surfaces), 4)}
+   }}
+   LightAction {{
+{indent(nl.join(LIGHT_ACTIONS), 4)}
    }}
   }}
   VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
@@ -1719,6 +1882,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      DoorInfoList {{
       0
      }}
+{indent(occupant("pilot"), 5)}
     }}
 {indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", "0 2", 1, "Observer (sensor)", OBSERVER_SEAT), 4)}
    }}
@@ -1728,7 +1892,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     Name "Fennek"
     m_sFaction "US"
     m_aAuthoredLabels + {{
-     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_RADIO TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
+     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
     }}
     m_aAutoLabels {{
      FACTION_US SIZE_M
@@ -1756,6 +1920,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     }}
    }}
   }}
+{indent(SYSTEMS, 2)}
   BaseFlattenGrassComponent "{{55FCDD8048D3AE17}}" {{
    ParametersCollection {{
     FlattenGrassParametersObject "{{55FCDD804A371EA5}}" {{
@@ -2080,6 +2245,19 @@ write(MODE, f'''SCR_EditorModeEntity : "{{E56F54E533ACE527}}Prefabs/Editor/Modes
 }}''')
 meta(MODE, "EntityTemplateResourceClass")
 (ROOT / (MODE + ".meta")).write_text((ROOT / (MODE + ".meta")).read_text(encoding="utf-8").replace(guid(MODE), "59EF8ECAE1DCD417"), encoding="utf-8", newline="\n")
+
+# Saved games: one more line in the game's list for cars. Vehicles without these components skip it
+SAVE = "Configs/Systems/Persistence/Configuration/Vehicle/Car.conf"
+write(SAVE, f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/Persistence/Configuration/Vehicle/Vehicle.conf" {{
+ ComponentSerializers {{
+  TTT_FennekCamouflageComponentSerializer {I("savecamouflage")} {{
+  }}
+  TTT_FennekGroundSensorStoreComponentSerializer {I("savesensors")} {{
+  }}
+ }}
+}}''')
+meta(SAVE, "CONFResourceClass")
+(ROOT / (SAVE + ".meta")).write_text((ROOT / (SAVE + ".meta")).read_text(encoding="utf-8").replace(guid(SAVE), "1F9D595A322F3843"), encoding="utf-8", newline="\n")
 
 # ---------------------------------------------------------------- checks: every own ID used must exist, braces must match
 names, bad = {}, []

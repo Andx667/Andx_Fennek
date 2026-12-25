@@ -35,6 +35,17 @@ The models are our own, because the game's weapons are built for hand operation.
 - `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
 - The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
 
+## Systems of the game
+
+`build_addon.py` connects the Fennek to them in `SYSTEMS` and `GAME_ACTIONS`:
+
+- **Sounds:** engine, rain and wheels of the LAV-25 and other wheeled armour, horn of the Humvee.
+- **Exhaust smoke:** effect of the LAV-25 at `v_fx_exhaust`. It only starts when a driver starts the engine.
+- **AI:** counts as a medium vehicle, so AI soldiers choose their weapons accordingly. The AI driver looks 4 to 6 m ahead instead of 2 to 4 m. With less it moves back and forth on the spot, because its path begins at the seat, which lies on the centre line.
+- **Side:** US. Default crew: US vehicle crew.
+- **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
+- **Saved games:** `TTT_FennekSerializers.c` stores camouflage, window covers, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these two entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
+
 ## Estimates
 
 - Engine torque, gear ratios, springs and dampers are estimates.

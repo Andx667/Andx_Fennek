@@ -5,7 +5,8 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 ## Not tested
 
 - Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
-- Consoles
+- Consoles (Xbox, PlayStation)
+- The new vehicle sounds by ear
 - Balance of armour and damage
 
 ## Missing
@@ -24,6 +25,8 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 - You cannot fire from the hatches.
 - The sensor on the tripod works up to 40 m from the vehicle.
+- A saved game keeps camouflage, window covers and ground sensors. A sensor on the tripod is back on the mast after loading.
+- The Fennek is not offered in Conflict.
 - The ground sensors do not tell friend from foe and cannot be destroyed.
 - Each rear seat has a fixed console of its own. The real vehicle has one that slides between the seats.
 - The 1A1 has a reversing camera too, although the real one only came with the 1A2.
