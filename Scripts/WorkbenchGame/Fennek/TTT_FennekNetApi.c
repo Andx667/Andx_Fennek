@@ -69,7 +69,17 @@ class TTT_FennekTool : NetApiHandler
 		}
 		if (cmd == "play" || cmd == "stop")
 		{
+			// leave nothing running or alive while the editor closes the game world
+			if (GetGame() && GetGame().GetCallqueue())
+			{
+				GetGame().GetCallqueue().Remove(DriveStep);
+				GetGame().GetCallqueue().Remove(CameraStep);
+			}
+			if (s_Vehicle)
+				SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
+			s_Vehicle = null;
 			s_bDriving = false;
+			s_aCamera = null;
 			WorldEditor editor = Workbench.GetModule(WorldEditor);
 			if (cmd == "play")
 				editor.SwitchToGameMode();
@@ -83,6 +93,8 @@ class TTT_FennekTool : NetApiHandler
 			return Report();
 		if (cmd == "drive")
 			return Drive(arg);
+		if (cmd == "cam")
+			return Camera(arg);
 		if (cmd == "shot")
 			return System.MakeScreenshot("$profile:" + arg).ToString();
 		return "unknown command " + cmd;
@@ -221,6 +233,41 @@ class TTT_FennekTool : NetApiHandler
 		simulation.SetThrottle(s_fThrottle);
 		simulation.SetSteering(s_fSteering);
 		simulation.SetBreak(s_fBrake, false);
+	}
+
+	protected static ref array<float> s_aCamera;
+
+	//! "x y z  tx ty tz [fov]": holds the camera at a point of the vehicle, looking at another one
+	protected string Camera(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (words.Count() < 6)
+			return "too few values";
+		bool running = s_aCamera != null;
+		s_aCamera = {};
+		foreach (string word : words)
+			s_aCamera.Insert(word.ToFloat());
+		if (!running)
+			GetGame().GetCallqueue().CallLater(CameraStep, 0, true);
+		return "ok";
+	}
+
+	protected static void CameraStep()
+	{
+		if (!s_Vehicle || !s_aCamera)
+			return;
+		BaseWorld world = s_Vehicle.GetWorld();
+		vector from = s_Vehicle.CoordToParent(Vector(s_aCamera[0], s_aCamera[1], s_aCamera[2]));
+		vector to = s_Vehicle.CoordToParent(Vector(s_aCamera[3], s_aCamera[4], s_aCamera[5]));
+		vector mat[4];
+		Math3D.DirectionAndUpMatrix(vector.Direction(from, to).Normalized(), vector.Up, mat);
+		mat[3] = from;
+		int camera = world.GetCurrentCameraId();
+		world.SetCameraEx(camera, mat);
+		world.SetCameraNearPlane(camera, 0.02);
+		if (s_aCamera.Count() > 6)
+			world.SetCameraVerticalFOV(camera, s_aCamera[6]);
 	}
 
 	protected string Report()

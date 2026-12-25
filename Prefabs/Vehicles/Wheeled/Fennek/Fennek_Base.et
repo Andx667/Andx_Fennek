@@ -936,4 +936,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    }
   }
  }
+ {
+  GameEnvironmentProbeEntity : "{467F3EEE0D782A3E}Prefabs/Vehicles/Wheeled/Fennek/Probes/Fennek_Probe.et" {
+   ID "55D74CA27A4722D9"
+   coords 0 1.45 0.1
+  }
+ }
 }

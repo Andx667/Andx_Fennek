@@ -1,4 +1,7 @@
 MatPBRBasic {
  BCRMap "{CABF4D0457A4D252}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_BCR.edds"
  NMOMap "{EA3E7625F2E4EADC}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_NMO.edds"
+ DisablePriorityProbes 1
+ RoughnessScale 1.2
+ SpecularMul 0.5
 }

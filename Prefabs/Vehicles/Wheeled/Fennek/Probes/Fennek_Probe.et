@@ -1,0 +1,6 @@
+GameEnvironmentProbeEntity : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
+ ID "467F3EEE0D782A3E"
+ EnableHDRModifications 1
+ VisiblePercentWhite 100
+ VisiblePercentBlack 40
+}

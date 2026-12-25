@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{837B8295545B3540}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Artillery_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Symbol_Artillery_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

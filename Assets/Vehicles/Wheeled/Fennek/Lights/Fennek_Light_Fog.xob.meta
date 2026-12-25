@@ -10,6 +10,16 @@ MetaFileClass {
      AssignedMaterial "{17BFCCD4B4093584}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_Red.emat"
     }
    }
+   GeometryParams {
+    GeometryParam UBX_FG_Light {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{979682359EDD197C}Common/Materials/Game/Glass/glass_4mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
    Common TXOCommonClass "{C0EB726540F2B70A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
   }

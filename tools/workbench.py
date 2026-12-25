@@ -11,6 +11,7 @@
 import json
 import os
 import re
+import shutil
 import socket
 import struct
 import subprocess
@@ -31,7 +32,11 @@ def call(func, timeout=600, **params):
         raw = text.encode("utf-8")
         return struct.pack("<I", len(raw)) + raw
 
-    with socket.create_connection(ADDRESS, timeout=5) as s:
+    try:
+        connection = socket.create_connection(ADDRESS, timeout=5)
+    except ConnectionRefusedError:
+        raise ConnectionError("Workbench is not running or its Net API is off (tools/workbench.py start)") from None
+    with connection as s:
         s.settimeout(timeout)
         s.sendall(struct.pack("<I", 1) + pack("TTT_Fennek_tools") + pack("JsonRPC") + pack(json.dumps({"APIFunc": func, **params})))
 
@@ -64,8 +69,10 @@ def status():
 
 def start(wait=900):
     if status()[0] != "Ok":
+        PROFILE.mkdir(parents=True, exist_ok=True)      # Workbench stores its window layout in the settings file: give it a copy
+        settings = Path(shutil.copy(ROOT / "tools" / "workbench.ini", PROFILE / "TTT_Fennek_workbench.ini"))
         subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{ROOT.parent}", "-noThrow",
-                          "-forcesettings", str(ROOT / "tools" / "workbench.ini")],      # own settings file: only switches the NET API on
+                          "-forcesettings", str(settings)],      # own settings file: only switches the NET API on
                          cwd=EXE.parent, creationflags=0x01000208, close_fds=True)      # detached, survives this script
     end = time.time() + wait
     while time.time() < end:
@@ -118,6 +125,7 @@ def import_all(kinds=ORDER):
 
 
 if __name__ == "__main__":
+    sys.excepthook = lambda kind, e, trace: print(f"{kind.__name__}: {e}") if isinstance(e, OSError) else sys.__excepthook__(kind, e, trace)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "start":
         print(*start())

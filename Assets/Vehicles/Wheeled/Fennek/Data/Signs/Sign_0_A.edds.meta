@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{579B374699FBD365}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_0_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Sign_0_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

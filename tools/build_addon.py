@@ -75,22 +75,23 @@ def emat(name, cls="MatPBRBasic", folder="Data", **props):
 
 PAINTS = ("NATO", "Green", "Sand", "Winter")
 for p in PAINTS:
-    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", BCRMap=tex(f"Fennek_Paint_{p}_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
-emat("Vehicle_Parts", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"))
+    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", BCRMap=tex(f"Fennek_Paint_{p}_BCR"), NMOMap=tex("Fennek_Paint_NMO"), DisablePriorityProbes=1, RoughnessScale=1.4, SpecularMul=0.3)
+emat("Vehicle_Parts", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), DisablePriorityProbes=1, RoughnessScale=1.2, SpecularMul=0.5)
+emat("Vehicle_Parts_Int", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), RoughnessScale=1.2, SpecularMul=0.5)
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
-emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_BCA"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
-emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_BCA"), AlphaTest=0.5, Cull="none")
+emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
+emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=2)
 for s in ("Rear", "Map", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="1 1 1 1", EmissiveLV=4)
-emat("Glass", "MatPBRBasicGlass", Color="0.02 0.035 0.04 0.35", Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.12)
+emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
     emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=8.4, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
 # signs: one material per character or symbol; the vehicle's sign component assigns them
-SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem}"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
-        for t in sorted((ROOT / A / "Data/Signs").glob("*.tif"))}
+SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem[:-4]}_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
+        for t in sorted((ROOT / A / "Data/Signs").glob("*_BCA.tif"))}
 if len(SIGN) < 60:
     sys.exit("Sign textures missing: run make_sign_textures.py and tools/sync_assets.py first")
 write("Scripts/Game/Fennek/TTT_FennekSignTable.c", """// Written by tools/build_addon.py
@@ -115,13 +116,13 @@ class TTT_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Vehicle_Parts", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Vehicle_Parts", "Vehicle_Parts_Int", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 
 
 # ---------------------------------------------------------------- models
-GAMEMAT = {"metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/driveshaft",
+GAMEMAT = {"glass_4mm": "Glass/glass_4mm", "metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/driveshaft",
            "engine": "VehicleParts/engine", "fuel_tank": "VehicleParts/fuel_tank", "rubber_tire": "rubber_tire", "rubber_tire_4mm_min": "RubberTire/rubber_tire_4mm_min"}
 COMMON = {"PC": "0877E7C4BB2B2C9A", "XBOX_ONE": "9D5B6207F7628CE2", "XBOX_SERIES": "DD9F02115C764647", "PS4": "53EC476BC921D99A", "HEADLESS": "3A5B3356978039E8"}
 
@@ -725,6 +726,12 @@ TRIPOD = part("Fennek_Tripod", "Sensor", XOB["Tripod"], f'''  RplComponent {I("t
   }}
 ''')
 # Engine, gears, mass: Deutz BF6M 2013C with about 179 kW, 6-speed automatic, about 10.4 t, 115 km/h. Torque, ratios, springs: estimates.
+PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
+ ID "@ID@"
+ EnableHDRModifications 1
+ VisiblePercentWhite 100
+ VisiblePercentBlack 40
+}''')
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -923,6 +930,12 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     }}
 {indent(nl.join(ACTIONS), 4)}
    }}
+  }}
+ }}
+ {{
+  GameEnvironmentProbeEntity : {ref(PROBE)} {{
+   ID "{guid("probe child")}"
+   coords 0 1.45 0.1
   }}
  }}
 }}''')

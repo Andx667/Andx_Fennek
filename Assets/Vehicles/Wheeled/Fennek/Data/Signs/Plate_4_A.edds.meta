@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{643F17253FB6739C}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_4_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Plate_4_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}
