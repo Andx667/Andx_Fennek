@@ -588,41 +588,63 @@ def wheel(n, i, right):
 }}'''
 
 
+# The engine supplies two default axles with these ids. Axles with other ids are added to them instead of replacing
+# them, and the empty default ones then stop the simulation ("Tyre - configuration is missing!").
+AXLE_IDS = "4D8B26DF957A8E1C", "4D8B26DF8CF2F3D8"
+
+
 def axle(i, share, steer):
     n = i + 1
-    return f'''Axle {I(f"axle{i}")} {{
+    steering = (f''' Steering Steering {I("steering0")} : "{{514DB4EDCDD73877}}Prefabs/Vehicles/Core/Configs/Steering/Steering_Hydraulic_Armored.conf" {{
+  SteeringRatio 22
+  PowerSteeringFactor 0.7
+ }}''' if steer else f''' Steering Steering {I(f"steering{i}")} : "{{2D65BD5AB26950B0}}Prefabs/Vehicles/Core/Configs/Steering/Steering_NonSteeringAxle.conf" {{
+ }}''')
+    kingpin = f'''
+ KingpinAxes {{
+  AxisPosition {I("kingpin")} {{
+   PivotID "v_rotator_l01"
+  }}
+ }}''' if steer else ""
+    return f'''Axle "{{{AXLE_IDS[i]}}}" {{
  TorqueShare {share}
  Differential Differential Diff_0{n} {{
+  Parent "Diff_Centre"
   Type LSD
   Ratio 6.5
   Strength 0.6
   Output0 "Wheel_L0{n}"
   Output1 "Wheel_R0{n}"
  }}
+{steering}
  Suspension Suspension {I(f"susp{i}")} {{
   MaxSteeringAngle {steer}
   SpringRate 210
-  CompressionDamper 22000
-  RelaxationDamper 16000
+  CompressionDamper 9000
+  RelaxationDamper 13000
   MaxTravelUp 0.14
   MaxTravelDown 0.12
  }}
  Wheel Wheel {I(f"whl{i}")} {{
+  Parent "Diff_0{n}"
   Radius 0.51
   Mass 95
-  BrakeTorque 26000
+  BrakeTorque 9000
  }}
- Tyre Tyre {I(f"tyre{i}")} {{
-  RollingResistance 0.3
-  RollingDrag 0.2
-  Tread 0.8
+ Tyre Tyre {I(f"tyre{i}")} : "{{753E4702500A4043}}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {{
+  Tread 0.9
+ }}
+ Swaybar Swaybar {I(f"swaybar{i}")} {{
+  Stiffness {(9000, 6000)[i]}
  }}
  WheelPositions {{
   WheelPosition Wheel_L0{n} {{
+   PivotID "v_wheel_l0{n}"
   }}
   WheelPosition Wheel_R0{n} {{
+   PivotID "v_wheel_r0{n}"
   }}
- }}
+ }}{kingpin}
 }}'''
 
 
@@ -800,9 +822,11 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      Steepness 20
      RpmRedline 2500
      RpmMax 2700
+     Output "Clutch"
     }}
     Clutch Clutch Clutch {{
      MaxClutchTorque 1800
+     Output "Gearbox"
     }}
     Gearbox Gearbox Gearbox {{
      Forward {{
@@ -813,6 +837,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     }}
     Differentials {{
      Differential Diff_Centre {{
+      Parent "Gearbox"
       Type LSD
       Ratio 1
       Strength 0.8
@@ -828,7 +853,9 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      ReferenceArea 4.2
      DragCoefficient 0.75
     }}
-    Pacejka Pacejka {I("pacejka")} : "{{FE6D317BB79B59AA}}Prefabs/Vehicles/Core/Configs/PacejkaTire_Offroad.conf" {{
+    TyreModel Pacejka2002 {I("pacejka")} : "{{FEB0A9D4EBF18E95}}Prefabs/Vehicles/Core/Configs/Pacejka/Pacejka2002_MilitaryVehicle_80s.conf" {{
+     NominalLoad 25500
+     NominalRadius 0.51
     }}
    }}
   }}
@@ -843,7 +870,8 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      ThrottleCurve {{
       1800 1 2400 0.6 2700 0
      }}
-     ClutchUncoupleRpm 700
+     ClutchUncoupleTime 0.2
+     ClutchCoupleTime 0.2
      Latency 0.3
      UpShiftRpm 2200
      DownShiftRpm 1200

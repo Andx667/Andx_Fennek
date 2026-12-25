@@ -3,8 +3,9 @@
   python tools/workbench.py start            start Workbench with addon.gproj and wait until it answers
   python tools/workbench.py status           is it running, do the scripts compile
   python tools/workbench.py validate         list script errors and warnings
-  python tools/workbench.py import           register and build textures, materials, models, animations, prefabs (in this order)
-  python tools/workbench.py eval "return 1;" run a line of script and print the result
+  python tools/workbench.py import           register and build textures, materials, models, animations, prefabs; or only: import .xob .et
+  python tools/workbench.py reload           compile the scripts again after a change
+  python tools/workbench.py tool <cmd> [arg] call a function of TTT_FennekNetApi.c
   python tools/workbench.py log              errors and warnings of the newest Workbench log
 """
 import json
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = Path(os.environ.get("REFORGER_TOOLS", r"C:\Program Files (x86)\Steam\steamapps\common\Arma Reforger Tools"))
 EXE = TOOLS / "Workbench" / "ArmaReforgerWorkbenchSteamDiag.exe"
+GAME = Path(os.environ.get("REFORGER_GAME", TOOLS.parent / "Arma Reforger"))
 PROFILE = Path(os.environ.get("REFORGER_PROFILE", Path.home() / "Documents" / "My Games" / "ArmaReforgerWorkbench"))
 ADDRESS = ("127.0.0.1", 5775)
 
@@ -47,10 +49,10 @@ def call(func, timeout=600, **params):
     return code, json.loads(payload) if payload.strip() else {}
 
 
-def evaluate(body, timeout=600):
-    """Run the body of a script function inside Workbench and return its text result."""
-    code, r = call("EvaluateScript", timeout, Script="string Main()\n{\n" + body + "\n}")
-    return r.get("ReturnValue", code) if code == "Ok" else f"{code}: {r}"
+def tool(cmd, arg="", timeout=600):
+    """Call a function of Scripts/WorkbenchGame/Fennek/TTT_FennekNetApi.c inside Workbench."""
+    code, r = call("TTT_FennekTool", timeout, Cmd=cmd, Arg=arg)
+    return r.get("Result", code) if code == "Ok" else f"{code}: {r}"
 
 
 def status():
@@ -62,7 +64,9 @@ def status():
 
 def start(wait=900):
     if status()[0] != "Ok":
-        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", str(ROOT.parent), "-noThrow"], cwd=EXE.parent)
+        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{ROOT.parent}", "-noThrow",
+                          "-forcesettings", str(ROOT / "tools" / "workbench.ini")],      # own settings file: only switches the NET API on
+                         cwd=EXE.parent, creationflags=0x01000208, close_fds=True)      # detached, survives this script
     end = time.time() + wait
     while time.time() < end:
         code, r = status()
@@ -77,25 +81,40 @@ def newest_log():
     return logs[-1] if logs else None
 
 
-def build_order():
-    """Every resource with a meta file, dependencies first."""
-    order = (".edds", ".emat", ".xob", ".siga", ".pap", ".conf", ".et")
-    files = [f for f in ROOT.rglob("*.meta") if ".git" not in f.parts]
-    key = lambda f: (order.index(f.with_suffix("").suffix), "Base" not in f.name if f.name.endswith(".et.meta") else 0, str(f))
-    for m in sorted((f for f in files if f.with_suffix("").suffix in order), key=key):
-        source = re.search(r'SourceFile "([^"]+)"', m.read_text(encoding="utf-8"))
-        yield m.parent / source.group(1) if source else m.with_suffix("")
+ORDER = (".edds", ".emat", ".xob", ".siga", ".pap", ".conf", ".et")
 
 
-def import_all():
-    failed = 0
-    for f in build_order():
-        path = str(f).replace("\\", "\\\\")
-        r = evaluate(f'ResourceManager rm = Workbench.GetModule(ResourceManager);\nif (!rm) return "no resource manager";\nif (rm.RegisterResourceFile("{path}", true)) return "ok";\nreturn "failed";')
-        if r != "ok":
-            failed += 1
-        print(f"{r:8} {f.relative_to(ROOT)}", flush=True)
-    return failed
+def import_all(kinds=ORDER):
+    """Build every resource with a meta file, one type after the other, and show what the log says."""
+    metas = [f for f in ROOT.rglob("*.meta") if ".git" not in f.parts and "site" not in f.parts]
+    bad = 0
+    for kind in kinds:
+        files, sources = [], []
+        for m in sorted(f for f in metas if f.with_suffix("").suffix == kind):
+            source = re.search(r'SourceFile "([^"]+)"', m.read_text(encoding="utf-8"))
+            files.append(m.with_suffix("").relative_to(ROOT).as_posix())
+            sources.append((m.parent / source.group(1)).relative_to(ROOT).as_posix() if source else files[-1])
+        if not files:
+            continue
+        log = newest_log()
+        start = log.stat().st_size
+        print(f"{kind}: {len(files)} files", tool("rebuild", "|".join(sources)), flush=True)
+        text, end = "", time.time() + 1800
+        while time.time() < end:
+            with log.open("rb") as h:
+                h.seek(start)
+                text = h.read().decode("utf-8", "replace")
+            if "ResourceBuildTaskSerial took" in text or "ResourceBuildTaskParallel took" in text:
+                break
+            time.sleep(1)
+        problems = [x[:260] for x in text.splitlines() if re.search(r"\((E|W)\)|[Ff]ailed", x)]
+        bad += len(problems)
+        print("\n".join(dict.fromkeys(problems)), flush=True)
+        if kind in (".edds", ".xob"):
+            missing = [f for f in files if not (ROOT / f).exists()]
+            bad += len(missing)
+            print(f"   built {len(files) - len(missing)} of {len(files)}", *missing[:10], flush=True)
+    return bad
 
 
 if __name__ == "__main__":
@@ -113,9 +132,11 @@ if __name__ == "__main__":
         print(code, "success" if r.get("Success") else "failed")
         sys.exit(not r.get("Success"))
     elif cmd == "import":
-        sys.exit(import_all() > 0)
-    elif cmd == "eval":
-        print(evaluate(sys.argv[2]))
+        sys.exit(import_all(sys.argv[2:] or ORDER) > 0)
+    elif cmd == "reload":
+        print(*call("ReloadScripts"))
+    elif cmd == "tool":
+        print(tool(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""))
     elif cmd == "log":
         log = newest_log()
         print(log)

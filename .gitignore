@@ -8,3 +8,7 @@ __pycache__/
 # built user guide
 site/
 .cache/
+
+# built by Workbench from the .fbx and .tif sources (tools/workbench.py import)
+*.xob
+*.edds

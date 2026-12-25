@@ -1,0 +1,258 @@
+//! Remote functions for tools/workbench.py. Only compiled in Workbench, never part of the game.
+class TTT_FennekToolRequest : JsonApiStruct
+{
+	string Cmd;
+	string Arg;
+
+	void TTT_FennekToolRequest()
+	{
+		RegV("Cmd");
+		RegV("Arg");
+	}
+}
+
+class TTT_FennekToolResponse : JsonApiStruct
+{
+	string Result;
+
+	void TTT_FennekToolResponse()
+	{
+		RegV("Result");
+	}
+}
+
+class TTT_FennekTool : NetApiHandler
+{
+	override JsonApiStruct GetRequest()
+	{
+		return new TTT_FennekToolRequest();
+	}
+
+	override JsonApiStruct GetResponse(JsonApiStruct request)
+	{
+		TTT_FennekToolRequest req = TTT_FennekToolRequest.Cast(request);
+		TTT_FennekToolResponse response = new TTT_FennekToolResponse();
+		response.Result = Run(req.Cmd, req.Arg);
+		return response;
+	}
+
+	protected string Run(string cmd, string arg)
+	{
+		if (cmd == "register")
+		{
+			ResourceManager rm = Workbench.GetModule(ResourceManager);
+			if (!rm)
+				return "no resource manager";
+			if (rm.RegisterResourceFile(arg, true))
+				return "ok";
+			return "failed";
+		}
+		if (cmd == "rebuild")
+		{
+			ResourceManager rm = Workbench.GetModule(ResourceManager);
+			if (!rm)
+				return "no resource manager";
+			array<string> files = {};
+			arg.Split("|", files, true);
+			rm.RebuildResourceFiles(files, "PC");
+			return "ok";
+		}
+		if (cmd == "find")
+			return Find(arg);
+		if (cmd == "cat")
+			return Cat(arg);
+		if (cmd == "open")
+		{
+			Workbench.OpenModule(WorldEditor);
+			WorldEditor editor = Workbench.GetModule(WorldEditor);
+			return editor.SetOpenedResource(arg).ToString();
+		}
+		if (cmd == "play" || cmd == "stop")
+		{
+			s_bDriving = false;
+			WorldEditor editor = Workbench.GetModule(WorldEditor);
+			if (cmd == "play")
+				editor.SwitchToGameMode();
+			else
+				editor.SwitchToEditMode();
+			return "ok";
+		}
+		if (cmd == "spawn")
+			return Spawn(arg);
+		if (cmd == "report")
+			return Report();
+		if (cmd == "drive")
+			return Drive(arg);
+		if (cmd == "shot")
+			return System.MakeScreenshot("$profile:" + arg).ToString();
+		return "unknown command " + cmd;
+	}
+
+	protected ref array<string> m_aFound;
+
+	//! "ext word word": resources with this extension whose path contains every word
+	protected string Find(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		SearchResourcesFilter filter = new SearchResourcesFilter();
+		filter.fileExtensions = {words[0]};
+		words.RemoveOrdered(0);
+		filter.searchStr = words;
+		m_aFound = {};
+		ResourceDatabase.SearchResources(filter, OnFound);
+		string text;
+		foreach (string path : m_aFound)
+			text += path + "\n";
+		return text;
+	}
+
+	protected void OnFound(ResourceName name, string exactPath = "")
+	{
+		m_aFound.Insert(name);
+	}
+
+	//! Copies a text resource of the game into the profile folder, so that it can be read outside
+	protected string Cat(string path)
+	{
+		FileHandle source = FileIO.OpenFile(path, FileMode.READ);
+		if (!source)
+			return "cannot open";
+		FileHandle target = FileIO.OpenFile("$profile:cat.txt", FileMode.WRITE);
+		string line;
+		int count;
+		while (source.ReadLine(line) >= 0)
+		{
+			target.WriteLine(line);
+			count++;
+		}
+		source.Close();
+		target.Close();
+		return count.ToString() + " lines";
+	}
+
+	protected static IEntity s_Vehicle;
+
+	//! "prefab x z [yaw]"
+	protected string Spawn(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		BaseWorld world = GetGame().GetWorld();
+		if (!world)
+			return "no world";
+		Resource resource = Resource.Load(words[0]);
+		if (!resource.IsValid())
+			return "prefab not found";
+		if (s_Vehicle)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		vector position = Vector(words[1].ToFloat(), 0, words[2].ToFloat());
+		position[1] = world.GetSurfaceY(position[0], position[2]) + 0.3;
+		if (words.Count() > 3)
+			Math3D.AnglesToMatrix(Vector(words[3].ToFloat(), 0, 0), params.Transform);
+		params.Transform[3] = position;
+		s_Vehicle = GetGame().SpawnEntityPrefab(resource, world, params);
+		if (!s_Vehicle)
+			return "not spawned";
+		return "spawned at " + position.ToString();
+	}
+
+	protected static bool s_bAuto;
+	protected static bool s_bDriving;
+	protected static int s_iGear;
+	protected static float s_fThrottle, s_fSteering, s_fBrake, s_fShift;
+
+	//! "gear throttle steering brake": test driver with automatic clutch; gear "a" shifts by itself
+	//! (0 reverse, 1 neutral, 2 first gear)
+	protected string Drive(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle || words.Count() < 4)
+			return "no vehicle or too few values";
+		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(s_Vehicle.FindComponent(VehicleWheeledSimulation));
+		if (!simulation || !simulation.IsValid())
+			return "no simulation";
+		Physics physics = s_Vehicle.GetPhysics();
+		if (physics)
+			physics.SetActive(ActiveState.ALWAYS_ACTIVE);
+		s_bAuto = words[0] == "a";
+		if (s_bAuto)
+			s_iGear = Math.Max(simulation.GetGear(), 2);
+		else
+			s_iGear = words[0].ToInt();
+		s_fThrottle = words[1].ToFloat();
+		s_fSteering = words[2].ToFloat();
+		s_fBrake = words[3].ToFloat();
+		if (!s_bDriving)
+			GetGame().GetCallqueue().CallLater(DriveStep, 0, true);
+		s_bDriving = true;
+		return "ok";
+	}
+
+	protected static void DriveStep()
+	{
+		if (!s_Vehicle)
+			return;
+		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(s_Vehicle.FindComponent(VehicleWheeledSimulation));
+		if (!simulation || !simulation.IsValid())
+			return;
+		if (!simulation.EngineIsOn())
+			simulation.EngineStart();
+		float rpm = simulation.EngineGetRPM();
+		s_fShift -= 0.016;
+		if (s_bAuto && s_fShift <= 0)
+		{
+			if (rpm > 2250 && s_iGear < 7)
+			{
+				s_iGear++;
+				s_fShift = 1;
+			}
+			else if (rpm < 1100 && s_iGear > 2)
+			{
+				s_iGear--;
+				s_fShift = 1;
+			}
+		}
+		simulation.SetGear(s_iGear);
+		simulation.SetClutch(Math.Clamp((rpm - 900) / 500, 0, 1));
+		simulation.SetThrottle(s_fThrottle);
+		simulation.SetSteering(s_fSteering);
+		simulation.SetBreak(s_fBrake, false);
+	}
+
+	protected string Report()
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		vector mins, maxs;
+		s_Vehicle.GetBounds(mins, maxs);
+		string text = "class " + s_Vehicle.Type().ToString() + "\norigin " + s_Vehicle.GetOrigin().ToString() + " angles " + s_Vehicle.GetYawPitchRoll().ToString() + "\nbounds " + mins.ToString() + " " + maxs.ToString();
+		Physics physics = s_Vehicle.GetPhysics();
+		if (physics)
+			text += "\nmass " + physics.GetMass().ToString() + " centre " + physics.GetCenterOfMass().ToString() + " speed " + physics.GetVelocity().ToString();
+		else
+			text += "\nno physics";
+		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(s_Vehicle.FindComponent(VehicleWheeledSimulation));
+		if (simulation)
+		{
+			text += "\nsimulation valid " + simulation.IsValid().ToString() + " wheels " + simulation.WheelCount().ToString() + " rpm " + simulation.EngineGetRPM().ToString() + " gear " + simulation.GetGear().ToString() + " km/h " + simulation.GetSpeedKmh().ToString();
+			for (int i = 0; i < simulation.WheelCount(); i++)
+				text += "\nwheel " + i.ToString() + " contact " + simulation.WheelHasContact(i).ToString() + " mass " + simulation.WheelGetMass(i).ToString();
+		}
+		else
+			text += "\nno simulation";
+		IEntity child = s_Vehicle.GetChildren();
+		while (child)
+		{
+			string name;
+			if (child.GetPrefabData())
+				name = child.GetPrefabData().GetPrefabName();
+			text += "\nchild " + name + " " + s_Vehicle.CoordToLocal(child.GetOrigin()).ToString();
+			child = child.GetSibling();
+		}
+		return text;
+	}
+}

@@ -413,9 +413,11 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Steepness 20
      RpmRedline 2500
      RpmMax 2700
+     Output "Clutch"
     }
     Clutch Clutch Clutch {
      MaxClutchTorque 1800
+     Output "Gearbox"
     }
     Gearbox Gearbox Gearbox {
      Forward {
@@ -426,6 +428,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     Differentials {
      Differential Diff_Centre {
+      Parent "Gearbox"
       Type LSD
       Ratio 1
       Strength 0.8
@@ -434,71 +437,92 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
     }
     Axles {
-     Axle "{BF548586904C7ABF}" {
+     Axle "{4D8B26DF957A8E1C}" {
       TorqueShare 0.5
       Differential Differential Diff_01 {
+       Parent "Diff_Centre"
        Type LSD
        Ratio 6.5
        Strength 0.6
        Output0 "Wheel_L01"
        Output1 "Wheel_R01"
       }
+      Steering Steering "{6B2182E9CB955FA9}" : "{514DB4EDCDD73877}Prefabs/Vehicles/Core/Configs/Steering/Steering_Hydraulic_Armored.conf" {
+       SteeringRatio 22
+       PowerSteeringFactor 0.7
+      }
       Suspension Suspension "{5C217153B615C6A8}" {
        MaxSteeringAngle 35
        SpringRate 210
-       CompressionDamper 22000
-       RelaxationDamper 16000
+       CompressionDamper 9000
+       RelaxationDamper 13000
        MaxTravelUp 0.14
        MaxTravelDown 0.12
       }
       Wheel Wheel "{CD0E84BD0F3FFAC4}" {
+       Parent "Diff_01"
        Radius 0.51
        Mass 95
-       BrakeTorque 26000
+       BrakeTorque 9000
       }
-      Tyre Tyre "{80CA34A20E91917B}" {
-       RollingResistance 0.3
-       RollingDrag 0.2
-       Tread 0.8
+      Tyre Tyre "{80CA34A20E91917B}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+       Tread 0.9
+      }
+      Swaybar Swaybar "{36877A81B4B65BEB}" {
+       Stiffness 9000
       }
       WheelPositions {
        WheelPosition Wheel_L01 {
+        PivotID "v_wheel_l01"
        }
        WheelPosition Wheel_R01 {
+        PivotID "v_wheel_r01"
+       }
+      }
+      KingpinAxes {
+       AxisPosition "{0278FCC72067C33F}" {
+        PivotID "v_rotator_l01"
        }
       }
      }
-     Axle "{B42788204EE6933A}" {
+     Axle "{4D8B26DF8CF2F3D8}" {
       TorqueShare 0.5
       Differential Differential Diff_02 {
+       Parent "Diff_Centre"
        Type LSD
        Ratio 6.5
        Strength 0.6
        Output0 "Wheel_L02"
        Output1 "Wheel_R02"
       }
+      Steering Steering "{9F208D0FD57F656B}" : "{2D65BD5AB26950B0}Prefabs/Vehicles/Core/Configs/Steering/Steering_NonSteeringAxle.conf" {
+      }
       Suspension Suspension "{0A171D66F58027FF}" {
        MaxSteeringAngle 0
        SpringRate 210
-       CompressionDamper 22000
-       RelaxationDamper 16000
+       CompressionDamper 9000
+       RelaxationDamper 13000
        MaxTravelUp 0.14
        MaxTravelDown 0.12
       }
       Wheel Wheel "{42535CBC8EE03FFA}" {
+       Parent "Diff_02"
        Radius 0.51
        Mass 95
-       BrakeTorque 26000
+       BrakeTorque 9000
       }
-      Tyre Tyre "{013F471BC5639CC1}" {
-       RollingResistance 0.3
-       RollingDrag 0.2
-       Tread 0.8
+      Tyre Tyre "{013F471BC5639CC1}" : "{753E4702500A4043}Prefabs/Vehicles/Core/Configs/VehicleSimulationTire_Truck_Offroad.conf" {
+       Tread 0.9
+      }
+      Swaybar Swaybar "{A049666258986D72}" {
+       Stiffness 6000
       }
       WheelPositions {
        WheelPosition Wheel_L02 {
+        PivotID "v_wheel_l02"
        }
        WheelPosition Wheel_R02 {
+        PivotID "v_wheel_r02"
        }
       }
      }
@@ -507,7 +531,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      ReferenceArea 4.2
      DragCoefficient 0.75
     }
-    Pacejka Pacejka "{ACEA3AC7D21834C1}" : "{FE6D317BB79B59AA}Prefabs/Vehicles/Core/Configs/PacejkaTire_Offroad.conf" {
+    TyreModel Pacejka2002 "{ACEA3AC7D21834C1}" : "{FEB0A9D4EBF18E95}Prefabs/Vehicles/Core/Configs/Pacejka/Pacejka2002_MilitaryVehicle_80s.conf" {
+     NominalLoad 25500
+     NominalRadius 0.51
     }
    }
   }
@@ -522,7 +548,8 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      ThrottleCurve {
       1800 1 2400 0.6 2700 0
      }
-     ClutchUncoupleRpm 700
+     ClutchUncoupleTime 0.2
+     ClutchCoupleTime 0.2
      Latency 0.3
      UpShiftRpm 2200
      DownShiftRpm 1200
