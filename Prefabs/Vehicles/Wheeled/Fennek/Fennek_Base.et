@@ -292,10 +292,35 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     CompartmentDoorInfo "{35E501EAB3171B2E}" {
      AnimDoorIndex 3
      ContextName "hatch_left"
+     OpenDoorAction SCR_OpenVehicleDoorUserAction "{58662C36F9CA08A4}" {
+      ParentContextList {
+       "hatch_left"
+      }
+      UIInfo SCR_ActionUIInfo "{842AA5A443F160CE}" : "{6404F19156C91DC4}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Open.conf" {
+      }
+      "Sort Priority" 5
+     }
+     CloseDoorAction SCR_CloseVehicleDoorUserAction "{E79D00033C290B32}" {
+      ParentContextList {
+       "hatch_left"
+      }
+      UIInfo SCR_ActionUIInfo "{F9AFA7332CDF4A21}" : "{9D90716578926759}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Close.conf" {
+      }
+      "Sort Priority" 5
+     }
+     EntryPositionInfo PointInfo "{641D79C8109E5C09}" {
+      PivotID "v_hatch_left"
+      Offset 0 0.1 0.25
+     }
      ExitPositionInfo PointInfo "{14B2DFCF5139B18F}" {
       PivotID "passengerl_idle"
      }
-     FakeDoor 1
+     ExitTeleportPositionInfo PointInfo "{8EC4D858B099F0E9}" {
+      PivotID "v_hatch_left"
+      Offset 0 0.2 0.25
+     }
+     GetInAligningTeleport 1
+     GetOutAligningTeleport 1
     }
    }
    CompartmentSlots {
@@ -686,6 +711,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
   }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition 0.070 1.535 -2.689
+  }
   TTT_FennekHatchComponent "{3F683B44094DA691}" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
@@ -937,14 +965,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "hatch_driver"
      }
      m_sSignalName "Fennek_Hatch_Driver"
-     m_sTextOn "Open hatch"
-     m_sTextOff "Close hatch"
-    }
-    TTT_FennekSignalAction "{7D6185030E3FAC36}" {
-     ParentContextList {
-      "hatch_left"
-     }
-     m_sSignalName "Fennek_Hatch_Left"
      m_sTextOn "Open hatch"
      m_sTextOff "Close hatch"
     }

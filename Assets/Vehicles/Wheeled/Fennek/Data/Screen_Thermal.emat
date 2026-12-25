@@ -2,7 +2,7 @@ MatPBRBasic {
  Color 0.01 0.01 0.01 1
  RoughnessScale 0.3
  EmissiveMap "{F6F654BDE1C83A3A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Thermal_EM.edds"
- Emissive 1 1 1 1
- EmissiveLV 0.5
+ Emissive 0.4 0.4 0.4 1
+ EmissiveLV 0
  EmissiveAbsoluteLV 0
 }

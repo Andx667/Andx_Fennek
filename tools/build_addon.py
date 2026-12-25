@@ -84,8 +84,9 @@ emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
 emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
-for s in ("Rear", "Map", "Thermal"):
-    emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
+emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see TTT_FennekRearCameraComponent
+for s in ("Map", "Thermal"):
+    emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
 emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
@@ -478,22 +479,24 @@ for n in SURFACE:
     surfaces.append(f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(SURFACE[n])}\n RegisterDamage 1\n LightType {t}{side}\n EmissiveOnMultiplier {on}\n}}")
 
 
-def door(side, index, bone, getin, idle):
-    ctx = f'"door_{bone}" "door_{bone}_int"'
+def door_actions(key, contexts):
+    ctx = " ".join(f'"{c}"' for c in contexts)
     base = "Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_"
-    act = lambda kind, g: f'''{kind}DoorAction SCR_{kind}VehicleDoorUserAction {I(kind + bone)} {{
+    return nl.join(f'''{kind}DoorAction SCR_{kind}VehicleDoorUserAction {I(kind + key)} {{
  ParentContextList {{
   {ctx}
  }}
- UIInfo SCR_ActionUIInfo {I(kind + bone + "ui")} : "{{{g}}}{base}{kind}.conf" {{
+ UIInfo SCR_ActionUIInfo {I(kind + key + "ui")} : "{{{g}}}{base}{kind}.conf" {{
  }}
  "Sort Priority" 5
-}}'''
+}}''' for kind, g in (("Open", "6404F19156C91DC4"), ("Close", "9D90716578926759")))
+
+
+def door(side, index, bone, getin, idle):
     return f'''CompartmentDoorInfo {I("door" + bone)} {{
  AnimDoorIndex {index}
  ContextName "door_{bone}"
-{indent(act("Open", "6404F19156C91DC4"), 1)}
-{indent(act("Close", "9D90716578926759"), 1)}
+{indent(door_actions(bone, [f"door_{bone}", f"door_{bone}_int"]), 1)}
  EntryPositionInfo PointInfo {I("entry" + bone)} {{
   PivotID "{getin}"
  }}
@@ -570,7 +573,7 @@ AdditionalActions {{
 }}'''
 
 
-ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"), signal_action("Hatch_Left", ["hatch_left"], "Open hatch", "Close hatch"),
+ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"), signal_action("Console", ["console"], "Slide console right", "Slide console back"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap"),
@@ -1193,10 +1196,20 @@ def turret(name, gun, mag, count, *ballistics):
     CompartmentDoorInfo {I("doorhatchgunner")} {{
      AnimDoorIndex 3
      ContextName "hatch_gunner"
+{indent(door_actions("hatchgunner", ["hatch_gunner"]), 5)}
+     EntryPositionInfo PointInfo {I("entryhatchgunner")} {{
+      PivotID "v_hatch_gunner"
+      Offset 0 0.1 0.25
+     }}
      ExitPositionInfo PointInfo {I("exithatchgunner")} {{
       PivotID "v_hatch_gunner"
      }}
-     FakeDoor 1
+     ExitTeleportPositionInfo PointInfo {I("telehatchgunner")} {{
+      PivotID "v_hatch_gunner"
+      Offset 0 0.2 0.25
+     }}
+     GetInAligningTeleport 1
+     GetOutAligningTeleport 1
     }}
    }}
    CompartmentSlots {{
@@ -1269,7 +1282,6 @@ def turret(name, gun, mag, count, *ballistics):
 {indent(context("hatch_gunner", "v_hatch_gunner", "0 0 0.25"), 4)}
    }}
    additionalActions {{
-{indent(signal_action("Hatch_Gunner", ["hatch_gunner"], "Open hatch", "Close hatch"), 4)}
     TTT_FennekLoadAction {I("loadaction")} {{
      ParentContextList {{
       "passenger_r"
@@ -1476,10 +1488,20 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     CompartmentDoorInfo {I("doorhatchleft")} {{
      AnimDoorIndex 3
      ContextName "hatch_left"
+{indent(door_actions("hatchleft", ["hatch_left"]), 5)}
+     EntryPositionInfo PointInfo {I("entryhatchleft")} {{
+      PivotID "v_hatch_left"
+      Offset 0 0.1 0.25
+     }}
      ExitPositionInfo PointInfo {I("exithatchleft")} {{
       PivotID "passengerl_idle"
      }}
-     FakeDoor 1
+     ExitTeleportPositionInfo PointInfo {I("telehatchleft")} {{
+      PivotID "v_hatch_left"
+      Offset 0 0.2 0.25
+     }}
+     GetInAligningTeleport 1
+     GetOutAligningTeleport 1
     }}
    }}
    CompartmentSlots {{
@@ -1619,6 +1641,9 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
   }}
   TTT_FennekMarkingsComponent {I("markings")} {{
+  }}
+  TTT_FennekRearCameraComponent {I("rearcamera")} {{
+   m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
   }}
   TTT_FennekHatchComponent {I("hatchscript")} {{
    m_sSignalName "Fennek_Hatch_Left"

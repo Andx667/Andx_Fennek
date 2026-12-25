@@ -214,6 +214,14 @@ class TTT_FennekWinchHookAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Not through the windscreen
+	override bool CanBeShownScript(IEntity user)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		return m_Winch && character && !character.IsInVehicle();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		if (!m_Winch || !Replication.IsServer())

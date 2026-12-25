@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Opens the roof hatch while the occupant of the seat below looks out")]
+[ComponentEditorProps(category: "TTT/Fennek", description: "Moves the lid of a roof hatch with the hatch door of the seat below it")]
 class TTT_FennekHatchComponentClass : ScriptComponentClass
 {
 }
 
-//! Belongs on the entity with the seat. The game moves the occupant (turn-out key), this component moves the lid
-//! and shifts the occupant under the middle of the opening.
+//! Belongs on the entity with the seat. The game handles the hatch as a door and moves the occupant (turn-out key),
+//! this component moves the lid and shifts the occupant under the middle of the opening.
 class TTT_FennekHatchComponent : ScriptComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.EditBox, desc: "Signal of the lid's procedural animation")]
@@ -16,6 +16,7 @@ class TTT_FennekHatchComponent : ScriptComponent
 	protected static const int INTERVAL = 150;
 
 	protected bool m_bOut;
+	protected bool m_bOpen;
 
 	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
@@ -63,10 +64,12 @@ class TTT_FennekHatchComponent : ScriptComponent
 		}
 
 		bool outside = seat.GetOccupant() && seat.IsOccupantTurnedOut();
-		if (outside == m_bOut)
+		bool open = outside || seat.GetManager().IsDoorOpen(seat.GetTurnOutDoorIndex());
+		if (outside == m_bOut && open == m_bOpen)
 			return;
 
 		m_bOut = outside;
+		m_bOpen = open;
 
 		// the server sets the signals, they are replicated to all players
 		if (RplSession.Mode() == RplMode.Client)
@@ -76,7 +79,7 @@ class TTT_FennekHatchComponent : ScriptComponent
 		if (!signals)
 			return;
 
-		signals.SetSignalValue(signals.AddOrFindMPSignal(m_sSignalName, 0.1, 100), outside);
+		signals.SetSignalValue(signals.AddOrFindMPSignal(m_sSignalName, 0.1, 100), open);
 		signals.SetSignalValue(signals.AddOrFindMPSignal(m_sSeatSignalName, 0.1, 100), outside);
 	}
 

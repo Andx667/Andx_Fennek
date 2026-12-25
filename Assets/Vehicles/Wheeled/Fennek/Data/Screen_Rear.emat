@@ -1,8 +1,10 @@
-MatPBRBasic {
- Color 0.01 0.01 0.01 1
- RoughnessScale 0.3
- EmissiveMap "{9ADF947E9395CD59}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Rear_EM.edds"
- Emissive 1 1 1 1
- EmissiveLV 0.5
- EmissiveAbsoluteLV 0
+MatCommon {
+ Color 1 1 1 1
+ CastShadow 0
+ ReceiveShadow 0
+ NoDecals 1
+ CrossFade 0
+ AlbedoMap "$rendertarget"
+ DisablePrexposure 1
+ DisableEmptyRTRender 1
 }

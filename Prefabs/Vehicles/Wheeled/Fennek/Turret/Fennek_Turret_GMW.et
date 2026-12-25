@@ -43,10 +43,35 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     CompartmentDoorInfo "{7A76CD8D5F395035}" {
      AnimDoorIndex 3
      ContextName "hatch_gunner"
+     OpenDoorAction SCR_OpenVehicleDoorUserAction "{54A7345234EB8212}" {
+      ParentContextList {
+       "hatch_gunner"
+      }
+      UIInfo SCR_ActionUIInfo "{1141C011B4CEE115}" : "{6404F19156C91DC4}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Open.conf" {
+      }
+      "Sort Priority" 5
+     }
+     CloseDoorAction SCR_CloseVehicleDoorUserAction "{8D88A9A5FF280A30}" {
+      ParentContextList {
+       "hatch_gunner"
+      }
+      UIInfo SCR_ActionUIInfo "{98DC039AB17AFF00}" : "{9D90716578926759}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Close.conf" {
+      }
+      "Sort Priority" 5
+     }
+     EntryPositionInfo PointInfo "{67DEE2AAC4D53D4E}" {
+      PivotID "v_hatch_gunner"
+      Offset 0 0.1 0.25
+     }
      ExitPositionInfo PointInfo "{403472B3E98E0C19}" {
       PivotID "v_hatch_gunner"
      }
-     FakeDoor 1
+     ExitTeleportPositionInfo PointInfo "{39D5ABFC61DC5862}" {
+      PivotID "v_hatch_gunner"
+      Offset 0 0.2 0.25
+     }
+     GetInAligningTeleport 1
+     GetOutAligningTeleport 1
     }
    }
    CompartmentSlots {
@@ -274,14 +299,6 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     }
    }
    additionalActions {
-    TTT_FennekSignalAction "{5AAEE2BF6D712A9C}" {
-     ParentContextList {
-      "hatch_gunner"
-     }
-     m_sSignalName "Fennek_Hatch_Gunner"
-     m_sTextOn "Open hatch"
-     m_sTextOff "Close hatch"
-    }
     TTT_FennekLoadAction "{2FA89AB2FC4B8F6B}" {
      ParentContextList {
       "passenger_r"
