@@ -74,6 +74,8 @@ class TTT_FennekTool : NetApiHandler
 			{
 				GetGame().GetCallqueue().Remove(DriveStep);
 				GetGame().GetCallqueue().Remove(CameraStep);
+				GetGame().GetCallqueue().Remove(PressStep);
+				s_mPressed.Clear();
 			}
 			if (s_Vehicle)
 				SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
@@ -105,6 +107,12 @@ class TTT_FennekTool : NetApiHandler
 			return User(arg);
 		if (cmd == "other")
 			return Other(arg);
+		if (cmd == "press")
+			return Press(arg);
+		if (cmd == "me")
+			return Me();
+		if (cmd == "gun")
+			return Gun(arg);
 		if (cmd == "bones")
 			return Bones(arg);
 		if (cmd == "actions")
@@ -333,6 +341,104 @@ class TTT_FennekTool : NetApiHandler
 		else
 			s_User.SetOrigin(position);
 		return position.ToString();
+	}
+
+	protected static ref map<string, float> s_mPressed = new map<string, float>();
+
+	//! "Action value": holds an input action for the player until it is set to 0; without arguments: releases all
+	protected string Press(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		GetGame().GetCallqueue().Remove(PressStep);
+		if (words.IsEmpty())
+			s_mPressed.Clear();
+		else if (words.Count() > 1 && words[1] != "0")
+			s_mPressed.Set(words[0], words[1].ToFloat());
+		else
+			s_mPressed.Remove(words[0]);
+		if (!s_mPressed.IsEmpty())
+			GetGame().GetCallqueue().CallLater(PressStep, 0, true);
+		return s_mPressed.Count().ToString() + " held";
+	}
+
+	protected static void PressStep()
+	{
+		foreach (string action, float value : s_mPressed)
+			GetGame().GetInputManager().SetActionValue(action, value);
+	}
+
+	//! The player takes over the test soldier and sees through their eyes; the free camera ends
+	protected string Me()
+	{
+		PlayerController player = GetGame().GetPlayerController();
+		if (!player || !s_User)
+			return "no player or soldier";
+		s_aCamera = null;
+		GetGame().GetCallqueue().Remove(CameraStep);
+		player.SetControlledEntity(s_User);
+		return player.GetControlledEntity().ToString() + " camera " + GetGame().GetCameraManager().CurrentCamera();
+	}
+
+	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
+	protected string Gun(string arg)
+	{
+		TurretControllerComponent turret;
+		if (s_Vehicle)
+		{
+			IEntity child = s_Vehicle.GetChildren();
+			while (child && !turret)
+			{
+				turret = TurretControllerComponent.Cast(child.FindComponent(TurretControllerComponent));
+				child = child.GetSibling();
+			}
+		}
+		if (!turret)
+			return "no weapon station";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		array<WeaponSlotComponent> slots = {};
+		BaseWeaponManagerComponent weapons = turret.GetWeaponManager();
+		weapons.GetWeaponsSlots(slots);
+		string done;
+		if (words.Count() > 2 && words[0] == "aim")
+			turret.SetAimingAngles(words[1].ToFloat() * Math.DEG2RAD, words[2].ToFloat() * Math.DEG2RAD);
+		if (words.Count() > 1 && words[0] == "select")
+			done = turret.SelectWeapon(s_User, slots[words[1].ToInt()]).ToString();
+		if (words.Count() > 1 && words[0] == "fire")
+			turret.SetFireWeaponWanted(words[1] == "1");
+		if (words.Count() > 1 && words[0] == "ads")
+			turret.SetWeaponADS(words[1] == "1");
+		if (words.Count() > 0 && words[0] == "reload")
+			done = turret.DoReloadWeaponWith(null).ToString();
+		SCR_2DSightsComponent sights = SCR_2DSightsComponent.Cast(turret.GetTurretComponent().GetSights());
+		if (words.Count() > 1 && words[0] == "zoom" && sights && sights.GetSightsFovInfo())
+			sights.GetSightsFovInfo().SetIndex(words[1].ToInt());
+		TTT_FennekSightComponent own = TTT_FennekSightComponent.Cast(sights);
+		if (words.Count() > 1 && words[0] == "range" && own)
+			own.SetRange(words[1].ToFloat());
+		if (words.Count() > 0 && words[0] == "laser" && own)
+			own.Measure();
+		if (own)
+		{
+			vector mount[4];
+			own.GetPositionPointInfo().GetLocalTransform(mount);
+			done += " range " + own.GetRange() + " lens " + mount[3] + " " + mount[2];
+		}
+		string text = done + " aim " + turret.GetTurretComponent().GetAimingRotation() + " wanted " + turret.GetTurretComponent().GetAimingRotationWanted() + " sight " + turret.IsWeaponADS() + " reloading " + typename.EnumToString(ETurretReloadState, turret.GetReloadingState()) + "\n";
+		vector mat[4];
+		if (weapons.GetCurrentMuzzleTransform(mat))
+			text += "muzzle " + s_Vehicle.CoordToLocal(mat[3]) + " direction " + s_Vehicle.VectorToLocal(mat[2]) + "\n";
+		foreach (int i, WeaponSlotComponent slot : slots)
+		{
+			text += i.ToString() + " " + slot.GetWeaponEntity();
+			if (slot.GetCurrentMuzzle())
+				text += " rounds " + slot.GetCurrentMuzzle().GetAmmoCount() + "/" + slot.GetCurrentMuzzle().GetMaxAmmoCount();
+			if (slot == weapons.GetCurrentSlot())
+				text += " (selected)";
+			text += "\n";
+		}
+		return text;
 	}
 
 	protected static IEntity s_Other;

@@ -328,35 +328,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      ContextName "passenger_l"
     }
-    CargoCompartmentSlot Commander : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{BDE4D49A798D6126}" {
-      ParentContextList {
-       "door_r01" "passenger_r"
-      }
-     }
-     GetOutAction SCR_GetOutAction "{1C795B3A551B8DD0}" {
-      ParentContextList {
-       "door_r01_int"
-      }
-     }
-     SwitchSeatAction SCR_SwitchSeatAction "{567EBE141567B4A8}" {
-      ParentContextList {
-       "passenger_r"
-      }
-     }
-     PassengerPositionInfo EntitySlotInfo "{4CB5B9034B2774CB}" {
-      PivotID "passengerr_idle"
-     }
-     ForcedFreeLook 1
-     SeatType 3
-     DoorInfoList {
-      1
-     }
-     UIInfo UIInfo "{136D61B7B021A4F2}" {
-      Name "#AR-VehiclePosition_RightSeat"
-     }
-     ContextName "passenger_r"
-    }
    }
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
@@ -701,7 +672,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     RegisteringComponentSlotInfo Turret {
      PivotID "v_turret_slot"
-     Prefab "{E2A36DF61EF8D266}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_turret_static.et"
+     Prefab "{5694792092B2513F}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_GMW.et"
      DisablePhysicsInteraction 1
      RegisterActions 1
      RegisterDamage 1

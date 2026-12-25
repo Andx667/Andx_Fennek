@@ -112,6 +112,28 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 			remap += string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint);
 
 		owner.SetObject(mesh, remap);
+		PaintParts(owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Wheels, weapon station, weapon and sensor are separate entities and get the same paint
+	protected void PaintParts(IEntity parent)
+	{
+		if (m_sPaint.IsEmpty() || !parent)
+			return;
+
+		IEntity child = parent.GetChildren();
+		while (child)
+		{
+			VObject mesh = child.GetVObject();
+			if (mesh && mesh.GetResourceName().Contains("/Fennek/"))
+			{
+				child.SetObject(mesh, string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint));
+				PaintParts(child);
+			}
+
+			child = child.GetSibling();
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -125,6 +147,19 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 	override void EOnInit(IEntity owner)
 	{
 		Apply(owner);
+
+		// parts in slots can arrive a moment later
+		if (!m_sPaint.IsEmpty() && GetGame().InPlayMode())
+			GetGame().GetCallqueue().CallLater(PaintParts, 1000, false, owner);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(PaintParts);
+
+		super.OnDelete(owner);
 	}
 
 #ifdef WORKBENCH

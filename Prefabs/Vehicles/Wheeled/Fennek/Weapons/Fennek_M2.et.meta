@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2A4A4CF514B64C6C}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_M2.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

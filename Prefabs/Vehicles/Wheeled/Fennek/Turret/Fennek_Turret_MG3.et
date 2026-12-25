@@ -1,0 +1,232 @@
+Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
+ ID "E8167C57E7B995B8"
+ components {
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object "{4DA2417DC1DF0BA0}Assets/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret.xob"
+   PixelSizeScale 1
+  }
+  MultiFireWeaponManagerComponent "{51ACD09C55D6C1AD}" {
+  }
+  RigidBody "{51ACD09C423F175F}" {
+   Static 0
+   Kinematic 1
+  }
+  ProcAnimComponent "{51ACD09DB14C45C0}" {
+   Parameters {
+    ProcAnimParams "{36FB99AC5FD933B8}" {
+     ResourceName "{F41BA441BB78161D}anims/proc/turret.pap"
+     BoneNames {
+      "v_turret_base" "v_turret_gun"
+     }
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }
+    ProcAnimParams "{65BFD59F5C7173C2}" {
+     ResourceName "{FE634717352BCD27}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Hatch_Gunner.pap"
+     BoneNames {
+      "v_hatch_gunner"
+     }
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   DoorInfoList {
+    CompartmentDoorReference "{0169DFC28E0AE927}" {
+     AnimDoorIndex 1
+    }
+   }
+   CompartmentSlots {
+    TurretCompartmentSlot TurretCompartment {
+     CompartmentAction SCR_GetInUserAction "{5086CC2CFDD3A05A}" {
+      ParentContextList {
+       "door_r01" "passenger_r"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56664FF79DDB}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D566648F37562}" {
+      ParentContextList {
+       "passenger_r"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D56867A46DBE769}" {
+       ParentContextList {
+        "passenger_r"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D59F48D7BD2}" {
+       ParentContextList {
+        "door_r01"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{B1CB25848A3D93A8}" {
+      PivotID "v_root"
+      Offset -0.040 -1.060 -0.130
+     }
+     ForcedFreeLook 1
+     SeatType 3
+     DoorInfoList {
+      0
+     }
+     UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
+      Name "Commander (weapon station)"
+      m_sIconName "veh_gunner"
+     }
+     BaseCoverage 1
+     AllowAiming 0
+    }
+   }
+  }
+  SCR_BaseHUDComponent "{51ACD09C5E194510}" {
+   InfoDisplays {
+    SCR_WeaponInfoVehicle "{5194B831C2F89FB5}" {
+    }
+    SCR_WeaponSelectionMenu "{5B163541F237C3B8}" {
+     m_LayoutPath "{2180D62E7C6F0DFC}UI/layouts/HUD/WeaponSelection/WeaponSelectionMenu.layout"
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{34967AE2208BC03D}" {
+   MultiSlots {
+    MultiSlotConfiguration "{916F2BE9C1F84F0B}" {
+     SlotTemplate InventoryStorageSlot Spare {
+      Prefab "{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"
+     }
+     NumSlots 5
+    }
+   }
+   m_fMaxWeight 200
+  }
+  SCR_VehicleCameraDataComponent "{51AE850D79DDB1F5}" {
+   m_fHeight 2.3
+  }
+  TurretControllerComponent "{51ACD09C61C183E4}" {
+   CanAimOnlyInADS 1
+   LimitsHoriz -180 180
+   LimitsVert -12 55
+   UseVehicleCamera 1
+  }
+  TurretComponent "{F43D37840F66B3A8}" {
+   components {
+    TTT_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+     SightsPosition PointInfo "{64B2EBD96481BD4D}" {
+      PivotID "v_turret_gun"
+      Offset 0.365 0.005 0.2
+     }
+     SightsPointFront PointInfo "{64B2EBD96481BC81}" {
+      PivotID "v_turret_gun"
+      Offset 0.365 0.005 0.2
+     }
+     SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
+      PivotID "v_turret_gun"
+      Offset 0.365 0.005 0.1
+     }
+     SightsPriority 1
+     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+      m_fBaseZoom 3
+      m_fZoomMax 12
+      m_fStepZoomSize 3
+     }
+     m_aRanges {
+      200 300 400 500 600 700 800 900 1000 1100 1200
+     }
+     m_aAngles {
+      0.000 0.073 0.149 0.225 0.306 0.396 0.496 0.610 0.737 0.881 1.045
+     }
+     m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
+     m_sReticleGlowTexture ""
+     m_bHasIllumination 0
+     m_fVignetteScale 1.6
+     m_fReticleAngularSize 4.584
+     m_fReticlePortion 1
+     m_fReticleBaseZoom 4
+     m_fMagnification 3
+    }
+   }
+   SignalsSourceAccess SignalsSourceAccessClass "{C5A24FBD45C6BA45}" {
+    signalsSuffix "Turret"
+   }
+   ProvideAimingType MainTurret
+   AimingSpeedControls 0.1 0.1
+   TurretSpeed 60 45
+   TurretAcceleration 200 200
+   TurretDeceleration 400 400
+   TurretPartSignals {
+    "AimTurnTurret" "AimElevationTurret"
+   }
+   TurretSignalsToVehicle 1
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   SignalsSourceAccess SignalsSourceAccessClass "{51ACD08AE7410D68}" {
+    signalsSuffix "Turret"
+   }
+   useAimingType MainTurret
+   SharedShotSpanIndex 0
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID "v_weapon_slot"
+    Offset 0 0 0
+    Angles 0 0 0
+    MergePhysics 1
+   }
+   WeaponTemplate "{CCC893BC91403F06}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_MG3.et"
+   WeaponSlotIndex 0
+  }
+  WeaponSlotComponent "{1AFCEA632ADF2452}" {
+   SignalsSourceAccess SignalsSourceAccessClass "{D0862F13CF359333}" {
+    signalsSuffix "Turret"
+   }
+   useAimingType MainTurret
+   SharedShotSpanIndex 0
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot Smoke {
+    PivotID ""
+    Offset 0 0 0
+    Angles 0 0 0
+    MergePhysics 1
+   }
+   WeaponTemplate "{33C7BD801D885C14}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_Smoke.et"
+   WeaponSlotIndex 1
+  }
+  SCR_TurretInventoryStorageManagerComponent "{BBDEE21D2F1F3BDA}" {
+   Enabled 0
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   ActionContexts {
+    UserActionContext "{2C848F75D9B2F16C}" {
+     ContextName "hatch_gunner"
+     Position PointInfo "{1B3FF07674355734}" {
+      PivotID "v_hatch_gunner"
+      Offset 0 0 0.25
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    TTT_FennekSignalAction "{5AAEE2BF6D712A9C}" {
+     ParentContextList {
+      "hatch_gunner"
+     }
+     m_sSignalName "Fennek_Hatch_Gunner"
+     m_sTextOn "Open hatch"
+     m_sTextOff "Close hatch"
+    }
+   }
+   AllowCrossHierarchy 1
+  }
+  CompartmentAnimationComponent "{5242E42C7B4B2CEE}" {
+   AnimGraph "{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"
+   AnimInstance "{F2DBB12250B5F75A}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_vehicle.asi"
+   AnimInjection AnimationAttachmentInfo "{5242E42C74AC2BF7}" {
+    AnimGraph "{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"
+    AnimInstance "{5F52A6DF918B0033}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{847DD7F474500ADD}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_GMW_static.et"
+ Name "{9E9DFD51462ECFE8}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_GMW.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

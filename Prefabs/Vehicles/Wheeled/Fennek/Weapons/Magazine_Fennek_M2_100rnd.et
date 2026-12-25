@@ -1,0 +1,8 @@
+GenericEntity : "{CC7F787C3ECF678F}Prefabs/Weapons/Magazines/Box_127x99_M2_100rnd_4Ball_1Tracer.et" {
+ ID "558C67A0EDA5203D"
+ components {
+  MeshObject "{CA6BE4D6A23F8EF0}" {
+   Object ""
+  }
+ }
+}

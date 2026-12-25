@@ -11,15 +11,8 @@ MetaFileClass {
      AssignedMaterial "{157E7276EB11CAB2}Assets/Vehicles/Wheeled/Fennek/Data/Camo_Cover.emat"
     }
    }
-   MeshParams {
-    MeshParam Fennek_Cover_Door_R {
-    }
-   }
    Common TXOCommonClass "{8DF432162FD01A17}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{B7EB5CCFB82839F5}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

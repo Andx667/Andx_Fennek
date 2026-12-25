@@ -1,0 +1,11 @@
+GenericEntity : "{FBB8D5724A9FEF61}Prefabs/Weapons/Magazines/SmokeLauncher_LAV25_L8A1_Magazine.et" {
+ ID "C36ED84871A5C11E"
+ components {
+  MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   MaxAmmo 6
+   AmmoMapping {
+    0 0 0 0 0 0
+   }
+  }
+ }
+}

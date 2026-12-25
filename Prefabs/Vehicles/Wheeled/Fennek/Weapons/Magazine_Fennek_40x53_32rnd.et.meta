@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DA2CAAD9E28946A1}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_40x53_32rnd.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

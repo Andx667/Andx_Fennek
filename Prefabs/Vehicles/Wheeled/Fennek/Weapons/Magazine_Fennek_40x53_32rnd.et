@@ -1,0 +1,36 @@
+GenericEntity : "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et" {
+ ID "DA2CAAD9E28946A1"
+ components {
+  AICombatPropertiesComponent "{59CE86D96C332DDF}" {
+   Priority 25
+   PriorityAgainstVehicles 50
+  }
+  InventoryMagazineComponent "{51EED12B803954CC}" {
+   Attributes SCR_ItemAttributeCollection "{51EED12B86960275}" {
+    ItemDisplayName UIInfo "{51FEE38527BFEA5B}" {
+     Name "40x53 mm HEDP, 32 rounds"
+     Description "Belt for the 40 mm grenade machine gun"
+    }
+    m_bVisible 0
+   }
+   WeightPerAmmo 0.34
+  }
+  MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   MagazineWell MagazineWell_Cannon_M242_HEIT "{4AA9E6E12EF4DE51}" {
+   }
+   UIInfo MagazineUIInfo "{57126733AA401586}" {
+    Name "40x53 mm HEDP"
+    Description ""
+    m_sAmmoCaliber "40x53 mm"
+    m_sAmmoType "HEDP"
+    m_bShowAmmoTypeText 1
+    m_eAmmoTypeFlags 24
+   }
+   MaxAmmo 32
+   AmmoConfig "{9D8BC25697991C8E}Configs/Weapons/Ammo/Ammo_Fennek_40x53.conf"
+   AmmoMapping {
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+   }
+  }
+ }
+}

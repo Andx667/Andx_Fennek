@@ -6,6 +6,7 @@ Structure follows Bohemia's SampleMod_NewCar (Arma Public License, see README).
 """
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -122,7 +123,7 @@ MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Eche
 
 
 # ---------------------------------------------------------------- models
-GAMEMAT = {"glass_4mm": "Glass/glass_4mm", "metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/driveshaft",
+GAMEMAT = {"glass_4mm": "Glass/glass_4mm", "metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/drive_shaft",
            "engine": "VehicleParts/engine", "fuel_tank": "VehicleParts/fuel_tank", "rubber_tire": "rubber_tire", "rubber_tire_4mm_min": "RubberTire/rubber_tire_4mm_min"}
 COMMON = {"PC": "0877E7C4BB2B2C9A", "XBOX_ONE": "9D5B6207F7628CE2", "XBOX_SERIES": "DD9F02115C764647", "PS4": "53EC476BC921D99A", "HEADLESS": "3A5B3356978039E8"}
 
@@ -435,8 +436,6 @@ def part(name, folder, xob, extra=""):
 }}''')
 
 
-for n in ("GMW", "MG3", "M2"):
-    part(f"Fennek_{n}_static", "Weapons", XOB[n])
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n]) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
 
 
@@ -658,16 +657,561 @@ SUSP, ROLL = '"{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"', '"{21E337B6F
 PROCS = [proc("l01", SUSP, ["v_wheel_l01", "v_suspension_l01", "v_rotator_l01"]), proc("r01", SUSP, ["v_wheel_r01", "v_suspension_r01", "v_rotator_r01"]),
          proc("l02", ROLL, ["v_wheel_l02"]), proc("r02", ROLL, ["v_wheel_r02"])] + [proc(n, ref(PAP[n]), [v[0]]) for n, v in MOVES.items()]
 
-TURRET = part("Fennek_turret_static", "Turret", XOB["Turret"], f'''  SlotManagerComponent {I("turretslots")} {{
-   Slots {{
-    EntitySlotInfo Weapon {{
-     PivotID "v_weapon_slot"
-     Prefab {ref(f"{P}/Weapons/Fennek_GMW_static.et")}
+# ---------------------------------------------------------------- working weapons
+# Function, sound, ammunition and effects come from the game (only referenced); the models are the Fennek's own.
+WEAPONS = f"{P}/Weapons"
+CONF = "Configs/Weapons/Ammo/Ammo_Fennek_40x53.conf"
+
+
+def muzzle(z, up, *extra):
+    """Muzzle position in weapon axes, for the shot, the round and the flash."""
+    return f'''MuzzleEndPositions {{
+ PointInfo "{{B80A64F4B6CFB9BF}}" {{
+  PivotID ""
+  Offset 0 {up} {z}
+ }}
+}}
+ProjectileSpawnPositions {{
+ PointInfo "{{50F64C476EC435CA}}" {{
+  PivotID ""
+  Offset 0 {up} {z}
+ }}
+}}'''
+
+
+def effects(z, up, flash=None, case=None):
+    return f'''components {{
+ CaseEjectingEffectComponent "{{5122AAD190FCA21D}}" {{
+{f"  ParticleEffect {case}{nl}" if case else ""}  EffectPosition EntitySlotInfo "{{513A938439231378}}" {{
+   PivotID ""
+   Offset 0.05 {up} 0
+  }}
+ }}
+ SCR_MuzzleEffectComponent "{{C9B3271BB22CDB68}}" {{
+{f"  ParticleEffect {flash}{nl}" if flash else ""}  EffectPosition EntitySlotInfo "{{C9B3271BB85B5D32}}" {{
+   PivotID ""
+   Offset 0 {up} {z}
+  }}
+ }}
+}}'''
+
+
+nl = "\n"
+# Not based on the rifle grenade: that one is replicated and the engine refuses it for automatic weapons. 241 m/s is the
+# muzzle velocity of 40x53 mm, the air drag is an estimate.
+AMMO = prefab("Ammo_Fennek_40x53_HEDP", "Weapons", f'''Projectile : "{{67FED88E5085F63F}}Prefabs/Weapons/Core/Ammo_Bullet_Base.et" {{
+ ID "@ID@"
+ components {{
+  CollisionTriggerComponent {I("gmwtrigger")} {{
+   PROJECTILE_EFFECTS {{
+    ExplosionEffect {I("gmwblast")} {{
+     EffectPrefab "{{7D969E6B3209529C}}Prefabs/Weapons/Warheads/Warhead_Grenade_HEDP_M433.et"
+     ParticleEffect "{{728768DE31C8D1DE}}Particles/Weapon/Explosion_VOG25.ptc"
+     SoundEvent "SOUND_EXPLOSION"
+    }}
+   }}
+   "Trigger Offset" 0 0 -0.05
+   SafetyDistance 18
+  }}
+  ShellMoveComponent "{{851AA4A2AE0A5691}}" {{
+   InitSpeed 241
+   InitSpeedVariation 1
+   Mass 0.24
+   TimeToLive 16
+   TriggerWhenTimeout 1
+   BallisticTableConfig ""
+   SonicCracks ""
+   AirDrag 0.00012
+   Diameter 40
+  }}
+ }}
+ SpawnAsCartridge 0
+ ProjectileModel "{{D79EBB1BB388141E}}Assets/Weapons/Ammo/Grenades/M433/M433_projectile.xob"
+}}''')
+write(CONF, f'''MagazineConfig {{
+ AmmoResourceArray {{
+  {ref(AMMO)}
+ }}
+}}''')
+meta(CONF, "CONFResourceClass")
+GMW_MAG = prefab("Magazine_Fennek_40x53_32rnd", "Weapons", f'''GenericEntity : "{{F9E1A46E3ABA116F}}Prefabs/Weapons/Core/Magazine_Base.et" {{
+ ID "@ID@"
+ components {{
+  AICombatPropertiesComponent "{{59CE86D96C332DDF}}" {{
+   Priority 25
+   PriorityAgainstVehicles 50
+  }}
+  InventoryMagazineComponent "{{51EED12B803954CC}}" {{
+   Attributes SCR_ItemAttributeCollection "{{51EED12B86960275}}" {{
+    ItemDisplayName UIInfo "{{51FEE38527BFEA5B}}" {{
+     Name "40x53 mm HEDP, 32 rounds"
+     Description "Belt for the 40 mm grenade machine gun"
+    }}
+    m_bVisible 0
+   }}
+   WeightPerAmmo 0.34
+  }}
+  MagazineComponent "{{CA6BE4D6B4DAFD69}}" {{
+   MagazineWell MagazineWell_Cannon_M242_HEIT {I("gmwwell")} {{
+   }}
+   UIInfo MagazineUIInfo "{{57126733AA401586}}" {{
+    Name "40x53 mm HEDP"
+    Description ""
+    m_sAmmoCaliber "40x53 mm"
+    m_sAmmoType "HEDP"
+    m_bShowAmmoTypeText 1
+    m_eAmmoTypeFlags 24
+   }}
+   MaxAmmo 32
+   AmmoConfig {ref(CONF)}
+   AmmoMapping {{
+    {" ".join(["0"] * 32)}
+   }}
+  }}
+ }}
+}}''')
+
+
+def weapon_mesh(n):
+    return f'''  MeshObject "{{CFBAA4B701F95D69}}" {{
+   Object {ref(XOB[n])}
+  }}
+'''
+
+
+NO_MAG = '''MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
+ PivotID ""
+ Enabled 0
+}'''
+NAME = lambda text: f'''  SCR_WeaponAttachmentsStorageComponent "{{51F080D5CE45A1A2}}" {{
+   Attributes SCR_ItemAttributeCollection "{{51F080D5C64F12C5}}" {{
+    ItemDisplayName WeaponUIInfo {text[0]} {{
+     Name "{text[1]}"
+     Description "{text[2]}"
     }}
    }}
   }}
-''')
-nl = "\n"
+'''
+UI = lambda text: f'''   UIInfo WeaponUIInfo "{{CC3BA6A2C42F09F4}}" {{
+    Name "{text[1]}"
+    Description "{text[2]}"
+    m_bShowWeaponName 1
+   }}
+'''
+M2_MAG = prefab("Magazine_Fennek_M2_100rnd", "Weapons", '''GenericEntity : "{CC7F787C3ECF678F}Prefabs/Weapons/Magazines/Box_127x99_M2_100rnd_4Ball_1Tracer.et" {
+ ID "@ID@"
+ components {
+  MeshObject "{CA6BE4D6A23F8EF0}" {
+   Object ""
+  }
+ }
+}''')        # without the game's ammunition box: the weapon model has its own
+_t = '"{5222CB07E1D123E9}"', "M2", "12.7 mm heavy machine gun"
+M2_SMOKE = ''' CaseEjectingEffectComponent "{52D4A6D19FE1F420}" {
+  EffectPosition EntitySlotInfo "{52D4A6D19A301391}" {
+   PivotID ""
+   Offset 0 0.085 1.27
+  }
+ }
+ CaseEjectingEffectComponent "{56D2FD459B34A0B8}" {
+  EffectPosition EntitySlotInfo casing_holder {
+   PivotID ""
+   Offset 0.05 0.085 0
+  }
+ }
+'''
+M2 = prefab("Fennek_M2", "Weapons", f'''GenericEntity : "{{9CF19D872D4D1C00}}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.et" {{
+ ID "@ID@"
+ components {{
+{weapon_mesh("M2")}  ProcAnimComponent "{{506CDB95EAFBAE76}}" {{
+   Enabled 0
+  }}
+{NAME(_t)}  TurretComponent "{{6D6D283BE816D8C3}}" {{
+   Enabled 0
+  }}
+  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
+   components {{
+    SightsComponent "{{BB23A637957CFFF8}}" {{
+     Enabled 0
+    }}
+    MuzzleComponent "{{50F64C4591CD7AA6}}" {{
+{indent(effects(1.27, 0.085).rstrip("}") + M2_SMOKE + "}", 5)}
+{indent(muzzle(1.27, 0.085), 5)}
+{indent(NO_MAG, 5)}
+     MagazineTemplate {ref(M2_MAG)}
+    }}
+    WeaponAnimationComponent "{{60B4EA76EB15F6E0}}" {{
+     Enabled 0
+    }}
+   }}
+{UI(_t)}  }}
+ }}
+}}''')
+_t = '"{5222CB07E1D123E9}"', "MG3", "7.62 mm machine gun"
+MG3 = prefab("Fennek_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax_base.et" {{
+ ID "@ID@"
+ components {{
+{weapon_mesh("MG3")}{NAME(_t)}  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
+   components {{
+    MuzzleComponent "{{50F64C4591CD7AA6}}" {{
+{indent(effects(0.79, 0.085), 5)}
+{indent(muzzle(0.79, 0.085), 5)}
+     FireModes {{
+      BaseFireMode "{{B80A64F4A8EF8333}}" {{
+       RoundsPerMinute 1200
+      }}
+     }}
+     MagazineTemplate "{{96DD0591AFDCC579}}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"
+    }}
+   }}
+{UI(_t)}  }}
+ }}
+}}''')
+_t = '"{5D667A653DFFE3CB}"', "GMW", "40 mm grenade machine gun"
+GMW = prefab("Fennek_GMW", "Weapons", f'''GenericEntity : "{{EFC76BFD1984F44D}}Prefabs/Weapons/Core/Cannon_base.et" {{
+ ID "@ID@"
+ components {{
+  WeaponSoundComponent "{{5A8685198A9AEEDD}}" {{
+   Filenames {{
+    "{{1A619AD876DD71BE}}Sounds/Weapons/Attachments/Underbarrel/M203/Weapons_Attch_Underbarrel_M203_Shot.acp" "{{310B4870AE881477}}Sounds/Weapons/HeavyWeapons/M242/Weapons_HeavyWeapons_M242_Handling.acp"
+   }}
+  }}
+{weapon_mesh("GMW")}{NAME(_t)}  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
+   components {{
+    SightsComponent "{{BB23A637957CFFF8}}" {{
+     Enabled 0
+    }}
+    MuzzleComponent "{{50F64C4591CD7AA6}}" {{
+{indent(effects(0.68, 0.08), 5)}
+{indent(muzzle(0.68, 0.08), 5)}
+     ChamberedAmmo 0
+     FireModes {{
+      BaseFireMode "{{B80A64F4A8EF8333}}" : "{{A512F292D96BCB9F}}Prefabs/Weapons/Core/Configs/FireModes/FireMode_Auto.conf" {{
+       RoundsPerMinute 340
+      }}
+     }}
+     MagazineWell MagazineWell_Cannon_M242_HEIT {I("gmwgunwell")} {{
+     }}
+     DispersionDiameter 1.2
+     DispersionRange 400
+     UIInfo MuzzleUIInfo "{{2FBBA72C906C627E}}" {{
+      m_bShowCaliber 1
+      m_sCaliber "40x53 mm"
+     }}
+     ReloadDuration 15
+     AllowWeaponDeployment 0
+{indent(NO_MAG, 5)}
+     MagazineTemplate {ref(GMW_MAG)}
+    }}
+    WeaponAnimationComponent "{{60B4EA76EB15F6E0}}" {{
+     Enabled 0
+    }}
+   }}
+{UI(_t)}  }}
+ }}
+}}''')
+
+# Smoke: six tubes at the rear corners of the hull, fired by the weapon station. Offsets count from the turret slot.
+TX, TY, TZ = MAN["Fennek_Body"]["bones"]["v_turret_slot"]["pos"]
+TUBES = [(s, k) for k in (1, 2, 3) for s in "lr"]
+
+
+def tube(s, k):
+    x, y, z = MAN["Fennek_Body"]["points"][f"socket_muzzle_smoke_{s}_{k}"]
+    yaw = {"l": -1, "r": 1}[s] * (10 + 22 * (k - 1))        # fanned a little wider than the tubes look, for a closed wall
+    return f"  Offset {x - TX:.3f} {z - TZ:.3f} {y - TY:.3f}\n  Angles 22 {yaw} 0"
+
+
+END_IDS = "B80A64F4B6CFB9BF 6958D70EA20B8BFE 6958D7006C577FC7 6958D701212114B5 6958D7001C4FAB65 6958D701B4AFFD11 6958D700B7A3CAED 6958D70EE250A52A".split()
+SPAWN_IDS = "50F64C476EC435CA 6958D70E364102DD 6958D70E35355F8C 6958D70FCBCEF18D 6958D70FC96F38DF 6958D70FCE6EFE7F 6958D70E343B966B 6958D70E376481EC".split()
+points = lambda ids: nl.join(f'PointInfo "{{{g}}}" {{\n  PivotID ""\n{tube(*TUBES[i % 6])}\n}}' for i, g in enumerate(ids))
+SMOKE_MAG = prefab("Magazine_Fennek_Smoke", "Weapons", '''GenericEntity : "{FBB8D5724A9FEF61}Prefabs/Weapons/Magazines/SmokeLauncher_LAV25_L8A1_Magazine.et" {
+ ID "@ID@"
+ components {
+  MagazineComponent "{CA6BE4D6B4DAFD69}" {
+   MaxAmmo 6
+   AmmoMapping {
+    0 0 0 0 0 0
+   }
+  }
+ }
+}''')
+puff = lambda cls, g, pos, s: f'''SCR_MuzzleEffectComponent "{{{g}}}" {{
+ EffectPosition EntitySlotInfo {pos} {{
+  PivotID ""
+{tube(s, 2)}
+ }}
+}}'''
+SMOKE = prefab("Fennek_Smoke", "Weapons", f'''GenericEntity : "{{A3DE521CFA1DFFC2}}Prefabs/Weapons/Attachments/SmokeLaunchers/SmokeLauncher_LAV25_L8A1_.et" {{
+ ID "@ID@"
+ components {{
+  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
+   components {{
+    MuzzleComponent "{{50F64C4591CD7AA6}}" {{
+     components {{
+{indent(puff("", "6958D70926AF7B41", "EffectPosition", "l"), 6)}
+{indent(puff("", "C9B3271BB22CDB68", '"{C9B3271BB85B5D32}"', "r"), 6)}
+     }}
+     MuzzleEndPositions {{
+{indent(points(END_IDS), 6)}
+     }}
+     ProjectileSpawnPositions {{
+{indent(points(SPAWN_IDS), 6)}
+     }}
+     FireModes {{
+      BaseFireMode "{{B80A64F4A8EF8333}}" {{
+       MaxBurst 6
+       MaxSalvo 6
+      }}
+     }}
+     MagazinePosition InventoryStorageSlot "{{B80A64F4C834E9CB}}" {{
+      Prefab {ref(SMOKE_MAG)}
+     }}
+     MagazineTemplate {ref(SMOKE_MAG)}
+    }}
+   }}
+  }}
+ }}
+}}''')
+
+# ---------------------------------------------------------------- weapon station: aimed from the right rear seat through the sight
+SX, SY, SZ = MAN["Fennek_Body"]["points"]["passengerr_idle"]
+SIGHT = "0.365 0.005 0.2"       # lens, from the elevation axis
+
+
+def sight_ranges(speed, drag, mass, distances):
+    """Angle between barrel and line of sight for each range: flat-fire trajectory with the game's drag (force = drag * speed^2)."""
+    out = []
+    for d in distances:
+        lo, hi = 0.0, 0.7
+        for _ in range(40):
+            a = (lo + hi) / 2
+            x, y, vx, vy, dt = 0.0, 0.0, speed * math.cos(a), speed * math.sin(a), 0.004
+            while x < d and y > -200:
+                v = math.hypot(vx, vy)
+                vx -= drag / mass * v * vx * dt
+                vy -= (drag / mass * v * vy + 9.81) * dt
+                x += vx * dt
+                y += vy * dt
+            lo, hi = (a, hi) if y < -0.36 else (lo, a)        # the barrel sits 0.36 m above the lens
+        out.append(f"{math.degrees(a):.3f}")
+    return f"m_aRanges {{\n {' '.join(map(str, distances))}\n}}\nm_aAngles {{\n {' '.join(out)}\n}}"
+
+
+def sight(key, prio, extra):
+    return f'''TTT_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
+ SightsPosition PointInfo "{{64B2EBD96481BD4D}}" {{
+  PivotID "v_turret_gun"
+  Offset {SIGHT}
+ }}
+ SightsPointFront PointInfo "{{64B2EBD96481BC81}}" {{
+  PivotID "v_turret_gun"
+  Offset {SIGHT}
+ }}
+ SightsPointRear PointInfo "{{64B2EBD96481BC8E}}" {{
+  PivotID "v_turret_gun"
+  Offset 0.365 0.005 0.1
+ }}
+ SightsPriority {prio}
+ SightsFOVInfo SCR_SightsZoomFOVInfo "{{64B2EBD96481BC82}}" {{
+  m_fBaseZoom 3
+  m_fZoomMax 12
+  m_fStepZoomSize 3
+ }}
+{indent(extra, 1)}
+ m_sReticleTexture {tex("Fennek_Reticle_UI")}
+ m_sReticleGlowTexture ""
+ m_bHasIllumination 0
+ m_fVignetteScale 1.6
+ m_fReticleAngularSize 4.584
+ m_fReticlePortion 1
+ m_fReticleBaseZoom 4
+ m_fMagnification 3
+}}'''
+
+
+def weapon_slot(g, key, index, prefab_, pivot):
+    ident = f'"{{{g}}}"' if g else I("wslot" + key)
+    place = 'InventoryStorageSlot "{0AACE7470E421D82}"' if g else f"InventoryStorageSlot {key}"
+    return f'''WeaponSlotComponent {ident} {{
+ SignalsSourceAccess SignalsSourceAccessClass {'"{51ACD08AE7410D68}"' if g else I("wsig" + key)} {{
+  signalsSuffix "Turret"
+ }}
+ useAimingType MainTurret
+ SharedShotSpanIndex 0
+ shouldHandleObstruction 0
+ AttachType {place} {{
+  PivotID "{pivot}"
+  Offset 0 0 0
+  Angles 0 0 0
+  MergePhysics 1
+ }}
+ WeaponTemplate {ref(prefab_)}
+ WeaponSlotIndex {index}
+}}'''
+
+
+GUNNER = f'''CompartmentAction SCR_GetInUserAction "{{5086CC2CFDD3A05A}}" {{
+ ParentContextList {{
+  "door_r01" "passenger_r"
+ }}
+}}
+GetOutAction SCR_GetOutAction "{{509D56664FF79DDB}}" {{
+ ParentContextList {{
+  "door_r01_int"
+ }}
+}}
+SwitchSeatAction SCR_SwitchSeatAction "{{509D566648F37562}}" {{
+ ParentContextList {{
+  "passenger_r"
+ }}
+}}
+AdditionalActions {{
+ SCR_RemoveCasualtyUserAction "{{5D56867A46DBE769}}" {{
+  ParentContextList {{
+   "passenger_r"
+  }}
+ }}
+ SCR_RemoveCasualtyUserAction "{{61089D59F48D7BD2}}" {{
+  ParentContextList {{
+   "door_r01"
+  }}
+ }}
+}}
+PassengerPositionInfo EntitySlotInfo "{{B1CB25848A3D93A8}}" {{
+ PivotID "v_root"
+ Offset {SX - TX:.3f} {SZ - TZ:.3f} {SY - TY:.3f}
+}}
+ForcedFreeLook 1
+SeatType 3
+DoorInfoList {{
+ 0
+}}
+UIInfo SCR_ActionUIInfo "{{50870A10DCCDED83}}" {{
+ Name "Commander (weapon station)"
+ m_sIconName "veh_gunner"
+}}
+BaseCoverage 1
+AllowAiming 0'''
+
+
+def turret(name, gun, mag, count, *ballistics):
+    return prefab(name, "Turret", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{51ACD09C4E0B7D16}}" {{
+   Object {ref(XOB["Turret"])}
+   PixelSizeScale 1
+  }}
+  MultiFireWeaponManagerComponent "{{51ACD09C55D6C1AD}}" {{
+  }}
+  RigidBody "{{51ACD09C423F175F}}" {{
+   Static 0
+   Kinematic 1
+  }}
+  ProcAnimComponent "{{51ACD09DB14C45C0}}" {{
+   Parameters {{
+    ProcAnimParams {I("turretaim")} {{
+     ResourceName "{{F41BA441BB78161D}}anims/proc/turret.pap"
+     BoneNames {{
+      "v_turret_base" "v_turret_gun"
+     }}
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }}
+{indent(proc("Hatch_Gunner", ref(PAP["Hatch_Gunner"]), ["v_hatch_gunner"]), 4)}
+   }}
+  }}
+  SCR_BaseCompartmentManagerComponent "{{51ACFBB07A14CFA6}}" {{
+   DoorInfoList {{
+    CompartmentDoorReference {I("turretdoor")} {{
+     AnimDoorIndex 1
+    }}
+   }}
+   CompartmentSlots {{
+    TurretCompartmentSlot TurretCompartment {{
+{indent(GUNNER, 5)}
+    }}
+   }}
+  }}
+  SCR_BaseHUDComponent "{{51ACD09C5E194510}}" {{
+   InfoDisplays {{
+    SCR_WeaponInfoVehicle "{{5194B831C2F89FB5}}" {{
+    }}
+    SCR_WeaponSelectionMenu {I("weaponmenu")} {{
+     m_LayoutPath "{{2180D62E7C6F0DFC}}UI/layouts/HUD/WeaponSelection/WeaponSelectionMenu.layout"
+    }}
+   }}
+  }}
+  SCR_UniversalInventoryStorageComponent {I("turretstore")} {{
+   MultiSlots {{
+    MultiSlotConfiguration {I("turretmags")} {{
+     SlotTemplate InventoryStorageSlot Spare {{
+      Prefab {mag}
+     }}
+     NumSlots {count}
+    }}
+   }}
+   m_fMaxWeight 200
+  }}
+  SCR_VehicleCameraDataComponent "{{51AE850D79DDB1F5}}" {{
+   m_fHeight 2.3
+  }}
+  TurretControllerComponent "{{51ACD09C61C183E4}}" {{
+   CanAimOnlyInADS 1
+   LimitsHoriz -180 180
+   LimitsVert -12 55
+   UseVehicleCamera 1
+  }}
+  TurretComponent {I("turretcomp")} {{
+   components {{
+{indent(sight("day", 1, sight_ranges(*ballistics)), 4)}
+   }}
+   SignalsSourceAccess SignalsSourceAccessClass {I("turretsig")} {{
+    signalsSuffix "Turret"
+   }}
+   ProvideAimingType MainTurret
+   AimingSpeedControls 0.1 0.1
+   TurretSpeed 60 45
+   TurretAcceleration 200 200
+   TurretDeceleration 400 400
+   TurretPartSignals {{
+    "AimTurnTurret" "AimElevationTurret"
+   }}
+   TurretSignalsToVehicle 1
+  }}
+{indent(weapon_slot("51ACD09C6BFEEE6A", "gun", 0, gun, "v_weapon_slot"), 2)}
+{indent(weapon_slot(None, "Smoke", 1, SMOKE, ""), 2)}
+  SCR_TurretInventoryStorageManagerComponent {I("turretstoremgr")} {{
+   Enabled 0
+  }}
+  ActionsManagerComponent "{{51ACD09C7181BA0B}}" {{
+   ActionContexts {{
+{indent(context("hatch_gunner", "v_hatch_gunner", "0 0 0.25"), 4)}
+   }}
+   additionalActions {{
+{indent(signal_action("Hatch_Gunner", ["hatch_gunner"], "Open hatch", "Close hatch"), 4)}
+   }}
+   AllowCrossHierarchy 1
+  }}
+  CompartmentAnimationComponent "{{5242E42C7B4B2CEE}}" {{
+   AnimGraph {CREW_GRAPH}
+   AnimInstance "{{F2DBB12250B5F75A}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_vehicle.asi"
+   AnimInjection AnimationAttachmentInfo "{{5242E42C74AC2BF7}}" {{
+    AnimGraph {CREW_GRAPH}
+    AnimInstance "{{5F52A6DF918B0033}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+   }}
+  }}
+ }}
+}}''')
+
+
+# crew poses of the game's BTR-70 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
+CREW_GRAPH = '"{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"'
+TURRETS = {"GMW": turret("Fennek_Turret_GMW", GMW, ref(GMW_MAG), 3, 241, 0.00012, 0.24, range(100, 1600, 100)),
+           "MG3": turret("Fennek_Turret_MG3", MG3, '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"', 5, 856, 0.0000083, 0.00953, range(200, 1300, 100)),
+           "M2": turret("Fennek_Turret_M2", M2, ref(M2_MAG), 4, 890, 0.000028, 0.04579, range(200, 1900, 100))}
+TURRET = TURRETS["GMW"]
 part("Fennek_Sensor", "Sensor", XOB["Sensor"])
 part("Fennek_Cable", "Sensor", XOB["Cable"])
 HOOK_CONTEXT = f'''UserActionContext {I("ctxhook")} {{
@@ -733,8 +1277,6 @@ PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB7
  VisiblePercentWhite 100
  VisiblePercentBlack 40
 }''')
-# crew poses of the game's BTR-70 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
-CREW_GRAPH = '"{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"'
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -775,7 +1317,6 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      }}
     }}
 {indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", 0, 2, "#AR-VehiclePosition_LeftSeat"), 4)}
-{indent(cargo("Commander", "r01", "passengerr_idle", "passenger_r", 1, 3, "#AR-VehiclePosition_RightSeat"), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
@@ -956,7 +1497,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 }}''')
 
 
-def variant(name, title, paint=None, cover=False):
+def variant(name, title, paint=None, cover=False, gun=None):
     paint_block = f'''  MeshObject "{{51DAA09FEFBFC0E7}}" {{
    Materials {{
     MaterialAssignClass {I("variant" + name)} {{
@@ -970,11 +1511,13 @@ def variant(name, title, paint=None, cover=False):
   }}
 ''' if paint else ""
     slot = lambda n, pivot: f"    EntitySlotInfo {n} {{\n     PivotID \"{pivot}\"\n     Prefab {ref(COVER[n])}\n    }}\n"
+    slots_ = (slot("Cover", "v_root") + slot("Cover_Door_L", "v_door_l01") + slot("Cover_Door_R", "v_door_r01") if cover else "") + (
+        f"    RegisteringComponentSlotInfo Turret {{\n     Prefab {ref(TURRETS[gun])}\n    }}\n" if gun else "")
     cover_block = f'''  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
-{slot("Cover", "v_root")}{slot("Cover_Door_L", "v_door_l01")}{slot("Cover_Door_R", "v_door_r01")}   }}
+{slots_}   }}
   }}
-''' if cover else ""
+''' if slots_ else ""
     return prefab(name, "", f'''Vehicle : {ref(BASE)} {{
  ID "@ID@"
  components {{
@@ -987,7 +1530,7 @@ def variant(name, title, paint=None, cover=False):
 }}''')
 
 
-VARIANTS = [variant("Fennek_1A2", "Fennek"), variant("Fennek_1A2_green", "Fennek (green)", "Green"), variant("Fennek_1A2_sand", "Fennek (sand)", "Sand"),
+VARIANTS = [variant("Fennek_1A2", "Fennek"), variant("Fennek_1A2_MG3", "Fennek (MG3)", gun="MG3"), variant("Fennek_1A2_M2", "Fennek (M2)", gun="M2"), variant("Fennek_1A2_green", "Fennek (green)", "Green"), variant("Fennek_1A2_sand", "Fennek (sand)", "Sand"),
             variant("Fennek_1A2_winter", "Fennek (winter)", "Winter"), variant("Fennek_1A2_cover", "Fennek (camouflage cover)", cover=True)]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{

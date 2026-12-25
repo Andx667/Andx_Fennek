@@ -1,0 +1,82 @@
+GenericEntity : "{9CF19D872D4D1C00}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.et" {
+ ID "2A4A4CF514B64C6C"
+ components {
+  MeshObject "{CFBAA4B701F95D69}" {
+   Object "{5937C8A0D5A0F63A}Assets/Vehicles/Wheeled/Fennek/Weapons/Fennek_M2.xob"
+  }
+  ProcAnimComponent "{506CDB95EAFBAE76}" {
+   Enabled 0
+  }
+  SCR_WeaponAttachmentsStorageComponent "{51F080D5CE45A1A2}" {
+   Attributes SCR_ItemAttributeCollection "{51F080D5C64F12C5}" {
+    ItemDisplayName WeaponUIInfo "{5222CB07E1D123E9}" {
+     Name "M2"
+     Description "12.7 mm heavy machine gun"
+    }
+   }
+  }
+  TurretComponent "{6D6D283BE816D8C3}" {
+   Enabled 0
+  }
+  WeaponComponent "{CFBAA4B706BA66E8}" {
+   components {
+    SightsComponent "{BB23A637957CFFF8}" {
+     Enabled 0
+    }
+    MuzzleComponent "{50F64C4591CD7AA6}" {
+     components {
+      CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
+       EffectPosition EntitySlotInfo "{513A938439231378}" {
+        PivotID ""
+        Offset 0.05 0.085 0
+       }
+      }
+      SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
+       EffectPosition EntitySlotInfo "{C9B3271BB85B5D32}" {
+        PivotID ""
+        Offset 0 0.085 1.27
+       }
+      }
+      CaseEjectingEffectComponent "{52D4A6D19FE1F420}" {
+       EffectPosition EntitySlotInfo "{52D4A6D19A301391}" {
+        PivotID ""
+        Offset 0 0.085 1.27
+       }
+      }
+      CaseEjectingEffectComponent "{56D2FD459B34A0B8}" {
+       EffectPosition EntitySlotInfo casing_holder {
+        PivotID ""
+        Offset 0.05 0.085 0
+       }
+      }
+     }
+     MuzzleEndPositions {
+      PointInfo "{B80A64F4B6CFB9BF}" {
+       PivotID ""
+       Offset 0 0.085 1.27
+      }
+     }
+     ProjectileSpawnPositions {
+      PointInfo "{50F64C476EC435CA}" {
+       PivotID ""
+       Offset 0 0.085 1.27
+      }
+     }
+     MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
+      PivotID ""
+      Enabled 0
+     }
+     MagazineTemplate "{558C67A0EDA5203D}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_M2_100rnd.et"
+    }
+    WeaponAnimationComponent "{60B4EA76EB15F6E0}" {
+     Enabled 0
+    }
+   }
+   UIInfo WeaponUIInfo "{CC3BA6A2C42F09F4}" {
+    Name "M2"
+    Description "12.7 mm heavy machine gun"
+    m_bShowWeaponName 1
+   }
+  }
+ }
+}
