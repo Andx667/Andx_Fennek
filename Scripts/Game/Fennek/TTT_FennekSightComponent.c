@@ -133,7 +133,9 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 		GetOwner().GetWorld().GetCurrentCamera(camera);
 		string text = "NO SIGNAL";
 		if (!m_bNoSignal)
-			text = "AZ " + Number(Math.Repeat(camera[2].ToYaw() + 0.5, 360), 3) + "   " + m_sTarget;
+			text = "AZ " + Number(Math.Repeat(camera[2].ToYaw() + 0.5, 360), 3);
+		if (!m_bNoSignal && m_sTarget != "")
+			text += "   " + m_sTarget;
 
 		if (text == m_sShown)
 			return;
@@ -291,7 +293,7 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 				FrameSlot.SetPos(m_wRange, 0, 360);
 				FrameSlot.SetSizeToContent(m_wRange, true);
 				m_wRange.SetExactFontSize(30);
-				m_wRange.SetShadow(4, ARGB(200, 0, 0, 0));
+				m_wRange.SetShadow(12, ARGB(255, 0, 0, 0), 1);
 			}
 		}
 

@@ -111,8 +111,8 @@ class TTT_FennekTool : NetApiHandler
 			TimeAndWeatherManagerEntity manager = world.GetTimeAndWeatherManager();
 			if (!manager)
 				return "no weather manager in this world";
-			manager.SetDateTimePreview(true, 1989, 6, 1, arg.ToFloat());
-			return "time " + arg;
+			manager.SetTimeOfTheDay(arg.ToFloat(), true);
+			return "time " + manager.GetTimeOfTheDay();
 		}
 		if (cmd == "other")
 			return Other(arg);
