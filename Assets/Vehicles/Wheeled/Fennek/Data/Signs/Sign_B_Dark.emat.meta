@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{71F93FB8E1D4D07E}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_B_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

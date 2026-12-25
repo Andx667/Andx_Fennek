@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BE74D32C4B091E0C}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Echelon_Company_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

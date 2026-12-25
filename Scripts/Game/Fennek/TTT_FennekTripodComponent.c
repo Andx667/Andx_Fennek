@@ -17,6 +17,9 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 	protected vector m_vLastStart;
 	protected vector m_vLastEnd;
 
+	protected IEntity m_Head;
+	protected vector m_aTurned[2];
+
 	static const float CABLE_INTERVAL = 0.25;
 
 	//------------------------------------------------------------------------------------------------
@@ -45,12 +48,67 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 		if (RplSession.Mode() == RplMode.Dedicated)
 			return;
 
+		UpdateSensor(owner);
+
 		m_fCableTimer += timeSlice;
 		if (m_fCableTimer < CABLE_INTERVAL)
 			return;
 
 		m_fCableTimer = 0;
 		UpdateCable();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The sensor on the tripod turns with the aiming of the operator in the vehicle
+	protected void UpdateSensor(IEntity owner)
+	{
+		TTT_FennekSensorComponent vehicleSensor = GetVehicleSensor();
+		if (!vehicleSensor)
+			return;
+
+		if (!m_Head)
+		{
+			SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
+			if (slots && slots.GetSlotByName("Sensor"))
+				m_Head = slots.GetSlotByName("Sensor").GetAttachedEntity();
+		}
+
+		if (!m_Head || !IsConnected())
+		{
+			vehicleSensor.SetTripodSensor(null);
+			return;
+		}
+
+		vehicleSensor.SetTripodSensor(m_Head);
+		IEntity mast = vehicleSensor.GetMastSensor();
+		if (!mast)
+			return;
+
+		SignalsManagerComponent signals = SignalsManagerComponent.Cast(mast.FindComponent(SignalsManagerComponent));
+		if (!signals)
+			return;
+
+		Turn(0, "v_sensor_yaw", Vector(signals.GetSignalValue(signals.FindSignal("AimTurnTurret")), 0, 0));
+		Turn(1, "v_sensor_tilt", Vector(0, signals.GetSignalValue(signals.FindSignal("AimElevationTurret")), 0));
+		m_Head.Update();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Turret animations only run on real turrets, so the bones of the head on the tripod are turned here
+	protected void Turn(int part, string bone, vector angles)
+	{
+		if (vector.Distance(angles, m_aTurned[part]) < 0.01)
+			return;
+
+		Animation animation = m_Head.GetAnimation();
+		if (!animation)
+			return;
+
+		vector transform[4];
+		Math3D.AnglesToMatrix(angles, transform);
+		transform[3] = vector.Zero;
+		if (animation.SetBoneMatrix(m_Head, animation.GetBoneIndex(bone), transform))
+			m_aTurned[part] = angles;
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -25,6 +25,35 @@ class TTT_FennekSensorComponent : ScriptComponent
 	protected bool m_bDeployed;
 
 	protected IEntity m_Tripod; // server only
+	protected IEntity m_TripodSensor; // on every machine, set by the tripod while the cable reaches it
+
+	//------------------------------------------------------------------------------------------------
+	//! \return sensor on the connected tripod or null
+	IEntity GetTripodSensor()
+	{
+		return m_TripodSensor;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	void SetTripodSensor(IEntity sensor)
+	{
+		m_TripodSensor = sensor;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return sensor on the mast, which also takes the operator's aiming while the tripod is out
+	IEntity GetMastSensor()
+	{
+		SlotManagerComponent slots = SlotManagerComponent.Cast(GetOwner().FindComponent(SlotManagerComponent));
+		if (!slots)
+			return null;
+
+		EntitySlotInfo slot = slots.GetSlotByName(m_sSensorSlot);
+		if (!slot)
+			return null;
+
+		return slot.GetAttachedEntity();
+	}
 
 	//------------------------------------------------------------------------------------------------
 	bool IsDeployed()

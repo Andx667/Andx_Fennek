@@ -93,6 +93,9 @@ for n, c in LAMPS.items():
 # signs: one material per character or symbol; the vehicle's sign component assigns them
 SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem[:-4]}_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
         for t in sorted((ROOT / A / "Data/Signs").glob("*_BCA.tif"))}
+# black tactical sign for light paint
+SIGN.update({t + "_Dark": emat(t + "_Dark", folder="Data/Signs", BCRMap=tex(f"Signs/{t}_BCA"), Color="0.02 0.02 0.02 1", OpacityMap=tex(f"Signs/{t}_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
+             for t in list(SIGN) if not t.startswith("Plate_") and t not in ("Sign_Blank", "Symbol_None", "Echelon_None")})
 if len(SIGN) < 60:
     sys.exit("Sign textures missing: run make_sign_textures.py and tools/sync_assets.py first")
 write("Scripts/Game/Fennek/TTT_FennekSignTable.c", """// Written by tools/build_addon.py
@@ -347,7 +350,7 @@ def animation(name, bone, kind, axis, rng, secs):
    bone "{bone}"
   }}
  }}
- model {ref(XOB["Turret" if name in TURRET_MOVES else "Sensor" if name in SENSOR_MOVES else "Body"])}
+ model {ref(XOB["Turret" if name in TURRET_MOVES else "Body"])}
  version 1
  compiled ProcAnimCompiledClass {{
   visited {{
@@ -379,8 +382,7 @@ def animation(name, bone, kind, axis, rng, secs):
 
 
 TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9)}
-SENSOR_MOVES = {"Sensor_Yaw": ("v_sensor_yaw", "Rotation", 1, 1, 0.2), "Sensor_Tilt": ("v_sensor_tilt", "Rotation", 0, 1, 0.2)}      # used once the operator can aim the sensor
-PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES, **SENSOR_MOVES}.items()}
+PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES}.items()}
 
 
 # ---------------------------------------------------------------- prefabs
@@ -560,7 +562,7 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
             context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
 
 
-def cargo(key, bone, idle, ctx, door_i, seat, label):
+def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
     return f'''CargoCompartmentSlot {key} : "{{9BD4548866DA1807}}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {{
 {indent(seat_actions(key, "door_" + bone, f"door_{bone}_int", ctx), 1)}
  PassengerPositionInfo EntitySlotInfo {I("pos" + key)} {{
@@ -574,7 +576,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label):
  UIInfo UIInfo {I("ui" + key)} {{
   Name "{label}"
  }}
- ContextName "{ctx}"
+ ContextName "{ctx}"{extra}
 }}'''
 
 
@@ -977,7 +979,6 @@ SMOKE = prefab("Fennek_Smoke", "Weapons", f'''GenericEntity : "{{A3DE521CFA1DFFC
 
 # ---------------------------------------------------------------- weapon station: aimed from the right rear seat through the sight
 SX, SY, SZ = MAN["Fennek_Body"]["points"]["passengerr_idle"]
-SIGHT = "0.365 0.005 0.2"       # lens, from the elevation axis
 
 
 def sight_ranges(speed, drag, mass, distances):
@@ -999,27 +1000,30 @@ def sight_ranges(speed, drag, mass, distances):
     return f"m_aRanges {{\n {' '.join(map(str, distances))}\n}}\nm_aAngles {{\n {' '.join(out)}\n}}"
 
 
-def sight(key, prio, extra):
+NIGHT = '''m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
+m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"'''
+
+
+def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 12, 3)):
+    at = lambda back=0.0: f'PivotID "{bone}"\n  Offset {lens[0]} {lens[1]} {lens[2] - back:.3f}'
     return f'''TTT_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
  SightsPosition PointInfo "{{64B2EBD96481BD4D}}" {{
-  PivotID "v_turret_gun"
-  Offset {SIGHT}
+  {at()}
  }}
  SightsPointFront PointInfo "{{64B2EBD96481BC81}}" {{
-  PivotID "v_turret_gun"
-  Offset {SIGHT}
+  {at()}
  }}
  SightsPointRear PointInfo "{{64B2EBD96481BC8E}}" {{
-  PivotID "v_turret_gun"
-  Offset 0.365 0.005 0.1
+  {at(0.1)}
  }}
  SightsPriority {prio}
  SightsFOVInfo SCR_SightsZoomFOVInfo "{{64B2EBD96481BC82}}" {{
-  m_fBaseZoom 3
-  m_fZoomMax 12
-  m_fStepZoomSize 3
+  m_fBaseZoom {zoom[0]}
+  m_fZoomMax {zoom[1]}
+  m_fStepZoomSize {zoom[2]}
  }}
 {indent(extra, 1)}
+ m_sMountBone "{bone}"
  m_sReticleTexture {tex("Fennek_Reticle_UI")}
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
@@ -1027,7 +1031,7 @@ def sight(key, prio, extra):
  m_fReticleAngularSize 4.584
  m_fReticlePortion 1
  m_fReticleBaseZoom 4
- m_fMagnification 3
+ m_fMagnification {zoom[0]}
 }}'''
 
 
@@ -1195,6 +1199,7 @@ def turret(name, gun, mag, count, *ballistics):
   TurretComponent {I("turretcomp")} {{
    components {{
 {indent(sight("day", 1, sight_ranges(*ballistics)), 4)}
+{indent(sight("night", 0, sight_ranges(*ballistics) + nl + NIGHT), 4)}
    }}
    SignalsSourceAccess SignalsSourceAccessClass {I("turretsig")} {{
     signalsSuffix "Turret"
@@ -1248,7 +1253,85 @@ TURRETS = {"GMW": turret("Fennek_Turret_GMW", GMW, ref(GMW_MAG), 3, 241, 0.00012
            "MG3": turret("Fennek_Turret_MG3", MG3, '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"', 5, 856, 0.0000083, 0.00953, range(200, 1300, 100)),
            "M2": turret("Fennek_Turret_M2", M2, ref(M2_MAG), 4, 890, 0.000028, 0.04579, range(200, 1900, 100))}
 TURRET = TURRETS["GMW"]
-part("Fennek_Sensor", "Sensor", XOB["Sensor"])
+AIM_SENSOR = f'''ProcAnimParams {I("sensoraim")} {{
+ ResourceName "{{F41BA441BB78161D}}anims/proc/turret.pap"
+ BoneNames {{
+  "v_sensor_yaw" "v_sensor_tilt"
+ }}
+ SimulationDistance 1000
+ AlwaysSimulateOwner 1
+}}'''
+part("Fennek_Sensor", "Sensor", XOB["Sensor"])        # on the tripod, turned by TTT_FennekTripodComponent
+OBSERVER, LENS = "m_bObserver 1\nm_fLaserReach 5000", dict(bone="v_sensor_tilt", lens=(0.115, 0.025, 0.27), zoom=(4, 20, 4))
+SENSOR_TURRET = prefab("Fennek_Sensor_Turret", "Sensor", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{51ACD09C4E0B7D16}}" {{
+   Object {ref(XOB["Sensor"])}
+   PixelSizeScale 1
+  }}
+  RigidBody "{{51ACD09C423F175F}}" {{
+   Static 0
+   Kinematic 1
+  }}
+  ProcAnimComponent "{{51ACD09DB14C45C0}}" {{
+   Parameters {{
+{indent(AIM_SENSOR, 4)}
+   }}
+  }}
+  SCR_BaseCompartmentManagerComponent "{{51ACFBB07A14CFA6}}" {{
+   Enabled 0
+  }}
+  SCR_BaseHUDComponent "{{51ACD09C5E194510}}" {{
+   InfoDisplays {{
+    SCR_WeaponInfoVehicle "{{5194B831C2F89FB5}}" {{
+     m_eShow 0
+    }}
+   }}
+  }}
+  TurretControllerComponent "{{51ACD09C61C183E4}}" {{
+   CanAimOnlyInADS 1
+   LimitsHoriz -180 180
+   LimitsVert -20 25
+   GetUpdateEventsWhenEmpty 1
+   UniqueTurretName "SensorTurret"
+   UseVehicleCamera 1
+  }}
+  TurretComponent {I("sensorturret")} {{
+   components {{
+{indent(sight("sensorday", 1, OBSERVER, **LENS), 4)}
+{indent(sight("sensornight", 0, OBSERVER + nl + NIGHT, **LENS), 4)}
+   }}
+   SignalsSourceAccess SignalsSourceAccessClass {I("sensorsig")} {{
+    signalsSuffix "Turret"
+   }}
+   ProvideAimingType MainTurret
+   TurretSpeed 60 40
+   TurretAcceleration 200 200
+   TurretDeceleration 400 400
+   TurretPartSignals {{
+    "AimTurnTurret" "AimElevationTurret"
+   }}
+   UseWeaponSights 0
+  }}
+  WeaponSlotComponent "{{51ACD09C6BFEEE6A}}" {{
+   AllowedRaise "Only raised"
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot "{{0AACE7470E421D82}}" {{
+    PivotID "v_sensor_tilt"
+    Offset 0 0 0
+    MergePhysics 1
+   }}
+   WeaponTemplate "{{7E1DD1CE4D6A23F4}}Prefabs/Weapons/Core/VehiclePeriscope_DummyWeapon_Base.et"
+  }}
+  ActionsManagerComponent "{{51ACD09C7181BA0B}}" {{
+   AllowCrossHierarchy 1
+  }}
+  CompartmentAnimationComponent "{{5242E42C7B4B2CEE}}" {{
+   Enabled 0
+  }}
+ }}
+}}''')
 part("Fennek_Cable", "Sensor", XOB["Cable"])
 HOOK_CONTEXT = f'''UserActionContext {I("ctxhook")} {{
  ContextName "hook"
@@ -1313,6 +1396,9 @@ PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB7
  VisiblePercentWhite 100
  VisiblePercentBlack 40
 }''')
+OBSERVER_SEAT = '''
+ AutoConnectToTurret "SensorTurret"
+ AutoConnectContextIndices 0x4 0'''
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -1352,7 +1438,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
       0
      }}
     }}
-{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", 0, 2, "#AR-VehiclePosition_LeftSeat"), 4)}
+{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", 0, 2, "Observer (sensor)", OBSERVER_SEAT), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
@@ -1492,10 +1578,13 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
-    EntitySlotInfo Sensor {{
+    RegisteringComponentSlotInfo Sensor {{
      PivotID "v_sensor_slot"
-     Prefab {ref(f"{P}/Sensor/Fennek_Sensor.et")}
+     Prefab {ref(SENSOR_TURRET)}
      DisablePhysicsInteraction 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
     }}
 {indent(nl.join(wheel(*w) for w in (("L01", 0, False), ("L02", 2, False), ("R01", 1, True), ("R02", 3, True))), 4)}
     RegisteringComponentSlotInfo Turret {{
@@ -1544,6 +1633,7 @@ def variant(name, title, paint=None, cover=False, gun=None):
   }}
   TTT_FennekMarkingsComponent {I("markings")} {{
    m_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}
+   m_bDarkSign {int(paint == "Sand")}
   }}
 ''' if paint else ""
     slot = lambda n, pivot: f"    EntitySlotInfo {n} {{\n     PivotID \"{pivot}\"\n     Prefab {ref(COVER[n])}\n    }}\n"

@@ -105,6 +105,15 @@ class TTT_FennekTool : NetApiHandler
 			return Crew(arg);
 		if (cmd == "user")
 			return User(arg);
+		if (cmd == "time")
+		{
+			ChimeraWorld world = ChimeraWorld.CastFrom(GetGame().GetWorld());
+			TimeAndWeatherManagerEntity manager = world.GetTimeAndWeatherManager();
+			if (!manager)
+				return "no weather manager in this world";
+			manager.SetDateTimePreview(true, 1989, 6, 1, arg.ToFloat());
+			return "time " + arg;
+		}
 		if (cmd == "other")
 			return Other(arg);
 		if (cmd == "press")
@@ -400,7 +409,19 @@ class TTT_FennekTool : NetApiHandler
 	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
 	protected string Gun(string arg)
 	{
-		TurretControllerComponent turret = FindTurret(s_Vehicle);
+		TurretControllerComponent turret;
+		if (s_User)
+		{
+			CompartmentAccessComponent access = CompartmentAccessComponent.Cast(s_User.FindComponent(CompartmentAccessComponent));
+			if (access && access.GetCompartment())
+			{
+				turret = TurretControllerComponent.Cast(access.GetCompartment().GetController());
+				if (!turret)
+					turret = access.GetCompartment().GetAttachedTurret();
+			}
+		}
+		if (!turret)
+			turret = FindTurret(s_Vehicle);
 		if (!turret)
 			return "no weapon station";
 		array<string> words = {};
@@ -417,6 +438,8 @@ class TTT_FennekTool : NetApiHandler
 			turret.SetFireWeaponWanted(words[1] == "1");
 		if (words.Count() > 1 && words[0] == "ads")
 			turret.SetWeaponADS(words[1] == "1");
+		if (words.Count() > 1 && words[0] == "sight")
+			turret.GetTurretComponent().SetSights(words[1].ToInt());
 		if (words.Count() > 0 && words[0] == "reload")
 		{
 			TTT_FennekLoaderComponent loader = TTT_FennekLoaderComponent.Cast(turret.GetOwner().FindComponent(TTT_FennekLoaderComponent));
@@ -435,7 +458,28 @@ class TTT_FennekTool : NetApiHandler
 		{
 			vector mount[4];
 			own.GetPositionPointInfo().GetLocalTransform(mount);
-			done += " range " + own.GetRange() + " lens " + mount[3] + " " + mount[2];
+			done += " fov " + own.GetFOV() + " base " + own.GetFovZoomed() + " range " + own.GetRange() + " lens " + mount[3] + " " + mount[2];
+			vector view[4];
+			GetGame().GetWorld().GetCurrentCamera(view);
+			done += " camera " + view[3] + " looks " + view[2] + " up " + view[1];
+			TTT_FennekSensorComponent sensor = TTT_FennekSensorComponent.Cast(turret.GetOwner().GetRootParent().FindComponent(TTT_FennekSensorComponent));
+			if (sensor && sensor.GetTripodSensor())
+			{
+				sensor.GetTripodSensor().GetWorldTransform(view);
+				done += " tripod " + view[3] + " looks " + view[2] + " up " + view[1];
+				array<IEntity> parts = {turret.GetOwner(), sensor.GetTripodSensor()};
+				foreach (IEntity part : parts)
+				{
+					SignalsManagerComponent signals = SignalsManagerComponent.Cast(part.FindComponent(SignalsManagerComponent));
+					if (!signals)
+						continue;
+					array<string> names = {"AimTurnTurret", "AimElevationTurret", "AimTurn", "AimElevation"};
+					done += " [";
+					foreach (string signalName : names)
+						done += signalName + "=" + signals.GetSignalValue(signals.FindSignal(signalName)) + " ";
+					done += "]";
+				}
+			}
 		}
 		string text = done + " aim " + turret.GetTurretComponent().GetAimingRotation() + " wanted " + turret.GetTurretComponent().GetAimingRotationWanted() + " sight " + turret.IsWeaponADS() + " reloading " + typename.EnumToString(ETurretReloadState, turret.GetReloadingState()) + "\n";
 		vector mat[4];

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1959C21B4E93C90E}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_Turret.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

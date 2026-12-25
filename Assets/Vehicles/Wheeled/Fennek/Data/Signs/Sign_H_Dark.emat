@@ -1,0 +1,8 @@
+MatPBRBasic {
+ BCRMap "{133CDA2587BEED9B}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_H_BCA.edds"
+ Color 0.02 0.02 0.02 1
+ OpacityMap "{F7922E6B6564984C}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_H_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

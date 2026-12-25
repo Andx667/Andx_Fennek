@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A42169BD0EED2E01}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_3_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

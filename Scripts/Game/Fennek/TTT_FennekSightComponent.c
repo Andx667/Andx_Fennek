@@ -1,11 +1,11 @@
 [EntityEditorProps(category: "TTT/Fennek", description: "Sight of the weapon station with range setting and laser rangefinder")]
-class TTT_FennekSightComponentClass : SCR_2DSightsComponentClass
+class TTT_FennekSightComponentClass : SCR_NV2DSightsComponentClass
 {
 }
 
-//! Sight of the weapon station. The game has no range setting for turrets, so this one tilts the picture against the
+//! Sight of the weapon station and of the sensor head, by day or (with the night materials set) by night. The game has no range setting for turrets, so this one tilts the picture against the
 //! barrel by the angle the selected weapon needs. Range keys: steps; illumination key: laser rangefinder.
-class TTT_FennekSightComponent : SCR_2DSightsComponent
+class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 {
 	protected const string ACTION_RANGE = "WeaponZeroing";
 
@@ -18,10 +18,19 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 	[Attribute("3000", UIWidgets.EditBox, desc: "Reach of the laser rangefinder in metres")]
 	protected float m_fLaserReach;
 
+	[Attribute("0", UIWidgets.CheckBox, desc: "Sensor head: shows direction and target grid, and looks from the tripod while the sensor is deployed")]
+	protected bool m_bObserver;
+
 	protected float m_fRange;
+	protected string m_sTarget;
+	protected string m_sShown;
+	protected bool m_bNoSignal;
+	protected static IEntity s_LastOwner; // day and night sight of one station share the range
+	protected static float s_fLastRange;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
 	protected TTT_FennekLoaderComponent m_Loader;
+	protected TTT_FennekSensorComponent m_Sensor;
 	protected bool m_bLoadingShown;
 	protected TextWidget m_wRange;
 	protected vector m_aMount[4];
@@ -40,8 +49,13 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 	void SetRange(float range, bool measured = false)
 	{
 		if (!m_aRanges || m_aRanges.IsEmpty())
+		{
+			m_fRange = range;
 			return;
+		}
 
+		s_LastOwner = GetOwner();
+		s_fLastRange = range;
 		m_fRange = Math.Clamp(range, m_aRanges[0], m_aRanges[m_aRanges.Count() - 1]);
 		m_bMeasured = measured;
 		ShowRange(range);
@@ -82,6 +96,53 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Entity that carries the lens: the station itself or the sensor on its tripod
+	protected IEntity FindLens(IEntity owner)
+	{
+		m_bNoSignal = false;
+		if (!m_bObserver)
+			return owner;
+
+		if (!m_Sensor && owner.GetRootParent())
+			m_Sensor = TTT_FennekSensorComponent.Cast(owner.GetRootParent().FindComponent(TTT_FennekSensorComponent));
+		if (!m_Sensor || !m_Sensor.IsDeployed())
+			return owner;
+
+		IEntity lens = m_Sensor.GetTripodSensor();
+		if (lens)
+			return lens;
+
+		m_bNoSignal = true;
+		return owner;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static string Number(float value, int digits)
+	{
+		int number = value;
+		return number.ToString(digits);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ShowObserver()
+	{
+		if (!m_wRange)
+			return;
+
+		vector camera[4];
+		GetOwner().GetWorld().GetCurrentCamera(camera);
+		string text = "NO SIGNAL";
+		if (!m_bNoSignal)
+			text = "AZ " + Number(Math.Repeat(camera[2].ToYaw() + 0.5, 360), 3) + "   " + m_sTarget;
+
+		if (text == m_sShown)
+			return;
+
+		m_sShown = text;
+		m_wRange.SetText(text);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The game's vehicle sight camera only follows the mounting point of the sight, so that one is tilted
 	protected override void OnSightADSPostFrame(IEntity owner, float timeSlice)
 	{
@@ -97,6 +158,9 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 			m_bMountStored = true;
 		}
 
+		if (m_bObserver)
+			ShowObserver();
+
 		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
 		if (!m_Loader)
 			m_Loader = TTT_FennekLoaderComponent.Cast(owner.FindComponent(TTT_FennekLoaderComponent));
@@ -110,7 +174,35 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 		Math3D.AnglesToMatrix(Vector(0, -m_fTilt, 0), tilt);
 		Math3D.MatrixMultiply3(m_aMount, tilt, transform);
 		transform[3] = m_aMount[3];
+
+		// The camera needs the mounting point on the station itself, so the lens on the tripod is expressed from there
+		IEntity lens = FindLens(owner);
+		if (lens != owner)
+		{
+			vector here[4], there[4], world[4];
+			BoneTransform(owner, here);
+			BoneTransform(lens, there);
+			Math3D.MatrixMultiply4(there, transform, world);
+			Math3D.MatrixInvMultiply4(here, world, transform);
+		}
+
 		mount.Set(owner, m_sMountBone, transform);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Where the bone with the sight is in the world
+	protected void BoneTransform(IEntity entity, out vector transform[4])
+	{
+		vector world[4], bone[4];
+		entity.GetWorldTransform(world);
+		Animation animation = entity.GetAnimation();
+		if (!animation || !animation.GetBoneMatrix(animation.GetBoneIndex(m_sMountBone), bone))
+		{
+			transform = world;
+			return;
+		}
+
+		Math3D.MatrixMultiply4(world, bone, transform);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -158,7 +250,17 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 		trace.LayerMask = EPhysicsLayerPresets.Projectile;
 		trace.Exclude = owner.GetRootParent();
 		float part = world.TraceMove(trace, null);
-		if (part < 1)
+		if (m_bObserver)
+		{
+			m_sTarget = "LRF ----";
+			if (part < 1)
+			{
+				vector target = camera[3] + camera[2] * m_fLaserReach * part;
+				m_fRange = part * m_fLaserReach;
+				m_sTarget = "LRF " + Math.Round(m_fRange).ToString() + " m   GRID " + Number(target[0] / 10, 4) + " " + Number(target[2] / 10, 4);
+			}
+		}
+		else if (part < 1)
 			SetRange(part * m_fLaserReach, true);
 		else if (m_wRange)
 			m_wRange.SetText("LRF ----");
@@ -167,6 +269,14 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	override void OnSightADSActivated()
 	{
+		// The round picture always fills the height of the screen, whatever field of view the player has set
+		SCR_SightsZoomFOVInfo zoom = SCR_SightsZoomFOVInfo.Cast(GetFOVInfo());
+		if (zoom)
+		{
+			SetFovZoomed(CalculateZoomFOV(zoom.GetBaseZoom()));
+			SetObjectiveFov(GetFovZoomed());
+		}
+
 		super.OnSightADSActivated();
 		GetGame().GetInputManager().AddActionListener(ACTION_RANGE, EActionTrigger.DOWN, ActionRange);
 
@@ -188,6 +298,10 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 		if (m_fRange == 0 && m_aRanges && !m_aRanges.IsEmpty())
 			m_fRange = m_aRanges[Math.Min(2, m_aRanges.Count() - 1)];
 
+		if (s_LastOwner == GetOwner())
+			m_fRange = s_fLastRange;
+
+		m_sShown = "";
 		SetRange(m_fRange, m_bMeasured);
 	}
 

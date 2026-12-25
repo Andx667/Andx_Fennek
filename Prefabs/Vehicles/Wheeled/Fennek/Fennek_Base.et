@@ -324,9 +324,11 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       0
      }
      UIInfo UIInfo "{BC1AE999B01FE947}" {
-      Name "#AR-VehiclePosition_LeftSeat"
+      Name "Observer (sensor)"
      }
      ContextName "passenger_l"
+     AutoConnectToTurret "SensorTurret"
+     AutoConnectContextIndices 0x4 0
     }
    }
   }
@@ -631,10 +633,13 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
-    EntitySlotInfo Sensor {
+    RegisteringComponentSlotInfo Sensor {
      PivotID "v_sensor_slot"
-     Prefab "{75DE541F22B3ECF7}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor.et"
+     Prefab "{1959C21B4E93C90E}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_Turret.et"
      DisablePhysicsInteraction 1
+     RegisterDamage 1
+     RegisterControllers 1
+     RegisterWeapons 1
     }
     SCR_WheelSlotInfo Wheel_L01 {
      PivotID "v_wheel_l01"

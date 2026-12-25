@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1808E9E7A2858DBD}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Armour_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,138 @@
+Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
+ ID "1959C21B4E93C90E"
+ components {
+  MeshObject "{51ACD09C4E0B7D16}" {
+   Object "{9D838547F1A7C557}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor.xob"
+   PixelSizeScale 1
+  }
+  RigidBody "{51ACD09C423F175F}" {
+   Static 0
+   Kinematic 1
+  }
+  ProcAnimComponent "{51ACD09DB14C45C0}" {
+   Parameters {
+    ProcAnimParams "{DF562C605844BBCA}" {
+     ResourceName "{F41BA441BB78161D}anims/proc/turret.pap"
+     BoneNames {
+      "v_sensor_yaw" "v_sensor_tilt"
+     }
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }
+   }
+  }
+  SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
+   Enabled 0
+  }
+  SCR_BaseHUDComponent "{51ACD09C5E194510}" {
+   InfoDisplays {
+    SCR_WeaponInfoVehicle "{5194B831C2F89FB5}" {
+     m_eShow 0
+    }
+   }
+  }
+  TurretControllerComponent "{51ACD09C61C183E4}" {
+   CanAimOnlyInADS 1
+   LimitsHoriz -180 180
+   LimitsVert -20 25
+   GetUpdateEventsWhenEmpty 1
+   UniqueTurretName "SensorTurret"
+   UseVehicleCamera 1
+  }
+  TurretComponent "{520F5081216EC0A3}" {
+   components {
+    TTT_FennekSightComponent "{F2170D7EA4A22981}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+     SightsPosition PointInfo "{64B2EBD96481BD4D}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointFront PointInfo "{64B2EBD96481BC81}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.170
+     }
+     SightsPriority 1
+     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+      m_fBaseZoom 4
+      m_fZoomMax 20
+      m_fStepZoomSize 4
+     }
+     m_bObserver 1
+     m_fLaserReach 5000
+     m_sMountBone "v_sensor_tilt"
+     m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
+     m_sReticleGlowTexture ""
+     m_bHasIllumination 0
+     m_fVignetteScale 1.6
+     m_fReticleAngularSize 4.584
+     m_fReticlePortion 1
+     m_fReticleBaseZoom 4
+     m_fMagnification 4
+    }
+    TTT_FennekSightComponent "{0C40E247F3C417B7}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+     SightsPosition PointInfo "{64B2EBD96481BD4D}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointFront PointInfo "{64B2EBD96481BC81}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.170
+     }
+     SightsPriority 0
+     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+      m_fBaseZoom 4
+      m_fZoomMax 20
+      m_fStepZoomSize 4
+     }
+     m_bObserver 1
+     m_fLaserReach 5000
+     m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
+     m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
+     m_sMountBone "v_sensor_tilt"
+     m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
+     m_sReticleGlowTexture ""
+     m_bHasIllumination 0
+     m_fVignetteScale 1.6
+     m_fReticleAngularSize 4.584
+     m_fReticlePortion 1
+     m_fReticleBaseZoom 4
+     m_fMagnification 4
+    }
+   }
+   SignalsSourceAccess SignalsSourceAccessClass "{111EBD8A38EA3B9A}" {
+    signalsSuffix "Turret"
+   }
+   ProvideAimingType MainTurret
+   TurretSpeed 60 40
+   TurretAcceleration 200 200
+   TurretDeceleration 400 400
+   TurretPartSignals {
+    "AimTurnTurret" "AimElevationTurret"
+   }
+   UseWeaponSights 0
+  }
+  WeaponSlotComponent "{51ACD09C6BFEEE6A}" {
+   AllowedRaise "Only raised"
+   shouldHandleObstruction 0
+   AttachType InventoryStorageSlot "{0AACE7470E421D82}" {
+    PivotID "v_sensor_tilt"
+    Offset 0 0 0
+    MergePhysics 1
+   }
+   WeaponTemplate "{7E1DD1CE4D6A23F4}Prefabs/Weapons/Core/VehiclePeriscope_DummyWeapon_Base.et"
+  }
+  ActionsManagerComponent "{51ACD09C7181BA0B}" {
+   AllowCrossHierarchy 1
+  }
+  CompartmentAnimationComponent "{5242E42C7B4B2CEE}" {
+   Enabled 0
+  }
+ }
+}

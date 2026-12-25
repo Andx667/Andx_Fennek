@@ -50,13 +50,20 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "L3", uiwidget: UIWidgets.EditBox, desc: "Right of the frame, for example platoon or battalion. Up to 3 characters, A-Z and 0-9", category: "Tactical sign")]
 	protected string m_sRight;
 
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.CheckBox, desc: "Black instead of white, for light paint", category: "Tactical sign")]
+	protected bool m_bDarkSign;
+
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of this vehicle, empty = standard", params: "emat", category: "Paint")]
 	protected ResourceName m_sPaint;
 
 	//------------------------------------------------------------------------------------------------
 	protected string Remap(string slot, string key)
 	{
-		ResourceName material = TTT_FennekSignTable.Get(key);
+		ResourceName material;
+		if (m_bDarkSign)
+			material = TTT_FennekSignTable.Get(key + "_Dark");
+		if (material.IsEmpty())
+			material = TTT_FennekSignTable.Get(key);
 		if (material.IsEmpty())
 			material = TTT_FennekSignTable.Get("Sign_Blank");
 
@@ -128,12 +135,28 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 			VObject mesh = child.GetVObject();
 			if (mesh && mesh.GetResourceName().Contains("/Fennek/"))
 			{
-				child.SetObject(mesh, string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint));
+				if (IsPainted(mesh))
+					child.SetObject(mesh, string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint));
+
 				PaintParts(child);
 			}
 
 			child = child.GetSibling();
 		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool IsPainted(VObject mesh)
+	{
+		string materials[256];
+		int count = mesh.GetMaterials(materials);
+		for (int i = 0; i < count; i++)
+		{
+			if (materials[i] == "Paint_Exterior")
+				return true;
+		}
+
+		return false;
 	}
 
 	//------------------------------------------------------------------------------------------------
