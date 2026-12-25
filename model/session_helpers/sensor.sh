@@ -1,0 +1,3 @@
+S=${FENNEK_TMP}; cd $S; source fn.sh; cd ${FENNEK_WS}/TTT_Fennek
+$W tool stop >/dev/null; bash $S/restart.sh 2>&1 | tail -4; bash $S/player.sh "" 1 >/dev/null; $W tool press "TurretADSHold 1"; sleep 2; $W tool gun | head -1; ui u1; $W tool gun "aim 60 -3" >/dev/null; sleep 2; $W tool gun laser | head -1; $W tool gun "aim 40 -2" >/dev/null; $W tool gun "zoom 2" >/dev/null; sleep 2; $W tool gun | head -1;  ui u2
+$W tool press >/dev/null; doit "Open cable" 2; doit "Set up sensor" 2; $W tool press "TurretADSHold 1">/dev/null; $W tool gun "aim 0 0" >/dev/null; sleep 2; $W tool gun | head -1; ui u3; $W tool gun "aim 20 -5" >/dev/null; sleep 2; ui u4; $W tool press >/dev/null; sheet u u1 u2 u3 u4
