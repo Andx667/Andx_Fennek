@@ -10,8 +10,11 @@ This folder holds the model scripts, the two main Blender files and the test hel
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et`.
 
 ## Open
-1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage and window covers: test on a server too, with players who join later.
+1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage and window covers: test on a server too, with players who join later. The same for the sensor on the tripod (late joiners must not see a second one on the mast) and for carrying a tripod, ground sensor or hook over long distances.
 2. Publishing the guide, the Workshop item or the repo: only when asked.
+
+## Lessons
+An action in a vehicle is only found if the line of sight enters its sphere from outside: keep the radius smaller than the distance to the eye. Vehicles of the game carry an `InventoryItemComponent` too, so test for `Vehicle` first.
 
 ## Pipeline
 `build_fennek_functional.py` -> `bake_guns.py`, `make_gun_textures.py` -> `export_fennek.py` -> `write_manifest.py`, `make_palette_texture.py`, `verify_export.py`; then in `TTT_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et`.

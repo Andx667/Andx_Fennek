@@ -34,7 +34,7 @@ At the observer's console, use **Raise sensor mast**. The mast rises by 0.88 m i
 1. **Lower the mast.** The sensor can only be taken off a lowered mast.
 2. Go to the **left rear of the vehicle** and use **Open cable reel flap**. The flap with the number plate folds down and shows the cable reel.
 3. Use **Set up sensor on tripod**. The tripod appears behind the vehicle with the sensor on it.
-4. At the tripod, use **Carry tripod** and walk to your observation point.
+4. At the tripod, use **Carry tripod** and walk to your observation point. You can only carry one thing at a time: tripod, ground sensor or winch hook.
 5. Use **Put tripod down**. The cable follows you along the ground.
 6. Back in the observer seat, the picture now comes from the tripod.
 
@@ -42,7 +42,7 @@ At the observer's console, use **Raise sensor mast**. The mast rises by 0.88 m i
 
 !!! warning "The cable is 40 m long"
 
-    If you walk further, you put the tripod down automatically. If the vehicle drives away, the connection breaks until it is back within 40 m.
+    If you walk further, you put the tripod down automatically. If the vehicle drives away, the connection breaks: the picture turns black and shows `NO SIGNAL` until the vehicle is back within 40 m.
 
 ## Pack up
 

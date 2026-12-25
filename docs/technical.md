@@ -13,7 +13,8 @@ The models are our own, because the game's weapons are built for hand operation.
 | GMW | M203 and its M433 grenade, with 40x53 mm ballistics |
 | Smoke | Launcher of the LAV-25 |
 
-- `TTT_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon.
+- `TTT_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
+- An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
 - `TTT_FennekSightComponent` adds range setting and laser. `build_addon.py` calculates the angles from the ballistics.
 
 ## Model

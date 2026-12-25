@@ -40,30 +40,68 @@ class TTT_FennekLoaderComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! \return spare magazine with rounds in it
-	BaseMagazineComponent FindSpare()
+	//! Spare magazines on board, also empty ones: they stay there to be refilled
+	array<BaseMagazineComponent> GetSpares()
 	{
+		array<BaseMagazineComponent> spares = {};
 		BaseInventoryStorageComponent storage = BaseInventoryStorageComponent.Cast(GetOwner().FindComponent(SCR_UniversalInventoryStorageComponent));
 		if (!storage)
-			return null;
+			return spares;
 
 		array<IEntity> items = {};
 		storage.GetAll(items);
 		foreach (IEntity item : items)
 		{
 			BaseMagazineComponent magazine = BaseMagazineComponent.Cast(item.FindComponent(BaseMagazineComponent));
-			if (magazine && magazine.GetAmmoCount() > 0)
-				return magazine;
+			if (magazine)
+				spares.Insert(magazine);
 		}
 
-		return null;
+		return spares;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return the fullest spare magazine, null if all are empty
+	BaseMagazineComponent FindSpare()
+	{
+		BaseMagazineComponent best;
+		int most;
+		foreach (BaseMagazineComponent spare : GetSpares())
+		{
+			if (spare.GetAmmoCount() <= most)
+				continue;
+
+			most = spare.GetAmmoCount();
+			best = spare;
+		}
+
+		return best;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return the next spare magazine that is not full, or any if all are full
+	BaseMagazineComponent FindSpareToFill()
+	{
+		BaseMagazineComponent any;
+		foreach (BaseMagazineComponent spare : GetSpares())
+		{
+			any = spare;
+			if (spare.GetAmmoCount() < spare.GetMaxAmmoCount())
+				return spare;
+		}
+
+		return any;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	bool CanLoad()
 	{
+		if (m_bLoading)
+			return false;
+
 		BaseMagazineComponent gun = GetGunMagazine();
-		return !m_bLoading && gun && gun.GetAmmoCount() < gun.GetMaxAmmoCount() && FindSpare();
+		BaseMagazineComponent spare = FindSpare();
+		return gun && spare && spare.GetAmmoCount() > gun.GetAmmoCount();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -89,14 +127,20 @@ class TTT_FennekLoaderComponent : ScriptComponent
 
 		BaseMagazineComponent gun = GetGunMagazine();
 		BaseMagazineComponent spare = FindSpare();
-		if (!gun || !spare)
+		if (!gun)
 			return;
 
+		// somebody may have refilled the gun during the loading time
+		int left = Math.Min(m_iLeft + gun.GetAmmoCount(), gun.GetMaxAmmoCount());
+		m_iLeft = 0;
+		if (!spare || spare.GetAmmoCount() <= left)
+		{
+			gun.SetAmmoCount(left);
+			return;
+		}
+
 		gun.SetAmmoCount(spare.GetAmmoCount());
-		if (m_iLeft > 0)
-			spare.SetAmmoCount(m_iLeft);
-		else
-			RplComponent.DeleteRplEntity(spare.GetOwner(), false);
+		spare.SetAmmoCount(left);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -128,7 +172,7 @@ class TTT_FennekLoaderComponent : ScriptComponent
 	}
 }
 
-//! Seat action: load a full magazine before the current one is empty
+//! At the gun, for the soldier who stands in the hatch behind it: load a full magazine before the current one is empty
 class TTT_FennekLoadAction : ScriptedUserAction
 {
 	protected TTT_FennekLoaderComponent m_Loader;
@@ -142,7 +186,15 @@ class TTT_FennekLoadAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Loader && (m_Loader.IsLoading() || m_Loader.CanLoad());
+		if (!m_Loader || (!m_Loader.IsLoading() && !m_Loader.CanLoad()))
+			return false;
+
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		if (!character || !character.IsInVehicle())
+			return false;
+
+		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
+		return seat && seat.GetOwner() == GetOwner() && seat.IsOccupantTurnedOut();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -166,5 +218,40 @@ class TTT_FennekLoadAction : ScriptedUserAction
 			outName = "Loading ...";
 
 		return true;
+	}
+}
+
+//! At an ammunition vehicle: refills the spare magazines, one after the other. The game's support station fills whatever magazine this action names.
+class TTT_FennekResupplySparesAction : SCR_ResupplyTurretBeltSupportStationAction
+{
+	protected TTT_FennekLoaderComponent m_Loader;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Loader = TTT_FennekLoaderComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekLoaderComponent));
+		super.Init(pOwnerEntity, pManagerComponent);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ChooseSpare()
+	{
+		m_Magazine = null;
+		if (m_Loader)
+			m_Magazine = m_Loader.FindSpareToFill();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		ChooseSpare();
+		return super.CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		ChooseSpare();
+		return super.CanBePerformedScript(user);
 	}
 }

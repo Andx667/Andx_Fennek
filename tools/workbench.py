@@ -108,7 +108,10 @@ def import_all(kinds=ORDER):
             continue
         log = newest_log()
         start = log.stat().st_size
-        print(f"{kind}: {len(files)} files", tool("rebuild", "|".join(sources)), flush=True)
+        answer = tool("rebuild", "|".join(sources))
+        print(f"{kind}: {len(files)} files", answer, flush=True)
+        if answer != "ok":
+            return bad + 1
         text, end = "", time.time() + 1800
         while time.time() < end:
             with log.open("rb") as h:
@@ -117,6 +120,9 @@ def import_all(kinds=ORDER):
             if "ResourceBuildTaskSerial took" in text or "ResourceBuildTaskParallel took" in text:
                 break
             time.sleep(1)
+        else:
+            print("   not finished after 30 minutes", flush=True)
+            return bad + 1
         problems = [x[:260] for x in text.splitlines() if re.search(r"\((E|W)\)|[Ff]ailed", x)]
         bad += len(problems)
         print("\n".join(dict.fromkeys(problems)), flush=True)

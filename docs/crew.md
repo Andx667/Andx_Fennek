@@ -27,7 +27,7 @@
 Each rear seat has its own console:
 
 - **Observer** (left): sensor screen, camera panel and joystick. Raise and lower the sensor mast here (not in the Pionier, which has no sensor).
-- **Commander** (right): map screen and keypad. Load the weapon station here.
+- **Commander** (right): map screen and keypad.
 
 Both consoles let you read the reports of the [ground sensors](ground-sensors.md).
 

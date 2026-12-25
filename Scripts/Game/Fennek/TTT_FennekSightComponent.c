@@ -33,6 +33,7 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 	protected TTT_FennekSensorComponent m_Sensor;
 	protected bool m_bLoadingShown;
 	protected TextWidget m_wRange;
+	protected Widget m_wDark; // covers the picture without a signal
 	protected vector m_aMount[4];
 	protected bool m_bMountStored;
 
@@ -161,7 +162,11 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 		}
 
 		if (m_bObserver)
+		{
 			ShowObserver();
+			if (m_wDark)
+				m_wDark.SetVisible(m_bNoSignal);
+		}
 
 		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
 		if (!m_Loader)
@@ -240,6 +245,9 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	void Measure()
 	{
+		if (m_bNoSignal)
+			return;
+
 		IEntity owner = GetOwner();
 		BaseWorld world = owner.GetWorld();
 		vector camera[4];
@@ -297,6 +305,18 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 			}
 		}
 
+		if (m_bObserver && !m_wDark)
+		{
+			m_wDark = GetGame().GetWorkspace().CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.IGNORE_CURSOR | WidgetFlags.STRETCH | WidgetFlags.BLEND, Color.Black, 9);
+			if (m_wDark)
+			{
+				FrameSlot.SetAnchorMin(m_wDark, 0, 0);
+				FrameSlot.SetAnchorMax(m_wDark, 1, 1);
+				FrameSlot.SetOffsets(m_wDark, 0, 0, 0, 0);
+				m_wDark.SetVisible(false);
+			}
+		}
+
 		if (m_fRange == 0 && m_aRanges && !m_aRanges.IsEmpty())
 			m_fRange = m_aRanges[Math.Min(2, m_aRanges.Count() - 1)];
 
@@ -323,6 +343,10 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 		if (m_wRange)
 			m_wRange.RemoveFromHierarchy();
 		m_wRange = null;
+
+		if (m_wDark)
+			m_wDark.RemoveFromHierarchy();
+		m_wDark = null;
 	}
 
 	//------------------------------------------------------------------------------------------------

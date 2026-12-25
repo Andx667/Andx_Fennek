@@ -30,7 +30,11 @@ class TTT_FennekSensorComponent : ScriptComponent
 	[RplProp(onRplName: "OnDeployedChanged")]
 	protected bool m_bDeployed;
 
+	protected static const int INTERVAL = 1000;
+
 	protected IEntity m_Tripod; // server only
+	protected IEntity m_ShownSensor; // sensor on the mast that has the state below on this machine
+	protected bool m_bShownDeployed;
 	protected IEntity m_TripodSensor; // on every machine, set by the tripod while the cable reaches it
 
 	//------------------------------------------------------------------------------------------------
@@ -151,23 +155,46 @@ class TTT_FennekSensorComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	protected void OnDeployedChanged()
 	{
-		SlotManagerComponent slots = SlotManagerComponent.Cast(GetOwner().FindComponent(SlotManagerComponent));
-		if (!slots)
+		IEntity sensor = GetMastSensor();
+		if (!sensor || (sensor == m_ShownSensor && m_bDeployed == m_bShownDeployed))
 			return;
 
-		EntitySlotInfo slot = slots.GetSlotByName(m_sSensorSlot);
-		if (!slot || !slot.GetAttachedEntity())
-			return;
-
+		// a new sensor is visible, nothing to do for it while it is on the mast
 		if (m_bDeployed)
-			slot.GetAttachedEntity().ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
-		else
-			slot.GetAttachedEntity().SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+			sensor.ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+		else if (sensor == m_ShownSensor)
+			sensor.SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+
+		m_ShownSensor = sensor;
+		m_bShownDeployed = m_bDeployed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Runs regularly: for players who join later the sensor may arrive after the state. A tripod that somebody has deleted, for
+	//! example a Game Master, gives the sensor back
+	protected void Check()
+	{
+		if (Replication.IsServer() && m_bDeployed && !m_Tripod)
+			SetDeployed(false);
+
+		OnDeployedChanged();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+
+		if (GetGame().InPlayMode())
+			GetGame().GetCallqueue().CallLater(Check, INTERVAL, true);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(Check);
+
 		if (m_Tripod && Replication.IsServer())
 			RplComponent.DeleteRplEntity(m_Tripod, false);
 

@@ -1268,14 +1268,14 @@ BaseCoverage 1
 AllowAiming 0'''
 
 
-def resupply(key, mag, slot, step):
+def resupply(key, mag, slot, step, cls="SCR_ResupplyTurretBeltSupportStationAction", text="#AR-SupportStation_Resupply_Vehicle_Weapon_ActionName"):
     """At an ammunition vehicle: refills the magazine in the weapon (action of the game)."""
-    return f'''SCR_ResupplyTurretBeltSupportStationAction {I("resupply" + key)} {{
+    return f'''{cls} {I("resupply" + key)} {{
  ParentContextList {{
   "door_r01"
  }}
  UIInfo SCR_ActionUIInfo {I("resupplyui" + key)} {{
-  Name "#AR-SupportStation_Resupply_Vehicle_Weapon_ActionName"
+  Name "{text}"
   m_sIconName "rearm"
  }}
  Duration -0.5
@@ -1293,12 +1293,17 @@ def resupply(key, mag, slot, step):
 }}'''
 
 
+# what an ammunition vehicle hands out: it only accepts items of the game that it has in stock, never the magazines of this addon.
+# No vehicle has 40 mm belts, so the grenade launcher takes the box of the M2
+M2_BOX = '"{CC7F787C3ECF678F}Prefabs/Weapons/Magazines/Box_127x99_M2_100rnd_4Ball_1Tracer.et"'
+SMOKE_BOX = '"{FBB8D5724A9FEF61}Prefabs/Weapons/Magazines/SmokeLauncher_LAV25_L8A1_Magazine.et"'
 LID_ZONES = {"1530": [("Driver", 280, 334), ("Left", 188, 265)], "FLW_M2": [("Driver", 256, 296), ("Gunner", 168, 208)], "FLW_GMW": [], "FLW_MG3": [], "FLW_MG5": []}
 
 
 def turret(name, gun, mag, count, *ballistics, flw=False):
     """KMW 1530 of the 1A1 (hatch turns with it) or FLW 200 of the 1A2 (own bearing in front of the hatch)."""
     lens, above = (0.365, 0.005, 0.2), 0.36
+    stock = mag if mag == MG3_BELT else M2_BOX
     if flw:
         b, p = MAN["Fennek_FLW"]["bones"], MAN["Fennek_FLW"]["points"]["socket_flw_camera"]
         g = b["v_turret_gun"]["pos"]
@@ -1432,15 +1437,17 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
   ActionsManagerComponent "{{51ACD09C7181BA0B}}" {{
    ActionContexts {{
 {indent(context("hatch_gunner", "v_hatch_gunner", "0 0 0.25"), 4)}
+{indent(context("gun_outside", "v_weapon_slot", "-0.06 0.08 0.25", 0.2), 4)}
    }}
    additionalActions {{
     TTT_FennekLoadAction {I("loadaction")} {{
      ParentContextList {{
-      "passenger_r" "console_r"
+      "gun_outside"
      }}
     }}
-{indent(resupply("gun", mag, 0, count), 4)}
-{indent(resupply("smoke", ref(SMOKE_MAG), 1, 1), 4)}
+{indent(resupply("gun", stock, 0, count, text="Refill weapon station"), 4)}
+{indent(resupply("spares", stock, 0, count, "TTT_FennekResupplySparesAction", "Refill spare magazines"), 4)}
+{indent(resupply("smoke", SMOKE_BOX, 1, 1), 4)}
    }}
    AllowCrossHierarchy 1
   }}

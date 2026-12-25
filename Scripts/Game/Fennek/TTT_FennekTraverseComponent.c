@@ -7,6 +7,8 @@ class TTT_FennekTraverseComponentClass : ScriptComponentClass
 [BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sSignalName")]
 class TTT_FennekTraverseZone
 {
+	protected static const float EDGE = 0.05; // degrees
+
 	[Attribute(defvalue: "", uiwidget: UIWidgets.EditBox, desc: "Signal of the lid, on the turret or on the vehicle: 0 closed, 1 open")]
 	string m_sSignalName;
 
@@ -17,10 +19,13 @@ class TTT_FennekTraverseZone
 	float m_fTo;
 
 	//------------------------------------------------------------------------------------------------
-	//! \return clockwise angle from a to b, 0 to 360
+	//! \return clockwise angle from a to b, 0 to 360. A hair past b counts as 0: rounding must not let the gun slip over an edge
 	static float Clockwise(float a, float b)
 	{
 		float angle = Math.Repeat(b - a, 360);
+		if (angle > 360 - EDGE)
+			return 0;
+
 		return angle;
 	}
 
@@ -28,7 +33,7 @@ class TTT_FennekTraverseZone
 	bool Contains(float yaw)
 	{
 		float into = Clockwise(m_fFrom, yaw);
-		return into > 0.01 && into < Clockwise(m_fFrom, m_fTo) - 0.01;
+		return into > EDGE && into < Clockwise(m_fFrom, m_fTo) - EDGE;
 	}
 }
 

@@ -17,6 +17,13 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	[RplProp(onRplName: "OnStateChanged")]
 	protected float m_fYaw;
 
+	static const string HANDS_FULL = "You are already carrying something";
+	protected static const float NODE_STEP = 5; // metres
+
+	protected static ref array<TTT_FennekCarriedComponent> s_aItems = {}; // all of them on this machine
+
+	protected vector m_vNode; // where the replication believes the item to be, server only
+
 	//------------------------------------------------------------------------------------------------
 	//! Server
 	void Setup(RplId vehicle, vector position, float yaw)
@@ -58,10 +65,29 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Is this soldier carrying one of the items? Works on every machine
+	static bool IsCarrying(IEntity user)
+	{
+		foreach (TTT_FennekCarriedComponent item : s_aItems)
+		{
+			if (item && user && item.GetCarrier() == user)
+				return true;
+		}
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool CanPickUp(IEntity user)
+	{
+		return !m_CarrierId.IsValid() && !IsCarrying(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Server
 	void PickUp(IEntity user)
 	{
-		if (m_CarrierId.IsValid())
+		if (!CanPickUp(user))
 			return;
 
 		m_CarrierId = ToId(user);
@@ -80,15 +106,23 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	//! Server: put the item on the ground below the position
 	protected void Place(vector position, float yaw)
 	{
-		vector before = GetOwner().GetOrigin();
 		m_vPosition = Ground(position);
 		m_fYaw = yaw;
 		Replication.BumpMe();
 		OnStateChanged();
+		MoveNode();
+	}
 
+	//------------------------------------------------------------------------------------------------
+	//! Server: the item has no movement component, so the replication has to be told where it is now.
+	//! Otherwise it stays where it was picked up, and disappears for players who are far from there
+	protected void MoveNode()
+	{
 		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
 		if (rpl)
-			rpl.ForceNodeMovement(before);
+			rpl.ForceNodeMovement(m_vNode);
+
+		m_vNode = GetOwner().GetOrigin();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -109,7 +143,7 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Floor or terrain below a point, also inside buildings
+	//! Floor or terrain below a point, also inside buildings. Vehicles do not count, they drive away
 	protected vector Ground(vector position)
 	{
 		TraceParam trace = new TraceParam();
@@ -117,14 +151,34 @@ class TTT_FennekCarriedComponent : ScriptComponent
 		trace.End = position - "0 4 0";
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
 
-		array<IEntity> exclude = {GetOwner()};
-		IEntity carrier = GetCarrier();
-		if (carrier)
-			exclude.Insert(carrier);
-
-		trace.ExcludeArray = exclude;
-		float hit = GetOwner().GetWorld().TraceMove(trace, null);
+		trace.Exclude = GetOwner();
+		float hit = GetOwner().GetWorld().TraceMove(trace, IsGround);
 		return trace.Start + (trace.End - trace.Start) * hit;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Filter for traces: soldiers, dead or alive, and loose items are neither ground nor anchor. Vehicles of the game are items as well
+	protected bool IsSolid(notnull IEntity entity, vector start = "0 0 0", vector dir = "0 0 0")
+	{
+		IEntity check = entity;
+		while (check)
+		{
+			if (Vehicle.Cast(check))
+				return true;
+
+			if (ChimeraCharacter.Cast(check) || check.FindComponent(InventoryItemComponent) || check.FindComponent(TTT_FennekCarriedComponent))
+				return false;
+
+			check = check.GetParent();
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool IsGround(notnull IEntity entity, vector start = "0 0 0", vector dir = "0 0 0")
+	{
+		return !Vehicle.Cast(entity.GetRootParent()) && IsSolid(entity);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -157,8 +211,19 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	{
 		super.OnPostInit(owner);
 
-		if (GetGame().InPlayMode())
-			SetEventMask(owner, EntityEvent.FRAME);
+		if (!GetGame().InPlayMode())
+			return;
+
+		m_vNode = owner.GetOrigin();
+		s_aItems.Insert(this);
+		SetEventMask(owner, EntityEvent.FRAME);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		s_aItems.RemoveItem(this);
+		super.OnDelete(owner);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -177,5 +242,8 @@ class TTT_FennekCarriedComponent : ScriptComponent
 			if (Replication.IsServer() && MustDrop(carrier))
 				PutDown();
 		}
+
+		if (Replication.IsServer() && vector.Distance(owner.GetOrigin(), m_vNode) > NODE_STEP)
+			MoveNode();
 	}
 }

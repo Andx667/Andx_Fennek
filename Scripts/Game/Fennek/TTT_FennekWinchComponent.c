@@ -61,7 +61,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	//! Server: give the hook to a soldier
 	void TakeHook(IEntity user)
 	{
-		if (GetHook() || m_sHookPrefab.IsEmpty())
+		if (GetHook() || m_sHookPrefab.IsEmpty() || TTT_FennekCarriedComponent.IsCarrying(user))
 			return;
 
 		Resource prefab = Resource.Load(m_sHookPrefab);
@@ -210,7 +210,16 @@ class TTT_FennekWinchHookAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		return m_Winch && !m_Winch.IsPulling();
+		if (!m_Winch || m_Winch.IsPulling())
+			return false;
+
+		if (!m_Winch.GetHook() && TTT_FennekCarriedComponent.IsCarrying(user))
+		{
+			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			return false;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

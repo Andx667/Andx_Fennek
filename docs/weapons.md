@@ -35,7 +35,14 @@ The commander operates the remote-controlled weapon station from the rear right 
 | MG5 | 200 rounds | 5 belts | 200 to 1200 m |
 | M2 | 100 rounds | 4 belts | 200 to 1800 m |
 
-An empty gun loads by itself, which takes 10 seconds. To load earlier, use **Load weapon station** at the commander's console. Rounds left in the gun are kept. Refill the spare magazines at an ammunition point of the game.
+An empty gun loads by itself, which takes 10 seconds. The fullest spare magazine goes in first, and rounds left in the gun are kept.
+
+To load earlier:
+
+1. In the gunner's seat, turn out so that you stand in the hatch behind the weapon station.
+2. Look at the gun and use **Load weapon station**.
+
+To refill, park next to an ammunition vehicle of the game, for example the M923A1 of the US forces. At the **right front door**, use **Refill weapon station** for the gun and **Refill spare magazines** for the spares. The smoke launchers are refilled there too.
 
 ## Aim
 

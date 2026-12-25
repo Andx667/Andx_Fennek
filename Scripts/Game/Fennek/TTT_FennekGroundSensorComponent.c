@@ -84,6 +84,9 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 	//------------------------------------------------------------------------------------------------
 	override void PickUp(IEntity user)
 	{
+		if (!CanPickUp(user))
+			return;
+
 		super.PickUp(user);
 		m_aTracks.Clear();
 		m_aSeen.Clear();
@@ -358,7 +361,16 @@ class TTT_FennekGroundSensorAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		return CanBeShownScript(user);
+		if (!CanBeShownScript(user))
+			return false;
+
+		if (!m_Station.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		{
+			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			return false;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

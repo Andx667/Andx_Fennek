@@ -214,7 +214,16 @@ class TTT_FennekTripodAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		return CanBeShownScript(user);
+		if (!CanBeShownScript(user))
+			return false;
+
+		if (!m_Tripod.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		{
+			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			return false;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

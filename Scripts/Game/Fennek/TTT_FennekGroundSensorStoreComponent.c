@@ -26,6 +26,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 	static const int MAX_REPORTS = 6;
 	static const float STOW_DISTANCE = 4;
 	static const float HINT_DURATION = 12;
+	protected static const int CHECK_INTERVAL = 2000; // ms
 
 	//------------------------------------------------------------------------------------------------
 	int GetStationCount()
@@ -64,7 +65,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 	{
 		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
 		Resource prefab = Resource.Load(m_sStationPrefab);
-		if (!rpl || !prefab.IsValid())
+		if (!rpl || !prefab.IsValid() || TTT_FennekCarriedComponent.IsCarrying(user))
 			return;
 
 		for (int i = 0; i < m_iStations; i++)
@@ -190,8 +191,34 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: a station that somebody has deleted, for example a Game Master, is on board again
+	protected void FindLost()
+	{
+		for (int i = 0; i < m_iStations; i++)
+		{
+			if (!(m_iOut & (1 << i)) || (i < m_aStations.Count() && m_aStations[i]))
+				continue;
+
+			m_iOut &= ~(1 << i);
+			Replication.BumpMe();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnPostInit(IEntity owner)
+	{
+		super.OnPostInit(owner);
+
+		if (GetGame().InPlayMode() && Replication.IsServer())
+			GetGame().GetCallqueue().CallLater(FindLost, CHECK_INTERVAL, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
+		if (GetGame() && GetGame().GetCallqueue())
+			GetGame().GetCallqueue().Remove(FindLost);
+
 		if (Replication.IsServer())
 		{
 			foreach (IEntity station : m_aStations)
@@ -225,11 +252,22 @@ class TTT_FennekGroundSensorStoreAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (!m_Store || m_Store.GetStationsOnBoard() > 0)
-			return m_Store != null;
+		if (!m_Store)
+			return false;
 
-		SetCannotPerformReason("All stations are out");
-		return false;
+		if (m_Store.GetStationsOnBoard() == 0)
+		{
+			SetCannotPerformReason("All stations are out");
+			return false;
+		}
+
+		if (TTT_FennekCarriedComponent.IsCarrying(user))
+		{
+			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			return false;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------

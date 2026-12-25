@@ -21,6 +21,7 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 	protected IEntity m_Cable;
 
 	static const float REACH = 2;
+	protected static const float SPARE_LENGTH = 1; // metres the cable gives before the hook lets go
 
 	//------------------------------------------------------------------------------------------------
 	bool IsAttached()
@@ -55,13 +56,16 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 	//------------------------------------------------------------------------------------------------
 	override void PickUp(IEntity user)
 	{
+		if (!CanPickUp(user))
+			return;
+
 		m_bAttached = false;
 		m_TargetId = RplId.Invalid();
 		super.PickUp(user);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: attach to whatever the carrier stands in front of. Returns false if nothing is in reach.
+	//! Server: attach to whatever the carrier stands in front of. Returns false if nothing that holds is in reach.
 	bool Attach()
 	{
 		IEntity carrier = GetCarrier();
@@ -70,13 +74,12 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 
 		vector transform[4];
 		carrier.GetWorldTransform(transform);
-		array<IEntity> exclude = {GetOwner(), carrier};
 		TraceParam trace = new TraceParam();
 		trace.Start = transform[3] + "0 0.9 0";
 		trace.End = trace.Start + transform[2] * REACH;
 		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
-		trace.ExcludeArray = exclude;
-		float hit = GetOwner().GetWorld().TraceMove(trace, null);
+		trace.Exclude = GetOwner();
+		float hit = GetOwner().GetWorld().TraceMove(trace, IsSolid);
 		if (hit >= 1)
 			return false;
 
@@ -88,8 +91,17 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 		if (target && ToId(target) == m_VehicleId)
 			return false;
 
+		// what can be pushed away does not hold the cable, only vehicles are followed
+		bool isVehicle = Vehicle.Cast(target) != null;
+		if (target && !isVehicle && target.GetPhysics() && target.GetPhysics().IsDynamic())
+			return false;
+
+		TTT_FennekWinchComponent winch = GetWinch();
+		if (!winch || vector.Distance(winch.GetCableStart(), position) > winch.GetCableLength())
+			return false;
+
 		m_TargetId = RplId.Invalid();
-		if (Vehicle.Cast(target))
+		if (isVehicle)
 		{
 			m_TargetId = ToId(target);
 			m_vTargetOffset = target.CoordToLocal(position);
@@ -113,8 +125,31 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 		if (m_bAttached && target)
 			Move(target.CoordToParent(m_vTargetOffset), m_fYaw);
 
+		if (m_bAttached && Replication.IsServer() && !Holds())
+			Release();
+
 		if (RplSession.Mode() != RplMode.Dedicated)
 			UpdateCable();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: is the anchor still there and within reach of the cable?
+	protected bool Holds()
+	{
+		if (m_TargetId.IsValid() && !GetTarget())
+			return false;
+
+		TTT_FennekWinchComponent winch = GetWinch();
+		return winch && vector.Distance(winch.GetCableStart(), GetOwner().GetOrigin()) <= winch.GetCableLength() + SPARE_LENGTH;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the hook falls to the ground
+	protected void Release()
+	{
+		m_bAttached = false;
+		m_TargetId = RplId.Invalid();
+		Place(GetOwner().GetOrigin(), m_fYaw);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -172,7 +207,16 @@ class TTT_FennekHookAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		return CanBeShownScript(user);
+		if (!CanBeShownScript(user))
+			return false;
+
+		if (!m_Hook.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		{
+			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			return false;
+		}
+
+		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
