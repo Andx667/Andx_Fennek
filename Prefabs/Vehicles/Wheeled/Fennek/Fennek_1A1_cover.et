@@ -7,18 +7,18 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     m_Image "{3CA289CA243FF9C5}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_cover.edds"
    }
   }
+  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+   m_eStart 1
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
-    EntitySlotInfo Cover {
-     PivotID "v_root"
+    EntitySlotInfo Camouflage {
      Prefab "{BA88F54640EFF231}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover.et"
     }
-    EntitySlotInfo Cover_Door_L {
-     PivotID "v_door_l01"
+    EntitySlotInfo Camouflage_Door_L {
      Prefab "{BD37221243D2B497}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L.et"
     }
-    EntitySlotInfo Cover_Door_R {
-     PivotID "v_door_r01"
+    EntitySlotInfo Camouflage_Door_R {
      Prefab "{87378C73104E1405}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R.et"
     }
    }

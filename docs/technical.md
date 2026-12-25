@@ -29,7 +29,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
 - Each rear seat has a fixed console. `v_console` marks the observer's, `socket_console_commander` the commander's.
-- The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
+- Camouflage sits in three slots: `Camouflage` at the vehicle origin, `Camouflage_Door_L` and `Camouflage_Door_R` on the door bones. `TTT_FennekCamouflageComponent` fills them. Only the kind is sent over the network, each machine creates the parts itself.
 - Leaves and conifer: prefabs in `VehParts/Foliage` with 230 branches on the hull and 40 to 50 on each door. They only link to plant models of the game. The positions are in `tools/foliage.json`, which a Blender script calculates for each version.
 - `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
 - The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.

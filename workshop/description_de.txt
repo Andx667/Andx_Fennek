@@ -17,6 +17,7 @@ INNENRAUM UND TECHNIK
 - Beobachter und Kommandant können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten
+- Tarnung im Spiel anbringen oder abnehmen: Tarnüberzug, Laub oder Nadelholz
 
 VARIANTEN
 - Fennek 1A1: Waffenstation KMW 1530 mit GMW oder MG3. Anstrich in NATO-Tarnung, Grün, Sand und Winter, dazu ein Tarnüberzug

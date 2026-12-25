@@ -494,6 +494,9 @@ for key, sprigs in json.loads((ROOT / "tools" / "foliage.json").read_text()).ite
  {{
 {body} }}
 }}''')
+CAMO = {"Fabric": lambda role: (COVER["Cover"], COVER["Cover_Door_L"], COVER["Cover_Door_R"]),      # TTT_EFennekCamouflage 1, 2, 3
+        "Leaves": lambda role: tuple(FOLIAGE[f"{k}_leaves"] for k in (role, "Door_L", "Door_R")), "Conifer": lambda role: tuple(FOLIAGE[f"{k}_conifer"] for k in (role, "Door_L", "Door_R"))}
+CAMO_SLOTS = (("Camouflage", "v_root"), ("Camouflage_Door_L", "v_door_l01"), ("Camouflage_Door_R", "v_door_r01"))
 # what only one version carries: smoke launchers at the rear and barrel rest (1A1); bow guard, jammer, rear camera, satellite dome (1A2)
 # JFST: rear smoke launchers, antennas, camera housing, intercom. Pionier: stowage box and tray, on top of the kit of its version
 KIT = {n: part(f"Fennek_{n}_Kit", "VehParts", XOB[f"{n}_Kit"], HIDE(n + "kit")) for n in ("A1", "A2", "JFST", "PI")}
@@ -665,14 +668,23 @@ ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close 
  ParentContextList {{
   "console" "console_r" "driver_idle" "ground_sensor"
  }}
-}}''']
+}}''',
+           *(f'''TTT_FennekCamouflageAction {I(f"actCamouflage{k}")} {{
+ ParentContextList {{
+  "camouflage_l" "camouflage_r"
+ }}
+ Duration 6
+ m_eKind {k}
+ m_sText "{text}"
+}}''' for k, text in enumerate(("Remove camouflage", "Attach fabric cover", "Attach leaves", "Attach conifer branches")))]
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
             context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3), context("console_r", "socket_console_commander", "0 0 0", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
             context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
-            context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4)]
+            context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4),
+            context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0")]
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
@@ -1870,8 +1882,15 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    m_iStations 2
    m_vStowage 0.75 1.05 -3
   }}
+  TTT_FennekCamouflageComponent {I("camouflage")} {{
+{nl.join(f"   m_s{k}{door} {ref(p)}" for k in CAMO for door, p in zip(("", "DoorL", "DoorR"), CAMO[k]("A1")))}
+  }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
+{nl.join(f'''    EntitySlotInfo {n} {{
+     PivotID "{b}"
+     Prefab ""
+    }}''' for n, b in CAMO_SLOTS)}
     RegisteringComponentSlotInfo Sensor {{
      PivotID "v_sensor_slot"
      Prefab {ref(SENSOR_TURRETS[""])}
@@ -1927,7 +1946,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 SYMBOLS = {"JFST": 7, "PI": 8, "PIA2": 8}      # TTT_EFennekSymbol: artillery, engineers
 
 
-def variant(name, title, paint=None, cover=False, gun=None, role=None, foliage=None):
+def variant(name, title, paint=None, gun=None, role=None, camo=None):
     """role: None (1A1), A2, JFST, PI (Pionier 1A1), PIA2 (Pionier 1A2)"""
     p = MAN["Fennek_A2_Kit"]["points"]["socket_a2_camera_rear"]
     role_block = f'''  SCR_VehicleDamageManagerComponent "{{141326E9FD94FE40}}" {{
@@ -1973,9 +1992,13 @@ def variant(name, title, paint=None, cover=False, gun=None, role=None, foliage=N
   }}
 '''
     slot = lambda n, prefab_, pivot=None, kind="EntitySlotInfo": f"    {kind} {n} {{\n" + (f"     PivotID \"{pivot}\"\n" if pivot else "") + f"     Prefab {ref(prefab_) if prefab_ else chr(34) * 2}\n    }}\n"
-    slots_ = "".join(slot(n, COVER[n], b) for n, b in (("Cover", "v_root"), ("Cover_Door_L", "v_door_l01"), ("Cover_Door_R", "v_door_r01"))) if cover else ""
-    if foliage:      # leaves or conifer
-        slots_ += "".join(slot(n, FOLIAGE[f"{k}_{foliage}"], b) for n, k, b in (("Foliage", role or "A1", "v_root"), ("Foliage_Door_L", "Door_L", "v_door_l01"), ("Foliage_Door_R", "Door_R", "v_door_r01")))
+    slots_ = "".join(slot(n, p) for (n, _), p in zip(CAMO_SLOTS, CAMO[camo](role or "A1"))) if camo else ""
+    lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else [])
+    if lines:
+        role_block += f'''  TTT_FennekCamouflageComponent {I("camouflage")} {{
+{indent(nl.join(lines), 3)}
+  }}
+'''
     if role in ("A2", "PIA2", "JFST"):
         slots_ += slot("Kit", KIT["JFST" if role == "JFST" else "A2"])
     if role in ("PI", "PIA2"):      # stowage box instead of mast and sensor
@@ -2003,12 +2026,12 @@ def variant(name, title, paint=None, cover=False, gun=None, role=None, foliage=N
 
 
 VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fennek 1A1 (MG3)", gun="MG3"), variant("Fennek_1A1_green", "Fennek 1A1 (green)", "Green"),
-            variant("Fennek_1A1_sand", "Fennek 1A1 (sand)", "Sand"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", cover=True),
+            variant("Fennek_1A1_sand", "Fennek 1A1 (sand)", "Sand"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", camo="Fabric"),
             *(variant("Fennek_1A2" + n, "Fennek 1A2" + t, paint, gun="FLW_" + g, role="A2") for n, t, paint, g in (
                 ("", "", None, "M2"), ("_GMW", " (GMW)", None, "GMW"), ("_MG3", " (MG3)", None, "MG3"), ("_MG5", " (MG5)", None, "MG5"), ("_sand", " (sand)", "Sand", "M2"))),
             variant("Fennek_JFST", "Fennek JFST", gun="MG3", role="JFST"), variant("Fennek_JFST_GMW", "Fennek JFST (GMW)", gun="GMW", role="JFST"),
             variant("Fennek_Pionier", "Fennek Pionier", gun="MG3", role="PI"), variant("Fennek_Pionier_1A2", "Fennek Pionier 1A2", gun="FLW_M2", role="PIA2"),
-            *(variant(f"{n}_{f}", f"{t} ({f})", paint, gun=g, role=r, foliage=f) for n, t, g, r in (
+            *(variant(f"{n}_{f}", f"{t} ({f})", paint, gun=g, role=r, camo=f.capitalize()) for n, t, g, r in (
                 ("Fennek_1A1", "Fennek 1A1", None, None), ("Fennek_1A2", "Fennek 1A2", "FLW_M2", "A2"), ("Fennek_JFST", "Fennek JFST", "MG3", "JFST"),
                 ("Fennek_Pionier", "Fennek Pionier", "MG3", "PI"), ("Fennek_Pionier_1A2", "Fennek Pionier 1A2", "FLW_M2", "PIA2")) for f, paint in (("leaves", None), ("conifer", "Green")))]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"

@@ -776,8 +776,31 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    m_iStations 2
    m_vStowage 0.75 1.05 -3
   }
+  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+   m_sFabric "{BA88F54640EFF231}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover.et"
+   m_sFabricDoorL "{BD37221243D2B497}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L.et"
+   m_sFabricDoorR "{87378C73104E1405}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R.et"
+   m_sLeaves "{EA389B61AF7B81EE}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A1_leaves.et"
+   m_sLeavesDoorL "{AF09FD2F3BFEFD22}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_leaves.et"
+   m_sLeavesDoorR "{1D620A7C7D1FAAEB}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_leaves.et"
+   m_sConifer "{1D542E279B796B8B}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A1_conifer.et"
+   m_sConiferDoorL "{538068E8DDBC6C4D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_conifer.et"
+   m_sConiferDoorR "{EDE61B798DF53FFA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_conifer.et"
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    EntitySlotInfo Camouflage {
+     PivotID "v_root"
+     Prefab ""
+    }
+    EntitySlotInfo Camouflage_Door_L {
+     PivotID "v_door_l01"
+     Prefab ""
+    }
+    EntitySlotInfo Camouflage_Door_R {
+     PivotID "v_door_r01"
+     Prefab ""
+    }
     RegisteringComponentSlotInfo Sensor {
      PivotID "v_sensor_slot"
      Prefab "{1959C21B4E93C90E}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_Turret.et"
@@ -1035,6 +1058,26 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.4
      Omnidirectional 1
     }
+    UserActionContext "{FC0A36858498095F}" {
+     ContextName "camouflage_l"
+     Position PointInfo "{B6FC8A4DBE7596A6}" {
+      PivotID "v_body"
+      Offset -1.15 1.15 -1.75
+      Angles 0 -90 0
+     }
+     Radius 0.6
+     Omnidirectional 0
+    }
+    UserActionContext "{749E31E650B93A49}" {
+     ContextName "camouflage_r"
+     Position PointInfo "{421FBF22854750EC}" {
+      PivotID "v_body"
+      Offset 1.15 1.15 -1.75
+      Angles 0 90 0
+     }
+     Radius 0.6
+     Omnidirectional 0
+    }
    }
    additionalActions {
     SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
@@ -1111,6 +1154,38 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      ParentContextList {
       "console" "console_r" "driver_idle" "ground_sensor"
      }
+    }
+    TTT_FennekCamouflageAction "{3553B345D9010611}" {
+     ParentContextList {
+      "camouflage_l" "camouflage_r"
+     }
+     Duration 6
+     m_eKind 0
+     m_sText "Remove camouflage"
+    }
+    TTT_FennekCamouflageAction "{292F54A369A5F14E}" {
+     ParentContextList {
+      "camouflage_l" "camouflage_r"
+     }
+     Duration 6
+     m_eKind 1
+     m_sText "Attach fabric cover"
+    }
+    TTT_FennekCamouflageAction "{ADC65D14154AB9A5}" {
+     ParentContextList {
+      "camouflage_l" "camouflage_r"
+     }
+     Duration 6
+     m_eKind 2
+     m_sText "Attach leaves"
+    }
+    TTT_FennekCamouflageAction "{38AE3CAEBC98A8CD}" {
+     ParentContextList {
+      "camouflage_l" "camouflage_r"
+     }
+     Duration 6
+     m_eKind 3
+     m_sText "Attach conifer branches"
     }
    }
   }

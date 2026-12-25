@@ -41,6 +41,20 @@ The variants cover NATO camouflage, green, sand and winter. To use your own pain
 
 The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_NATO_BCR.tif` in the addon as a template.
 
+## Attach camouflage in the game
+
+![Actions for the camouflage at the rear side](images/game-camouflage.jpg)
+
+You can camouflage any Fennek during the game, with the fabric cover, leaves or conifer branches:
+
+1. Stop the vehicle and get out.
+2. Go to the side of the hull, **above a rear wheel**.
+3. Choose one of the **Attach** actions and hold the action key for 6 seconds.
+
+**Remove camouflage** at the same place takes it off again. To change the kind, remove the old one first. The paint stays as it is.
+
+Mission makers can set **Start** in the component `TTT_FennekCamouflageComponent`. It must match the parts in the three `Camouflage` slots, so the easiest way is to start from a variant that already wears them.
+
 ## Camouflage cover
 
 ![Fennek with fitted camouflage cover](images/cover.jpg)
@@ -53,7 +67,7 @@ The variant **Fennek (camouflage cover)** wears a fitted fabric cover. Windows, 
 
 ![Fennek with cut branches of spruce and pine](images/game-conifer.jpg)
 
-Every version also comes covered in cut branches:
+Every version also comes as a variant covered in cut branches:
 
 - **(leaves)**: hazel, hornbeam, willow and fern on NATO camouflage
 - **(conifer)**: spruce and pine on green paint

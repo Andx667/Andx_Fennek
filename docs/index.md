@@ -18,6 +18,7 @@ The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. This 
 - **Weapon station** with grenade launcher, MG3, MG5 or M2, and smoke launchers: [Weapon station](weapons.md)
 - **Winch** to recover the Fennek or pull another vehicle: [Winch](winch.md)
 - **Full interior** with a live reversing camera for the driver and hatches to look out of: [Crew and hatches](crew.md)
+- **Camouflage** to attach and remove during the game: fabric cover, leaves or conifer branches: [Attach camouflage](customise.md#attach-camouflage-in-the-game)
 - **Your own unit markings**: number plate, tactical sign, paint and camouflage cover: [Paint, cover and signs](customise.md)
 
 ## Key data

@@ -10,7 +10,7 @@ This folder holds the model scripts, the two main Blender files and the test hel
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et`.
 
 ## Open
-1. Ground sensors: test with several players on a server, and beyond 10 km.
+1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage: test on a server too, with players who join later.
 2. Publishing the guide, the Workshop item or the repo: only when asked.
 
 ## Pipeline

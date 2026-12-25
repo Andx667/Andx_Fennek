@@ -31,18 +31,20 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition -0.030 1.610 -2.635
   }
+  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+   m_eStart 3
+   m_sLeaves "{5BB3C374E5601D10}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_leaves.et"
+   m_sConifer "{29215F61EC6385E9}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_conifer.et"
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
-    EntitySlotInfo Foliage {
-     PivotID "v_root"
+    EntitySlotInfo Camouflage {
      Prefab "{29215F61EC6385E9}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_conifer.et"
     }
-    EntitySlotInfo Foliage_Door_L {
-     PivotID "v_door_l01"
+    EntitySlotInfo Camouflage_Door_L {
      Prefab "{538068E8DDBC6C4D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_conifer.et"
     }
-    EntitySlotInfo Foliage_Door_R {
-     PivotID "v_door_r01"
+    EntitySlotInfo Camouflage_Door_R {
      Prefab "{EDE61B798DF53FFA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_conifer.et"
     }
     EntitySlotInfo Kit {
