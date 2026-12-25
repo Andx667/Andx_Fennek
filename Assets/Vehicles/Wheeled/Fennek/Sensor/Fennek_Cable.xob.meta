@@ -1,0 +1,35 @@
+MetaFileClass {
+ Name "{E17B5C6369561728}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_Cable.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Cable.fbx"
+   MergeMeshes 0
+   MaterialAssigns {
+    MaterialAssignClass "{310AA33182EAD2E0}" {
+     SourceMaterial "Vehicle_Parts"
+     AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    }
+   }
+   Common TXOCommonClass "{AEEDA7A45769D07F}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{3A0885A8139F54CA}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{DED57B39B57BB5EE}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{5049C8E10F463D17}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{1F19755EAA5E387C}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

@@ -94,7 +94,7 @@ ProcAnimProjectClass {
    bone "v_sensor_yaw"
   }
  }
- model "{F61098A294C5F4D0}Assets/Vehicles/Wheeled/Fennek/Fennek_Body.xob"
+ model "{9D838547F1A7C557}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor.xob"
  version 1
  compiled ProcAnimCompiledClass {
   visited {

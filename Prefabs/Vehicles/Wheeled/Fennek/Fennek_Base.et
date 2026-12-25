@@ -573,16 +573,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "v_mast_lift"
      }
     }
-    ProcAnimParams "{3DD1BD5C86EF1F9B}" {
-     ResourceName "{C79FCE1F4E1ADA16}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Sensor_Yaw.pap"
+    ProcAnimParams "{EF1B11DDA2C7137E}" {
+     ResourceName "{4E58210BE3FD5CCB}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Reel_Flap.pap"
      BoneNames {
-      "v_sensor_yaw"
-     }
-    }
-    ProcAnimParams "{A2EE482237ADEE39}" {
-     ResourceName "{B2E79303EE7F411D}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Sensor_Tilt.pap"
-     BoneNames {
-      "v_sensor_tilt"
+      "v_reel_flap"
      }
     }
     ProcAnimParams "{FB8D2C98432B4A79}" {
@@ -605,8 +599,21 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
   }
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  }
+  TTT_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
+   m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
+  }
+  TTT_FennekSensorComponent "{066EAF27697C4777}" {
+   m_sTripodPrefab "{C3158D74A23D7485}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.et"
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    EntitySlotInfo Sensor {
+     PivotID "v_sensor_slot"
+     Prefab "{75DE541F22B3ECF7}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor.et"
+     DisablePhysicsInteraction 1
+    }
     SCR_WheelSlotInfo Wheel_L01 {
      PivotID "v_wheel_l01"
      MergePhysics 1
@@ -767,6 +774,33 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.3
      Omnidirectional 1
     }
+    UserActionContext "{72DDE10D4C48BCB2}" {
+     ContextName "reel_flap"
+     Position PointInfo "{A07FD4430B5CF374}" {
+      PivotID "v_reel_flap"
+      Offset 0 0.2 -0.15
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{8E2C7638CB8CEF22}" {
+     ContextName "winch"
+     Position PointInfo "{32FD5794CC22DEFE}" {
+      PivotID "v_body"
+      Offset 0.19 0.3 2.85
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
+    UserActionContext "{CBA7CF0BF22E6C24}" {
+     ContextName "winch_panel"
+     Position PointInfo "{495F215DD11D98C2}" {
+      PivotID "v_body"
+      Offset -0.45 0.68 1.45
+     }
+     Radius 0.25
+     Omnidirectional 1
+    }
     UserActionContext "{421D98EFFC53C527}" {
      ContextName "fuel_cap"
      Position PointInfo "{A4770E7FEDB35DF0}" {
@@ -848,6 +882,29 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sSignalName "Fennek_Console"
      m_sTextOn "Slide console right"
      m_sTextOff "Slide console back"
+    }
+    TTT_FennekSignalAction "{EF5399A1C7125FF2}" {
+     ParentContextList {
+      "reel_flap"
+     }
+     m_sSignalName "Fennek_Reel_Flap"
+     m_sTextOn "Open cable reel flap"
+     m_sTextOff "Close cable reel flap"
+    }
+    TTT_FennekWinchHookAction "{F981461AB67E8C0A}" {
+     ParentContextList {
+      "winch"
+     }
+    }
+    TTT_FennekWinchPullAction "{4C89B8FBA78AC109}" {
+     ParentContextList {
+      "winch_panel"
+     }
+    }
+    TTT_FennekSensorAction "{00207CB546A96745}" {
+     ParentContextList {
+      "reel_flap"
+     }
     }
    }
   }

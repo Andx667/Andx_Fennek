@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{97FAA6723451D51D}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Artillery.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

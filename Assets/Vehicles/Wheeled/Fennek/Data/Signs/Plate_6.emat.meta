@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{EDC8CC5994ECA894}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_6.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

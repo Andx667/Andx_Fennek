@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D4C7B995C7A41161}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Echelon_Squad.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

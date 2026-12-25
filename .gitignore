@@ -4,3 +4,7 @@ resourceDatabase.rdb
 # Blender backups, Python
 *.blend1
 __pycache__/
+
+# built user guide
+site/
+.cache/

@@ -20,9 +20,13 @@ FILES = {
     "Fennek_Cover.fbx": "Cover",
     "Fennek_Cover_Door_L.fbx": "Cover",
     "Fennek_Cover_Door_R.fbx": "Cover",
+    "Fennek_Sensor.fbx": "Sensor",
+    "Fennek_Tripod.fbx": "Sensor",
+    "Fennek_Cable.fbx": "Sensor",
+    "Fennek_Hook.fbx": "Winch",
     "Fennek_Wheel.fbx": "VehParts/Wheels",
 }
-FOLDERS = {"Lights": ("*.fbx", "Lights"), "Textures": ("*.tif", "Data")}
+FOLDERS = {"Lights": ("*.fbx", "Lights"), "Textures": ("*.tif", "Data"), "Textures/Signs": ("*.tif", "Data/Signs")}
 
 missing = [n for n in FILES if not (SRC / n).is_file()]
 if missing:

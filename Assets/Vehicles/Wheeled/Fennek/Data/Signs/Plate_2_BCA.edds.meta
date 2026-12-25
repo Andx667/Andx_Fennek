@@ -1,0 +1,22 @@
+MetaFileClass {
+ Name "{7F4BAC419F2D6E95}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_2_BCA.edds"
+ Configurations {
+  TIFFResourceClass PC : "{EAB5DE3219F9CBA8}Configs/System/ResourceTypes/PC/TextureColorMap.conf" {
+   SourceFile "Plate_2_BCA.tif"
+  }
+  TIFFResourceClass XBOX_ONE : "{91D862F89991BFBE}Configs/System/ResourceTypes/XBOX_ONE/TextureColorMap.conf" {
+   SourceFile "Plate_2_BCA.tif"
+  }
+  TIFFResourceClass XBOX_SERIES : "{5FEAED1642ECE679}Configs/System/ResourceTypes/XBOX_SERIES/TextureColorMap.conf" {
+   SourceFile "Plate_2_BCA.tif"
+  }
+  TIFFResourceClass PS4 : "{12273E1A0928F0C4}Configs/System/ResourceTypes/PS4/TextureColorMap.conf" {
+   SourceFile "Plate_2_BCA.tif"
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : "{BEAF5CD0C438676E}Configs/System/ResourceTypes/HEADLESS/TextureColorMap.conf" {
+   SourceFile "Plate_2_BCA.tif"
+  }
+ }
+}

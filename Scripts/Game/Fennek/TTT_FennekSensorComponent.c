@@ -1,0 +1,196 @@
+[ComponentEditorProps(category: "TTT/Fennek", description: "Lets the crew take the sensor off the mast and set it up on a tripod")]
+class TTT_FennekSensorComponentClass : ScriptComponentClass
+{
+}
+
+//! Vehicle side of the detachable sensor: hides the sensor on the mast and owns the tripod.
+class TTT_FennekSensorComponent : ScriptComponent
+{
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Tripod with sensor", params: "et")]
+	protected ResourceName m_sTripodPrefab;
+
+	[Attribute(defvalue: "Sensor", desc: "Slot that holds the sensor on the mast")]
+	protected string m_sSensorSlot;
+
+	[Attribute(defvalue: "-0.65 0.35 -2.75", uiwidget: UIWidgets.Coords, desc: "Where the cable leaves the open rear flap")]
+	protected vector m_vCableStart;
+
+	[Attribute(defvalue: "-0.77 0 -4.2", uiwidget: UIWidgets.Coords, desc: "Where the tripod first appears")]
+	protected vector m_vTripodStart;
+
+	[Attribute(defvalue: "40", desc: "Cable length in metres")]
+	protected float m_fCableLength;
+
+	[RplProp(onRplName: "OnDeployedChanged")]
+	protected bool m_bDeployed;
+
+	protected IEntity m_Tripod; // server only
+
+	//------------------------------------------------------------------------------------------------
+	bool IsDeployed()
+	{
+		return m_bDeployed;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float GetCableLength()
+	{
+		return m_fCableLength;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	vector GetCableStart()
+	{
+		return GetOwner().CoordToParent(m_vCableStart);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: take the sensor off the mast
+	void Deploy()
+	{
+		if (m_bDeployed || m_sTripodPrefab.IsEmpty())
+			return;
+
+		Resource prefab = Resource.Load(m_sTripodPrefab);
+		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
+		if (!prefab.IsValid() || !rpl)
+			return;
+
+		vector position = GetOwner().CoordToParent(m_vTripodStart);
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix(Vector(GetOwner().GetYawPitchRoll()[0], 0, 0), params.Transform);
+		params.Transform[3] = position;
+
+		m_Tripod = GetGame().SpawnEntityPrefab(prefab, GetGame().GetWorld(), params);
+		if (!m_Tripod)
+			return;
+
+		TTT_FennekTripodComponent tripod = TTT_FennekTripodComponent.Cast(m_Tripod.FindComponent(TTT_FennekTripodComponent));
+		if (tripod)
+			tripod.Setup(rpl.Id(), position, GetOwner().GetYawPitchRoll()[0]);
+
+		SetDeployed(true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: can the tripod be stowed? It must stand close to the rear flap
+	bool IsTripodNear()
+	{
+		return m_Tripod && vector.Distance(m_Tripod.GetOrigin(), GetCableStart()) < 5;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: put the sensor back on the mast
+	void Retrieve()
+	{
+		if (!m_bDeployed || !IsTripodNear())
+			return;
+
+		RplComponent.DeleteRplEntity(m_Tripod, false);
+		m_Tripod = null;
+		SetDeployed(false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SetDeployed(bool deployed)
+	{
+		m_bDeployed = deployed;
+		Replication.BumpMe();
+		OnDeployedChanged();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OnDeployedChanged()
+	{
+		SlotManagerComponent slots = SlotManagerComponent.Cast(GetOwner().FindComponent(SlotManagerComponent));
+		if (!slots)
+			return;
+
+		EntitySlotInfo slot = slots.GetSlotByName(m_sSensorSlot);
+		if (!slot || !slot.GetAttachedEntity())
+			return;
+
+		if (m_bDeployed)
+			slot.GetAttachedEntity().ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+		else
+			slot.GetAttachedEntity().SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		if (m_Tripod && Replication.IsServer())
+			RplComponent.DeleteRplEntity(m_Tripod, false);
+
+		super.OnDelete(owner);
+	}
+}
+
+//! Action at the open rear flap: take the sensor off the mast or put it back.
+class TTT_FennekSensorAction : ScriptedUserAction
+{
+	protected TTT_FennekSensorComponent m_Sensor;
+	protected SignalsManagerComponent m_Signals;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Sensor = TTT_FennekSensorComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekSensorComponent));
+		m_Signals = SignalsManagerComponent.Cast(pOwnerEntity.FindComponent(SignalsManagerComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool IsOpen(string signal)
+	{
+		if (!m_Signals)
+			return false;
+
+		int index = m_Signals.AddOrFindMPSignal(signal, 0.1, 100);
+		return index >= 0 && m_Signals.GetSignalValue(index) > 0.5;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		return m_Sensor && IsOpen("Fennek_Reel_Flap");
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!m_Sensor)
+			return false;
+
+		if (!m_Sensor.IsDeployed() && IsOpen("Fennek_Mast_Lift"))
+		{
+			SetCannotPerformReason("Lower the mast first");
+			return false;
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!m_Sensor || !Replication.IsServer())
+			return;
+
+		if (m_Sensor.IsDeployed())
+			m_Sensor.Retrieve();
+		else
+			m_Sensor.Deploy();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		if (m_Sensor && m_Sensor.IsDeployed())
+			outName = "Put sensor back on the mast (tripod within 5 m)";
+		else
+			outName = "Set up sensor on tripod";
+
+		return true;
+	}
+}

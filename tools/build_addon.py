@@ -54,11 +54,11 @@ def indent(text, n):
 # ---------------------------------------------------------------- textures
 COLOR = {"PC": "EAB5DE3219F9CBA8", "XBOX_ONE": "91D862F89991BFBE", "XBOX_SERIES": "5FEAED1642ECE679", "PS4": "12273E1A0928F0C4", "HEADLESS": "BEAF5CD0C438676E"}
 NORMAL = {"PC": "A968DA7F9A1E3A3E", "XBOX_ONE": "7F6A4D372443A88D", "PS4": "29DF4A6CBBABE916", "HEADLESS": "AFD658E4D0EB5FBC"}
-for tif in sorted((ROOT / A / "Data").glob("*.tif")):
+for tif in sorted((ROOT / A / "Data").rglob("*.tif")):
     kind = tif.stem.rsplit("_", 1)[1]
     table, conf = (NORMAL, "TextureNType") if kind == "NMO" else (COLOR, "TextureColorMap") if kind in ("BCR", "BCA") else ({}, "")
     pp = {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/{conf}.conf"' for p, g in table.items()}
-    meta(f"{A}/Data/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"', pp)
+    meta(tif.with_suffix(".edds").relative_to(ROOT).as_posix(), "TIFFResourceClass", f'   SourceFile "{tif.name}"', pp)
 
 
 # ---------------------------------------------------------------- materials
@@ -88,7 +88,36 @@ emat("Glass", "MatPBRBasicGlass", Color="0.02 0.035 0.04 0.35", Sort="translucen
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
     emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=8.4, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
+# signs: one material per character or symbol; the vehicle's sign component assigns them
+SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem}"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
+        for t in sorted((ROOT / A / "Data/Signs").glob("*.tif"))}
+if len(SIGN) < 60:
+    sys.exit("Sign textures missing: run make_sign_textures.py and tools/sync_assets.py first")
+write("Scripts/Game/Fennek/TTT_FennekSignTable.c", """// Written by tools/build_addon.py
+//! Material of every character and symbol on the vehicle's signs
+class TTT_FennekSignTable
+{
+	protected static ref map<string, ResourceName> s_mMaterials;
+
+	//------------------------------------------------------------------------------------------------
+	static ResourceName Get(string key)
+	{
+		if (!s_mMaterials)
+			Fill();
+
+		ResourceName material;
+		s_mMaterials.Find(key, material);
+		return material;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static void Fill()
+	{
+		s_mMaterials = new map<string, ResourceName>();
+""" + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
 MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Vehicle_Parts", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
+                 "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 
 
 # ---------------------------------------------------------------- models
@@ -128,7 +157,7 @@ def model(name, folder="", lamp=None):
 
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "Wreck": "Dst",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
@@ -136,7 +165,7 @@ LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicato
 # name: bone, kind, axis (0 right, 1 up, 2 forward in the game), range, seconds, label. Directions are checked in Workbench.
 MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, -95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, -95, 0.9),
-    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Sensor_Yaw": ("v_sensor_yaw", "Rotation", 1, 1, 0.2), "Sensor_Tilt": ("v_sensor_tilt", "Rotation", 0, 1, 0.2),
+    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, -85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6), "Console": ("v_console", "Translate", 0, 0.24, 1),
 }
 
@@ -315,7 +344,7 @@ def animation(name, bone, kind, axis, rng, secs):
    bone "{bone}"
   }}
  }}
- model {ref(XOB["Turret" if name in TURRET_MOVES else "Body"])}
+ model {ref(XOB["Turret" if name in TURRET_MOVES else "Sensor" if name in SENSOR_MOVES else "Body"])}
  version 1
  compiled ProcAnimCompiledClass {{
   visited {{
@@ -347,7 +376,8 @@ def animation(name, bone, kind, axis, rng, secs):
 
 
 TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, -95, 0.9)}
-PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES}.items()}
+SENSOR_MOVES = {"Sensor_Yaw": ("v_sensor_yaw", "Rotation", 1, 1, 0.2), "Sensor_Tilt": ("v_sensor_tilt", "Rotation", 0, 1, 0.2)}      # used once the operator can aim the sensor
+PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES, **SENSOR_MOVES}.items()}
 
 
 # ---------------------------------------------------------------- prefabs
@@ -513,13 +543,20 @@ SwitchSeatAction SCR_SwitchSeatAction {{switch}} {{
 
 ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"), signal_action("Hatch_Left", ["hatch_left"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
-           signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"), signal_action("Console", ["console"], "Slide console right", "Slide console back")]
+           signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"), signal_action("Console", ["console"], "Slide console right", "Slide console back"),
+           signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap"),
+           *(f'TTT_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
+           f'''TTT_FennekSensorAction {I("actSensor")} {{
+ ParentContextList {{
+  "reel_flap"
+ }}
+}}''']
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
             context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
-            context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
+            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label):
@@ -607,6 +644,64 @@ TURRET = part("Fennek_turret_static", "Turret", XOB["Turret"], f'''  SlotManager
   }}
 ''')
 nl = "\n"
+part("Fennek_Sensor", "Sensor", XOB["Sensor"])
+part("Fennek_Cable", "Sensor", XOB["Cable"])
+HOOK_CONTEXT = f'''UserActionContext {I("ctxhook")} {{
+ ContextName "hook"
+ Position PointInfo {I("ctxposhook")} {{
+  Offset 0 0 0
+ }}
+ Radius 0.5
+ Omnidirectional 1
+}}'''
+HOOK = part("Fennek_Hook", "Winch", XOB["Hook"], f'''  RplComponent {I("hookrpl")} {{
+  }}
+  ActionsManagerComponent {I("hookactions")} {{
+   ActionContexts {{
+{indent(HOOK_CONTEXT, 4)}
+   }}
+   additionalActions {{
+    TTT_FennekHookAction {I("hookaction")} {{
+     ParentContextList {{
+      "hook"
+     }}
+    }}
+   }}
+  }}
+  TTT_FennekHookComponent {I("hookscript")} {{
+   m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
+  }}
+''')
+TRIPOD = part("Fennek_Tripod", "Sensor", XOB["Tripod"], f'''  RplComponent {I("tripodrpl")} {{
+  }}
+  RigidBody {I("tripodbody")} {{
+   ModelGeometry 1
+   Static 1
+  }}
+  SlotManagerComponent {I("tripodslots")} {{
+   Slots {{
+    EntitySlotInfo Sensor {{
+     PivotID "v_sensor_slot"
+     Prefab {ref(f"{P}/Sensor/Fennek_Sensor.et")}
+    }}
+   }}
+  }}
+  ActionsManagerComponent {I("tripodactions")} {{
+   ActionContexts {{
+{indent(context("tripod", "v_sensor_slot", "0 -0.1 0", 0.5), 4)}
+   }}
+   additionalActions {{
+    TTT_FennekTripodAction {I("tripodaction")} {{
+     ParentContextList {{
+      "tripod"
+     }}
+    }}
+   }}
+  }}
+  TTT_FennekTripodComponent {I("tripodscript")} {{
+   m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
+  }}
+''')
 # Engine, gears, mass: Deutz BF6M 2013C with about 179 kW, 6-speed automatic, about 10.4 t, 115 km/h. Torque, ratios, springs: estimates.
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
@@ -760,8 +855,21 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 {indent(nl.join(PROCS), 4)}
    }}
   }}
+  TTT_FennekMarkingsComponent {I("markings")} {{
+  }}
+  TTT_FennekWinchComponent {I("winch")} {{
+   m_sHookPrefab {ref(HOOK)}
+  }}
+  TTT_FennekSensorComponent {I("sensor")} {{
+   m_sTripodPrefab {ref(TRIPOD)}
+  }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
+    EntitySlotInfo Sensor {{
+     PivotID "v_sensor_slot"
+     Prefab {ref(f"{P}/Sensor/Fennek_Sensor.et")}
+     DisablePhysicsInteraction 1
+    }}
 {indent(nl.join(wheel(*w) for w in (("L01", 0, False), ("L02", 2, False), ("R01", 1, True), ("R02", 3, True))), 4)}
     RegisteringComponentSlotInfo Turret {{
      PivotID "v_turret_slot"
@@ -800,6 +908,9 @@ def variant(name, title, paint=None, cover=False):
      AssignedMaterial {ref(f"{A}/Data/Paint_{paint}.emat")}
     }}
    }}
+  }}
+  TTT_FennekMarkingsComponent {I("markings")} {{
+   m_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}
   }}
 ''' if paint else ""
     slot = lambda n, pivot: f"    EntitySlotInfo {n} {{\n     PivotID \"{pivot}\"\n     Prefab {ref(COVER[n])}\n    }}\n"

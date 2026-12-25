@@ -26,6 +26,30 @@ MetaFileClass {
      SourceMaterial "Paint_Exterior"
      AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
     }
+    MaterialAssignClass "{AC944301204041E6}" {
+     SourceMaterial "Plate_Digit1"
+     AssignedMaterial "{13E5F81A3B65BFAF}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_1.emat"
+    }
+    MaterialAssignClass "{0CE0AEBDCABDA1F2}" {
+     SourceMaterial "Plate_Digit2"
+     AssignedMaterial "{6EBC91E1CB010F24}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_2.emat"
+    }
+    MaterialAssignClass "{FE20EE902083867C}" {
+     SourceMaterial "Plate_Digit3"
+     AssignedMaterial "{4FD44BE3558D03E0}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_3.emat"
+    }
+    MaterialAssignClass "{89EFCD4AA6E175EE}" {
+     SourceMaterial "Plate_Digit4"
+     AssignedMaterial "{9539DCA869303BD6}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_4.emat"
+    }
+    MaterialAssignClass "{5D8D6D9CA461918D}" {
+     SourceMaterial "Plate_Digit5"
+     AssignedMaterial "{E904A27CCFBD906E}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_5.emat"
+    }
+    MaterialAssignClass "{07C1E626CF8DC36B}" {
+     SourceMaterial "Plate_Digit6"
+     AssignedMaterial "{EDC8CC5994ECA894}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_6.emat"
+    }
     MaterialAssignClass "{8842008CC3AB67EE}" {
      SourceMaterial "Screen_Map"
      AssignedMaterial "{36C60E96C6EB9683}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Map.emat"
@@ -37,6 +61,34 @@ MetaFileClass {
     MaterialAssignClass "{AF4142E86467C786}" {
      SourceMaterial "Screen_Thermal"
      AssignedMaterial "{3C8503796EE85659}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Thermal.emat"
+    }
+    MaterialAssignClass "{8EDBF5CCF9B5066F}" {
+     SourceMaterial "Sign_Echelon"
+     AssignedMaterial "{906E0ECECDC41CF2}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Echelon_Company.emat"
+    }
+    MaterialAssignClass "{A0514D32D622FE13}" {
+     SourceMaterial "Sign_Left1"
+     AssignedMaterial "{857D4323497A21A1}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{3DBD0640E203B6DA}" {
+     SourceMaterial "Sign_Left2"
+     AssignedMaterial "{28F92F605779307F}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_4.emat"
+    }
+    MaterialAssignClass "{905A0DE3194287B7}" {
+     SourceMaterial "Sign_Right1"
+     AssignedMaterial "{719EBD4FC8F56C41}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_L.emat"
+    }
+    MaterialAssignClass "{AFC282C9A00DAEF0}" {
+     SourceMaterial "Sign_Right2"
+     AssignedMaterial "{504DEE18D2A62D14}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_3.emat"
+    }
+    MaterialAssignClass "{59C6802B4BD7233A}" {
+     SourceMaterial "Sign_Right3"
+     AssignedMaterial "{857D4323497A21A1}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{E40934F7353E99FB}" {
+     SourceMaterial "Sign_Symbol"
+     AssignedMaterial "{52363AB0DFE61039}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Recon.emat"
     }
     MaterialAssignClass "{20B105C10DF9AC5A}" {
      SourceMaterial "Vehicle_Parts"
@@ -149,14 +201,6 @@ MetaFileClass {
      Margin 0
     }
     GeometryParam UCX_FG_Radiator {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_FG_Sensor {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"

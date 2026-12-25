@@ -1,0 +1,177 @@
+[ComponentEditorProps(category: "TTT/Fennek", description: "Tripod with the sensor: can be carried and is connected to the vehicle by cable")]
+class TTT_FennekTripodComponentClass : TTT_FennekCarriedComponentClass
+{
+}
+
+//! Tripod with the sensor and the cable to its vehicle.
+class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
+{
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "One metre of cable", params: "et")]
+	protected ResourceName m_sCablePrefab;
+
+	[Attribute(defvalue: "0 0 -0.4", uiwidget: UIWidgets.Coords, desc: "Where the cable meets the ground at the tripod")]
+	protected vector m_vCableEnd;
+
+	protected ref array<IEntity> m_aCable = {};
+	protected float m_fCableTimer;
+	protected vector m_vLastStart;
+	protected vector m_vLastEnd;
+
+	static const float CABLE_INTERVAL = 0.25;
+
+	//------------------------------------------------------------------------------------------------
+	protected TTT_FennekSensorComponent GetVehicleSensor()
+	{
+		IEntity vehicle = FromId(m_VehicleId);
+		if (!vehicle)
+			return null;
+
+		return TTT_FennekSensorComponent.Cast(vehicle.FindComponent(TTT_FennekSensorComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Is the tripod still within reach of the cable?
+	override bool IsConnected()
+	{
+		TTT_FennekSensorComponent sensor = GetVehicleSensor();
+		return sensor && vector.Distance(sensor.GetCableStart(), GetOwner().GetOrigin()) <= sensor.GetCableLength();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void EOnFrame(IEntity owner, float timeSlice)
+	{
+		super.EOnFrame(owner, timeSlice);
+
+		if (RplSession.Mode() == RplMode.Dedicated)
+			return;
+
+		m_fCableTimer += timeSlice;
+		if (m_fCableTimer < CABLE_INTERVAL)
+			return;
+
+		m_fCableTimer = 0;
+		UpdateCable();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lays one-metre pieces along the ground from the reel to the tripod. Only on this machine, nothing is sent.
+	protected void UpdateCable()
+	{
+		TTT_FennekSensorComponent sensor = GetVehicleSensor();
+		if (!sensor || !IsConnected() || m_sCablePrefab.IsEmpty())
+		{
+			ClearCable(0);
+			m_vLastStart = vector.Zero;
+			return;
+		}
+
+		vector start = sensor.GetCableStart();
+		vector end = GetOwner().CoordToParent(m_vCableEnd);
+		if (vector.Distance(start, m_vLastStart) < 0.05 && vector.Distance(end, m_vLastEnd) < 0.05)
+			return;
+
+		m_vLastStart = start;
+		m_vLastEnd = end;
+
+		int count = Math.Max(1, Math.Ceil(vector.Distance(start, end)));
+		ClearCable(count);
+
+		Resource prefab = Resource.Load(m_sCablePrefab);
+		while (m_aCable.Count() < count)
+		{
+			IEntity piece = GetGame().SpawnEntityPrefab(prefab, GetOwner().GetWorld());
+			if (!piece)
+				return;
+
+			m_aCable.Insert(piece);
+		}
+
+		vector from = start;
+		for (int i = 0; i < count; i++)
+		{
+			vector to = end;
+			if (i < count - 1)
+				to = Ground(vector.Lerp(start, end, (i + 1.0) / count));
+
+			vector direction = to - from;
+			float length = direction.Length();
+			if (length > 0.01)
+			{
+				// stretched a little so that the pieces always meet
+				vector transform[4];
+				Math3D.DirectionAndUpMatrix(direction.Normalized(), vector.Up, transform);
+				transform[2] = transform[2] * length;
+				transform[3] = from;
+				m_aCable[i].SetWorldTransform(transform);
+				m_aCable[i].Update();
+			}
+
+			from = to;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void ClearCable(int keep)
+	{
+		for (int i = m_aCable.Count() - 1; i >= keep; i--)
+		{
+			SCR_EntityHelper.DeleteEntityAndChildren(m_aCable[i]);
+			m_aCable.Remove(i);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		ClearCable(0);
+		super.OnDelete(owner);
+	}
+}
+
+//! Action on the tripod: carry it or put it down.
+class TTT_FennekTripodAction : ScriptedUserAction
+{
+	protected TTT_FennekTripodComponent m_Tripod;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Tripod = TTT_FennekTripodComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekTripodComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Nobody else can use the tripod while it is being carried
+	override bool CanBeShownScript(IEntity user)
+	{
+		return m_Tripod && (!m_Tripod.GetCarrier() || m_Tripod.GetCarrier() == user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!m_Tripod || !Replication.IsServer())
+			return;
+
+		if (!m_Tripod.GetCarrier())
+			m_Tripod.PickUp(pUserEntity);
+		else if (m_Tripod.GetCarrier() == pUserEntity)
+			m_Tripod.PutDown();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		if (m_Tripod && m_Tripod.GetCarrier())
+			outName = "Put tripod down";
+		else
+			outName = "Carry tripod";
+
+		return true;
+	}
+}

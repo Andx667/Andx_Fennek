@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{52363AB0DFE61039}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Recon.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,34 @@
+GenericEntity {
+ ID "56A22E142BEB6422"
+ components {
+  MeshObject "{21F03451608E3A50}" {
+   Object "{AEC8462C5F461FCA}Assets/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.xob"
+  }
+  Hierarchy "{BAE556C0CE931F39}" {
+  }
+  RplComponent "{6C330F55262BF303}" {
+  }
+  ActionsManagerComponent "{2D9994D0D2021483}" {
+   ActionContexts {
+    UserActionContext "{47C55BA649D8EB53}" {
+     ContextName "hook"
+     Position PointInfo "{7E175D9DFED322DC}" {
+      Offset 0 0 0
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    TTT_FennekHookAction "{DBCEBF00213E3C00}" {
+     ParentContextList {
+      "hook"
+     }
+    }
+   }
+  }
+  TTT_FennekHookComponent "{58BBF4D31D1FB823}" {
+   m_sCablePrefab "{1096D671B7A91D8A}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Cable.et"
+  }
+ }
+}
