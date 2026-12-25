@@ -5,8 +5,8 @@
 | Seat | Position | Door |
 | --- | --- | --- |
 | Driver | Front, in the middle | Left |
-| Observer | Rear left | Left |
-| Commander | Rear right | Right |
+| Observer (sensor) | Rear left | Left |
+| Commander (weapon station) | Rear right | Right |
 
 ![Left door open, with seats and console visible](images/doors.jpg)
 
@@ -14,12 +14,10 @@
 
 ![Driver's view with instruments and reversing camera screen](images/driver.jpg)
 
-- **Right screen:** picture of the reversing camera above the rear hatch.
+- **Right screen:** live picture of the reversing camera. It switches on when you reverse and stays on for four seconds afterwards.
 - **Left panel:** [winch](winch.md) controls and lights.
 
-!!! info "Planned"
-
-    The reversing camera screen shows a still picture for now. The live picture will follow.
+![Reversing camera picture on the right screen](images/game-driver.jpg)
 
 ## Console
 
@@ -33,12 +31,21 @@ The action **Raise sensor mast** is here as well.
 
 ![All three hatches open](images/hatches.jpg)
 
-The driver, the observer and the weapon station have a hatch each. They are meant for looking out. You cannot fire from them.
+The driver, the observer and the commander have a hatch each. Observer and commander can stand up in theirs. You can look around, but not fire.
+
+| Key (default) | Effect |
+| --- | --- |
+| Hold ++z++ or ++ctrl++ + mouse wheel up | Look out of the hatch. The lid opens by itself |
+| Hold ++z++ or ++ctrl++ + mouse wheel down | Sit down again |
+
+The lid stays open when you sit down. Close it with the action **Close**, or leave the vehicle: then it closes by itself.
+
+![View from the observer's hatch](images/game-hatch.jpg)
 
 !!! warning "Keep hatches closed while the weapon station turns"
 
     Open lids stand in the way of the weapon.
 
-!!! info "Planned"
+!!! note "Driver"
 
-    Standing up in an open hatch, and opening the hatch of the weapon station.
+    The driver's hatch opens, but the driver cannot stand up in it. The game has no movement for this.

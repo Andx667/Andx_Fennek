@@ -10,7 +10,7 @@ Use the front winch to free a stuck Fennek or to pull another vehicle.
 2. Carry the hook to something solid, up to **30 m** away: a tree, a wall, the ground of a bank or another vehicle.
 3. Stand right in front of it and use **Attach hook**. If nothing is within reach, the hook drops to the ground.
 4. In the driver's seat, use **Winch in** at the panel to the left of the steering wheel.
-5. Use **Stop winch** at any time. The winch also stops by itself about 1.5 m before the hook.
+5. Use **Stop winch** at any time. The winch also stops by itself about 2 m before the hook.
 
 !!! tip "Pulling another vehicle"
 

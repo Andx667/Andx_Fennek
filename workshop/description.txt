@@ -1,0 +1,49 @@
+The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. It carries a crew of three, a sensor that looks over cover and a remote weapon station.
+
+SEE WITHOUT BEING SEEN
+- Sensor mast rises 0.88 m above the roof
+- Sensor with 4x to 20x zoom, night sight and laser rangefinder. It shows direction, distance and map grid of the target
+- Set the sensor up on a tripod up to 40 m from the vehicle and watch its picture from inside
+
+FIGHT IF YOU HAVE TO
+- Remote weapon station with 40 mm grenade launcher (GMW), MG3 or M2
+- Sight with range setting, laser rangefinder and night sight
+- Six smoke launchers
+
+A VEHICLE TO LIVE IN
+- Detailed interior with instruments, radios and console
+- Live reversing camera for the driver
+- Observer and commander can look out of their roof hatches
+- Working winch: pull yourself out or tow another vehicle
+
+VARIANTS
+- NATO camouflage with GMW, MG3 or M2
+- Green, sand and winter paint
+- Fitted camouflage cover
+
+HOW TO GET ONE
+Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the US faction.
+
+FOR MISSION MAKERS
+Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component TTT_FennekMarkingsComponent. The paint can be replaced there too.
+
+KEYS (DEFAULT)
+- Page Up / Page Down: range
+- Hold middle mouse button: laser rangefinder
+- Middle mouse button: day or night sight
+- Hold V: switch between gun and smoke
+- Hold Z: look out of the hatch, sit down again
+Everything else works through the actions you see at the vehicle.
+
+KNOWN LIMITS
+- Early version. Tested by a single player only, not yet on a server
+- The driver cannot look out of the hatch
+- The night sight amplifies light, it is not a thermal picture
+- The M2 barrel passes through the lowered sensor when it points to the left rear
+
+No other mods needed.
+
+CREDITS
+Made by the Tactical Training Team (TTT). The model is our own. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger. Landscape in the rendered pictures: Poly Haven (CC0).
+
+Fan project, not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.

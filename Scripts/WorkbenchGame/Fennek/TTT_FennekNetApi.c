@@ -815,6 +815,16 @@ class TTT_FennekTool : NetApiHandler
 		vector mat[4];
 		Math3D.DirectionAndUpMatrix(vector.Direction(from, to).Normalized(), vector.Up, mat);
 		mat[3] = from;
+		// the Game Master's camera moves itself and would undo the change below
+		SCR_ManualCamera manual = SCR_ManualCamera.Cast(GetGame().GetCameraManager().CurrentCamera());
+		if (manual)
+		{
+			manual.SetWorldTransform(mat);
+			if (s_aCamera.Count() > 6)
+				manual.SetVerticalFOV(s_aCamera[6]);
+			return;
+		}
+
 		int camera = world.GetCurrentCameraId();
 		world.SetCameraEx(camera, mat);
 		world.SetCameraNearPlane(camera, 0.02);

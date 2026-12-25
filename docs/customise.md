@@ -17,6 +17,7 @@ This page is for mission makers who work in the Arma Reforger Workbench. Players
 | **Echelon** | Unit size above the frame | `Company` |
 | **Left** | Up to 2 characters left of the frame | `4` |
 | **Right** | Up to 3 characters right of the frame | `L3` |
+| **Dark Sign** | Black instead of white, for light paint | on for sand |
 
 Letters A-Z and digits work. Any other character leaves an empty space.
 

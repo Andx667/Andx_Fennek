@@ -2,7 +2,7 @@
 
 Bundeswehr Fennek reconnaissance vehicle (KMW 1530 weapon station with 40 mm GMW, MG3 or M2, sensor mast, fitted camouflage cover) for Arma Reforger.
 
-**Status:** not tested in Workbench yet. Models, textures, materials, animations and a first vehicle prefab are linked, but nothing has been imported or driven so far. The turret and weapons are only visual, the detached sensor has no picture yet, and the doors have no animation.
+**Status:** works in Workbench with one player: driving, crew, doors, hatches, weapons, smoke, sensor, tripod, winch, reversing camera and Game Master. Not tested on a server. Open points: [`docs/known-limits.md`](docs/known-limits.md).
 
 ## User guide
 
@@ -43,6 +43,7 @@ Select a placed Fennek in the World Editor and open `TTT_FennekMarkingsComponent
 | Symbol | Sign in the frame, for example recon, infantry or medical |
 | Echelon | Unit size above the frame, from squad to regiment |
 | Left, right | Text beside the frame, up to 2 and 3 characters (A-Z, 0-9) |
+| Dark sign | Black instead of white, for light paint |
 
 The values can also be set in a prefab, so each unit can have its own variant.
 
@@ -59,21 +60,39 @@ The real sensor can also be used on a tripod up to [40 m from the vehicle](https
 
 1. Take the hook at the front and carry it to a tree, wall or vehicle, up to 30 m away.
 2. Choose "Attach hook" while standing in front of it.
-3. Choose "Winch in" at the winch panel to the left of the driver. It stops by itself 1.5 m before the hook.
+3. Choose "Winch in" at the winch panel to the left of the driver. It stops by itself about 2 m before the hook.
 
 Pull (80 kN), speed (0.4 m/s) and cable length are estimates and can be changed in `TTT_FennekWinchComponent`.
 
-## Weapons (plan)
+## Weapons
 
-The weapon models in `Assets/.../Weapons` are only visual. For working weapons, reuse existing ones where possible:
+The models are our own, because the game's weapons are built for hand operation. Everything else refers to prefabs of the game, so no other mod is needed:
 
-| Weapon | Source | State |
-| --- | --- | --- |
-| GMW, M2 | [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C-BundeswehrMod) as a dependency. Its changelog lists both, and `TTT Factions - Bundeswehr` already needs it | Prefab names and mounting points still have to be read in Workbench |
-| MG3 | Own model. The Bundeswehr Mod changelog has no MG3, only MG4 and MG5 | Needs its own weapon prefab |
-| All three, without the Bundeswehr Mod | [Pegasus Vehicle Weapons](https://reforger.armaplatform.com/workshop/662261D103F3E8FD-PegasusVehicleWeapons) has a generic GMG, HMG and GPMG | Fallback |
+| Weapon | Based on |
+| --- | --- |
+| M2 | M2HB |
+| MG3 | Coaxial M240, with a higher rate of fire |
+| GMW | M203 and its M433 grenade, with 40x53 mm ballistics |
+| Smoke | Launcher of the LAV-25 |
 
-Both mods use the APL-ND licence: refer to their prefabs, never copy or change their files.
+- `TTT_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon.
+- `TTT_FennekSightComponent` adds range setting and laser. `build_addon.py` calculates the angles from the ballistics.
+
+## Test commands
+
+While Workbench runs, `tools/workbench.py tool <command>` controls it. `Scripts/WorkbenchGame/Fennek/TTT_FennekNetApi.c` lists all commands. The most useful ones:
+
+| Command | Effect |
+| --- | --- |
+| `open <world>`, `play`, `stop` | Load a world, start and end the game |
+| `spawn "<prefab> x z"` | Place a vehicle on the ground |
+| `drive "gear throttle steering brake"` | Drive it. Gear 0 is reverse, 1 neutral |
+| `crew N` | Put the player in seat N |
+| `actions`, `act N` | List all actions of the vehicle, run one |
+| `cam "x y z tx ty tz fov"`, `shot name` | Set the camera, save a picture |
+| `gm Fennek` | Show the Fennek in the Game Master (needs a Game Master world) |
+
+Restart Workbench after a Game Master world. Loading another world right after it crashed Workbench once.
 
 ## Layout
 
@@ -82,8 +101,8 @@ Both mods use the APL-ND licence: refer to their prefabs, never copy or change t
 | `Assets/Vehicles/Wheeled/Fennek` | Body model; `Turret`, `Weapons`, `Sensor`, `Winch`, `VehParts/Wheels`, `Lights`, `Cover` and `Dst` (wreck) hold the other models |
 | `Assets/Vehicles/Wheeled/Fennek/Data` | Materials and textures: the paint schemes (NATO, green, sand, winter); `Signs` holds one material per character and symbol |
 | `Prefabs/Vehicles/Wheeled/Fennek` | Vehicle, turret, weapon and part prefabs |
-| `Configs/Editor/PlaceableEntities` | Game Master registration |
-| `Language` | String table |
+| `Configs/Editor/PlaceableEntities` | List of vehicles for the Game Master |
+| `Prefabs/Editor/Modes` | Adds this list to the game's edit mode (override) |
 | `UI/Textures/EditorPreviews` | Game Master preview images |
 | `Scripts/Game/Fennek` | Actions for hatches, mast, mirrors, console and flap; signs; sensor tripod; winch. `TTT_FennekSignTable.c` is generated |
 
@@ -96,13 +115,12 @@ The layout, prefabs and animation files are adapted from Bohemia Interactive's [
 - Seat and get-in points: `driver_idle`, `passengerl_idle`, `passengerr_idle`, `driver_getin`, `passengerl_getin`, `passengerr_getin`.
 - Each lamp has its own glowing surface in `Lights`, positioned relative to the vehicle origin.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
-- The mast travels 0.88 m. The gun elevates from -10 to +25 degrees.
+- The mast travels 0.88 m. The gun elevates from -12 to +55 degrees in the game.
 - The three weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
-- The reversing camera looks out from `socket_camera_rear`. Its picture belongs on the `Screen_Rear` material, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
+- The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
 - The console slides 0.24 m to either side on `v_console`.
 - The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
-- With the mast lowered, the M2 barrel hits the sensor when the turret points about 120 to 135 degrees to the left, so that sector must be blocked.
-- With hatches open, the turret hits the driver's and left lids, so traverse has to be limited in game.
+- With the mast lowered, the M2 barrel touches the sensor when the turret points about 120 to 135 degrees to the left. With hatches open, the turret also touches the driver's and left lids. Neither is blocked in the game.
 - The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.

@@ -1,0 +1,49 @@
+Der Fennek ist der leichte, gepanzerte Spähwagen der Bundeswehr. Er hat drei Mann Besatzung, einen Sensor, der über die Deckung schaut, und eine fernbedienbare Waffenstation.
+
+SEHEN, OHNE GESEHEN ZU WERDEN
+- Der Sensormast fährt 0,88 m über das Dach aus
+- Sensor mit 4- bis 20-fachem Zoom, Nachtsicht und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
+- Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
+
+KÄMPFEN, WENN ES SEIN MUSS
+- Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3 oder M2
+- Visier mit Entfernungseinstellung, Laser-Entfernungsmesser und Nachtsicht
+- Sechs Nebelwerfer
+
+INNENRAUM UND TECHNIK
+- Detaillierter Innenraum mit Instrumenten, Funkgeräten und Konsole
+- Rückfahrkamera mit Livebild für den Fahrer
+- Beobachter und Kommandant können aus ihren Dachluken schauen
+- Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
+
+VARIANTEN
+- NATO-Tarnung mit GMW, MG3 oder M2
+- Anstrich in Grün, Sand und Winter
+- Fahrzeug mit Tarnüberzug
+
+SO KOMMT IHR AN DEN FENNEK
+Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der US-Fraktion.
+
+FÜR MISSIONSBAUER
+Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich im World Editor für jedes Fahrzeug einstellen: Komponente TTT_FennekMarkingsComponent. Dort lässt sich auch der Anstrich austauschen.
+
+TASTEN (STANDARD)
+- Bild auf / Bild ab: Entfernung
+- Mittlere Maustaste halten: Laser-Entfernungsmesser
+- Mittlere Maustaste: Tag- oder Nachtsicht
+- V halten: zwischen Waffe und Nebel wechseln
+- Z halten: aus der Luke schauen, wieder hinsetzen
+Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
+
+BEKANNTE GRENZEN
+- Frühe Version. Bisher nur von einem einzelnen Spieler getestet, noch nicht auf einem Server
+- Der Fahrer kann nicht aus der Luke schauen
+- Die Nachtsicht verstärkt Restlicht, sie ist kein Wärmebild
+- Das Rohr des M2 geht durch den eingefahrenen Sensor, wenn es nach links hinten zeigt
+
+Keine weiteren Mods nötig.
+
+DANK
+Erstellt vom Tactical Training Team (TTT). Das Modell ist selbst gebaut. Der Fahrzeugaufbau basiert auf der Beispielmod SampleMod_NewCar von Bohemia Interactive. Waffenfunktionen, Geräusche und Effekte stammen aus Arma Reforger. Landschaft in den gerenderten Bildern: Poly Haven (CC0).
+
+Fanprojekt, nicht verbunden mit oder unterstützt von Bohemia Interactive, KNDS oder der Bundeswehr.

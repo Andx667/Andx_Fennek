@@ -2,9 +2,22 @@
 
 The sensor head holds a thermal camera, a daylight camera and a laser rangefinder. Use it from the mast, or set it up away from the vehicle and keep the Fennek hidden.
 
-!!! info "Planned"
+## Look through the sensor
 
-    The picture of the sensor is not available to the operator yet.
+Take the **observer seat** (rear left) and aim as with a weapon.
+
+![Sensor picture with direction, distance and grid of the target](images/game-sensor.jpg)
+
+| Key (default) | Effect |
+| --- | --- |
+| Hold middle mouse button | Laser rangefinder: distance and map grid of the target, up to 5000 m |
+| Middle mouse button | Switch between day and night sight |
+
+The line at the bottom shows the direction in degrees (`AZ`), the distance in metres (`LRF`) and the position of the target on the map (`GRID`). The sensor zooms from 4x to 20x.
+
+![Night sight](images/game-night.jpg)
+
+The night sight amplifies light. A real thermal picture is not possible with the game's own sights.
 
 ## Raise the mast
 
@@ -21,6 +34,7 @@ At the console, use **Raise sensor mast**. The mast rises by 0.88 m in about six
 3. Use **Set up sensor on tripod**. The tripod appears behind the vehicle with the sensor on it.
 4. At the tripod, use **Carry tripod** and walk to your observation point.
 5. Use **Put tripod down**. The cable follows you along the ground.
+6. Back in the observer seat, the picture now comes from the tripod.
 
 ![Sensor on its tripod, connected to the vehicle by cable](images/tripod.jpg)
 

@@ -1,19 +1,26 @@
 # Known limits
 
-The addon has not been tested in the game yet. This list will change with every version.
+The functions were tested in the Arma Reforger Workbench by a single player. This list will change with every version.
+
+## Not tested
+
+- Several players on a server, especially the winch, the tripod and the hatches
+- Consoles
+- Balance of armour and damage
 
 ## Missing
 
-| Feature | State |
+| Feature | Reason |
 | --- | --- |
-| Turning and firing the weapon station | Planned |
-| Changing the weapon | Models are ready, selection is planned. Working GMW and M2 are planned through the Bundeswehr Mod |
-| Smoke launchers | Planned |
-| Sensor picture for the operator | Planned |
-| Live picture on the reversing camera screen | Planned, shows a still picture |
-| Standing in open hatches | Planned |
-| Door animations | Planned |
-| Game Master list with preview pictures | Planned |
+| Driver standing in the hatch | The game has no movement for a driver who looks out |
+| Finding the Fennek with the search box of the Game Master | Needs a translation table |
+| Real thermal picture | The game's sights can only amplify light |
+| Loose camouflage net and other weapon stations | Maybe later |
+
+## Looks wrong
+
+- The M2 barrel passes through the lowered sensor when it points to the left rear.
+- The weapon station passes through open hatch lids.
 
 ## By design
 

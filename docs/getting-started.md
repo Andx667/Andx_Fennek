@@ -12,7 +12,7 @@
 
 ## Choose a variant
 
-Every variant is the same vehicle with a different finish.
+The variants differ in paint and weapon. **Fennek (MG3)** and **Fennek (M2)** wear NATO camouflage, all others carry the GMW.
 
 <div class="shots" markdown>
 
@@ -43,6 +43,18 @@ Every variant is the same vehicle with a different finish.
 
 </div>
 
+## Find it as Game Master
+
+![Fennek variants in the Game Master bar](images/game-master.jpg)
+
+1. Open the entity browser.
+2. Filter for **vehicles** and **modded** content.
+3. Pick a variant and place it.
+
+!!! note "The search box does not find it"
+
+    The game's text search only knows names from its own translation tables. Use the filters instead. The Fennek is listed under the US faction, because the game has no Bundeswehr.
+
 ## Your first drive
 
 1. Go to the **left door** and get in as driver.
@@ -54,7 +66,8 @@ All special functions work like doors: look at the part and use the action that 
 | Where | What you can do |
 | --- | --- |
 | Roof | Open and close the hatches |
-| Console between the rear seats | Raise the mast, slide the console aside |
+| Doors | Get in, get out, open and close |
+| Console between the rear seats | Raise the mast, load the weapon station, slide the console aside |
 | Mirrors | Fold and unfold |
 | Left rear flap | Take the sensor off the mast |
 | Front, at the winch | Take or stow the winch hook |
