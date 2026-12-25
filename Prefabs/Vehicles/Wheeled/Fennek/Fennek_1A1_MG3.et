@@ -2,7 +2,7 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
  ID "164CF25B8094720D"
  components {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
-   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
     Name "Fennek 1A1 (MG3)"
     m_Image "{CA760D384999CBBF}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_MG3.edds"
    }

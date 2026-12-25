@@ -1,6 +1,6 @@
 # TTT Fennek
 
-Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, in two versions: 1A1 with the KMW 1530 weapon station and 1A2 with the FLW 200, bow guard and jammer.
+Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, in two versions: 1A1 with the KMW 1530 weapon station and 1A2 with the FLW 200, bow guard and jammer. The JFST (fire support) and Pionier (engineers) build on them.
 
 **Status:** works in Workbench with one player: driving, crew, doors, hatches, weapons, smoke, sensor, tripod, winch, reversing camera and Game Master. Not tested on a server. Open points: [`docs/known-limits.md`](docs/known-limits.md).
 
@@ -77,7 +77,7 @@ The models are our own, because the game's weapons are built for hand operation.
 | Weapon | Based on |
 | --- | --- |
 | M2 | M2HB |
-| MG3 | Coaxial M240, with a higher rate of fire |
+| MG3, MG5 | Coaxial M240, with their own rate of fire |
 | GMW | M203 and its M433 grenade, with 40x53 mm ballistics |
 | Smoke | Launcher of the LAV-25 |
 
@@ -123,8 +123,9 @@ The layout, prefabs and animation files are adapted from Bohemia Interactive's [
 - Each lamp has its own glowing surface in `Lights`, positioned relative to the vehicle origin.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
 - The mast travels 0.88 m. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
-- The three weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
+- The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
 - The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
+- Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The console slides 0.24 m to either side on `v_console`.
 - The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
 - `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.

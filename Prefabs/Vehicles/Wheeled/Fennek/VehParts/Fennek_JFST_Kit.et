@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "9EFF71A80140CA3F"
+ components {
+  MeshObject "{E3B2CAADF69E92AB}" {
+   Object "{C081D0FD099AED2F}Assets/Vehicles/Wheeled/Fennek/Kits/Fennek_JFST_Kit.xob"
+  }
+  Hierarchy "{4E015A7A527B1354}" {
+  }
+  TTT_FennekPartComponent "{497D0ABC3C40B13B}" {
+  }
+ }
+}

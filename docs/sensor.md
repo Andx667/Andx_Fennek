@@ -2,6 +2,8 @@
 
 The sensor head holds a thermal camera, a daylight camera and a laser rangefinder. Use it from the mast, or set it up away from the vehicle and keep the Fennek hidden.
 
+The JFST carries a newer sensor head that looks different but works the same. The Pionier has no sensor: this page does not apply to it.
+
 ## Look through the sensor
 
 Take the **observer seat** (rear left) and aim as with a weapon.

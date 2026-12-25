@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{63C10078B294912C}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Off.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

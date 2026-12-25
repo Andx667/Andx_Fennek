@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "A49C9A28FAAABE0B"
+ components {
+  MeshObject "{A48982E228A52575}" {
+   Object "{6ACBA99DC599C831}Assets/Vehicles/Wheeled/Fennek/Kits/Fennek_PI_Kit.xob"
+  }
+  Hierarchy "{F99B7A02AFED0303}" {
+  }
+  TTT_FennekPartComponent "{4C9B7DF11C778EA5}" {
+  }
+ }
+}

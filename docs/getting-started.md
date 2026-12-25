@@ -12,17 +12,27 @@
 
 ## Choose a variant
 
-There are two versions. The 1A2 is an upgrade of the 1A1 that the Bundeswehr introduced [from 2012 for Afghanistan](http://tank-masters.de/?page_id=401).
+The scout car comes in two versions. The 1A2 is an upgrade of the 1A1 that the Bundeswehr introduced [from 2012 for Afghanistan](http://tank-masters.de/?page_id=401).
 
 | | Fennek 1A1 | Fennek 1A2 |
 | --- | --- | --- |
 | Weapon station | KMW 1530, hatch turns with it | FLW 200, hatch fixed to the roof |
-| Weapons | GMW or MG3 | M2, GMW or MG3 |
+| Weapons | GMW or MG3 | M2, GMW, MG3 or MG5 |
 | Smoke launchers | Six at the rear | Six on the weapon station, they turn with it |
 | Extras | None | Bow guard, jammer, satellite antenna, larger rear camera |
 | Paint | NATO, green, sand, winter, camouflage cover | NATO, sand |
 
 The bow guard, jammer, antenna and infrared lights are **for looks only**. The plain names carry the GMW (1A1) or the M2 (1A2). Other weapons are given in brackets.
+
+Two more vehicles serve other branches. Their equipment follows [photos of the real ones](https://www.ulrichwrede.de/rundgang-um-fahrzeuge/sp%C3%A4hpanzer/fennek/).
+
+| | Fennek JFST | Fennek Pionier |
+| --- | --- | --- |
+| Task | Directs artillery and air support (Joint Fire Support Team) | Reconnaissance for the engineers |
+| Based on | 1A1 with MG3 or GMW | 1A1 with MG3, or 1A2 with M2 |
+| Sensor | Newer sensor head, on the mast or the tripod | **None**, no mast and no tripod |
+| Extras | UHF antenna, cross-shaped satellite antenna, larger rear camera, intercom box and reel of field cable on the rear door | Stowage box in place of the sensor, tray with lifting cushions and straps |
+| Tactical sign | Artillery | Engineers |
 
 <div class="shots" markdown>
 
@@ -34,6 +44,26 @@ The bow guard, jammer, antenna and infrared lights are **for looks only**. The p
 <figure markdown="span">
   ![Fennek 1A2 from behind with jammer and satellite antenna](images/a2-rear.jpg)
   <figcaption>Fennek 1A2: jammer, camera and antenna</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Fennek JFST with raised mast and the newer sensor head](images/jfst.jpg)
+  <figcaption>Fennek JFST</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Fennek JFST from behind with antennas, intercom box and cable reel](images/jfst-rear.jpg)
+  <figcaption>Fennek JFST: antennas, intercom box and cable reel</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Roof of the Fennek Pionier with stowage box and strapped tray](images/pionier-roof.jpg)
+  <figcaption>Fennek Pionier: stowage box and tray on the roof</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Fennek Pionier based on the 1A2](images/pionier-1a2.jpg)
+  <figcaption>Fennek Pionier 1A2</figcaption>
 </figure>
 
 <figure markdown="span">

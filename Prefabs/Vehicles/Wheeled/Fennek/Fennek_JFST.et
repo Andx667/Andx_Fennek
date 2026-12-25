@@ -1,0 +1,42 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "571FB612EBC731A0"
+ components {
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_eSymbol 7
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek JFST"
+    m_Image "{CD25B04A1598BAB9}UI/Textures/EditorPreviews/Fennek/Fennek_JFST.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{673DA63995034750}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_JFST.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  TTT_FennekSensorComponent "{066EAF27697C4777}" {
+   m_sTripodPrefab "{B5302CFA2088E541}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod_BAA2.et"
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Kit {
+     Prefab "{9EFF71A80140CA3F}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_JFST_Kit.et"
+    }
+    RegisteringComponentSlotInfo Sensor {
+     Prefab "{D81830DC98DCE30F}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_BAA2_Turret.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{E8167C57E7B995B8}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_MG3.et"
+    }
+   }
+  }
+ }
+}

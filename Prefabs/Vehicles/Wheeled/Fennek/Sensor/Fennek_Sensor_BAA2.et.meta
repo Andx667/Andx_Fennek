@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4DCCFA9DD9C86A7D}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_BAA2.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -56,6 +56,9 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of this vehicle, empty = standard", params: "emat", category: "Paint")]
 	protected ResourceName m_sPaint;
 
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Picture on the sensor screen, empty = standard. For versions without a sensor", params: "emat", category: "Paint")]
+	protected ResourceName m_sSensorScreen;
+
 	//------------------------------------------------------------------------------------------------
 	protected string Remap(string slot, string key)
 	{
@@ -117,6 +120,9 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 
 		if (!m_sPaint.IsEmpty())
 			remap += string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint);
+
+		if (!m_sSensorScreen.IsEmpty())
+			remap += string.Format("$remap 'Screen_Thermal' '%1';", m_sSensorScreen);
 
 		owner.SetObject(mesh, remap);
 		PaintParts(owner);

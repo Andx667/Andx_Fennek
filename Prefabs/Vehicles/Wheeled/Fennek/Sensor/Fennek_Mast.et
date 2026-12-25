@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "E8A42B6E29A83959"
+ components {
+  MeshObject "{8580CA46290D124D}" {
+   Object "{15C4072A146CD959}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_Mast.xob"
+  }
+  Hierarchy "{F121E848BD60E0BE}" {
+  }
+  TTT_FennekPartComponent "{D1E554D7E58F8510}" {
+  }
+ }
+}

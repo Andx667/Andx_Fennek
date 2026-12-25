@@ -6,7 +6,7 @@ SEHEN, OHNE GESEHEN ZU WERDEN
 - Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
 
 KÄMPFEN, WENN ES SEIN MUSS
-- Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3 oder M2
+- Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3, MG5 oder M2
 - Visier mit Entfernungseinstellung, Laser-Entfernungsmesser und Nachtsicht
 - Sechs Nebelwerfer
 
@@ -19,7 +19,9 @@ INNENRAUM UND TECHNIK
 
 VARIANTEN
 - Fennek 1A1: Waffenstation KMW 1530 mit GMW oder MG3. Anstrich in NATO-Tarnung, Grün, Sand und Winter, dazu ein Tarnüberzug
-- Fennek 1A2: Waffenstation FLW 200 mit M2, GMW oder MG3, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). NATO-Tarnung und Sand
+- Fennek 1A2: Waffenstation FLW 200 mit M2, GMW, MG3 oder MG5, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). NATO-Tarnung und Sand
+- Fennek JFST: Feuerunterstützung, mit neuerem Sensorkopf und zusätzlichen Antennen (Antennen nur optisch)
+- Fennek Pionier: Pioniererkundung, Staukasten und Ablage statt Sensor. Auf Basis des 1A1 oder 1A2
 
 SO KOMMT IHR AN DEN FENNEK
 Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der US-Fraktion.

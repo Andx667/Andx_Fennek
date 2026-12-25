@@ -5,7 +5,7 @@
 | Seat | Position | Door |
 | --- | --- | --- |
 | Driver | Front, in the middle | Left |
-| Observer (sensor) | Rear left | Left |
+| Observer (sensor, except Pionier) | Rear left | Left |
 | Commander (weapon station) | Rear right | Right |
 
 ![Left door open, with seats and console visible](images/doors.jpg)
@@ -26,7 +26,7 @@
 
 The rear crew share a console with a map screen on the left and the sensor screen on the right. It hangs from a rail: use **Slide console right** when you need more room, and **Slide console back** to return it.
 
-The action **Raise sensor mast** is here as well.
+The action **Raise sensor mast** is here as well, except in the Pionier.
 
 ## Hatches
 

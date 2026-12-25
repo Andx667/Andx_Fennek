@@ -1,0 +1,47 @@
+GenericEntity {
+ ID "B5302CFA2088E541"
+ components {
+  MeshObject "{7D06272581EC17C9}" {
+   Object "{22604730F377446E}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.xob"
+  }
+  Hierarchy "{32310FF344CC76D4}" {
+  }
+  RplComponent "{AC813E93C8ADAF42}" {
+  }
+  RigidBody "{9546789DBBE7344B}" {
+   ModelGeometry 1
+   Static 1
+  }
+  SlotManagerComponent "{E507748161B7E608}" {
+   Slots {
+    EntitySlotInfo Sensor {
+     PivotID "v_sensor_slot"
+     Prefab "{4DCCFA9DD9C86A7D}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_BAA2.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{78492E31B0D1ED87}" {
+   ActionContexts {
+    UserActionContext "{3BBE45ED65C2E12B}" {
+     ContextName "tripod"
+     Position PointInfo "{1F4D3AC6CB21DE1C}" {
+      PivotID "v_sensor_slot"
+      Offset 0 -0.1 0
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    TTT_FennekTripodAction "{70C245E33E26ABB1}" {
+     ParentContextList {
+      "tripod"
+     }
+    }
+   }
+  }
+  TTT_FennekTripodComponent "{A65BF7E4F6DFEEE3}" {
+   m_sCablePrefab "{1096D671B7A91D8A}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Cable.et"
+  }
+ }
+}

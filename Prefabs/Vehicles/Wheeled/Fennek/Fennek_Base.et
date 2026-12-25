@@ -434,7 +434,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    }
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
-   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
     Name "Fennek"
     m_sFaction "US"
     m_aAuthoredLabels + {
@@ -789,6 +789,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     SCR_WheelSlotInfo Wheel_L01 {
      PivotID "v_wheel_l01"
+     Angles 0 180 0
      MergePhysics 1
      Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
      DisablePhysicsInteraction 1
@@ -797,6 +798,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     SCR_WheelSlotInfo Wheel_L02 {
      PivotID "v_wheel_l02"
+     Angles 0 180 0
      MergePhysics 1
      Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
      DisablePhysicsInteraction 1
@@ -805,7 +807,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     SCR_WheelSlotInfo Wheel_R01 {
      PivotID "v_wheel_r01"
-     Angles 0 180 0
      MergePhysics 1
      Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
      DisablePhysicsInteraction 1
@@ -814,7 +815,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     SCR_WheelSlotInfo Wheel_R02 {
      PivotID "v_wheel_r02"
-     Angles 0 180 0
      MergePhysics 1
      Prefab "{D4D58843A8FCC90C}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_wheel.et"
      DisablePhysicsInteraction 1
@@ -824,6 +824,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     EntitySlotInfo Kit {
      PivotID "v_root"
      Prefab "{F771EDC611CA49A2}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A1_Kit.et"
+    }
+    EntitySlotInfo Mast {
+     PivotID "v_mast_lift"
+     Prefab "{E8A42B6E29A83959}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Mast.et"
     }
     RegisteringComponentSlotInfo Turret {
      PivotID "v_turret_slot"
@@ -1029,7 +1033,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open hatch"
      m_sTextOff "Close hatch"
     }
-    TTT_FennekSignalAction "{70C970F0E4AEE1A8}" {
+    TTT_FennekMastAction "{70C970F0E4AEE1A8}" {
      ParentContextList {
       "console"
      }

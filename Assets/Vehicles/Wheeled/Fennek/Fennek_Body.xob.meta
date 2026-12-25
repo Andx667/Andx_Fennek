@@ -188,22 +188,6 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_FG_Mast_Box {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_FG_Mast_Tube {
-     LayerPreset "FireGeo"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
     GeometryParam UCX_FG_Radiator {
      LayerPreset "FireGeo"
      SurfaceProperties {

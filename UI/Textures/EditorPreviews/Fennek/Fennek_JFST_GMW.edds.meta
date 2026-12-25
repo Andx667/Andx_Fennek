@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{1464128B08B3BDDB}UI/Textures/EditorPreviews/Fennek/Fennek_JFST_GMW.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_JFST_GMW.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

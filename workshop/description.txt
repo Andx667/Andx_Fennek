@@ -6,7 +6,7 @@ SEE WITHOUT BEING SEEN
 - Set the sensor up on a tripod up to 40 m from the vehicle and watch its picture from inside
 
 FIGHT IF YOU HAVE TO
-- Remote weapon station with 40 mm grenade launcher (GMW), MG3 or M2
+- Remote weapon station with 40 mm grenade launcher (GMW), MG3, MG5 or M2
 - Sight with range setting, laser rangefinder and night sight
 - Six smoke launchers
 
@@ -19,7 +19,9 @@ A VEHICLE TO LIVE IN
 
 VARIANTS
 - Fennek 1A1: KMW 1530 weapon station with GMW or MG3. NATO, green, sand and winter paint, fitted camouflage cover
-- Fennek 1A2: FLW 200 weapon station with M2, GMW or MG3, smoke launchers that turn with it, bow guard and jammer (looks only). NATO and sand paint
+- Fennek 1A2: FLW 200 weapon station with M2, GMW, MG3 or MG5, smoke launchers that turn with it, bow guard and jammer (looks only). NATO and sand paint
+- Fennek JFST: fire support team, with a newer sensor head and extra antennas (antennas look only)
+- Fennek Pionier: engineer reconnaissance, stowage box and tray instead of the sensor. Based on the 1A1 or 1A2
 
 HOW TO GET ONE
 Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the US faction.

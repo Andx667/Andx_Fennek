@@ -17,6 +17,8 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 | Real thermal picture | The game's sights can only amplify light |
 | Loose camouflage net | Maybe later |
 | Jammer, satellite antenna and infrared lights of the 1A2 | Models only, without a function |
+| Antennas, intercom box and cable reel of the JFST; stowage box and tray of the Pionier | Models only, without a function |
+| Laser designation for guided weapons by the JFST | Not built. The sensor gives distance and map grid, which you can pass on by radio |
 
 ## By design
 

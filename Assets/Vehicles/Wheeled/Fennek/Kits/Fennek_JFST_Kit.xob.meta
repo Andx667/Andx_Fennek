@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{C081D0FD099AED2F}Assets/Vehicles/Wheeled/Fennek/Kits/Fennek_JFST_Kit.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_JFST_Kit.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{C3C7FEDE3FFF7CDD}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
+    }
+    MaterialAssignClass "{2A9370AD7B6D4171}" {
+     SourceMaterial "Vehicle_Parts"
+     AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    }
+   }
+   Common TXOCommonClass "{53897189DDD6CF37}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{4000045C81D9E36B}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{A7B930196A820B51}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{DC5EB5E69B1C899E}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{F1E541675D64AF11}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

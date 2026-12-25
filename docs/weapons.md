@@ -1,6 +1,6 @@
 # Weapon station
 
-The commander operates the remote-controlled weapon station from the rear right seat and stays under armour. The 1A1 has the KMW 1530 with GMW or MG3, the 1A2 has the FLW 200 with M2, GMW or MG3. Both are used in the same way.
+The commander operates the remote-controlled weapon station from the rear right seat and stays under armour. The 1A1 has the KMW 1530 with GMW or MG3, the 1A2 has the FLW 200 with M2, GMW, MG3 or MG5. The JFST uses the station of the 1A1, the Pionier exists with either one. Both are used in the same way.
 
 <div class="shots" markdown>
 
@@ -19,6 +19,11 @@ The commander operates the remote-controlled weapon station from the rear right 
   <figcaption>M2 on the FLW 200 of the 1A2: 12.7 mm heavy machine gun</figcaption>
 </figure>
 
+<figure markdown="span">
+  ![Weapon station with MG5](images/weapon-mg5.jpg)
+  <figcaption>MG5 on the FLW 200 of the 1A2: 7.62 mm machine gun</figcaption>
+</figure>
+
 </div>
 
 ## Ammunition
@@ -27,6 +32,7 @@ The commander operates the remote-controlled weapon station from the rear right 
 | --- | --- | --- | --- |
 | GMW | 32 rounds | 3 magazines | 100 to 1500 m |
 | MG3 | 200 rounds | 5 belts | 200 to 1200 m |
+| MG5 | 200 rounds | 5 belts | 200 to 1200 m |
 | M2 | 100 rounds | 4 belts | 200 to 1800 m |
 
 An empty gun loads by itself, which takes 10 seconds. To load earlier, use **Load weapon station** at the console. Rounds left in the gun are kept. Refill the spare magazines at an ammunition point of the game.
@@ -51,7 +57,7 @@ If `MAX` appears, the target is beyond the reach of the weapon.
 ## Limits
 
 - The weapon elevates from **-12 to +55 degrees** on the 1A1 and from **-12 to +40 degrees** on the 1A2.
-- **Open roof lids block part of the turn.** The gun stops at the edge of the sector where it would hit an open lid. If you open a lid next to the gun, the gun turns out of the way. The GMW and the MG3 of the 1A2 clear the lids and turn freely.
+- **Open roof lids block part of the turn.** The gun stops at the edge of the sector where it would hit an open lid. If you open a lid next to the gun, the gun turns out of the way. The GMW, MG3 and MG5 of the 1A2 clear the lids and turn freely.
 
 ## Smoke launchers
 
