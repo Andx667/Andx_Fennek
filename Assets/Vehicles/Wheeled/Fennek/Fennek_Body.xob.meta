@@ -94,6 +94,10 @@ MetaFileClass {
      SourceMaterial "Sign_Symbol"
      AssignedMaterial "{52363AB0DFE61039}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Recon.emat"
     }
+    MaterialAssignClass "{278B50C1DAACBC34}" {
+     SourceMaterial "Vehicle_Lens"
+     AssignedMaterial "{A3A12DB1971505C5}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Lens.emat"
+    }
     MaterialAssignClass "{20B105C10DF9AC5A}" {
      SourceMaterial "Vehicle_Parts"
      AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"

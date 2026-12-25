@@ -173,15 +173,15 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     TTT_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.310
+      Offset 0.465 0.082 0.310
      }
      SightsPointFront PointInfo "{64B2EBD96481BC81}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.310
+      Offset 0.465 0.082 0.310
      }
      SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.210
+      Offset 0.465 0.082 0.210
      }
      SightsPriority 1
      SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
@@ -193,7 +193,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       200 300 400 500 600 700 800 900 1000 1100 1200
      }
      m_aAngles {
-      0.094 0.145 0.203 0.268 0.342 0.427 0.523 0.634 0.759 0.901 1.064
+      0.099 0.148 0.205 0.270 0.344 0.429 0.524 0.635 0.760 0.902 1.064
      }
      m_sMountBone "v_turret_gun"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
@@ -208,15 +208,15 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     TTT_FennekSightComponent "{19C33DAE7F591121}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.310
+      Offset 0.465 0.082 0.310
      }
      SightsPointFront PointInfo "{64B2EBD96481BC81}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.310
+      Offset 0.465 0.082 0.310
      }
      SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
       PivotID "v_turret_gun"
-      Offset 0.445 0.065 0.210
+      Offset 0.465 0.082 0.210
      }
      SightsPriority 0
      SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
@@ -228,7 +228,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       200 300 400 500 600 700 800 900 1000 1100 1200
      }
      m_aAngles {
-      0.094 0.145 0.203 0.268 0.342 0.427 0.523 0.634 0.759 0.901 1.064
+      0.099 0.148 0.205 0.270 0.344 0.429 0.524 0.635 0.760 0.902 1.064
      }
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"

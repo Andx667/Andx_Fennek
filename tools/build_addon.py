@@ -91,6 +91,12 @@ PAINTS = ("NATO", "Green", "Sand", "Winter")
 for p in PAINTS:
     emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **layers(f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO", 0.12, 0, 1.3, "paint" + p))
 emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.24, 0.05, 1.2, "parts"))
+# no dust on glass, mirrors, guns and the plain-colour parts of weapon stations and sensors: the layer turns black parts brown
+emat("Vehicle_Parts_Clean", DisablePriorityProbes=1, Color="0.6 0.6 0.6 1", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), RoughnessScale=1.1)
+emat("Vehicle_Lens", DisablePriorityProbes=1, BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"))
+GUNS = ("M2", "MG3", "MG5", "GMW")
+for g in GUNS:
+    emat(f"Gun_{g}", DisablePriorityProbes=1, BCRMap=tex(f"Fennek_Gun_{g}_BCR"), NMOMap=tex(f"Fennek_Gun_{g}_NMO"))
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
 emat("Paint_Exterior_Int", "MatPBRBasic", BCRMap=tex("Fennek_Paint_NATO_BCR"), NMOMap=tex("Fennek_Paint_NMO"), RoughnessScale=1.4, SpecularMul=0.3, **CABIN)
@@ -138,7 +144,7 @@ class TTT_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 

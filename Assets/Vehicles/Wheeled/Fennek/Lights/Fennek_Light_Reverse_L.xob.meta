@@ -6,8 +6,8 @@ MetaFileClass {
    MergeMeshes 0
    ExportSceneHierarchy 1
    MaterialAssigns {
-    MaterialAssignClass "{2F226257BAC8863C}" {
-     SourceMaterial "Vehicle_Parts"
+    MaterialAssignClass "{2D7E93ABBB6F6C34}" {
+     SourceMaterial "Vehicle_Lens"
      AssignedMaterial "{6A3BCB72BB327577}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_White.emat"
     }
    }

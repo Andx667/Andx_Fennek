@@ -21,6 +21,7 @@ Used for shape and equipment only. None of these pictures or texts are in the ad
 
 - Differences between 1A1 and 1A2: [Tank-Masters](http://tank-masters.de/?page_id=401), [Wikipedia](https://en.wikipedia.org/wiki/KNDS_Fennek)
 - JFST and Pionier: [Ulrich's Referenzbilder](https://www.ulrichwrede.de/rundgang-um-fahrzeuge/sp%C3%A4hpanzer/fennek/)
+- FLW 200 and guns: Wikimedia Commons, such as [FLW 200 with M2 on a Boxer](https://commons.wikimedia.org/wiki/File:FLW_200_Browning_M2_GTK-Boxer_2023.jpg), [MG3](https://commons.wikimedia.org/wiki/File:BWEHR_Maschinengewehr_MG3.jpg), [MG5](https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_MG5.jpg), [GMW](https://commons.wikimedia.org/wiki/File:HK_GMW.jpg)
 - Sensor on a tripod: [Europäische Sicherheit & Technik](https://esut.de/2024/11/meldungen/54720/neue-beobachtungs-und-aufklaerungsausstattung-baa-iii-fuer-spaehwagen-fennek/)
 
 Values that could not be found are estimates. They are listed in the [technical notes](docs/technical.md#estimates).

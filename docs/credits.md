@@ -9,6 +9,8 @@
 
 The differences between the 1A1 and the 1A2 follow [Tank-Masters](http://tank-masters.de/?page_id=401) and [Wikipedia](https://en.wikipedia.org/wiki/KNDS_Fennek). JFST and Pionier follow the photos at [Ulrich's Referenzbilder](https://www.ulrichwrede.de/rundgang-um-fahrzeuge/sp%C3%A4hpanzer/fennek/).
 
+The FLW 200 weapon station and the guns follow photos on [Wikimedia Commons](https://commons.wikimedia.org), such as [FLW 200 with M2 on a Boxer](https://commons.wikimedia.org/wiki/File:FLW_200_Browning_M2_GTK-Boxer_2023.jpg), [MG3](https://commons.wikimedia.org/wiki/File:BWEHR_Maschinengewehr_MG3.jpg), [MG5](https://commons.wikimedia.org/wiki/File:Heckler_%26_Koch_MG5.jpg) and [GMW](https://commons.wikimedia.org/wiki/File:HK_GMW.jpg). The photos themselves are not part of the addon.
+
 The sensor's operation on a tripod up to 40 m from the vehicle is described by [Europäische Sicherheit & Technik](https://esut.de/2024/11/meldungen/54720/neue-beobachtungs-und-aufklaerungsausstattung-baa-iii-fuer-spaehwagen-fennek/).
 
 This is a fan project. It is not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.

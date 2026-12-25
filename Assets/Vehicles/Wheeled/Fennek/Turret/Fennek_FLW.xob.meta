@@ -10,9 +10,13 @@ MetaFileClass {
      SourceMaterial "Paint_Exterior"
      AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
     }
-    MaterialAssignClass "{436A2DD1A6241957}" {
-     SourceMaterial "Vehicle_Parts"
-     AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    MaterialAssignClass "{DC7A59472B8BAF2C}" {
+     SourceMaterial "Vehicle_Lens"
+     AssignedMaterial "{A3A12DB1971505C5}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Lens.emat"
+    }
+    MaterialAssignClass "{63DA6165EE776876}" {
+     SourceMaterial "Vehicle_Parts_Clean"
+     AssignedMaterial "{AC4569BFB8B572FC}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts_Clean.emat"
     }
    }
    GeometryParams {

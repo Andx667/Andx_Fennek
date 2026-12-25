@@ -6,9 +6,9 @@ MetaFileClass {
    MergeMeshes 0
    ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{DE36D18FD254B353}" {
-     SourceMaterial "Vehicle_Parts"
-     AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    MaterialAssignClass "{88CE21617BB1BA1B}" {
+     SourceMaterial "Gun_GMW"
+     AssignedMaterial "{4C2EE69FC9D09EC7}Assets/Vehicles/Wheeled/Fennek/Data/Gun_GMW.emat"
     }
    }
    GeometryParams {
