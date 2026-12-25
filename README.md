@@ -63,6 +63,18 @@ The real sensor can also be used on a tripod up to [40 m from the vehicle](https
 
 Pull (80 kN), speed (0.4 m/s) and cable length are estimates and can be changed in `TTT_FennekWinchComponent`.
 
+## Weapons (plan)
+
+The weapon models in `Assets/.../Weapons` are only visual. For working weapons, reuse existing ones where possible:
+
+| Weapon | Source | State |
+| --- | --- | --- |
+| GMW, M2 | [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C-BundeswehrMod) as a dependency. Its changelog lists both, and `TTT Factions - Bundeswehr` already needs it | Prefab names and mounting points still have to be read in Workbench |
+| MG3 | Own model. The Bundeswehr Mod changelog has no MG3, only MG4 and MG5 | Needs its own weapon prefab |
+| All three, without the Bundeswehr Mod | [Pegasus Vehicle Weapons](https://reforger.armaplatform.com/workshop/662261D103F3E8FD-PegasusVehicleWeapons) has a generic GMG, HMG and GPMG | Fallback |
+
+Both mods use the APL-ND licence: refer to their prefabs, never copy or change their files.
+
 ## Layout
 
 | Folder | Content |

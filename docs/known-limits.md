@@ -7,7 +7,7 @@ The addon has not been tested in the game yet. This list will change with every 
 | Feature | State |
 | --- | --- |
 | Turning and firing the weapon station | Planned |
-| Changing the weapon | Models are ready, selection is planned |
+| Changing the weapon | Models are ready, selection is planned. Working GMW and M2 are planned through the Bundeswehr Mod |
 | Smoke launchers | Planned |
 | Sensor picture for the operator | Planned |
 | Live picture on the reversing camera screen | Planned, shows a still picture |

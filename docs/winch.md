@@ -2,7 +2,7 @@
 
 Use the front winch to free a stuck Fennek or to pull another vehicle.
 
-![Winch cable leading from the vehicle to its hook](images/winch.jpg)
+![Winch cable running out from the front of the vehicle](images/winch.jpg)
 
 ## Pull the vehicle
 
