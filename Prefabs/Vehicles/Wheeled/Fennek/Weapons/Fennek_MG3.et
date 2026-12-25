@@ -41,6 +41,10 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
        Offset 0 0.085 0.79
       }
      }
+     MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
+      PivotID ""
+      Enabled 1
+     }
      FireModes {
       BaseFireMode "{B80A64F4A8EF8333}" {
        RoundsPerMinute 1200

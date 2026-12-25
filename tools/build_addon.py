@@ -779,10 +779,10 @@ def weapon_mesh(n):
 '''
 
 
-NO_MAG = '''MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
+MAG = '''MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
  PivotID ""
- Enabled 0
-}'''
+ Enabled 1
+}'''        # must stay enabled, otherwise reloading ends without a new magazine
 NAME = lambda text: f'''  SCR_WeaponAttachmentsStorageComponent "{{51F080D5CE45A1A2}}" {{
    Attributes SCR_ItemAttributeCollection "{{51F080D5C64F12C5}}" {{
     ItemDisplayName WeaponUIInfo {text[0]} {{
@@ -837,7 +837,7 @@ M2 = prefab("Fennek_M2", "Weapons", f'''GenericEntity : "{{9CF19D872D4D1C00}}Pre
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
 {indent(effects(1.27, 0.085).rstrip("}") + M2_SMOKE + "}", 5)}
 {indent(muzzle(1.27, 0.085), 5)}
-{indent(NO_MAG, 5)}
+{indent(MAG, 5)}
      MagazineTemplate {ref(M2_MAG)}
     }}
     WeaponAnimationComponent "{{60B4EA76EB15F6E0}}" {{
@@ -856,6 +856,7 @@ MG3 = prefab("Fennek_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
 {indent(effects(0.79, 0.085), 5)}
 {indent(muzzle(0.79, 0.085), 5)}
+{indent(MAG, 5)}
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" {{
        RoundsPerMinute 1200
@@ -900,7 +901,7 @@ GMW = prefab("Fennek_GMW", "Weapons", f'''GenericEntity : "{{EFC76BFD1984F44D}}P
      }}
      ReloadDuration 15
      AllowWeaponDeployment 0
-{indent(NO_MAG, 5)}
+{indent(MAG, 5)}
      MagazineTemplate {ref(GMW_MAG)}
     }}
     WeaponAnimationComponent "{{60B4EA76EB15F6E0}}" {{
@@ -1095,6 +1096,31 @@ BaseCoverage 1
 AllowAiming 0'''
 
 
+def resupply(key, mag, slot, step):
+    """At an ammunition vehicle: refills the magazine in the weapon (action of the game)."""
+    return f'''SCR_ResupplyTurretBeltSupportStationAction {I("resupply" + key)} {{
+ ParentContextList {{
+  "door_r01"
+ }}
+ UIInfo SCR_ActionUIInfo {I("resupplyui" + key)} {{
+  Name "#AR-SupportStation_Resupply_Vehicle_Weapon_ActionName"
+  m_sIconName "rearm"
+ }}
+ Duration -0.5
+ CanAggregate 1
+ PerformPerFrame 1
+ m_fLoopActionHoldDuration 0.1
+ m_bLowerWeaponOnUse 1
+ m_sSoundProject "{{310B4870AE881477}}Sounds/Weapons/HeavyWeapons/M242/Weapons_HeavyWeapons_M242_Handling.acp"
+ m_sSoundEventName "SOUND_RELOAD"
+ m_ResupplyData SCR_ResupplyItemSupportStationData {I("resupplydata" + key)} {{
+  m_sItemPrefab {mag}
+ }}
+ m_iWeaponSlotID {slot}
+ m_iAddBulletsAmount {step}
+}}'''
+
+
 def turret(name, gun, mag, count, *ballistics):
     return prefab(name, "Turret", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
  ID "@ID@"
@@ -1142,6 +1168,9 @@ def turret(name, gun, mag, count, *ballistics):
      m_LayoutPath "{{2180D62E7C6F0DFC}}UI/layouts/HUD/WeaponSelection/WeaponSelectionMenu.layout"
     }}
    }}
+  }}
+  TTT_FennekLoaderComponent {I("loader")} {{
+   m_fLoadingTime 10
   }}
   SCR_UniversalInventoryStorageComponent {I("turretstore")} {{
    MultiSlots {{
@@ -1191,6 +1220,13 @@ def turret(name, gun, mag, count, *ballistics):
    }}
    additionalActions {{
 {indent(signal_action("Hatch_Gunner", ["hatch_gunner"], "Open hatch", "Close hatch"), 4)}
+    TTT_FennekLoadAction {I("loadaction")} {{
+     ParentContextList {{
+      "passenger_r"
+     }}
+    }}
+{indent(resupply("gun", mag, 0, count), 4)}
+{indent(resupply("smoke", ref(SMOKE_MAG), 1, 1), 4)}
    }}
    AllowCrossHierarchy 1
   }}

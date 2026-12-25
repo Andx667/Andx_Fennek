@@ -21,6 +21,8 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 	protected float m_fRange;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
+	protected TTT_FennekLoaderComponent m_Loader;
+	protected bool m_bLoadingShown;
 	protected TextWidget m_wRange;
 	protected vector m_aMount[4];
 	protected bool m_bMountStored;
@@ -58,6 +60,9 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 		if (range > m_fRange + 1)
 			text += "  MAX " + Math.Round(m_fRange).ToString() + " m";
 
+		if (m_bLoadingShown)
+			text = "LOADING";
+
 		m_wRange.SetText(text);
 	}
 
@@ -93,6 +98,14 @@ class TTT_FennekSightComponent : SCR_2DSightsComponent
 		}
 
 		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
+		if (!m_Loader)
+			m_Loader = TTT_FennekLoaderComponent.Cast(owner.FindComponent(TTT_FennekLoaderComponent));
+		if (m_Loader && m_Loader.IsLoading() != m_bLoadingShown)
+		{
+			m_bLoadingShown = m_Loader.IsLoading();
+			ShowRange(m_fRange);
+		}
+
 		vector tilt[3], transform[4];
 		Math3D.AnglesToMatrix(Vector(0, -m_fTilt, 0), tilt);
 		Math3D.MatrixMultiply3(m_aMount, tilt, transform);

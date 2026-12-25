@@ -67,7 +67,7 @@ GenericEntity : "{EFC76BFD1984F44D}Prefabs/Weapons/Core/Cannon_base.et" {
      AllowWeaponDeployment 0
      MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
       PivotID ""
-      Enabled 0
+      Enabled 1
      }
      MagazineTemplate "{DA2CAAD9E28946A1}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_40x53_32rnd.et"
     }

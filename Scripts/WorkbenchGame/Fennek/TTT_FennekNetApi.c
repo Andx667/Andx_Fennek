@@ -380,19 +380,27 @@ class TTT_FennekTool : NetApiHandler
 		return player.GetControlledEntity().ToString() + " camera " + GetGame().GetCameraManager().CurrentCamera();
 	}
 
+	protected TurretControllerComponent FindTurret(IEntity parent)
+	{
+		if (!parent)
+			return null;
+		IEntity child = parent.GetChildren();
+		while (child)
+		{
+			TurretControllerComponent turret = TurretControllerComponent.Cast(child.FindComponent(TurretControllerComponent));
+			if (!turret)
+				turret = FindTurret(child);
+			if (turret)
+				return turret;
+			child = child.GetSibling();
+		}
+		return null;
+	}
+
 	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
 	protected string Gun(string arg)
 	{
-		TurretControllerComponent turret;
-		if (s_Vehicle)
-		{
-			IEntity child = s_Vehicle.GetChildren();
-			while (child && !turret)
-			{
-				turret = TurretControllerComponent.Cast(child.FindComponent(TurretControllerComponent));
-				child = child.GetSibling();
-			}
-		}
+		TurretControllerComponent turret = FindTurret(s_Vehicle);
 		if (!turret)
 			return "no weapon station";
 		array<string> words = {};
@@ -410,7 +418,11 @@ class TTT_FennekTool : NetApiHandler
 		if (words.Count() > 1 && words[0] == "ads")
 			turret.SetWeaponADS(words[1] == "1");
 		if (words.Count() > 0 && words[0] == "reload")
-			done = turret.DoReloadWeaponWith(null).ToString();
+		{
+			TTT_FennekLoaderComponent loader = TTT_FennekLoaderComponent.Cast(turret.GetOwner().FindComponent(TTT_FennekLoaderComponent));
+			if (loader)
+				loader.Load();
+		}
 		SCR_2DSightsComponent sights = SCR_2DSightsComponent.Cast(turret.GetTurretComponent().GetSights());
 		if (words.Count() > 1 && words[0] == "zoom" && sights && sights.GetSightsFovInfo())
 			sights.GetSightsFovInfo().SetIndex(words[1].ToInt());
