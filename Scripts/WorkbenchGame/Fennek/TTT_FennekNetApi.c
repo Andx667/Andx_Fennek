@@ -79,6 +79,9 @@ class TTT_FennekTool : NetApiHandler
 				SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
 			s_Vehicle = null;
 			s_User = null;
+			if (s_Other)
+				SCR_EntityHelper.DeleteEntityAndChildren(s_Other);
+			s_Other = null;
 			s_bDriving = false;
 			s_aCamera = null;
 			WorldEditor editor = Workbench.GetModule(WorldEditor);
@@ -100,6 +103,8 @@ class TTT_FennekTool : NetApiHandler
 			return Crew(arg);
 		if (cmd == "user")
 			return User(arg);
+		if (cmd == "other")
+			return Other(arg);
 		if (cmd == "bones")
 			return Bones(arg);
 		if (cmd == "actions")
@@ -328,6 +333,29 @@ class TTT_FennekTool : NetApiHandler
 		else
 			s_User.SetOrigin(position);
 		return position.ToString();
+	}
+
+	protected static IEntity s_Other;
+
+	//! "prefab x z": a second vehicle at this point of the first one; without arguments: where both are
+	protected string Other(string arg)
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (words.Count() > 2)
+		{
+			EntitySpawnParams params = new EntitySpawnParams();
+			params.TransformMode = ETransformMode.WORLD;
+			vector position = s_Vehicle.CoordToParent(Vector(words[1].ToFloat(), 0, words[2].ToFloat()));
+			position[1] = GetGame().GetWorld().GetSurfaceY(position[0], position[2]) + 0.1;
+			params.Transform[3] = position;
+			s_Other = GetGame().SpawnEntityPrefab(Resource.Load(words[0]), GetGame().GetWorld(), params);
+		}
+		if (!s_Other)
+			return "no second vehicle";
+		return "first " + s_Vehicle.GetOrigin().ToString() + " second " + s_Other.GetOrigin().ToString() + " distance " + vector.Distance(s_Vehicle.GetOrigin(), s_Other.GetOrigin()).ToString();
 	}
 
 	//! "name part": positions of matching bones of every occupant and of the vehicle, in vehicle space
