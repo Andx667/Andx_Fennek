@@ -1,22 +1,22 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
- ID "F1BB4A819AC81FEA"
+ ID "8C6C7445F288ED1B"
  components {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
-    MaterialAssignClass "{03E24DC56B6BA38E}" {
+    MaterialAssignClass "{F802D621E658B7C0}" {
      SourceMaterial "Paint_Exterior"
-     AssignedMaterial "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+     AssignedMaterial "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
     }
    }
   }
   TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
-   m_sPaint "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+   m_sPaint "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
    m_bDarkSign 0
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
-    Name "Fennek (winter)"
-    m_Image "{6539A246D7C08DE0}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_winter.edds"
+    Name "Fennek (green)"
+    m_Image "{73C4A0DE466701EC}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_green.edds"
    }
   }
  }

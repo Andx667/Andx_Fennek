@@ -1,10 +1,10 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
- ID "1F8B1AE4E4C8B064"
+ ID "66DD028811097AB6"
  components {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Fennek (camouflage cover)"
-    m_Image "{7E832B419BA2AEFA}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_cover.edds"
+    m_Image "{3CA289CA243FF9C5}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_cover.edds"
    }
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {

@@ -1776,8 +1776,8 @@ def variant(name, title, paint=None, cover=False, gun=None):
 }}''')
 
 
-VARIANTS = [variant("Fennek_1A2", "Fennek"), variant("Fennek_1A2_MG3", "Fennek (MG3)", gun="MG3"), variant("Fennek_1A2_M2", "Fennek (M2)", gun="M2"), variant("Fennek_1A2_green", "Fennek (green)", "Green"), variant("Fennek_1A2_sand", "Fennek (sand)", "Sand"),
-            variant("Fennek_1A2_winter", "Fennek (winter)", "Winter"), variant("Fennek_1A2_cover", "Fennek (camouflage cover)", cover=True)]
+VARIANTS = [variant("Fennek_1A1", "Fennek"), variant("Fennek_1A1_MG3", "Fennek (MG3)", gun="MG3"), variant("Fennek_1A1_M2", "Fennek (M2)", gun="M2"), variant("Fennek_1A1_green", "Fennek (green)", "Green"), variant("Fennek_1A1_sand", "Fennek (sand)", "Sand"),
+            variant("Fennek_1A1_winter", "Fennek (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek (camouflage cover)", cover=True)]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{
  m_sAddon "TTT_Fennek"

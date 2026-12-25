@@ -1,10 +1,10 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
- ID "92C1EDA02F1A0DF1"
+ ID "12DA66383465ABF9"
  components {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Fennek (M2)"
-    m_Image "{3FBD040A8670D032}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_M2.edds"
+    m_Image "{08120E5B3D55241A}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_M2.edds"
    }
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
