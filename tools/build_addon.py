@@ -173,6 +173,7 @@ MOVES = {
     "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6), "Console": ("v_console", "Translate", 0, 0.24, 1),
     "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
+    "Seat_Left": ("passengerl_idle", "Translate", 2, 0.35, 0.9),       # moves the occupant under the hatch while looking out
 }
 
 
@@ -381,7 +382,7 @@ def animation(name, bone, kind, axis, rng, secs):
     return pap
 
 
-TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9)}
+TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9), "Seat_Gunner": ("v_seat_gunner", "Translate", 2, 0.32, 0.9)}
 PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES}.items()}
 
 
@@ -497,8 +498,16 @@ def door(side, index, bone, getin, idle):
   PivotID "{getin}"
  }}
  ExitPositionInfo PointInfo {I("exit" + bone)} {{
+  Offset {-0.2 if side == "R" else 0.2} 0.715 0.45
+  Angles 0 {90 if side == "R" else -90} 0
+ }}
+ ExitTeleportPositionInfo PointInfo {I("exittele" + bone)} {{
   PivotID "{getin}"
  }}
+ AlignDuringGetOut 1
+ GetInAligningTeleport 1
+ GetOutAligningTeleport 1
+ GetInSeatAligningOnEvent 1
  AccessibilitySettings CompartmentAccessibilityContext {I("access" + bone)} {{
   BBHalfExtents 0.4 0.4 0.005
   TraceOffset 0 0.7 1
@@ -531,17 +540,34 @@ def signal_action(name, contexts, on, off):
 }}'''
 
 
-def seat_actions(key, ctx_out, ctx_in, ctx_idle):
+# ids of the actions in the game's seat configs: only with these do name, icon and duration carry over
+PILOT_IDS = ("5086DB209BDE8253", "509D56667AFC4BD5", "5D0B1D4516F8F592", "509D56667885A8DC", "5D528254D8CE5491", "61089D5E93B44D65")
+CARGO_IDS = ("5086CC2FCCAA457D", "509D56665A8C6923", "5D0B1D46E1FC958A", "509D56665850650D", "5D528255CC646B68", "61089D5E00C44348")
+
+
+def seat_actions(ids, ctx_out, ctx_in, ctx_idle):
     lst = lambda *c: "ParentContextList {\n  " + " ".join(f'"{x}"' for x in c) + "\n }"
-    return f'''CompartmentAction SCR_GetInUserAction {{getin}} {{
+    get_in, get_out, jump, switch, casualty_in, casualty_out = ids
+    return f'''CompartmentAction SCR_GetInUserAction "{{{get_in}}}" {{
  {lst(ctx_out, ctx_idle)}
 }}
-GetOutAction SCR_GetOutAction {{getout}} {{
+GetOutAction SCR_GetOutAction "{{{get_out}}}" {{
  {lst(ctx_in)}
 }}
-SwitchSeatAction SCR_SwitchSeatAction {{switch}} {{
+JumpOutAction SCR_JumpOutAction "{{{jump}}}" {{
+ {lst(ctx_in)}
+}}
+SwitchSeatAction SCR_SwitchSeatAction "{{{switch}}}" {{
  {lst(ctx_idle)}
-}}'''.replace("{getin}", I("in" + key)).replace("{getout}", I("out" + key)).replace("{switch}", I("sw" + key))
+}}
+AdditionalActions {{
+ SCR_RemoveCasualtyUserAction "{{{casualty_in}}}" {{
+  {lst(ctx_idle)}
+ }}
+ SCR_RemoveCasualtyUserAction "{{{casualty_out}}}" {{
+  {lst(ctx_out)}
+ }}
+}}'''
 
 
 ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"), signal_action("Hatch_Left", ["hatch_left"], "Open hatch", "Close hatch"),
@@ -564,8 +590,8 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
     return f'''CargoCompartmentSlot {key} : "{{9BD4548866DA1807}}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {{
-{indent(seat_actions(key, "door_" + bone, f"door_{bone}_int", ctx), 1)}
- PassengerPositionInfo EntitySlotInfo {I("pos" + key)} {{
+{indent(seat_actions(CARGO_IDS, "door_" + bone, f"door_{bone}_int", ctx), 1)}
+ PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
   PivotID "{idle}"
  }}
  ForcedFreeLook 1
@@ -573,7 +599,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
  DoorInfoList {{
   {door_i}
  }}
- UIInfo UIInfo {I("ui" + key)} {{
+ UIInfo SCR_ActionUIInfo "{{50870A10CE897250}}" {{
   Name "{label}"
  }}
  ContextName "{ctx}"{extra}
@@ -1066,6 +1092,11 @@ GetOutAction SCR_GetOutAction "{{509D56664FF79DDB}}" {{
   "door_r01_int"
  }}
 }}
+JumpOutAction SCR_JumpOutAction "{{5D0B1D47DC1C5730}}" {{
+ ParentContextList {{
+  "door_r01_int"
+ }}
+}}
 SwitchSeatAction SCR_SwitchSeatAction "{{509D566648F37562}}" {{
  ParentContextList {{
   "passenger_r"
@@ -1084,13 +1115,14 @@ AdditionalActions {{
  }}
 }}
 PassengerPositionInfo EntitySlotInfo "{{B1CB25848A3D93A8}}" {{
- PivotID "v_root"
- Offset {SX - TX:.3f} {SZ - TZ:.3f} {SY - TY:.3f}
+ PivotID "v_seat_gunner"
 }}
 ForcedFreeLook 1
-SeatType 3
+SeatType 1
+CanTurnOut 1
+TurnOutDoorIdx 1
 DoorInfoList {{
- 0
+ 0 1
 }}
 UIInfo SCR_ActionUIInfo "{{50870A10DCCDED83}}" {{
  Name "Commander (weapon station)"
@@ -1150,12 +1182,21 @@ def turret(name, gun, mag, count, *ballistics):
      AlwaysSimulateOwner 1
     }}
 {indent(proc("Hatch_Gunner", ref(PAP["Hatch_Gunner"]), ["v_hatch_gunner"]), 4)}
+{indent(proc("Seat_Gunner", ref(PAP["Seat_Gunner"]), ["v_seat_gunner"]), 4)}
    }}
   }}
   SCR_BaseCompartmentManagerComponent "{{51ACFBB07A14CFA6}}" {{
    DoorInfoList {{
     CompartmentDoorReference {I("turretdoor")} {{
      AnimDoorIndex 1
+    }}
+    CompartmentDoorInfo {I("doorhatchgunner")} {{
+     AnimDoorIndex 3
+     ContextName "hatch_gunner"
+     ExitPositionInfo PointInfo {I("exithatchgunner")} {{
+      PivotID "v_hatch_gunner"
+     }}
+     FakeDoor 1
     }}
    }}
    CompartmentSlots {{
@@ -1172,6 +1213,10 @@ def turret(name, gun, mag, count, *ballistics):
      m_LayoutPath "{{2180D62E7C6F0DFC}}UI/layouts/HUD/WeaponSelection/WeaponSelectionMenu.layout"
     }}
    }}
+  }}
+  TTT_FennekHatchComponent {I("hatchscript")} {{
+   m_sSignalName "Fennek_Hatch_Gunner"
+   m_sSeatSignalName "Fennek_Seat_Gunner"
   }}
   TTT_FennekLoaderComponent {I("loader")} {{
    m_fLoadingTime 10
@@ -1397,6 +1442,8 @@ PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB7
  VisiblePercentBlack 40
 }''')
 OBSERVER_SEAT = '''
+ CanTurnOut 1
+ TurnOutDoorIdx 2
  AutoConnectToTurret "SensorTurret"
  AutoConnectContextIndices 0x4 0'''
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
@@ -1424,12 +1471,20 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   SCR_BaseCompartmentManagerComponent "{{20FB66C5DCB8DF72}}" {{
    DoorInfoList {{
-{indent(door("L", 0, "l01", "driver_getin", "driver_idle"), 4)}
+{indent(door("L", 0, "l01", "passengerl_getin", "passengerl_idle"), 4)}
 {indent(door("R", 1, "r01", "passengerr_getin", "passengerr_idle"), 4)}
+    CompartmentDoorInfo {I("doorhatchleft")} {{
+     AnimDoorIndex 3
+     ContextName "hatch_left"
+     ExitPositionInfo PointInfo {I("exithatchleft")} {{
+      PivotID "passengerl_idle"
+     }}
+     FakeDoor 1
+    }}
    }}
    CompartmentSlots {{
     PilotCompartmentSlot PilotCompartment {{
-{indent(seat_actions("driver", "door_l01", "door_l01_int", "driver_idle"), 5)}
+{indent(seat_actions(PILOT_IDS, "door_l01", "door_l01_int", "driver_idle"), 5)}
      PassengerPositionInfo EntitySlotInfo "{{A1CB25848A3D93A8}}" {{
       PivotID "driver_idle"
       Offset 0 -0.03 0.04
@@ -1438,7 +1493,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
       0
      }}
     }}
-{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", 0, 2, "Observer (sensor)", OBSERVER_SEAT), 4)}
+{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", "0 2", 1, "Observer (sensor)", OBSERVER_SEAT), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
@@ -1564,6 +1619,10 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
   }}
   TTT_FennekMarkingsComponent {I("markings")} {{
+  }}
+  TTT_FennekHatchComponent {I("hatchscript")} {{
+   m_sSignalName "Fennek_Hatch_Left"
+   m_sSeatSignalName "Fennek_Seat_Left"
   }}
   TTT_FennekDoorComponent {I("doors")} {{
    m_aSignals {{

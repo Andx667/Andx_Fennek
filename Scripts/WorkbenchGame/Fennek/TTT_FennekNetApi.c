@@ -105,6 +105,10 @@ class TTT_FennekTool : NetApiHandler
 			return Crew(arg);
 		if (cmd == "user")
 			return User(arg);
+		if (cmd == "seat")
+			return Seat(arg);
+		if (cmd == "look")
+			return Look();
 		if (cmd == "time")
 		{
 			ChimeraWorld world = ChimeraWorld.CastFrom(GetGame().GetWorld());
@@ -350,6 +354,74 @@ class TTT_FennekTool : NetApiHandler
 		else
 			s_User.SetOrigin(position);
 		return position.ToString();
+	}
+
+	//! "in seat door", "out door", "turnout 0/1" for the soldier at the vehicle, with animations; without arguments: state
+	protected string Seat(string arg)
+	{
+		if (!s_Vehicle || !s_User)
+			return "no vehicle or no soldier";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		CompartmentAccessComponent access = CompartmentAccessComponent.Cast(s_User.FindComponent(CompartmentAccessComponent));
+		BaseCompartmentManagerComponent manager = BaseCompartmentManagerComponent.Cast(s_Vehicle.FindComponent(BaseCompartmentManagerComponent));
+		string text;
+		if (words.Count() > 2 && words[0] == "in")
+		{
+			array<BaseCompartmentSlot> slots = {};
+			manager.GetCompartments(slots);
+			int door = words[2].ToInt();
+			text = "access " + access.CanAccessDoor(s_Vehicle, manager, door) + " via door " + access.CanGetInVehicleViaDoor(s_Vehicle, manager, door) + " done " + access.GetInVehicle(s_Vehicle, slots[words[1].ToInt()], false, door, ECloseDoorAfterActions.CLOSE_DOOR, false) + " ";
+		}
+		if (words.Count() > 1 && words[0] == "out")
+			text = "can " + access.CanGetOutVehicle() + " via door " + access.CanGetOutVehicleViaDoor(words[1].ToInt()) + " done " + access.GetOutVehicle(EGetOutType.ANIMATED, words[1].ToInt(), ECloseDoorAfterActions.CLOSE_DOOR, false) + " ";
+		if (words.Count() > 1 && words[0] == "turnout")
+			text = "done " + access.TurnOut(words[1] == "1") + " ";
+		text += "inside " + access.IsInCompartment() + " getting in " + access.IsGettingIn() + " out " + access.IsGettingOut();
+		BaseCompartmentSlot slot = access.GetCompartment();
+		if (slot)
+			text += " " + slot.GetCompartmentName() + " can turn out " + slot.CanTurnOut() + " turned out " + slot.IsOccupantTurnedOut();
+		return text + " at " + s_Vehicle.CoordToLocal(s_User.GetOrigin());
+	}
+
+	//! Every action point of the vehicle with its actions, asked as if the soldier looked at that point
+	protected string Look()
+	{
+		if (!s_Vehicle || !s_User)
+			return "no vehicle or no soldier";
+		s_aNear = {};
+		GetGame().GetWorld().QueryEntitiesBySphere(s_Vehicle.GetOrigin(), 60, AddNear);
+		string text;
+		foreach (IEntity entity : s_aNear)
+		{
+			array<UserActionContext> contexts = {};
+			ActionsManagerComponent.Cast(entity.FindComponent(ActionsManagerComponent)).GetContextList(contexts);
+			foreach (UserActionContext context : contexts)
+			{
+				array<BaseUserAction> actions = {};
+				context.GetActionsList(actions);
+				text += context.GetContextName() + " " + s_Vehicle.CoordToLocal(context.GetOrigin()) + " radius " + context.GetRadius() + "\n";
+				foreach (BaseUserAction action : actions)
+				{
+					action.SetActiveContext(context);
+					// the game looks the door up only for the player's own soldier
+					SCR_CompartmentUserAction seat = SCR_CompartmentUserAction.Cast(action);
+					if (seat && seat.GetCompartmentSlot())
+						seat.SetCompartmentDoorInfoIndex(seat.GetCompartmentSlot().PickDoorIndexForPoint(context.GetOrigin()));
+					bool allowed = action.CanBePerformed(s_User);
+					text += "   " + action.Type() + " '" + action.GetActionName() + "' shown " + action.CanBeShown(s_User) + " allowed " + allowed;
+					if (!allowed)
+						text += " because " + action.GetCannotPerformReason();
+					if (seat)
+					{
+						text += " door " + seat.GetCompartmentDoorInfoIndex();
+						seat.SetCompartmentDoorInfoIndex(-1);
+					}
+					text += "\n";
+				}
+			}
+		}
+		return text;
 	}
 
 	protected static ref map<string, float> s_mPressed = new map<string, float>();

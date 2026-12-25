@@ -27,12 +27,26 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       "v_hatch_gunner"
      }
     }
+    ProcAnimParams "{DAFB45AEDC5A66AD}" {
+     ResourceName "{9BF3B22226681D37}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Seat_Gunner.pap"
+     BoneNames {
+      "v_seat_gunner"
+     }
+    }
    }
   }
   SCR_BaseCompartmentManagerComponent "{51ACFBB07A14CFA6}" {
    DoorInfoList {
     CompartmentDoorReference "{0169DFC28E0AE927}" {
      AnimDoorIndex 1
+    }
+    CompartmentDoorInfo "{7A76CD8D5F395035}" {
+     AnimDoorIndex 3
+     ContextName "hatch_gunner"
+     ExitPositionInfo PointInfo "{403472B3E98E0C19}" {
+      PivotID "v_hatch_gunner"
+     }
+     FakeDoor 1
     }
    }
    CompartmentSlots {
@@ -43,6 +57,11 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       }
      }
      GetOutAction SCR_GetOutAction "{509D56664FF79DDB}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     JumpOutAction SCR_JumpOutAction "{5D0B1D47DC1C5730}" {
       ParentContextList {
        "door_r01_int"
       }
@@ -65,13 +84,14 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       }
      }
      PassengerPositionInfo EntitySlotInfo "{B1CB25848A3D93A8}" {
-      PivotID "v_root"
-      Offset -0.040 -1.060 -0.130
+      PivotID "v_seat_gunner"
      }
      ForcedFreeLook 1
-     SeatType 3
+     SeatType 1
+     CanTurnOut 1
+     TurnOutDoorIdx 1
      DoorInfoList {
-      0
+      0 1
      }
      UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
       Name "Commander (weapon station)"
@@ -90,6 +110,10 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_LayoutPath "{2180D62E7C6F0DFC}UI/layouts/HUD/WeaponSelection/WeaponSelectionMenu.layout"
     }
    }
+  }
+  TTT_FennekHatchComponent "{3F683B44094DA691}" {
+   m_sSignalName "Fennek_Hatch_Gunner"
+   m_sSeatSignalName "Fennek_Seat_Gunner"
   }
   TTT_FennekLoaderComponent "{9C273B2AB4BC623D}" {
    m_fLoadingTime 10
