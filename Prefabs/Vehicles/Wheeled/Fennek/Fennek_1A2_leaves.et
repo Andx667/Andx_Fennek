@@ -1,0 +1,45 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "49917E2594281B86"
+ components {
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek 1A2 (leaves)"
+    m_Image "{31D50682FEF605EE}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_leaves.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{E6FDEE856C28816B}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_A2.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Foliage {
+     PivotID "v_root"
+     Prefab "{5BB3C374E5601D10}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{AF09FD2F3BFEFD22}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{1D620A7C7D1FAAEB}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_leaves.et"
+    }
+    EntitySlotInfo Kit {
+     Prefab "{8EA11998A7B4DE77}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A2_Kit.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{A62062549D24E0EC}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_FLW_M2.et"
+    }
+   }
+  }
+ }
+}

@@ -23,6 +23,7 @@ VARIANTEN
 - Fennek 1A2: Waffenstation FLW 200 mit M2, GMW, MG3 oder MG5, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). NATO-Tarnung und Sand
 - Fennek JFST: Feuerunterstützung, mit neuerem Sensorkopf und zusätzlichen Antennen (Antennen nur optisch)
 - Fennek Pionier: Pioniererkundung, Staukasten und Ablage statt Sensor. Auf Basis des 1A1 oder 1A2
+- Alle auch mit Zweigen getarnt: Laub oder Nadelholz
 
 SO KOMMT IHR AN DEN FENNEK
 Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der US-Fraktion.

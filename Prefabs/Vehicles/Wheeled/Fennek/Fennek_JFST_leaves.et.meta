@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{430E9EE2D8058E5E}Prefabs/Vehicles/Wheeled/Fennek/Fennek_JFST_leaves.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

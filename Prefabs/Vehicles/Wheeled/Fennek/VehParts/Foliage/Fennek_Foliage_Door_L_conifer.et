@@ -1,0 +1,531 @@
+GenericEntity {
+ ID "538068E8DDBC6C4D"
+ components {
+  Hierarchy "{D8101C9B0765F83C}" {
+  }
+  TTT_FennekPartComponent "{D98DB2498E2ED199}" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "20DB847C62C961CC"
+   components {
+    MeshObject "{E5C34DE3B2451511}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{4C99210B6A3A9561}" {
+    }
+   }
+   coords -0.079 0.257 -0.175
+   angles -6.6 -103.9 76
+   scale 0.154
+  }
+  GenericEntity {
+   ID "C10268C51DDB0EE1"
+   components {
+    MeshObject "{B1190E31397C037E}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{03507B4FAB2FA443}" {
+    }
+   }
+   coords 0.178 -0.029 0.068
+   angles -5.2 -11.5 -78.8
+   scale 0.368
+  }
+  GenericEntity {
+   ID "49DF078B6153B3E0"
+   components {
+    MeshObject "{1487FE945DA26792}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{0F0FBC784E54213A}" {
+    }
+   }
+   coords -0.036 0.287 -0.28
+   angles -8.5 -111.5 -7.7
+   scale 0.21
+  }
+  GenericEntity {
+   ID "0D392AC9ABC0B02F"
+   components {
+    MeshObject "{1BAF5D6C13C7C077}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{0CC3C75529606143}" {
+    }
+   }
+   coords -0.02 -0.333 -0.124
+   angles -17.5 -115.8 23.8
+   scale 0.187
+  }
+  GenericEntity {
+   ID "2D86BBCEEE928F97"
+   components {
+    MeshObject "{0CE4970B43D0E01C}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{475690442727C636}" {
+    }
+   }
+   coords -0.05 0.101 0.063
+   angles -0.6 -73.9 -84.6
+   scale 0.364
+  }
+  GenericEntity {
+   ID "65C621044A168A4C"
+   components {
+    MeshObject "{89BF6DECFCBFFD0A}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{C866753B8F78B13D}" {
+    }
+   }
+   coords -0.033 -0.204 -0.141
+   angles -12 -63.7 -6.6
+   scale 0.209
+  }
+  GenericEntity {
+   ID "C23A8E9AD64BED7F"
+   components {
+    MeshObject "{EA51A25AA62C38FB}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{42AADB81E20843D8}" {
+    }
+   }
+   coords -0.079 -0.146 -0.747
+   angles -28.2 -101.7 162.6
+   scale 0.093
+  }
+  GenericEntity {
+   ID "7C5DB19D5C4D22EC"
+   components {
+    MeshObject "{68A89C8CDDAE25DE}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{98AC57C60EE6C553}" {
+    }
+   }
+   coords -0.091 0.34 -0.42
+   angles -3.6 -70.8 -141
+   scale 0.096
+  }
+  GenericEntity {
+   ID "72221DCC9158A7EB"
+   components {
+    MeshObject "{202FAEDB52D09363}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{8BCDC66E003D3B97}" {
+    }
+   }
+   coords -0.036 -0.002 -0.145
+   angles -12.2 -76.5 -60.8
+   scale 0.192
+  }
+  GenericEntity {
+   ID "E66CFA50BD63E1CB"
+   components {
+    MeshObject "{2B2B1E130E85C2F9}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{6226B472F2520E7B}" {
+    }
+   }
+   coords -0.052 0.074 -0.068
+   angles -3.9 -82.4 -131.6
+   scale 0.225
+  }
+  GenericEntity {
+   ID "77AC053ACE4101A4"
+   components {
+    MeshObject "{BB77D76197FB1390}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{04ECECAF8C893B00}" {
+    }
+   }
+   coords -0.051 0.205 -0.652
+   angles -15.8 -101.5 23.3
+   scale 0.226
+  }
+  GenericEntity {
+   ID "B91BD8320868073E"
+   components {
+    MeshObject "{89B09D5783A37403}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{87341BCDDD42393B}" {
+    }
+   }
+   coords 0.006 0.486 -0.537
+   angles 41.8 -88.7 -138.7
+   scale 0.204
+  }
+  GenericEntity {
+   ID "E7B8F721A820D618"
+   components {
+    MeshObject "{A5CF696BA0C97B55}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{AE091B07F5851968}" {
+    }
+   }
+   coords 0.071 0.09 -0.026
+   angles -23.8 -20.2 -31.5
+   scale 0.212
+  }
+  GenericEntity {
+   ID "C66ADDCC7C5A060D"
+   components {
+    MeshObject "{94964EE21E77B07A}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{0A4FB27817738E7E}" {
+    }
+   }
+   coords -0.052 0.2 -0.202
+   angles -11.8 -79.6 -82.5
+   scale 0.214
+  }
+  GenericEntity {
+   ID "FF767FC28D6727F0"
+   components {
+    MeshObject "{94E1654373482006}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{F326D0FF8CCD05E8}" {
+    }
+   }
+   coords -0.091 0.22 -0.214
+   angles -0.4 -86.9 -160.8
+   scale 0.119
+  }
+  GenericEntity {
+   ID "3CA2B0DE5A189A30"
+   components {
+    MeshObject "{258D844B4A9CF76F}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{6855D044D5378A6E}" {
+    }
+   }
+   coords 0.041 0.463 -0.018
+   angles 30 -59.9 -131.6
+   scale 0.218
+  }
+  GenericEntity {
+   ID "7A1A18F4B328A2CC"
+   components {
+    MeshObject "{B314F4F902B01F5D}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{C4E89061B97B9CA3}" {
+    }
+   }
+   coords -0.021 -0.315 -0.125
+   angles -12.3 -82.3 -80.9
+   scale 0.198
+  }
+  GenericEntity {
+   ID "0D5F1541C9D9AFF2"
+   components {
+    MeshObject "{D960342BFFBD643F}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{1E1F326BDB08F855}" {
+    }
+   }
+   coords -0.029 0.215 -0.728
+   angles -10.1 -99.7 2.5
+   scale 0.207
+  }
+  GenericEntity {
+   ID "4584495081C3AB68"
+   components {
+    MeshObject "{FD038225DBF40EBE}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{74070C3D0653376D}" {
+    }
+   }
+   coords -0.019 -0.306 -0.306
+   angles -4.8 -82.1 -79.4
+   scale 0.193
+  }
+  GenericEntity {
+   ID "0E9915F8D7F6B9C4"
+   components {
+    MeshObject "{9F11F97EA692876E}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{9EBD248B15F7BD39}" {
+    }
+   }
+   coords -0.094 0.206 -0.524
+   angles -3.9 -81.6 -38.6
+   scale 0.1
+  }
+  GenericEntity {
+   ID "68D0CD58A88C0438"
+   components {
+    MeshObject "{907992E107AF66F3}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{A2329845E214D192}" {
+    }
+   }
+   coords -0.039 -0.153 -0.262
+   angles -5.9 -111.4 161.4
+   scale 0.056
+  }
+  GenericEntity {
+   ID "2FBAEF27CE633092"
+   components {
+    MeshObject "{5EF902F0A30CEDAA}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{3DD565F348CEE0C1}" {
+    }
+   }
+   coords 0.005 -0.268 -0.311
+   angles -2.9 -84.2 -75.9
+   scale 0.149
+  }
+  GenericEntity {
+   ID "A9D9D58E6583B161"
+   components {
+    MeshObject "{72D10A7DF62F2346}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{29788B228EC9292B}" {
+    }
+   }
+   coords -0.017 0.019 -0.319
+   angles -7.7 -96.4 38.7
+   scale 0.146
+  }
+  GenericEntity {
+   ID "4A327BF802AB5BEE"
+   components {
+    MeshObject "{EC5027FF3D867C85}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{04D6BD7520E7AA17}" {
+    }
+   }
+   coords -0.023 -0.236 -0.429
+   angles -10.9 -77.8 -58.5
+   scale 0.063
+  }
+  GenericEntity {
+   ID "012227C9C71235C6"
+   components {
+    MeshObject "{FDB67C01E886DBC7}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{543148AE5CD5C9F9}" {
+    }
+   }
+   coords 0.013 -0.362 -0.058
+   angles 25.1 -58.6 -59.7
+   scale 0.114
+  }
+  GenericEntity {
+   ID "E1AD2DCFC26E2746"
+   components {
+    MeshObject "{6008C74553651DDE}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{FB8AF0C8BF7B1B05}" {
+    }
+   }
+   coords -0.016 0.406 -0.811
+   angles 26.4 -129 57.5
+   scale 0.072
+  }
+  GenericEntity {
+   ID "F1DBF338A81D12CD"
+   components {
+    MeshObject "{FF2B79EB74A5CBC6}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{DE2725E4E0DFA266}" {
+    }
+   }
+   coords 0.023 -0.347 -0.556
+   angles -23 -96 -28.1
+   scale 0.115
+  }
+  GenericEntity {
+   ID "A198A880B2BF82A0"
+   components {
+    MeshObject "{120C27B8FCFCD155}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{6A1C6F9EF86C0957}" {
+    }
+   }
+   coords -0.034 0.276 -0.188
+   angles 3.8 -79.4 -130.9
+   scale 0.147
+  }
+  GenericEntity {
+   ID "D2077437E6E435CD"
+   components {
+    MeshObject "{C380F965A2886F0B}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{02BCED9A723E218D}" {
+    }
+   }
+   coords -0.029 0.438 -0.619
+   angles 19.5 -81.8 -56.5
+   scale 0.056
+  }
+  GenericEntity {
+   ID "C40A54375DD56426"
+   components {
+    MeshObject "{71570FB1F6C25492}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{BF83F8E13A1FE2C9}" {
+    }
+   }
+   coords -0.055 -0.218 -0.662
+   angles -8 -90.4 -48.7
+   scale 0.082
+  }
+  GenericEntity {
+   ID "306E5D89F9B60371"
+   components {
+    MeshObject "{52ED537F32E5A3FE}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{AFC1BF404A85255C}" {
+    }
+   }
+   coords -0.03 -0.224 -0.529
+   angles -2.4 -76.7 -82.9
+   scale 0.064
+  }
+  GenericEntity {
+   ID "CC7BA34EB5DE8AFC"
+   components {
+    MeshObject "{369FD6D9453E3EE2}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{2AA4428584F4E858}" {
+    }
+   }
+   coords 0.007 -0.337 -0.275
+   angles -10.3 -101.1 -16.1
+   scale 0.136
+  }
+  GenericEntity {
+   ID "FFC64C3EBFC3AB46"
+   components {
+    MeshObject "{DC6D564715D5B9F1}" {
+     Object "{4C49D7FCCB21CB3A}Assets/Vegetation/Cuttings/Pinus_sylvestris_medium_01.xob"
+    }
+    Hierarchy "{A0FC5CA0E422D491}" {
+    }
+   }
+   coords -0.044 -0.153 -0.597
+   angles 2.6 -103.2 -138.6
+   scale 0.074
+  }
+  GenericEntity {
+   ID "F450B20D4802E4E0"
+   components {
+    MeshObject "{32D834A9B31323D5}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{491E29E3544A569A}" {
+    }
+   }
+   coords -0.032 -0.138 -0.383
+   angles 2.6 -75.2 -84.5
+   scale 0.055
+  }
+  GenericEntity {
+   ID "98757C364ED2AE06"
+   components {
+    MeshObject "{E6E4965E399621E4}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{E9EC242046A4AE63}" {
+    }
+   }
+   coords -0.017 -0.079 -0.003
+   angles 2.8 -58.9 -126.5
+   scale 0.076
+  }
+  GenericEntity {
+   ID "57F01DF877D09591"
+   components {
+    MeshObject "{E4BA3288E04EDEC2}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{7749B3C44E3C01CC}" {
+    }
+   }
+   coords 0.076 -0.383 -0.023
+   angles -13.1 5.1 -13.7
+   scale 0.118
+  }
+  GenericEntity {
+   ID "21DA9F282C907362"
+   components {
+    MeshObject "{CA817D37B4E93563}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{F26019DBA6115362}" {
+    }
+   }
+   coords -0.023 -0.261 -0.184
+   angles -13.8 -82.9 -61
+   scale 0.173
+  }
+  GenericEntity {
+   ID "D8331B8298BE1953"
+   components {
+    MeshObject "{AB8CBA1A5AB4DC06}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{D8C729BC57C41EFA}" {
+    }
+   }
+   coords 0.181 -0.16 -0.749
+   angles 19.7 73.3 37.7
+   scale 0.073
+  }
+  GenericEntity {
+   ID "D8B3A54B1F69174E"
+   components {
+    MeshObject "{2E6E7C0F9BAD466F}" {
+     Object "{BDC5F5921F51B497}Assets/Vegetation/Cuttings/Picea_abies_medium_01.xob"
+    }
+    Hierarchy "{3A2CE7E00FABA763}" {
+    }
+   }
+   coords -0.089 0.305 -0.433
+   angles 8.9 -81.8 179
+   scale 0.081
+  }
+  GenericEntity {
+   ID "68C8C4A42A5C0628"
+   components {
+    MeshObject "{5B34469F931A9E5A}" {
+     Object "{2E479C294C2475E7}Assets/Clutter/Vegetation/Plant/Picea_abies/c_picea_abies_mini_01.xob"
+    }
+    Hierarchy "{E92F6A20078AFE63}" {
+    }
+   }
+   coords -0.012 -0.031 -0.362
+   angles 2.2 -114.6 37.1
+   scale 0.131
+  }
+ }
+}

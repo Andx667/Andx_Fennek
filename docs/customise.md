@@ -46,3 +46,20 @@ The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_N
 ![Fennek with fitted camouflage cover](images/cover.jpg)
 
 The variant **Fennek (camouflage cover)** wears a fitted fabric cover. Windows, lights and hatches stay free, and the doors still open.
+
+## Leaves and conifer
+
+![Fennek with cut branches of leafy trees](images/game-leaves.jpg)
+
+![Fennek with cut branches of spruce and pine](images/game-conifer.jpg)
+
+Every version also comes covered in cut branches:
+
+- **(leaves)**: hazel, hornbeam, willow and fern on NATO camouflage
+- **(conifer)**: spruce and pine on green paint
+
+Windows, lights, plates, hatches and the views of sensor and weapon stay free. For that reason the roof is only thinly covered. The branches on the doors move with them, and all of them disappear when the vehicle is destroyed.
+
+!!! note "For looks only"
+
+    The branches do not make it harder for AI soldiers to spot the vehicle.

@@ -1,0 +1,39 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "5C2CB233B84256E8"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{19A9944834B026F6}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
+    }
+   }
+  }
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_sPaint "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
+   m_bDarkSign 0
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek 1A1 (conifer)"
+    m_Image "{63C2037FC53D8F71}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_conifer.edds"
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Foliage {
+     PivotID "v_root"
+     Prefab "{1D542E279B796B8B}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A1_conifer.et"
+    }
+    EntitySlotInfo Foliage_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{538068E8DDBC6C4D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_conifer.et"
+    }
+    EntitySlotInfo Foliage_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{EDE61B798DF53FFA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_conifer.et"
+    }
+   }
+  }
+ }
+}

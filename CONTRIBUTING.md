@@ -26,6 +26,7 @@ All need only Python 3.9 or newer, except `sync_assets.py`, which also needs Pil
 | --- | --- |
 | `tools/sync_assets.py` | Copies newly exported models and textures into the addon |
 | `tools/build_addon.py` | Writes import settings, materials, animations and prefabs, then checks every link. IDs stay the same on each run |
+| `tools/foliage.json` | No script: positions of the branches, written by `model/place_foliage.py` |
 | `tools/workbench.py` | Starts Workbench, imports everything, checks the scripts and shows log errors |
 
 ## Folders

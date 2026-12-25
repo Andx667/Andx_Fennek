@@ -23,6 +23,7 @@ VARIANTS
 - Fennek 1A2: FLW 200 weapon station with M2, GMW, MG3 or MG5, smoke launchers that turn with it, bow guard and jammer (looks only). NATO and sand paint
 - Fennek JFST: fire support team, with a newer sensor head and extra antennas (antennas look only)
 - Fennek Pionier: engineer reconnaissance, stowage box and tray instead of the sensor. Based on the 1A1 or 1A2
+- All of them also camouflaged with cut branches: leaves or conifer
 
 HOW TO GET ONE
 Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the US faction.

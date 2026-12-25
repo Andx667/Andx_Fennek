@@ -1,0 +1,57 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "342F0AB57058C9E0"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{AAB78884CDDF6FE9}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
+    }
+   }
+  }
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_sPaint "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
+   m_bDarkSign 0
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek 1A2 (conifer)"
+    m_Image "{28BC8F2970D041B3}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_conifer.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{E6FDEE856C28816B}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_A2.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Foliage {
+     PivotID "v_root"
+     Prefab "{29215F61EC6385E9}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_conifer.et"
+    }
+    EntitySlotInfo Foliage_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{538068E8DDBC6C4D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_conifer.et"
+    }
+    EntitySlotInfo Foliage_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{EDE61B798DF53FFA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_conifer.et"
+    }
+    EntitySlotInfo Kit {
+     Prefab "{8EA11998A7B4DE77}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A2_Kit.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{A62062549D24E0EC}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_FLW_M2.et"
+    }
+   }
+  }
+ }
+}

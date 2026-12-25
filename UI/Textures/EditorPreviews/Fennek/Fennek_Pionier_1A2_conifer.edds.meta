@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{28553E5120F71C56}UI/Textures/EditorPreviews/Fennek/Fennek_Pionier_1A2_conifer.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_Pionier_1A2_conifer.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

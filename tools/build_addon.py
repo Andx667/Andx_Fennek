@@ -468,6 +468,32 @@ def part(name, folder, xob, extra=""):
 
 HIDE = lambda n: f"  TTT_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
+# vegetation camouflage: branches of the game, placed by place_foliage.py (model scripts). Only links, no files of the game
+FOLIAGE = {}
+for key, sprigs in json.loads((ROOT / "tools" / "foliage.json").read_text()).items():
+    body = "".join(f'''  GenericEntity {{
+   ID {I(f"{key}{i}").replace("{", "").replace("}", "")}
+   components {{
+    MeshObject {I(f"{key}{i}mesh")} {{
+     Object "{model}"
+    }}
+    Hierarchy {I(f"{key}{i}hierarchy")} {{
+    }}
+   }}
+   coords {x:g} {y:g} {z:g}
+   angles {pitch:g} {yaw:g} {roll:g}
+   scale {scale:g}
+  }}
+''' for i, (model, x, y, z, pitch, yaw, roll, scale) in enumerate(sprigs))
+    FOLIAGE[key] = prefab(f"Fennek_Foliage_{key}", "VehParts/Foliage", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  Hierarchy {I(key + "hierarchy")} {{
+  }}
+{HIDE(key)} }}
+ {{
+{body} }}
+}}''')
 # what only one version carries: smoke launchers at the rear and barrel rest (1A1); bow guard, jammer, rear camera, satellite dome (1A2)
 # JFST: rear smoke launchers, antennas, camera housing, intercom. Pionier: stowage box and tray, on top of the kit of its version
 KIT = {n: part(f"Fennek_{n}_Kit", "VehParts", XOB[f"{n}_Kit"], HIDE(n + "kit")) for n in ("A1", "A2", "JFST", "PI")}
@@ -1901,7 +1927,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 SYMBOLS = {"JFST": 7, "PI": 8, "PIA2": 8}      # TTT_EFennekSymbol: artillery, engineers
 
 
-def variant(name, title, paint=None, cover=False, gun=None, role=None):
+def variant(name, title, paint=None, cover=False, gun=None, role=None, foliage=None):
     """role: None (1A1), A2, JFST, PI (Pionier 1A1), PIA2 (Pionier 1A2)"""
     p = MAN["Fennek_A2_Kit"]["points"]["socket_a2_camera_rear"]
     role_block = f'''  SCR_VehicleDamageManagerComponent "{{141326E9FD94FE40}}" {{
@@ -1948,6 +1974,8 @@ def variant(name, title, paint=None, cover=False, gun=None, role=None):
 '''
     slot = lambda n, prefab_, pivot=None, kind="EntitySlotInfo": f"    {kind} {n} {{\n" + (f"     PivotID \"{pivot}\"\n" if pivot else "") + f"     Prefab {ref(prefab_) if prefab_ else chr(34) * 2}\n    }}\n"
     slots_ = "".join(slot(n, COVER[n], b) for n, b in (("Cover", "v_root"), ("Cover_Door_L", "v_door_l01"), ("Cover_Door_R", "v_door_r01"))) if cover else ""
+    if foliage:      # leaves or conifer
+        slots_ += "".join(slot(n, FOLIAGE[f"{k}_{foliage}"], b) for n, k, b in (("Foliage", role or "A1", "v_root"), ("Foliage_Door_L", "Door_L", "v_door_l01"), ("Foliage_Door_R", "Door_R", "v_door_r01")))
     if role in ("A2", "PIA2", "JFST"):
         slots_ += slot("Kit", KIT["JFST" if role == "JFST" else "A2"])
     if role in ("PI", "PIA2"):      # stowage box instead of mast and sensor
@@ -1979,7 +2007,10 @@ VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fenn
             *(variant("Fennek_1A2" + n, "Fennek 1A2" + t, paint, gun="FLW_" + g, role="A2") for n, t, paint, g in (
                 ("", "", None, "M2"), ("_GMW", " (GMW)", None, "GMW"), ("_MG3", " (MG3)", None, "MG3"), ("_MG5", " (MG5)", None, "MG5"), ("_sand", " (sand)", "Sand", "M2"))),
             variant("Fennek_JFST", "Fennek JFST", gun="MG3", role="JFST"), variant("Fennek_JFST_GMW", "Fennek JFST (GMW)", gun="GMW", role="JFST"),
-            variant("Fennek_Pionier", "Fennek Pionier", gun="MG3", role="PI"), variant("Fennek_Pionier_1A2", "Fennek Pionier 1A2", gun="FLW_M2", role="PIA2")]
+            variant("Fennek_Pionier", "Fennek Pionier", gun="MG3", role="PI"), variant("Fennek_Pionier_1A2", "Fennek Pionier 1A2", gun="FLW_M2", role="PIA2"),
+            *(variant(f"{n}_{f}", f"{t} ({f})", paint, gun=g, role=r, foliage=f) for n, t, g, r in (
+                ("Fennek_1A1", "Fennek 1A1", None, None), ("Fennek_1A2", "Fennek 1A2", "FLW_M2", "A2"), ("Fennek_JFST", "Fennek JFST", "MG3", "JFST"),
+                ("Fennek_Pionier", "Fennek Pionier", "MG3", "PI"), ("Fennek_Pionier_1A2", "Fennek Pionier 1A2", "FLW_M2", "PIA2")) for f, paint in (("leaves", None), ("conifer", "Green")))]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{
  m_sAddon "TTT_Fennek"

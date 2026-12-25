@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{4C05479C2B376203}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_PI_leaves.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

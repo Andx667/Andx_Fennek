@@ -1,0 +1,57 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "430E9EE2D8058E5E"
+ components {
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_eSymbol 7
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek JFST (leaves)"
+    m_Image "{670A52F7F2702404}UI/Textures/EditorPreviews/Fennek/Fennek_JFST_leaves.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{673DA63995034750}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_JFST.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  TTT_FennekSensorComponent "{066EAF27697C4777}" {
+   m_sTripodPrefab "{B5302CFA2088E541}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod_BAA2.et"
+  }
+  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+   m_iStations 0
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Foliage {
+     PivotID "v_root"
+     Prefab "{B58B74C439A97676}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_JFST_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{AF09FD2F3BFEFD22}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{1D620A7C7D1FAAEB}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_leaves.et"
+    }
+    EntitySlotInfo Kit {
+     Prefab "{9EFF71A80140CA3F}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_JFST_Kit.et"
+    }
+    RegisteringComponentSlotInfo Sensor {
+     Prefab "{D81830DC98DCE30F}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Sensor_BAA2_Turret.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{E8167C57E7B995B8}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_MG3.et"
+    }
+   }
+  }
+ }
+}

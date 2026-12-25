@@ -20,7 +20,7 @@ The scout car comes in two versions. The 1A2 is an upgrade of the 1A1 that the B
 | Weapons | GMW or MG3 | M2, GMW, MG3 or MG5 |
 | Smoke launchers | Six at the rear | Six on the weapon station, they turn with it |
 | Extras | None | Bow guard, jammer, satellite antenna, larger rear camera |
-| Paint | NATO, green, sand, winter, camouflage cover | NATO, sand |
+| Paint | NATO, green, sand, winter, camouflage cover, leaves, conifer | NATO, sand, leaves, conifer |
 
 The bow guard, jammer, antenna and infrared lights are **for looks only**. The plain names carry the GMW (1A1) or the M2 (1A2). Other weapons are given in brackets.
 
@@ -89,6 +89,16 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 <figure markdown="span">
   ![Fitted camouflage cover](images/cover.jpg)
   <figcaption>Fennek 1A1 (camouflage cover)</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Cut branches of leafy trees](images/game-leaves.jpg)
+  <figcaption>Fennek 1A1 (leaves)</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Cut branches of spruce and pine](images/game-conifer.jpg)
+  <figcaption>Fennek 1A1 (conifer)</figcaption>
 </figure>
 
 </div>

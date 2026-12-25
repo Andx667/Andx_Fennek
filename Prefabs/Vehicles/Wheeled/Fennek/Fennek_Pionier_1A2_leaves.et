@@ -1,0 +1,62 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "759F2AE169CEC7AB"
+ components {
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_eSymbol 8
+   m_sSensorScreen "{63C10078B294912C}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Off.emat"
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek Pionier 1A2 (leaves)"
+    m_Image "{06998C518FE9B649}UI/Textures/EditorPreviews/Fennek/Fennek_Pionier_1A2_leaves.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{22700F4D09B13BC8}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_PIA2.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+   m_iStations 0
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Foliage {
+     PivotID "v_root"
+     Prefab "{6D6735D617804888}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_PIA2_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_L {
+     PivotID "v_door_l01"
+     Prefab "{AF09FD2F3BFEFD22}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_leaves.et"
+    }
+    EntitySlotInfo Foliage_Door_R {
+     PivotID "v_door_r01"
+     Prefab "{1D620A7C7D1FAAEB}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_leaves.et"
+    }
+    EntitySlotInfo Kit {
+     Prefab "{8EA11998A7B4DE77}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A2_Kit.et"
+    }
+    EntitySlotInfo Role {
+     PivotID "v_root"
+     Prefab "{A49C9A28FAAABE0B}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_PI_Kit.et"
+    }
+    EntitySlotInfo Mast {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Sensor {
+     Prefab ""
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{A62062549D24E0EC}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_FLW_M2.et"
+    }
+   }
+  }
+ }
+}

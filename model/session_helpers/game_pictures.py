@@ -117,6 +117,19 @@ def cover():
     save(shot("cover"), "09_camouflage_cover", y=0.4)
 
 
+def foliage():
+    """Guide pictures, and the Game Master previews (.tif) of the versions with leaves or conifer: the branches only exist in the game"""
+    for kind in ("leaves", "conifer"):
+        for version in ("1A1", "1A2", "JFST", "Pionier", "Pionier_1A2"):
+            name = f"Fennek_{version}_{kind}"
+            outside(name, f"{FIELD} 180", "-4.6 1.9 7.0 -0.1 1.25 0 38" if "1A2" in version else "-4.6 1.9 7.0 -0.1 1.15 0 36")
+            image = shot(name)
+            top = int((image.height - image.width * 9 // 16) * 0.5)
+            image.crop((0, top, image.width, top + image.width * 9 // 16)).resize((1024, 576), Image.LANCZOS).save(OUT / f"{name}.tif", compression="tiff_lzw")
+            if version == "1A1":
+                save(image, f"game-{kind}", 1040, 656)
+
+
 def sand():
     outside("Fennek_1A1_sand", f"{HILL} 240", "-4.8 1.7 7.3 0 1.5 0.2 35")
     save(shot("sand"), "10_sand", y=0.45)
@@ -189,7 +202,7 @@ def sensor():
     save(shot("hatch"), "game-hatch", 1040, 656, 0.9)
 
 
-PICTURES = (nato, mast, cover, sand, terrain, smoke, console, master, driver, sensor)
+PICTURES = (nato, mast, cover, foliage, sand, terrain, smoke, console, master, driver, sensor)
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
