@@ -12,7 +12,7 @@ if 'open' in a:
 yaw,el=[O[n] for n in(('Pivot_FLW_Yaw','Pivot_FLW_Elevation') if V=='A2' else ('Pivot_WS_Yaw','Pivot_WS_Elevation'))]
 el.constraints.clear(); yaw.constraints.clear(); vl.update()
 out=fennek_modes.OUT[ROLE]; guns=tuple(g for g in fennek_modes.GUNS if g!=W+'_')
-M=[o for o in O if o.type=='MESH' and o.users_collection and not o.name.startswith(('Bolt','Cover_','Mark_')+out+guns)]
+M=[o for o in O if o.type=='MESH' and o.users_collection and not o.name.startswith(('Bolt','Cover_Body','Cover_Door','Mark_')+out+guns)]
 for o in M: o.hide_set(False)
 dg=bpy.context.evaluated_depsgraph_get()
 def up(o):

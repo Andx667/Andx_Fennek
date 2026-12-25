@@ -122,5 +122,10 @@ for off, r0, c in ((.183, .37, (232, 232, 228, 255)), (0, .175, (38, 40, 46, 255
 x, y, w, h = R('tactical'); C = (232, 232, 226, 255); d.rectangle((x + 190, y + 90, x + 730, y + 430), outline=C, width=24); d.line((x + 200, y + 425, x + 720, y + 95), fill=C, width=22); d.text((x + 90, y + 400), '4', font=F(190), fill=C, anchor='mm'); d.text((x + 950, y + 400), 'L3', font=F(190), fill=C, anchor='mm'); d.line((x + 460, y + 20, x + 460, y + 90), fill=C, width=22)
 x, y, w, h = R('shield'); C = (226, 214, 160, 255); d.rectangle((x + w // 2 - 50, y + 60, x + w // 2 + 50, y + h - 60), fill=C); d.rectangle((x + 60, y + h // 2 - 50, x + w - 60, y + h // 2 + 50), fill=C)
 x, y, w, h = R('tyre'); d.rounded_rectangle((x + 10, y + 10, x + w - 10, y + h - 10), 20, fill=(70, 180, 110, 255)); d.text((x + w // 2, y + h // 2), '7,2 bar\n720 kPa', font=F(110), fill=(16, 30, 20, 255), anchor='mm', align='center')
-x, y, w, h = R('caution'); d.rectangle((x + 10, y + 10, x + w - 10, y + h - 10), fill=(226, 178, 32, 255)); d.text((x + w // 2, y + h // 2), 'VORSICHT\nLASER', font=F(110), fill=(16, 16, 16, 255), anchor='mm', align='center')
+x, y, w, h = R('winch'); T = lambda k: [(x + 196 + a * k, y + 236 + b * k) for a, b in ((0, -205), (178, 104), (-178, 104))]      # hand injury at the rope, type label
+d.polygon(T(1.1), fill=(16, 16, 16, 255)); d.polygon(T(1), fill=(238, 196, 24, 255)); d.polygon(T(.86), fill=(16, 16, 16, 255)); d.polygon(T(.74), fill=(238, 196, 24, 255))
+d.ellipse((x + 200, y + 220, x + 262, y + 282), fill=(16, 16, 16, 255)); d.line((x + 126, y + 226, x + 230, y + 226), fill=(16, 16, 16, 255), width=14); d.rounded_rectangle((x + 122, y + 246, x + 196, y + 284), 12, fill=(16, 16, 16, 255))
+d.rectangle((x + 430, y + 24, x + 620, y + 376), fill=(24, 24, 26, 255)); d.rectangle((x + 520, y + 250, x + 600, y + 350), fill=(190, 190, 186, 255))
+for i in range(8): d.line((x + 450, y + 50 + i * 24, x + 590 - 37 * (i % 3), y + 50 + i * 24), fill=(170, 170, 166, 255), width=7)
+x, y, w, h = R('mlc'); C = (170, 180, 168, 255); d.ellipse((x + 14, y + 14, x + w - 14, y + h - 14), outline=C, width=30); d.text((x + w // 2, y + h // 2), '12', font=F(250), fill=C, anchor='mm')
 m.resize((W, H_), Image.LANCZOS).save(f'{OUT}/Fennek_Markings_BCA.tif', compression='tiff_lzw')

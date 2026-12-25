@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{45B686453A8420A4}Assets/Vehicles/Wheeled/Fennek/Data/Window_Mesh_In.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

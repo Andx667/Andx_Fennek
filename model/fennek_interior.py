@@ -137,4 +137,6 @@ def decal(name,o_,d_,w,h,k,up=Z,flip=False):
 bpy.context.view_layer.update()
 for s,t in((-1,'L'),(1,'R')): decal('Mark_Tyre_Rear_'+t,(s*4,-1.44,1.195),(-s,0,0),.10,.055,'tyre'); decal('Mark_Tyre_Front_'+t,(s*4,1.76,1.13),(-s,0,0),.10,.055,'tyre')   # tyre pressure labels (photos 11, 34)
 for s,t in((-1,'L'),(1,'R')): decal('Mark_Cross_'+t,(s*4,-.6725,1.43),(-s,0,0),.19,.19,'cross')   # middle of the cross panel (photos 01, 11)
+decal('Mark_MLC',(.312,5,.55),(0,-1,0),.21,.165,'mlc')          # bridge class under the bow (photos 10, 26)
+decal('Mark_Winch',(.018,5,.848),(0,-1,0),.085,.0525,'winch')     # warning and type label beside the winch (photos 10, 20, 26, 31)
 # tactical sign: fennek_reel.py

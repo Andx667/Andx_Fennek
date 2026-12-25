@@ -55,6 +55,19 @@ You can camouflage any Fennek during the game, with the fabric cover, leaves or 
 
 Mission makers can set **Start** in the component `TTT_FennekCamouflageComponent`. It must match the parts in the three `Camouflage` slots, so the easiest way is to start from a variant that already wears them.
 
+## Window covers
+
+![Fennek with mesh covers over the windows](images/window-covers.jpg)
+
+Dark mesh covers keep the windows from flashing in the sun. Any Fennek can wear them, also together with camouflage:
+
+1. Stop the vehicle and stand outside, beside the windscreen. Both sides work.
+2. Choose **Attach window covers** and hold the action key for four seconds.
+
+The covers go over the windscreen, the side windows and the slits in one step. The crew still sees through them, only a little darker. **Remove window covers** at the same place takes them off again.
+
+Mission makers can tick **Window Covers At Start** in the component `TTT_FennekCamouflageComponent`. The covers appear when the mission starts, not in the editor.
+
 ## Camouflage cover
 
 ![Fennek with fitted camouflage cover](images/cover.jpg)

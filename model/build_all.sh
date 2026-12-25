@@ -2,7 +2,7 @@
 # Rebuilds model, textures and exports, then runs every check. Usage: bash build_all.sh <blender.exe> <python with numpy+Pillow>
 cd "$(dirname "$0")" || exit 1; B="$1"; P="$2"; L=export/logs; mkdir -p $L export/Textures
 "$B" -b fennek_functional.blend -P bake_wear.py   # wear maps for the paint
-( "$P" make_textures.py export/Textures & "$P" make_interior_textures.py export/Textures & "$P" make_cover_texture.py export/Textures & "$P" make_reticle.py & "$P" make_sign_textures.py export/Textures & "$B" -b --factory-startup -P build_fennek_functional.py > $L/build.txt 2>&1 & wait )
+( "$P" make_textures.py export/Textures & "$P" make_interior_textures.py export/Textures & "$P" make_cover_texture.py export/Textures & "$P" make_mesh_texture.py export/Textures & "$P" make_reticle.py & "$P" make_sign_textures.py export/Textures & "$B" -b --factory-startup -P build_fennek_functional.py > $L/build.txt 2>&1 & wait )
 ( "$B" -b fennek_functional.blend -P export_fennek.py > $L/export.txt 2>&1 & "$B" -b fennek_functional.blend -P check_motion.py -- A1 GMW > $L/motion_A1_GMW.txt 2>&1 & wait )
 "$B" -b export/fennek_export.blend -P write_manifest.py > $L/manifest.txt 2>&1
 ( "$P" make_palette_texture.py export/Textures & "$B" -b --factory-startup -P verify_export.py > $L/verify.txt 2>&1 & "$B" -b fennek_functional.blend -P check_motion.py -- A1 MG3 > $L/motion_A1_MG3.txt 2>&1 & wait )

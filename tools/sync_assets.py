@@ -32,6 +32,7 @@ FILES = {
     "Fennek_Cover.fbx": "Cover",
     "Fennek_Cover_Door_L.fbx": "Cover",
     "Fennek_Cover_Door_R.fbx": "Cover",
+    "Fennek_Window_Covers.fbx": "Cover",
     "Fennek_Sensor.fbx": "Sensor",
     "Fennek_Tripod.fbx": "Sensor",
     "Fennek_Cable.fbx": "Sensor",

@@ -786,6 +786,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    m_sConifer "{1D542E279B796B8B}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A1_conifer.et"
    m_sConiferDoorL "{538068E8DDBC6C4D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_L_conifer.et"
    m_sConiferDoorR "{EDE61B798DF53FFA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_Door_R_conifer.et"
+   m_sWindowCovers "{91890CB42ACCE955}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Window_Covers.et"
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
@@ -799,6 +800,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     EntitySlotInfo Camouflage_Door_R {
      PivotID "v_door_r01"
+     Prefab ""
+    }
+    EntitySlotInfo Window_Covers {
+     PivotID "v_root"
      Prefab ""
     }
     RegisteringComponentSlotInfo Sensor {
@@ -1078,6 +1083,26 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.6
      Omnidirectional 0
     }
+    UserActionContext "{27511B14B91389C3}" {
+     ContextName "window_covers_l"
+     Position PointInfo "{83EB9B2EEFE7B79C}" {
+      PivotID "v_body"
+      Offset -1.2 1.3 1.3
+      Angles 0 -90 0
+     }
+     Radius 0.4
+     Omnidirectional 0
+    }
+    UserActionContext "{5C091607480E5161}" {
+     ContextName "window_covers_r"
+     Position PointInfo "{5F355462625E95B9}" {
+      PivotID "v_body"
+      Offset 1.2 1.3 1.3
+      Angles 0 90 0
+     }
+     Radius 0.4
+     Omnidirectional 0
+    }
    }
    additionalActions {
     SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
@@ -1186,6 +1211,20 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Duration 6
      m_eKind 3
      m_sText "Attach conifer branches"
+    }
+    TTT_FennekWindowCoverAction "{935571550F97B0AE}" {
+     ParentContextList {
+      "window_covers_l" "window_covers_r"
+     }
+     Duration 4
+     m_bAttach 0
+    }
+    TTT_FennekWindowCoverAction "{BC1C0F3DE56073BE}" {
+     ParentContextList {
+      "window_covers_l" "window_covers_r"
+     }
+     Duration 4
+     m_bAttach 1
     }
    }
   }

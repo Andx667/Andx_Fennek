@@ -1,2 +1,2 @@
 0.1.0
-First version: Fennek 1A1, 1A2, JFST and Pionier in 25 variants, GMW, MG3, MG5 and M2, smoke launchers, sensor mast and tripod, reversing camera, roof hatches, camouflage to attach in the game, winch, convoy marker, plate and tactical sign.
+First version: Fennek 1A1, 1A2, JFST and Pionier in 25 variants, GMW, MG3, MG5 and M2, smoke launchers, sensor mast and tripod, reversing camera, roof hatches, camouflage and window covers to attach in the game, winch, convoy marker, plate and tactical sign.

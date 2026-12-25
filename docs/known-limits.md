@@ -4,7 +4,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 ## Not tested
 
-- Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage
+- Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
 - Consoles
 - Balance of armour and damage
 

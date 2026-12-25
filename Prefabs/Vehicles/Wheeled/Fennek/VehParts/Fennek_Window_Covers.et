@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "91890CB42ACCE955"
+ components {
+  MeshObject "{EE4FE57F31AADA8F}" {
+   Object "{6530E95498E8AC84}Assets/Vehicles/Wheeled/Fennek/Cover/Fennek_Window_Covers.xob"
+  }
+  Hierarchy "{4DF192A7919EBD4C}" {
+  }
+  TTT_FennekPartComponent "{8455476457100762}" {
+  }
+ }
+}

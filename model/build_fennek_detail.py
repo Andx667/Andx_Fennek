@@ -137,8 +137,10 @@ def ring(name,quad,o,i,m,t,lift=0,side=1):
     for a in range(k):
         b=(a+1)%k; f+=[(a,b,k+b,k+a),(2*k+a,2*k+b,3*k+b,3*k+a),(a,b,2*k+b,2*k+a),(k+a,k+b,3*k+b,3*k+a)]
     ob=mesh(name,[Vector((q.x*side,q.y,q.z)) for q in v],f,m,bevel=.003); return ob,pt,n
+WINDOWS={}; WIPERS={}      # for the window covers in fennek_extras.py
 def window(tag,quad,o,i,side=1,nb=(7,3),gasket=.012):
     """bolted armour frame, rubber gasket and recessed pane"""
+    WINDOWS[tag]=(quad,o,side)
     ob,pt,n=ring('Frame_'+tag,quad,o,i,GREEN,.022,side=side)
     cu=sum(q[0] for q in i)/4; cv=sum(q[1] for q in i)/4; g=[(q[0]+(cu-q[0])*gasket*4,q[1]+(cv-q[1])*gasket*7) for q in i]
     ring('Gasket_'+tag,quad,i,g,BLACK,.014,side=side); onplane('Glass_'+tag,quad,g,GLASS,.003,.004,side=side)
@@ -297,8 +299,29 @@ tube('Winch_Cable',fillet([(wx0,2.77,.805),(wx0-.02,2.86,.79),(wx0-.10,2.87,.70)
 box('Coupling_Block',(-.02,2.66,.665),(.15,.12,.13),GREEN,.012); 
 for z in(.63,.70): box('Coupling_Jaw_%d'%(z*100),(-.02,2.755,z),(.10,.10,.025),GREEN,.010)
 cyl('Coupling_Pin',.014,.15,'z',(-.02,2.77,.675),DARK,14); tube('Coupling_Lever',[(-.09,2.66,.66),(-.18,2.66,.66)],.011,GREEN); cyl('Coupling_Knob',.018,.02,'x',(-.185,2.66,.66),GREEN,12)
+# securing chains and the wire loop (photos 10, 20, 26)
+def chain(name,pts,m=STEEL,pitch=.024,w=.0075,r=.0026):
+    """links along a path, every second one turned by 90 degrees"""
+    P=[Vector(p) for p in pts]; L=[0]
+    for a,b in zip(P,P[1:]): L.append(L[-1]+(b-a).length)
+    def at(d):
+        i=next((i for i in range(len(P)-1) if d<=L[i+1]),len(P)-2); return P[i].lerp(P[i+1],(d-L[i])/(L[i+1]-L[i]))
+    n=max(2,round(L[-1]/pitch)); q=L[-1]/n; v=[]; f=[]
+    for k in range(n):
+        a,b=at(k*q),at((k+1)*q); d=(b-a).normalized(); s=d.cross(Vector((0,1,0))); s=(s if s.length>.2 else d.cross(X_)).normalized(); t=d.cross(s)
+        if k%2: s,t=t,s
+        c=(a+b)/2; e=q/2+r; o=len(v); R_=[(e,0),(e*.6,w),(-e*.6,w),(-e,0),(-e*.6,-w),(e*.6,-w)]
+        for x,y in R_:
+            u=(d*x+s*y).normalized(); v+=[c+d*x+s*y+(u*math.cos(g)+t*math.sin(g))*r for g in(0,math.pi/2,math.pi,-math.pi/2)]
+        f+=[(o+i*4+j,o+i*4+(j+1)%4,o+(i+1)%6*4+(j+1)%4,o+(i+1)%6*4+j) for i in range(6) for j in range(4)]
+    return mesh(name,v,f,m)
+X_=Vector((1,0,0))
+for s,t in((-1,'L'),(1,'R')): chain('Chain_Shackle_'+t,fillet([(s*.457-.077,2.655,.682),(s*.457-.079,2.660,.545),(s*.457-.035,2.668,.470),(s*.457+.045,2.668,.478),(s*.457+.079,2.660,.550),(s*.457+.077,2.655,.682)],.03))
+chain('Chain_Coupling',fillet([(-.024,2.772,.757),(-.052,2.812,.752),(-.056,2.824,.70),(-.056,2.822,.545),(-.040,2.800,.492),(-.022,2.775,.520),(-.020,2.770,.592)],.018))
+tube('Wire_Loop',[(-.190+.034*math.sin(a*math.pi/9)*(1-math.cos(a*math.pi/9))*.75,2.672+.012*math.sin(a*math.pi/9),.555+.105*math.cos(a*math.pi/9)) for a in range(18)],.0017,STEEL,4,closed=True)
 # wipers: pivot on the lower frame, blade parked along the glass
 def wiper(tag,quad,pu,bu0,bu1,side=1):
+    WIPERS[tag]=pu
     p=[Vector(q) for q in quad]; n=(p[1]-p[0]).cross(p[3]-p[0]).normalized()
     if n.dot((p[0]+p[2])/2-Vector((0,0,.9)))<0: n=-n
     pt=lambda u,v,h:(lambda q:(q.x*side,q.y,q.z))((p[0]*(1-u)+p[1]*u)*(1-v)+(p[3]*(1-u)+p[2]*u)*v+n*h)

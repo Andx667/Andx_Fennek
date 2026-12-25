@@ -6,7 +6,7 @@ enum TTT_EFennekCamouflage
 	CONIFER
 }
 
-[ComponentEditorProps(category: "TTT/Fennek", description: "Camouflage on the hull and both doors, which players can attach and remove")]
+[ComponentEditorProps(category: "TTT/Fennek", description: "Camouflage on the hull and both doors and the mesh covers of the windows, which players can attach and remove")]
 class TTT_FennekCamouflageComponentClass : ScriptComponentClass
 {
 }
@@ -47,10 +47,21 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 	[Attribute(uiwidget: UIWidgets.ResourceNamePicker, desc: "Conifer: right door", params: "et")]
 	protected ResourceName m_sConiferDoorR;
 
+	[Attribute(uiwidget: UIWidgets.ResourceNamePicker, desc: "Mesh covers against reflections of the windows. Empty: not offered", params: "et")]
+	protected ResourceName m_sWindowCovers;
+
+	[Attribute(defvalue: "0", desc: "Window covers attached at the start")]
+	protected bool m_bWindowCoversAtStart;
+
 	[RplProp(onRplName: "Apply")]
 	protected TTT_EFennekCamouflage m_eKind;
 
-	protected TTT_EFennekCamouflage m_eApplied; // what the slots hold on this machine
+	[RplProp(onRplName: "Apply")]
+	protected bool m_bWindowCovers;
+
+	// what the slots hold on this machine
+	protected TTT_EFennekCamouflage m_eApplied;
+	protected bool m_bWindowCoversApplied;
 
 	//------------------------------------------------------------------------------------------------
 	TTT_EFennekCamouflage GetKind()
@@ -94,6 +105,30 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	bool HasWindowCovers()
+	{
+		return !m_sWindowCovers.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool AreWindowCoversAttached()
+	{
+		return m_bWindowCovers;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: attach or remove the window covers for everybody
+	void SetWindowCovers(bool attached)
+	{
+		if (attached == m_bWindowCovers || !HasWindowCovers())
+			return;
+
+		m_bWindowCovers = attached;
+		Replication.BumpMe();
+		Apply();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void GetParts(TTT_EFennekCamouflage kind, out ResourceName hull, out ResourceName doorL, out ResourceName doorR)
 	{
 		switch (kind)
@@ -122,19 +157,32 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 	//! Runs regularly too, so that players who join later get the current state
 	protected void Apply()
 	{
-		if (m_eApplied == m_eKind)
+		if (m_eApplied == m_eKind && m_bWindowCoversApplied == m_bWindowCovers)
 			return;
 
 		SlotManagerComponent slots = SlotManagerComponent.Cast(GetOwner().FindComponent(SlotManagerComponent));
 		if (!slots)
 			return;
 
-		ResourceName hull, doorL, doorR;
-		GetParts(m_eKind, hull, doorL, doorR);
-		Fill(slots.GetSlotByName("Camouflage"), hull);
-		Fill(slots.GetSlotByName("Camouflage_Door_L"), doorL);
-		Fill(slots.GetSlotByName("Camouflage_Door_R"), doorR);
-		m_eApplied = m_eKind;
+		if (m_eApplied != m_eKind)
+		{
+			ResourceName hull, doorL, doorR;
+			GetParts(m_eKind, hull, doorL, doorR);
+			Fill(slots.GetSlotByName("Camouflage"), hull);
+			Fill(slots.GetSlotByName("Camouflage_Door_L"), doorL);
+			Fill(slots.GetSlotByName("Camouflage_Door_R"), doorR);
+			m_eApplied = m_eKind;
+		}
+
+		if (m_bWindowCoversApplied != m_bWindowCovers)
+		{
+			ResourceName covers;
+			if (m_bWindowCovers)
+				covers = m_sWindowCovers;
+
+			Fill(slots.GetSlotByName("Window_Covers"), covers);
+			m_bWindowCoversApplied = m_bWindowCovers;
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -172,6 +220,7 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 
 		m_eKind = m_eStart;
 		m_eApplied = m_eStart;
+		m_bWindowCovers = m_bWindowCoversAtStart;
 		if (GetGame().InPlayMode())
 			GetGame().GetCallqueue().CallLater(Apply, INTERVAL, true);
 	}
@@ -239,6 +288,60 @@ class TTT_FennekCamouflageAction : ScriptedUserAction
 	override bool GetActionNameScript(out string outName)
 	{
 		outName = m_sText;
+		return true;
+	}
+}
+
+//! Beside the windscreen on both sides, from outside: attach or remove the mesh covers of all windows.
+class TTT_FennekWindowCoverAction : ScriptedUserAction
+{
+	[Attribute(defvalue: "1", desc: "True attaches, false removes")]
+	protected bool m_bAttach;
+
+	protected TTT_FennekCamouflageComponent m_Camouflage;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Camouflage = TTT_FennekCamouflageComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekCamouflageComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		if (!m_Camouflage || !character || character.IsInVehicle() || m_Camouflage.IsDestroyed())
+			return false;
+
+		return m_Camouflage.HasWindowCovers() && m_Camouflage.AreWindowCoversAttached() != m_bAttach;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (m_Camouflage && m_Camouflage.IsStanding())
+			return true;
+
+		SetCannotPerformReason("The vehicle must stand still");
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Checks again: two players may have started at the same time
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (Replication.IsServer() && CanBeShownScript(pUserEntity) && CanBePerformedScript(pUserEntity))
+			m_Camouflage.SetWindowCovers(m_bAttach);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		if (m_bAttach)
+			outName = "Attach window covers";
+		else
+			outName = "Remove window covers";
+
 		return true;
 	}
 }

@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{A8332530CB38517D}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Window_Mesh_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_Window_Mesh_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

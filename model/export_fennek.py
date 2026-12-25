@@ -49,9 +49,9 @@ diag={o.name:(o.matrix_world.to_3x3()@Vector(o.dimensions)).length if False else
 def coll(n): c=bpy.data.collections.new(n); sc.collection.children.link(c); return c
 # plain-colour parts share one material and one small texture: fewer draw calls. palette.json feeds make_palette_texture.py
 import json
-PALETTE=[n for n in ('Rubber_Black','Dark_Steel','Steel','Screen','Interior_Paint','Seat_Fabric','Lamp','Lens_Glass','Light_Orange','Light_Red','Plate_White','Interior_Foam','Interior_Liner','Interior_Dash','Seat_Leather','Canvas','Interior_Green','Hose_Blue','Mirror_Glass','Brass','Dome_Sand','Lens_Violet','Strap_Web','Gun_Steel','Lens_Coated') if n in bpy.data.materials]
+PALETTE=[n for n in ('Rubber_Black','Dark_Steel','Steel','Screen','Interior_Paint','Seat_Fabric','Lamp','Lens_Glass','Light_Orange','Light_Red','Plate_White','Interior_Foam','Interior_Liner','Interior_Dash','Seat_Leather','Canvas','Interior_Green','Hose_Blue','Mirror_Glass','Brass','Dome_Sand','Lens_Violet','Strap_Web','Gun_Steel','Lens_Coated','Cover_Vinyl') if n in bpy.data.materials]
 GUNS_=('M2','MG3','MG5','GMW'); GUNM={g:bpy.data.materials.new('Gun_'+g) for g in GUNS_}
-KEEPUV={'Gun_'+g for g in GUNS_}|{'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Map','Markings'}|{m.name for m in bpy.data.materials if m.name.startswith(('Sign_','Plate_Digit'))}; NC,NR=8,4
+KEEPUV={'Gun_'+g for g in GUNS_}|{'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Map','Markings','Window_Mesh','Window_Mesh_In'}|{m.name for m in bpy.data.materials if m.name.startswith(('Sign_','Plate_Digit'))}; NC,NR=8,4
 def _bsdf(m): n=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'); return [round(v,4) for v in n.inputs['Base Color'].default_value[:3]]+[round(n.inputs['Roughness'].default_value,3),round(n.inputs['Metallic'].default_value,3)]
 json.dump({'grid':[NC,NR],'swatches':{n:_bsdf(bpy.data.materials[n]) for n in PALETTE}},open(os.path.join(H,'palette.json'),'w'),indent=1)
 PARTS=bpy.data.materials.new('Vehicle_Parts'); CLEAN=bpy.data.materials.new('Vehicle_Parts_Clean'); LENSES=bpy.data.materials.new('Vehicle_Lens')      # clean: weapon stations and sensors, lens: no dust at all
@@ -296,12 +296,23 @@ for n,src,m in(('Fennek_Cover','Cover_Body',I),('Fennek_Cover_Door_L','Cover_Doo
         for l in o.data.uv_layers['UVMap'].data: l.uv=(l.uv[0]*2,l.uv[1]*2)          # 2 m per tile
         print('LOD',o.name,'tris',len(o.data.polygons),'mats',1)
     save(C,n)
+# window covers: one attachment for all five panes, all of them sit on the hull
+C=coll('Fennek_Window_Covers')
+for k,r in enumerate((1,.5,.25,.12)):
+    me=O['Cover_Windows'].data.copy(); me.transform(O['Cover_Windows'].matrix_world); o=O.new('Fennek_Window_Covers_LOD%d'%k,me); C.objects.link(o); me.name=o.name
+    b=bmesh.new(); b.from_mesh(me)
+    if k>1: bmesh.ops.delete(b,geom=[f for f in b.faces if me.materials[f.material_index].name=='Steel'],context='FACES')
+    b.to_mesh(me); b.free()
+    if r<1: q=o.modifiers.new('d','DECIMATE'); q.ratio=r; bpy.context.view_layer.objects.active=o; bpy.ops.object.modifier_apply(modifier='d')
+    b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.triangulate(b,faces=b.faces); bmesh.ops.delete(b,geom=[f for f in b.faces if f.calc_area()<3e-7],context='FACES'); b.to_mesh(o.data); b.free(); uvbox(o.data); palette(o.data,True); uv2(o.data)
+    print('LOD',o.name,'tris',len(o.data.polygons),'mats',[m.name for m in o.data.materials])
+save(C,'Fennek_Window_Covers')
 C=coll('Fennek_Wheel'); inv=W('Wheel_FR').inverted()
 for k in range(4): lod('Fennek_Wheel',by['Wheel'],inv,None,k,C)
 TY='rubber_tire_4mm_min_C2BF4F9689827271'; collider('UCX_VC_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'VehicleComplex',TY); collider('UCX_FG_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'FireGeo',TY); save(C,'Fennek_Wheel')
 # burnt-out wreck: no glass, tyres, mirrors, antennas or soft parts; sits on its rims
 NOWRECK=os.environ.get('NO_WRECKS')      # look-only changes: the old wreck files stay
-WM=bpy.data.materials.new('Wreck_Burnt'); GONE=('Glass','Gasket','Mirror','Antenna','Tyre','Tread','Seat','Pouch','Door_Bag','Door_Foam','Net_Bag','Tray_','Air_Line','Console_Co','Radio_Cord','Wiper','Marker','Headlight_Lens','Lamp_','Side_Turn','Rear_Lens','Arch_Brush','Mudflap','Mark_','Screen','Dash_Switch','Dash_Knob','Dash_Rocker','Bolt','Lens','Roof_Cable','JF_UHF_R','JF_UHF_S','JF_XWing','JF_Strap','PI_Strap','PI_Cushion','WS_Cable','WS_Bellows','Hose')
+WM=bpy.data.materials.new('Wreck_Burnt'); GONE=('Glass','Gasket','Mirror','Antenna','Tyre','Tread','Seat','Pouch','Door_Bag','Door_Foam','Net_Bag','Tray_','Air_Line','Console_Co','Radio_Cord','Wiper','Marker','Headlight_Lens','Lamp_','Side_Turn','Rear_Lens','Arch_Brush','Mudflap','Mark_','Chain_','Wire_Loop','Screen','Dash_Switch','Dash_Knob','Dash_Rocker','Bolt','Lens','Roof_Cable','JF_UHF_R','JF_UHF_S','JF_XWing','JF_Strap','PI_Strap','PI_Cushion','WS_Cable','WS_Bellows','Hose')
 WRECK=lambda *SETS:[o for o in SRC if asset(o) in('Body',*SETS) and not o.name.startswith(GONE) and diag[o.name]>.03]+[o for o in SRC if bone(o).startswith('Wheel_') and not o.name.startswith(GONE)]
 for n,ax,a in(('Pivot_Door_L',2,-38),('Pivot_Hatch_Driver',0,70),('Pivot_Hatch_Left',0,95),('Pivot_WS_Yaw',2,-28),('Pivot_WS_Elevation',0,-8),('Pivot_FLW_Yaw',2,-28),('Pivot_FLW_Elevation',0,-8),('Pivot_Sensor_Yaw',2,65),('Pivot_Sensor_Tilt',0,18)): O[n].rotation_euler[ax]+=math.radians(a)
 bpy.context.view_layer.update(); DN=Matrix.Translation((0,0,-.235))@Matrix.Rotation(math.radians(1.6),4,'Y')
@@ -326,6 +337,6 @@ for n,src in LIGHTS.items():
     e=O.new('interaction_point',None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(c); C.objects.link(e); save(C,'Lights/Fennek_Light_'+n)
 # keep only the export collections in the working file
 for o in list(O):
-    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
+    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Window','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'fennek_export.blend'))

@@ -110,6 +110,10 @@ emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0,
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Map", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
+# window covers: the mesh is two sheets, dense seen from outside and thin seen from the seats.
+# SortBias: the outer one is drawn after the glass, the inner one before it, whatever the angle
+for n, a, z in (("Window_Mesh", 1, 10), ("Window_Mesh_In", 0.42, -10)):
+    emat(n, BCRMap=tex("Fennek_Window_Mesh_BCA"), OpacityMap=tex("Fennek_Window_Mesh_A"), Sort="translucent", BlendMode="AlphaBlend", SortBias=z, AlphaMul=a, ZWrite=0, CastShadow=0, SpecularMul=0.2)
 emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
@@ -144,7 +148,7 @@ class TTT_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 
@@ -189,7 +193,7 @@ def model(name, folder="", lamp=None):
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "JFST_Kit": "Kits", "PI_Kit": "Kits", "MG5": "Weapons",
                                              "Wreck": "Dst", "Wreck_A2": "Dst", "Wreck_JFST": "Dst", "Wreck_PI": "Dst", "Wreck_PIA2": "Dst", "Mast": "Sensor", "Sensor_BAA2": "Sensor",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
@@ -468,6 +472,7 @@ def part(name, folder, xob, extra=""):
 
 HIDE = lambda n: f"  TTT_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
+WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
 # vegetation camouflage: branches of the game, placed by place_foliage.py (model scripts). Only links, no files of the game
 FOLIAGE = {}
 for key, sprigs in json.loads((ROOT / "tools" / "foliage.json").read_text()).items():
@@ -676,7 +681,14 @@ ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close 
  Duration 6
  m_eKind {k}
  m_sText "{text}"
-}}''' for k, text in enumerate(("Remove camouflage", "Attach fabric cover", "Attach leaves", "Attach conifer branches")))]
+}}''' for k, text in enumerate(("Remove camouflage", "Attach fabric cover", "Attach leaves", "Attach conifer branches"))),
+           *(f'''TTT_FennekWindowCoverAction {I(f"actWindowCovers{k}")} {{
+ ParentContextList {{
+  "window_covers_l" "window_covers_r"
+ }}
+ Duration 4
+ m_bAttach {k}
+}}''' for k in (0, 1))]
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
@@ -684,7 +696,8 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
             context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
             context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4),
-            context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0")]
+            context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0"),
+            context("window_covers_l", "v_body", "-1.2 1.3 1.3", 0.4, "0 -90 0"), context("window_covers_r", "v_body", "1.2 1.3 1.3", 0.4, "0 90 0")]
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
@@ -1884,13 +1897,14 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   TTT_FennekCamouflageComponent {I("camouflage")} {{
 {nl.join(f"   m_s{k}{door} {ref(p)}" for k in CAMO for door, p in zip(("", "DoorL", "DoorR"), CAMO[k]("A1")))}
+   m_sWindowCovers {ref(WINDOW_COVERS)}
   }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
 {nl.join(f'''    EntitySlotInfo {n} {{
      PivotID "{b}"
      Prefab ""
-    }}''' for n, b in CAMO_SLOTS)}
+    }}''' for n, b in (*CAMO_SLOTS, ("Window_Covers", "v_root")))}
     RegisteringComponentSlotInfo Sensor {{
      PivotID "v_sensor_slot"
      Prefab {ref(SENSOR_TURRETS[""])}

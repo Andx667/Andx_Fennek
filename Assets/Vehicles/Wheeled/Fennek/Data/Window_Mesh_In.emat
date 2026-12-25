@@ -1,0 +1,11 @@
+MatPBRBasic {
+ BCRMap "{9B9A8D0B0C75D1E8}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Window_Mesh_BCA.edds"
+ OpacityMap "{A8332530CB38517D}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Window_Mesh_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ SortBias -10
+ AlphaMul 0.42
+ ZWrite 0
+ CastShadow 0
+ SpecularMul 0.2
+}

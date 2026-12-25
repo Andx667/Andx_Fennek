@@ -4,7 +4,7 @@ from mathutils.bvhtree import BVHTree
 O=bpy.data.objects; sc=bpy.context.scene; sc.frame_set(1)
 for o in O: o.animation_data_clear()
 dg=bpy.context.evaluated_depsgraph_get(); geo={}
-M=[o for o in O if o.type=='MESH' and o.users_collection and not o.name.startswith(('Bolt','Cover_','Mark_'))]
+M=[o for o in O if o.type=='MESH' and o.users_collection and not o.name.startswith(('Bolt','Cover_Body','Cover_Door','Mark_'))]
 WP=sys.argv[-1] if sys.argv[-1] in('MG3','M2','MG5') else 'GMW'; ROLE=next((a for a in sys.argv if a in('A2','JFST','PI','PIA2')),'A1'); A2=ROLE in('A2','PIA2'); H_=__import__('os').path.dirname(__import__('os').path.abspath(__file__)); sys.path.insert(0,H_)
 import fennek_modes; fennek_modes.show(ROLE,WP); M=[o for o in M if not o.name.startswith(fennek_modes.OUT[ROLE]+tuple(g for g in fennek_modes.GUNS if g!=WP+'_'))]
 for o in M: o.hide_set(False)

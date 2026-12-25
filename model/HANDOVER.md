@@ -10,12 +10,13 @@ This folder holds the model scripts, the two main Blender files and the test hel
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et`.
 
 ## Open
-1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage: test on a server too, with players who join later.
+1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage and window covers: test on a server too, with players who join later.
 2. Publishing the guide, the Workshop item or the repo: only when asked.
 
 ## Pipeline
 `build_fennek_functional.py` -> `bake_guns.py`, `make_gun_textures.py` -> `export_fennek.py` -> `write_manifest.py`, `make_palette_texture.py`, `verify_export.py`; then in `TTT_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et`.
 Ground sensors: `build_bosa.py` -> `bake_guns.py -- BoSA` -> `make_gun_textures.py export/Textures BoSA` -> `export_bosa.py`.
+Window covers: `Cover_Windows` in `fennek_extras.py`, texture from `make_mesh_texture.py export/Textures`.
 Leaves and conifer: `place_foliage.py` (about 1 minute) writes `TTT_Fennek/tools/foliage.json`, then `tools/build_addon.py`. Run it again when the hull, cover, hatches or roof equipment change. The angles are in the engine's order: yaw, then pitch and roll with the opposite sign of the usual matrices.
 Guide pictures: `render_guide.sh`. Close the Workbench first (4 GB graphics memory).
 In-game pictures: `session_helpers/game_pictures.py OUT_FOLDER [name ...]` takes them all on Arland; only the Game Master bar is cut out by hand.
