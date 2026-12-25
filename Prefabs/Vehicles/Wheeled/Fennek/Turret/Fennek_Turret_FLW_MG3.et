@@ -1,8 +1,8 @@
 Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
- ID "FE4C006A5C8111AF"
+ ID "6997498187630813"
  components {
   MeshObject "{51ACD09C4E0B7D16}" {
-   Object "{4DA2417DC1DF0BA0}Assets/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret.xob"
+   Object "{A6E796B572C1E256}Assets/Vehicles/Wheeled/Fennek/Turret/Fennek_FLW.xob"
    PixelSizeScale 1
   }
   MultiFireWeaponManagerComponent "{51ACD09C55D6C1AD}" {
@@ -147,9 +147,9 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    MultiSlots {
     MultiSlotConfiguration "{916F2BE9C1F84F0B}" {
      SlotTemplate InventoryStorageSlot Spare {
-      Prefab "{558C67A0EDA5203D}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_M2_100rnd.et"
+      Prefab "{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"
      }
-     NumSlots 4
+     NumSlots 5
     }
    }
    m_fMaxWeight 200
@@ -160,23 +160,28 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
   TurretControllerComponent "{51ACD09C61C183E4}" {
    CanAimOnlyInADS 1
    LimitsHoriz -180 180
-   LimitsVert -12 55
+   LimitsVert -12 40
    UseVehicleCamera 1
+  }
+  TTT_FennekTraverseComponent "{C42175F1D9828C64}" {
+   m_aZones {
+
+   }
   }
   TurretComponent "{F43D37840F66B3A8}" {
    components {
     TTT_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.200
+      Offset 0.445 0.065 0.310
      }
      SightsPointFront PointInfo "{64B2EBD96481BC81}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.200
+      Offset 0.445 0.065 0.310
      }
      SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.100
+      Offset 0.445 0.065 0.210
      }
      SightsPriority 1
      SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
@@ -185,10 +190,10 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       m_fStepZoomSize 3
      }
      m_aRanges {
-      200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800
+      200 300 400 500 600 700 800 900 1000 1100 1200
      }
      m_aAngles {
-      0.000 0.054 0.119 0.181 0.244 0.311 0.382 0.458 0.542 0.630 0.728 0.833 0.951 1.077 1.217 1.369 1.536
+      0.094 0.145 0.203 0.268 0.342 0.427 0.523 0.634 0.759 0.901 1.064
      }
      m_sMountBone "v_turret_gun"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
@@ -203,15 +208,15 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     TTT_FennekSightComponent "{19C33DAE7F591121}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.200
+      Offset 0.445 0.065 0.310
      }
      SightsPointFront PointInfo "{64B2EBD96481BC81}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.200
+      Offset 0.445 0.065 0.310
      }
      SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
       PivotID "v_turret_gun"
-      Offset 0.365 0.005 0.100
+      Offset 0.445 0.065 0.210
      }
      SightsPriority 0
      SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
@@ -220,10 +225,10 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       m_fStepZoomSize 3
      }
      m_aRanges {
-      200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800
+      200 300 400 500 600 700 800 900 1000 1100 1200
      }
      m_aAngles {
-      0.000 0.054 0.119 0.181 0.244 0.311 0.382 0.458 0.542 0.630 0.728 0.833 0.951 1.077 1.217 1.369 1.536
+      0.094 0.145 0.203 0.268 0.342 0.427 0.523 0.634 0.759 0.901 1.064
      }
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
@@ -264,7 +269,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     Angles 0 0 0
     MergePhysics 1
    }
-   WeaponTemplate "{2A4A4CF514B64C6C}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_M2.et"
+   WeaponTemplate "{CCC893BC91403F06}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_MG3.et"
    WeaponSlotIndex 0
   }
   WeaponSlotComponent "{1AFCEA632ADF2452}" {
@@ -275,12 +280,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    SharedShotSpanIndex 0
    shouldHandleObstruction 0
    AttachType InventoryStorageSlot Smoke {
-    PivotID ""
+    PivotID "v_turret_base"
     Offset 0 0 0
     Angles 0 0 0
     MergePhysics 1
    }
-   WeaponTemplate "{33C7BD801D885C14}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_Smoke.et"
+   WeaponTemplate "{C35DF64AC931927E}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Fennek_Smoke_FLW.et"
    WeaponSlotIndex 1
   }
   SCR_TurretInventoryStorageManagerComponent "{BBDEE21D2F1F3BDA}" {
@@ -320,10 +325,10 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_sSoundProject "{310B4870AE881477}Sounds/Weapons/HeavyWeapons/M242/Weapons_HeavyWeapons_M242_Handling.acp"
      m_sSoundEventName "SOUND_RELOAD"
      m_ResupplyData SCR_ResupplyItemSupportStationData "{9C58E5439CB52317}" {
-      m_sItemPrefab "{558C67A0EDA5203D}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_M2_100rnd.et"
+      m_sItemPrefab "{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"
      }
      m_iWeaponSlotID 0
-     m_iAddBulletsAmount 4
+     m_iAddBulletsAmount 5
     }
     SCR_ResupplyTurretBeltSupportStationAction "{D6F5378C32629DEA}" {
      ParentContextList {

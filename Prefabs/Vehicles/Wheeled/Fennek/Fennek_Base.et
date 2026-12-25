@@ -111,8 +111,24 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      ParentSurface "Light_Indicator_RR"
     }
+    SCR_LightSlot "{60451555A68723DC}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{20B8AB249A8585EF}" {
+      Offset -0.32 0.47 -2.365
+      Angles 0 0 0
+     }
+     LightPrefab "{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et"
+     LightRadiusOverride 0.1
+     ParentSurface "Light_Convoy"
+    }
    }
    EmissiveSurfaceSlots {
+    SCR_EmissiveLightSurfaceSlot Light_Convoy {
+     Prefab "{D3BFAEC033ABC1F6}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Convoy.et"
+     RegisterDamage 1
+     LightType 1024
+     EmissiveOnMultiplier 1
+    }
     SCR_EmissiveLightSurfaceSlot Light_Fog {
      Prefab "{6C3CE02CFBD654A6}Prefabs/Vehicles/Wheeled/Fennek/Lights/Fennek_ES_Fog.et"
      RegisterDamage 1
@@ -805,6 +821,10 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      RegisterDamage 1
      m_iWheelIndex 3
     }
+    EntitySlotInfo Kit {
+     PivotID "v_root"
+     Prefab "{F771EDC611CA49A2}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A1_Kit.et"
+    }
     RegisteringComponentSlotInfo Turret {
      PivotID "v_turret_slot"
      Prefab "{5694792092B2513F}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_GMW.et"
@@ -940,6 +960,15 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.4
      Omnidirectional 1
     }
+    UserActionContext "{1764570A7DECE152}" {
+     ContextName "convoy_light"
+     Position PointInfo "{CE83A6319CF40167}" {
+      PivotID "v_body"
+      Offset -0.32 0.47 -2.4
+     }
+     Radius 0.25
+     Omnidirectional 1
+    }
     UserActionContext "{8E2C7638CB8CEF22}" {
      ContextName "winch"
      Position PointInfo "{32FD5794CC22DEFE}" {
@@ -1032,7 +1061,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Slide console right"
      m_sTextOff "Slide console back"
     }
-    TTT_FennekSignalAction "{EF5399A1C7125FF2}" {
+    TTT_FennekReelFlapAction "{EF5399A1C7125FF2}" {
      ParentContextList {
       "reel_flap"
      }
@@ -1053,6 +1082,11 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     TTT_FennekSensorAction "{00207CB546A96745}" {
      ParentContextList {
       "reel_flap"
+     }
+    }
+    TTT_FennekConvoyLightAction "{FF197909834B43D1}" {
+     ParentContextList {
+      "driver_idle" "convoy_light"
      }
     }
    }

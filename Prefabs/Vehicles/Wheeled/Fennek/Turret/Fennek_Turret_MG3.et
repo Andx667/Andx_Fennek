@@ -163,6 +163,20 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    LimitsVert -12 55
    UseVehicleCamera 1
   }
+  TTT_FennekTraverseComponent "{C42175F1D9828C64}" {
+   m_aZones {
+    TTT_FennekTraverseZone "{BFFCBAB443FAAC13}" {
+     m_sSignalName "Fennek_Hatch_Driver"
+     m_fFrom 280
+     m_fTo 334
+    }
+    TTT_FennekTraverseZone "{21114541971058D0}" {
+     m_sSignalName "Fennek_Hatch_Left"
+     m_fFrom 188
+     m_fTo 265
+    }
+   }
+  }
   TurretComponent "{F43D37840F66B3A8}" {
    components {
     TTT_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {

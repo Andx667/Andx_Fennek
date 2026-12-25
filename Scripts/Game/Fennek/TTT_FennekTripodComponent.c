@@ -112,7 +112,7 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Lays one-metre pieces along the ground from the reel to the tripod. Only on this machine, nothing is sent.
+	//! Runs the cable from the drum over the edge of the flap to the ground, then in one-metre pieces to the tripod. Only on this machine, nothing is sent.
 	protected void UpdateCable()
 	{
 		TTT_FennekSensorComponent sensor = GetVehicleSensor();
@@ -131,7 +131,17 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 		m_vLastStart = start;
 		m_vLastEnd = end;
 
-		int count = Math.Max(1, Math.Ceil(vector.Distance(start, end)));
+		vector ground = Ground(sensor.GetCableGround());
+		int pieces = Math.Max(1, Math.Ceil(vector.Distance(ground, end)));
+		array<vector> points = {start, sensor.GetCableEdge(), ground};
+		for (int p = 1; p < pieces; p++)
+		{
+			points.Insert(Ground(vector.Lerp(ground, end, p / (float)pieces)));
+		}
+
+		points.Insert(end);
+
+		int count = points.Count() - 1;
 		ClearCable(count);
 
 		Resource prefab = Resource.Load(m_sCablePrefab);
@@ -147,10 +157,7 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 		vector from = start;
 		for (int i = 0; i < count; i++)
 		{
-			vector to = end;
-			if (i < count - 1)
-				to = Ground(vector.Lerp(start, end, (i + 1.0) / count));
-
+			vector to = points[i + 1];
 			vector direction = to - from;
 			float length = direction.Length();
 			if (length > 0.01)

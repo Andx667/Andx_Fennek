@@ -1,0 +1,45 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "68A5DD9D32C0BFC6"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{026DE76C0CDBAE5F}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
+    }
+   }
+  }
+  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_sPaint "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
+   m_bDarkSign 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Fennek 1A2 (sand)"
+    m_Image "{E55D5391A1070C83}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_sand.edds"
+   }
+  }
+  SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {
+   "Additional hit zones" {
+    SCR_FlammableHitZone Hull {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{76B0CC5BB33BBE9E}" {
+      m_sWreckModel "{E6FDEE856C28816B}Assets/Vehicles/Wheeled/Fennek/Dst/Fennek_Wreck_A2.xob"
+     }
+    }
+   }
+  }
+  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+   m_vPosition -0.030 1.610 -2.635
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo Kit {
+     Prefab "{8EA11998A7B4DE77}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_A2_Kit.et"
+    }
+    RegisteringComponentSlotInfo Turret {
+     Prefab "{A62062549D24E0EC}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_FLW_M2.et"
+    }
+   }
+  }
+ }
+}

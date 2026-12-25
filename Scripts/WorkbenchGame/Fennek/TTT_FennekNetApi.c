@@ -370,12 +370,25 @@ class TTT_FennekTool : NetApiHandler
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
 			int index = signals.FindSignal(words[i]);
-			if (index < 0)
-				text += "unknown signal " + words[i] + "\n";
-			else
+			if (index >= 0)
 				signals.SetSignalValue(index, words[i + 1].ToFloat());
+			else if (!SetTurretSignal(words[i], words[i + 1].ToFloat()))
+				text += "unknown signal " + words[i] + "\n";
 		}
 		return text + "ok";
+	}
+
+	//! The gunner's lid belongs to the weapon station
+	protected bool SetTurretSignal(string name, float value)
+	{
+		TurretControllerComponent turret = FindTurret(s_Vehicle);
+		if (!turret)
+			return false;
+		SignalsManagerComponent signals = SignalsManagerComponent.Cast(turret.GetOwner().FindComponent(SignalsManagerComponent));
+		if (!signals || signals.FindSignal(name) < 0)
+			return false;
+		signals.SetSignalValue(signals.FindSignal(name), value);
+		return true;
 	}
 
 	protected static IEntity s_User;

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A62062549D24E0EC}Prefabs/Vehicles/Wheeled/Fennek/Turret/Fennek_Turret_FLW_M2.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

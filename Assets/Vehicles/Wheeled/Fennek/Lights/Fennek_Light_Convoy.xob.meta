@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{556C5AB11B3A6F11}Assets/Vehicles/Wheeled/Fennek/Lights/Fennek_Light_Convoy.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Light_Convoy.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{1B75D79690F469FE}" {
+     SourceMaterial "Vehicle_Parts"
+     AssignedMaterial "{6A3BCB72BB327577}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_White.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UBX_FG_Light {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{979682359EDD197C}Common/Materials/Game/Glass/glass_4mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{2B1E3A07E59C736B}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{61BCE805211D7D27}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{4D71FF3AA484A360}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{09F3E1811AC47215}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{27539C54C473E5AD}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

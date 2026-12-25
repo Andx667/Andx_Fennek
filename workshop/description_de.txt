@@ -15,11 +15,11 @@ INNENRAUM UND TECHNIK
 - Rückfahrkamera mit Livebild für den Fahrer
 - Beobachter und Kommandant können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
+- Beleuchtetes Leitkreuz am Heck für Nachtfahrten
 
 VARIANTEN
-- NATO-Tarnung mit GMW, MG3 oder M2
-- Anstrich in Grün, Sand und Winter
-- Fahrzeug mit Tarnüberzug
+- Fennek 1A1: Waffenstation KMW 1530 mit GMW oder MG3. Anstrich in NATO-Tarnung, Grün, Sand und Winter, dazu ein Tarnüberzug
+- Fennek 1A2: Waffenstation FLW 200 mit M2, GMW oder MG3, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). NATO-Tarnung und Sand
 
 SO KOMMT IHR AN DEN FENNEK
 Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der US-Fraktion.
@@ -39,7 +39,6 @@ BEKANNTE GRENZEN
 - Frühe Version. Bisher nur von einem einzelnen Spieler getestet, noch nicht auf einem Server
 - Der Fahrer kann nicht aus der Luke schauen
 - Die Nachtsicht verstärkt Restlicht, sie ist kein Wärmebild
-- Das Rohr des M2 geht durch den eingefahrenen Sensor, wenn es nach links hinten zeigt
 
 Keine weiteren Mods nötig.
 

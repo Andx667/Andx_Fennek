@@ -165,7 +165,7 @@ def model(name, folder="", lamp=None):
     return path
 
 
-XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "Wreck": "Dst",
+XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "Wreck": "Dst", "Wreck_A2": "Dst",
                                              "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
@@ -443,7 +443,10 @@ def part(name, folder, xob, extra=""):
 }}''')
 
 
-COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n]) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
+HIDE = lambda n: f"  TTT_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
+COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
+# what only one version carries: smoke launchers at the rear and barrel rest (1A1); bow guard, jammer, rear camera, satellite dome (1A2)
+KIT = {n: part(f"Fennek_{n}_Kit", "VehParts", XOB[f"{n}_Kit"], HIDE(n + "kit")) for n in ("A1", "A2")}
 
 
 # lights: game light type, slot config, bone or point, angles, surface
@@ -475,9 +478,20 @@ for s, yaw in (("L", -3), ("R", 3)):
               light("rear" + s, REAR, "v_light_R" + s, "0 180 0", "Rear_" + s), light("brake" + s, BRAKE, "v_light_R" + s, "0 180 0", "Rear_" + s),
               light("rev" + s, REV, None, "0 180 0", "Reverse_" + s, off=centre("Reverse_" + s)),
               light("indF" + s, HAZ[s], None, "0 0 0", "Indicator_F" + s, s == "L", centre("Indicator_F" + s)), light("indR" + s, HAZ[s], None, "0 180 0", "Indicator_R" + s, off=centre("Indicator_R" + s))]
-# light types: 2 low, 8+2 dashboard/low, 16 rear, 32 reverse, 64 brake, 256 hazard and indicator, 512 high
+# lamp of the convoy marker: a type only counts as switched on if a light has it. It reaches 10 cm, only the white arms glow
+slots.append(f'''SCR_LightSlot {I("lightConvoy")} : "{{50D459CD2CEC9DAD}}{CORE}Light_Dashboard.conf" {{
+ LightType SearchLight
+ LightPositionInfo EntitySlotInfo {I("lightposConvoy")} {{
+  Offset -0.32 0.47 -2.365
+  Angles 0 0 0
+ }}
+ LightPrefab "{{47E7444C0693878E}}{CORE}VehicleLight_Dashboard_small.et"
+ LightRadiusOverride 0.1
+ ParentSurface "Light_Convoy"
+}}''')
+# light types: 2 low, 8+2 dashboard/low, 16 rear, 32 reverse, 64 brake, 256 hazard and indicator, 512 high, 1024 search light = convoy marker
 for n in SURFACE:
-    t, on = {"Head": (514, 120), "Park": (2, 10), "Rear": (82, 30), "Fog": (18, 60), "Reverse": (32, 60), "Indicator": (256, 15)}[n.split("_")[0]]
+    t, on = {"Head": (514, 120), "Park": (2, 10), "Rear": (82, 30), "Fog": (18, 60), "Reverse": (32, 60), "Indicator": (256, 15), "Convoy": (1024, 1)}[n.split("_")[0]]
     side = f"\n LightSide {0 if n.endswith('L') else 1}" if n.startswith("Indicator") else ""
     surfaces.append(f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(SURFACE[n])}\n RegisterDamage 1\n LightType {t}{side}\n EmissiveOnMultiplier {on}\n}}")
 
@@ -535,8 +549,8 @@ def context(name, pivot, offset="0 0 0", radius=0.4, angles=None):
 }}'''
 
 
-def signal_action(name, contexts, on, off):
-    return f'''TTT_FennekSignalAction {I("act" + name)} {{
+def signal_action(name, contexts, on, off, cls="TTT_FennekSignalAction"):
+    return f'''{cls} {I("act" + name)} {{
  ParentContextList {{
   {" ".join(f'"{c}"' for c in contexts)}
  }}
@@ -579,11 +593,16 @@ AdditionalActions {{
 ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"), signal_action("Console", ["console"], "Slide console right", "Slide console back"),
-           signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap"),
+           signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "TTT_FennekReelFlapAction"),
            *(f'TTT_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
            f'''TTT_FennekSensorAction {I("actSensor")} {{
  ParentContextList {{
   "reel_flap"
+ }}
+}}''',
+           f'''TTT_FennekConvoyLightAction {I("actConvoyLight")} {{
+ ParentContextList {{
+  "driver_idle" "convoy_light"
  }}
 }}''']
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
@@ -591,7 +610,7 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
             context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
-            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
+            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
@@ -946,20 +965,23 @@ GMW = prefab("Fennek_GMW", "Weapons", f'''GenericEntity : "{{EFC76BFD1984F44D}}P
  }}
 }}''')
 
-# Smoke: six tubes at the rear corners of the hull, fired by the weapon station. Offsets count from the turret slot.
+# Smoke, 1A1: six tubes at the rear corners of the hull, fired by the weapon station. Offsets count from the turret slot.
+# 1A2: six tubes on the FLW 200, they turn with it. Offsets count from its turning part.
 TX, TY, TZ = MAN["Fennek_Body"]["bones"]["v_turret_slot"]["pos"]
-TUBES = [(s, k) for k in (1, 2, 3) for s in "lr"]
+FAN = (10, 32, 54)        # a little wider than the tubes look, for a closed wall
+_p = MAN["Fennek_Body"]["points"]
+TUBES_A1 = [(*(a - b for a, b in zip(_p[f"socket_muzzle_smoke_{s}_{k + 1}"], (TX, TY, TZ))), {"l": -1, "r": 1}[s] * FAN[k]) for k in range(3) for s in "lr"]
+_b, _p = MAN["Fennek_FLW"]["bones"]["v_turret_base"]["pos"], MAN["Fennek_FLW"]["points"]
+TUBES_A2 = [(*(a - b for a, b in zip(_p[f"socket_flw_muzzle_smoke_{i}"], _b)), a) for i, a in ((1, -FAN[0]), (2, FAN[0]), (4, -FAN[1]), (5, FAN[1]), (0, -FAN[2]), (3, FAN[2]))]
 
 
-def tube(s, k):
-    x, y, z = MAN["Fennek_Body"]["points"][f"socket_muzzle_smoke_{s}_{k}"]
-    yaw = {"l": -1, "r": 1}[s] * (10 + 22 * (k - 1))        # fanned a little wider than the tubes look, for a closed wall
-    return f"  Offset {x - TX:.3f} {z - TZ:.3f} {y - TY:.3f}\n  Angles 22 {yaw} 0"
+def tube(t):
+    return f"  Offset {t[0]:.3f} {t[2]:.3f} {t[1]:.3f}\n  Angles 22 {t[3]} 0"
 
 
 END_IDS = "B80A64F4B6CFB9BF 6958D70EA20B8BFE 6958D7006C577FC7 6958D701212114B5 6958D7001C4FAB65 6958D701B4AFFD11 6958D700B7A3CAED 6958D70EE250A52A".split()
 SPAWN_IDS = "50F64C476EC435CA 6958D70E364102DD 6958D70E35355F8C 6958D70FCBCEF18D 6958D70FC96F38DF 6958D70FCE6EFE7F 6958D70E343B966B 6958D70E376481EC".split()
-points = lambda ids: nl.join(f'PointInfo "{{{g}}}" {{\n  PivotID ""\n{tube(*TUBES[i % 6])}\n}}' for i, g in enumerate(ids))
+points = lambda ids, tubes: nl.join(f'PointInfo "{{{g}}}" {{\n  PivotID ""\n{tube(tubes[i % 6])}\n}}' for i, g in enumerate(ids))
 SMOKE_MAG = prefab("Magazine_Fennek_Smoke", "Weapons", '''GenericEntity : "{FBB8D5724A9FEF61}Prefabs/Weapons/Magazines/SmokeLauncher_LAV25_L8A1_Magazine.et" {
  ID "@ID@"
  components {
@@ -971,27 +993,27 @@ SMOKE_MAG = prefab("Magazine_Fennek_Smoke", "Weapons", '''GenericEntity : "{FBB8
   }
  }
 }''')
-puff = lambda cls, g, pos, s: f'''SCR_MuzzleEffectComponent "{{{g}}}" {{
+puff = lambda g, pos, t: f'''SCR_MuzzleEffectComponent "{{{g}}}" {{
  EffectPosition EntitySlotInfo {pos} {{
   PivotID ""
-{tube(s, 2)}
+{tube(t)}
  }}
 }}'''
-SMOKE = prefab("Fennek_Smoke", "Weapons", f'''GenericEntity : "{{A3DE521CFA1DFFC2}}Prefabs/Weapons/Attachments/SmokeLaunchers/SmokeLauncher_LAV25_L8A1_.et" {{
+SMOKE = {v: prefab(name, "Weapons", f'''GenericEntity : "{{A3DE521CFA1DFFC2}}Prefabs/Weapons/Attachments/SmokeLaunchers/SmokeLauncher_LAV25_L8A1_.et" {{
  ID "@ID@"
  components {{
   WeaponComponent "{{CFBAA4B706BA66E8}}" {{
    components {{
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
      components {{
-{indent(puff("", "6958D70926AF7B41", "EffectPosition", "l"), 6)}
-{indent(puff("", "C9B3271BB22CDB68", '"{C9B3271BB85B5D32}"', "r"), 6)}
+{indent(puff("6958D70926AF7B41", "EffectPosition", tubes[2]), 6)}
+{indent(puff("C9B3271BB22CDB68", '"{C9B3271BB85B5D32}"', tubes[3]), 6)}
      }}
      MuzzleEndPositions {{
-{indent(points(END_IDS), 6)}
+{indent(points(END_IDS, tubes), 6)}
      }}
      ProjectileSpawnPositions {{
-{indent(points(SPAWN_IDS), 6)}
+{indent(points(SPAWN_IDS, tubes), 6)}
      }}
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" {{
@@ -1007,13 +1029,13 @@ SMOKE = prefab("Fennek_Smoke", "Weapons", f'''GenericEntity : "{{A3DE521CFA1DFFC
    }}
   }}
  }}
-}}''')
+}}''') for v, name, tubes in (("A1", "Fennek_Smoke", TUBES_A1), ("A2", "Fennek_Smoke_FLW", TUBES_A2))}
 
 # ---------------------------------------------------------------- weapon station: aimed from the right rear seat through the sight
 SX, SY, SZ = MAN["Fennek_Body"]["points"]["passengerr_idle"]
 
 
-def sight_ranges(speed, drag, mass, distances):
+def sight_ranges(speed, drag, mass, distances, above=0.36):
     """Angle between barrel and line of sight for each range: flat-fire trajectory with the game's drag (force = drag * speed^2)."""
     out = []
     for d in distances:
@@ -1027,7 +1049,7 @@ def sight_ranges(speed, drag, mass, distances):
                 vy -= (drag / mass * v * vy + 9.81) * dt
                 x += vx * dt
                 y += vy * dt
-            lo, hi = (a, hi) if y < -0.36 else (lo, a)        # the barrel sits 0.36 m above the lens
+            lo, hi = (a, hi) if y < -above else (lo, a)        # height of the barrel above the lens
         out.append(f"{math.degrees(a):.3f}")
     return f"m_aRanges {{\n {' '.join(map(str, distances))}\n}}\nm_aAngles {{\n {' '.join(out)}\n}}"
 
@@ -1163,12 +1185,26 @@ def resupply(key, mag, slot, step):
 }}'''
 
 
-def turret(name, gun, mag, count, *ballistics):
+LID_ZONES = {"1530": [("Driver", 280, 334), ("Left", 188, 265)], "FLW_M2": [("Driver", 256, 296), ("Gunner", 168, 208)], "FLW_GMW": [], "FLW_MG3": []}
+
+
+def turret(name, gun, mag, count, *ballistics, flw=False):
+    """KMW 1530 of the 1A1 (hatch turns with it) or FLW 200 of the 1A2 (own bearing in front of the hatch)."""
+    lens, above = (0.365, 0.005, 0.2), 0.36
+    if flw:
+        b, p = MAN["Fennek_FLW"]["bones"], MAN["Fennek_FLW"]["points"]["socket_flw_camera"]
+        g = b["v_turret_gun"]["pos"]
+        lens, above = (p[0] - g[0], p[2] - g[2], p[1] - g[1]), b["v_weapon_slot"]["pos"][2] + 0.085 - p[2]
+        lens = tuple(round(v, 3) for v in lens)
+    ranges = sight_ranges(*ballistics, above=above)
+    # sectors where the station would hit an open lid, degrees clockwise from the front (fennek/check_traverse.py)
+    blocked = LID_ZONES["FLW_" + name.rsplit("_", 1)[1] if flw else "1530"]
+    zones = nl.join(f'TTT_FennekTraverseZone {I("zone" + lid)} {{\n m_sSignalName "Fennek_Hatch_{lid}"\n m_fFrom {a}\n m_fTo {b}\n}}' for lid, a, b in blocked)
     return prefab(name, "Turret", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
  ID "@ID@"
  components {{
   MeshObject "{{51ACD09C4E0B7D16}}" {{
-   Object {ref(XOB["Turret"])}
+   Object {ref(XOB["FLW" if flw else "Turret"])}
    PixelSizeScale 1
   }}
   MultiFireWeaponManagerComponent "{{51ACD09C55D6C1AD}}" {{
@@ -1254,13 +1290,18 @@ def turret(name, gun, mag, count, *ballistics):
   TurretControllerComponent "{{51ACD09C61C183E4}}" {{
    CanAimOnlyInADS 1
    LimitsHoriz -180 180
-   LimitsVert -12 55
+   LimitsVert -12 {40 if flw else 55}
    UseVehicleCamera 1
+  }}
+  TTT_FennekTraverseComponent {I("traverse")} {{
+   m_aZones {{
+{indent(zones, 4)}
+   }}
   }}
   TurretComponent {I("turretcomp")} {{
    components {{
-{indent(sight("day", 1, sight_ranges(*ballistics)), 4)}
-{indent(sight("night", 0, sight_ranges(*ballistics) + nl + NIGHT), 4)}
+{indent(sight("day", 1, ranges, lens=lens), 4)}
+{indent(sight("night", 0, ranges + nl + NIGHT, lens=lens), 4)}
    }}
    SignalsSourceAccess SignalsSourceAccessClass {I("turretsig")} {{
     signalsSuffix "Turret"
@@ -1276,7 +1317,7 @@ def turret(name, gun, mag, count, *ballistics):
    TurretSignalsToVehicle 1
   }}
 {indent(weapon_slot("51ACD09C6BFEEE6A", "gun", 0, gun, "v_weapon_slot"), 2)}
-{indent(weapon_slot(None, "Smoke", 1, SMOKE, ""), 2)}
+{indent(weapon_slot(None, "Smoke", 1, SMOKE["A2" if flw else "A1"], "v_turret_base" if flw else ""), 2)}
   SCR_TurretInventoryStorageManagerComponent {I("turretstoremgr")} {{
    Enabled 0
   }}
@@ -1309,9 +1350,12 @@ def turret(name, gun, mag, count, *ballistics):
 
 # crew poses of the game's BTR-70 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
 CREW_GRAPH = '"{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"'
-TURRETS = {"GMW": turret("Fennek_Turret_GMW", GMW, ref(GMW_MAG), 3, 241, 0.00012, 0.24, range(100, 1600, 100)),
-           "MG3": turret("Fennek_Turret_MG3", MG3, '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"', 5, 856, 0.0000083, 0.00953, range(200, 1300, 100)),
-           "M2": turret("Fennek_Turret_M2", M2, ref(M2_MAG), 4, 890, 0.000028, 0.04579, range(200, 1900, 100))}
+MG3_BELT = '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"'
+GUNS = {"GMW": (GMW, ref(GMW_MAG), 3, 241, 0.00012, 0.24, range(100, 1600, 100)),
+        "MG3": (MG3, MG3_BELT, 5, 856, 0.0000083, 0.00953, range(200, 1300, 100)),
+        "M2": (M2, ref(M2_MAG), 4, 890, 0.000028, 0.04579, range(200, 1900, 100))}
+TURRETS = {n: turret(f"Fennek_Turret_{n}", *GUNS[n]) for n in ("GMW", "MG3")}                       # KMW 1530; the German one never carried the M2
+TURRETS.update({"FLW_" + n: turret(f"Fennek_Turret_FLW_{n}", *GUNS[n], flw=True) for n in GUNS})      # FLW 200
 TURRET = TURRETS["GMW"]
 AIM_SENSOR = f'''ProcAnimParams {I("sensoraim")} {{
  ResourceName "{{F41BA441BB78161D}}anims/proc/turret.pap"
@@ -1706,6 +1750,10 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      RegisterWeapons 1
     }}
 {indent(nl.join(wheel(*w) for w in (("L01", 0, False), ("L02", 2, False), ("R01", 1, True), ("R02", 3, True))), 4)}
+    EntitySlotInfo Kit {{
+     PivotID "v_root"
+     Prefab {ref(KIT["A1"])}
+    }}
     RegisteringComponentSlotInfo Turret {{
      PivotID "v_turret_slot"
      Prefab {ref(TURRET)}
@@ -1742,6 +1790,21 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 
 
 def variant(name, title, paint=None, cover=False, gun=None):
+    a2 = name.startswith("Fennek_1A2")
+    p = MAN["Fennek_A2_Kit"]["points"]["socket_a2_camera_rear"]
+    a2_block = f'''  SCR_VehicleDamageManagerComponent "{{141326E9FD94FE40}}" {{
+   "Additional hit zones" {{
+    SCR_FlammableHitZone Hull {{
+     m_pDestructionHandler SCR_DestructionBaseHandler {I("hulldestruction")} {{
+      m_sWreckModel {ref(XOB["Wreck_A2"])}
+     }}
+    }}
+   }}
+  }}
+  TTT_FennekRearCameraComponent {I("rearcamera")} {{
+   m_vPosition {p[0]:.3f} {p[2]:.3f} {p[1]:.3f}
+  }}
+''' if a2 else ""
     paint_block = f'''  MeshObject "{{51DAA09FEFBFC0E7}}" {{
    Materials {{
     MaterialAssignClass {I("variant" + name)} {{
@@ -1757,6 +1820,7 @@ def variant(name, title, paint=None, cover=False, gun=None):
 ''' if paint else ""
     slot = lambda n, pivot: f"    EntitySlotInfo {n} {{\n     PivotID \"{pivot}\"\n     Prefab {ref(COVER[n])}\n    }}\n"
     slots_ = (slot("Cover", "v_root") + slot("Cover_Door_L", "v_door_l01") + slot("Cover_Door_R", "v_door_r01") if cover else "") + (
+        f"    EntitySlotInfo Kit {{\n     Prefab {ref(KIT['A2'])}\n    }}\n" if a2 else "") + (
         f"    RegisteringComponentSlotInfo Turret {{\n     Prefab {ref(TURRETS[gun])}\n    }}\n" if gun else "")
     cover_block = f'''  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
@@ -1772,12 +1836,14 @@ def variant(name, title, paint=None, cover=False, gun=None):
     m_Image {ref(f"{PREVIEWS}/{name}.edds")}
    }}
   }}
-{cover_block} }}
+{a2_block}{cover_block} }}
 }}''')
 
 
-VARIANTS = [variant("Fennek_1A1", "Fennek"), variant("Fennek_1A1_MG3", "Fennek (MG3)", gun="MG3"), variant("Fennek_1A1_M2", "Fennek (M2)", gun="M2"), variant("Fennek_1A1_green", "Fennek (green)", "Green"), variant("Fennek_1A1_sand", "Fennek (sand)", "Sand"),
-            variant("Fennek_1A1_winter", "Fennek (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek (camouflage cover)", cover=True)]
+VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fennek 1A1 (MG3)", gun="MG3"), variant("Fennek_1A1_green", "Fennek 1A1 (green)", "Green"),
+            variant("Fennek_1A1_sand", "Fennek 1A1 (sand)", "Sand"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", cover=True),
+            variant("Fennek_1A2", "Fennek 1A2", gun="FLW_M2"), variant("Fennek_1A2_GMW", "Fennek 1A2 (GMW)", gun="FLW_GMW"), variant("Fennek_1A2_MG3", "Fennek 1A2 (MG3)", gun="FLW_MG3"),
+            variant("Fennek_1A2_sand", "Fennek 1A2 (sand)", "Sand", gun="FLW_M2")]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{
  m_sAddon "TTT_Fennek"

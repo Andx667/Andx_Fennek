@@ -1,22 +1,22 @@
 # Weapon station
 
-The remote-controlled weapon station carries one of three weapons. The commander operates it from the rear right seat and stays under armour. The variant decides which weapon is mounted.
+The commander operates the remote-controlled weapon station from the rear right seat and stays under armour. The 1A1 has the KMW 1530 with GMW or MG3, the 1A2 has the FLW 200 with M2, GMW or MG3. Both are used in the same way.
 
 <div class="shots" markdown>
 
 <figure markdown="span">
   ![Weapon station with grenade launcher](images/weapon-gmw.jpg)
-  <figcaption>GMW: 40 mm automatic grenade launcher</figcaption>
+  <figcaption>GMW on the 1A1: 40 mm automatic grenade launcher</figcaption>
 </figure>
 
 <figure markdown="span">
   ![Weapon station with MG3](images/weapon-mg3.jpg)
-  <figcaption>MG3: 7.62 mm machine gun</figcaption>
+  <figcaption>MG3 on the 1A1: 7.62 mm machine gun</figcaption>
 </figure>
 
 <figure markdown="span">
   ![Weapon station with M2](images/weapon-m2.jpg)
-  <figcaption>M2: 12.7 mm heavy machine gun</figcaption>
+  <figcaption>M2 on the FLW 200 of the 1A2: 12.7 mm heavy machine gun</figcaption>
 </figure>
 
 </div>
@@ -50,12 +50,16 @@ If `MAX` appears, the target is beyond the reach of the weapon.
 
 ## Limits
 
-- The weapon elevates from **-12 to +55 degrees**.
-- With the mast lowered, the long barrel of the **M2** passes through the sensor when it points to the left rear. This looks wrong, but has no effect.
-- The station also passes through open hatch lids.
+- The weapon elevates from **-12 to +55 degrees** on the 1A1 and from **-12 to +40 degrees** on the 1A2.
+- **Open roof lids block part of the turn.** The gun stops at the edge of the sector where it would hit an open lid. If you open a lid next to the gun, the gun turns out of the way. The GMW and the MG3 of the 1A2 clear the lids and turn freely.
 
 ## Smoke launchers
 
-Six launchers sit at the rear, three on each side. They fire all at once and build a wall of smoke in front of the vehicle that lasts about 15 seconds. There is no spare set on board.
+All six launchers fire at once and build a wall of smoke that lasts about 15 seconds.
+
+- **1A1:** the launchers sit at the rear, three on each side. The smoke always goes to the front of the vehicle.
+- **1A2:** the launchers sit on the weapon station. The smoke goes where the station points.
+
+There is no spare set on board.
 
 ![Wall of smoke in front of the vehicle](images/game-smoke.jpg)

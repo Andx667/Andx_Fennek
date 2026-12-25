@@ -15,17 +15,14 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 | Driver standing in the hatch | The game has no movement for a driver who looks out |
 | Finding the Fennek with the search box of the Game Master | Needs a translation table |
 | Real thermal picture | The game's sights can only amplify light |
-| Loose camouflage net and other weapon stations | Maybe later |
-
-## Looks wrong
-
-- The M2 barrel passes through the lowered sensor when it points to the left rear.
-- The weapon station passes through open hatch lids.
+| Loose camouflage net | Maybe later |
+| Jammer, satellite antenna and infrared lights of the 1A2 | Models only, without a function |
 
 ## By design
 
 - You cannot fire from the hatches.
 - The sensor on the tripod works up to 40 m from the vehicle.
+- The 1A1 has a reversing camera too, although the real one only came with the 1A2.
 
 ## Estimated values
 

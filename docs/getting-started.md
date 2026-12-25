@@ -12,33 +12,53 @@
 
 ## Choose a variant
 
-The variants differ in paint and weapon. **Fennek (MG3)** and **Fennek (M2)** wear NATO camouflage, all others carry the GMW.
+There are two versions. The 1A2 is an upgrade of the 1A1 that the Bundeswehr introduced [from 2012 for Afghanistan](http://tank-masters.de/?page_id=401).
+
+| | Fennek 1A1 | Fennek 1A2 |
+| --- | --- | --- |
+| Weapon station | KMW 1530, hatch turns with it | FLW 200, hatch fixed to the roof |
+| Weapons | GMW or MG3 | M2, GMW or MG3 |
+| Smoke launchers | Six at the rear | Six on the weapon station, they turn with it |
+| Extras | None | Bow guard, jammer, satellite antenna, larger rear camera |
+| Paint | NATO, green, sand, winter, camouflage cover | NATO, sand |
+
+The bow guard, jammer, antenna and infrared lights are **for looks only**. The plain names carry the GMW (1A1) or the M2 (1A2). Other weapons are given in brackets.
 
 <div class="shots" markdown>
 
 <figure markdown="span">
+  ![Fennek 1A2 with bow guard and FLW 200](images/a2-front.jpg)
+  <figcaption>Fennek 1A2</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Fennek 1A2 from behind with jammer and satellite antenna](images/a2-rear.jpg)
+  <figcaption>Fennek 1A2: jammer, camera and antenna</figcaption>
+</figure>
+
+<figure markdown="span">
   ![NATO camouflage](images/paint-nato.jpg)
-  <figcaption>Fennek: NATO camouflage</figcaption>
+  <figcaption>Fennek 1A1: NATO camouflage</figcaption>
 </figure>
 
 <figure markdown="span">
   ![Plain green paint](images/paint-green.jpg)
-  <figcaption>Fennek (green)</figcaption>
+  <figcaption>Fennek 1A1 (green)</figcaption>
 </figure>
 
 <figure markdown="span">
   ![Sand paint](images/paint-sand.jpg)
-  <figcaption>Fennek (sand)</figcaption>
+  <figcaption>Fennek 1A1 (sand)</figcaption>
 </figure>
 
 <figure markdown="span">
   ![White winter paint](images/paint-winter.jpg)
-  <figcaption>Fennek (winter)</figcaption>
+  <figcaption>Fennek 1A1 (winter)</figcaption>
 </figure>
 
 <figure markdown="span">
   ![Fitted camouflage cover](images/cover.jpg)
-  <figcaption>Fennek (camouflage cover)</figcaption>
+  <figcaption>Fennek 1A1 (camouflage cover)</figcaption>
 </figure>
 
 </div>

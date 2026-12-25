@@ -16,6 +16,7 @@
 
 - **Right screen:** live picture of the reversing camera. It switches on when you reverse and stays on for four seconds afterwards.
 - **Left panel:** [winch](winch.md) controls and lights.
+- **Convoy marker:** use **Switch convoy marker on** to light the white cross at the rear, so the next vehicle can follow you in the dark. You can also switch it at the marker itself.
 
 ![Reversing camera picture on the right screen](images/game-driver.jpg)
 
@@ -44,7 +45,7 @@ The lid stays open when you sit down. Close it with the action **Close**, or lea
 
 !!! warning "Keep hatches closed while the weapon station turns"
 
-    Open lids stand in the way of the weapon.
+    Open lids stand in the way of the weapon. It stops in front of them and cannot turn all the way round.
 
 !!! note "Driver"
 

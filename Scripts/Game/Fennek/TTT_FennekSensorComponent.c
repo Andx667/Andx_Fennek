@@ -12,8 +12,14 @@ class TTT_FennekSensorComponent : ScriptComponent
 	[Attribute(defvalue: "Sensor", desc: "Slot that holds the sensor on the mast")]
 	protected string m_sSensorSlot;
 
-	[Attribute(defvalue: "-0.65 0.35 -2.75", uiwidget: UIWidgets.Coords, desc: "Where the cable leaves the open rear flap")]
+	[Attribute(defvalue: "-0.74 0.69 -2.585", uiwidget: UIWidgets.Coords, desc: "Where the cable leaves the drum while the rear flap is open")]
 	protected vector m_vCableStart;
+
+	[Attribute(defvalue: "-0.74 0.47 -2.67", uiwidget: UIWidgets.Coords, desc: "Where the cable runs over the edge of the open flap")]
+	protected vector m_vCableEdge;
+
+	[Attribute(defvalue: "-0.74 0 -2.9", uiwidget: UIWidgets.Coords, desc: "Where the cable reaches the ground behind the vehicle")]
+	protected vector m_vCableGround;
 
 	[Attribute(defvalue: "-0.77 0 -4.2", uiwidget: UIWidgets.Coords, desc: "Where the tripod first appears")]
 	protected vector m_vTripodStart;
@@ -71,6 +77,19 @@ class TTT_FennekSensorComponent : ScriptComponent
 	vector GetCableStart()
 	{
 		return GetOwner().CoordToParent(m_vCableStart);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	vector GetCableEdge()
+	{
+		return GetOwner().CoordToParent(m_vCableEdge);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return point behind the vehicle, not yet on the terrain
+	vector GetCableGround()
+	{
+		return GetOwner().CoordToParent(m_vCableGround);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -153,6 +172,23 @@ class TTT_FennekSensorComponent : ScriptComponent
 			RplComponent.DeleteRplEntity(m_Tripod, false);
 
 		super.OnDelete(owner);
+	}
+}
+
+//! Opens and closes the rear flap with the drum. It stays open while the cable to the tripod runs over it.
+class TTT_FennekReelFlapAction : TTT_FennekSignalAction
+{
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		TTT_FennekSensorComponent sensor = TTT_FennekSensorComponent.Cast(GetOwner().FindComponent(TTT_FennekSensorComponent));
+		if (sensor && sensor.IsDeployed() && sensor.GetTripodSensor() && IsOpen())
+		{
+			SetCannotPerformReason("Put the sensor back on the mast first");
+			return false;
+		}
+
+		return super.CanBePerformedScript(user);
 	}
 }
 

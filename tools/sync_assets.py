@@ -13,6 +13,10 @@ DST = ROOT / "Assets" / "Vehicles" / "Wheeled" / "Fennek"
 FILES = {
     "Fennek_Body.fbx": "",
     "Fennek_Turret.fbx": "Turret",
+    "Fennek_FLW.fbx": "Turret",
+    "Fennek_A1_Kit.fbx": "Kits",
+    "Fennek_A2_Kit.fbx": "Kits",
+    "Fennek_Wreck_A2.fbx": "Dst",
     "Fennek_GMW.fbx": "Weapons",
     "Fennek_MG3.fbx": "Weapons",
     "Fennek_M2.fbx": "Weapons",
