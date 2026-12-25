@@ -168,6 +168,7 @@ MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
     "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6), "Console": ("v_console", "Translate", 0, 0.24, 1),
+    "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
 }
 
 
@@ -376,7 +377,7 @@ def animation(name, bone, kind, axis, rng, secs):
     return pap
 
 
-TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, -95, 0.9)}
+TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9)}
 SENSOR_MOVES = {"Sensor_Yaw": ("v_sensor_yaw", "Rotation", 1, 1, 0.2), "Sensor_Tilt": ("v_sensor_tilt", "Rotation", 0, 1, 0.2)}      # used once the operator can aim the sensor
 PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES, **SENSOR_MOVES}.items()}
 
@@ -732,6 +733,8 @@ PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB7
  VisiblePercentWhite 100
  VisiblePercentBlack 40
 }''')
+# crew poses of the game's M998 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
+CREW_GRAPH = '"{7F16EC188F4F5802}Assets/Vehicles/Wheeled/M998/workspaces/M998.agr"'
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -741,6 +744,12 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
    EmissiveSurfaceSlots {{
 {indent(nl.join(surfaces), 4)}
+   }}
+  }}
+  VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
+   AnimInjection AnimationAttachmentInfo "{{50B803EA8AD25BC8}}" {{
+    AnimGraph {CREW_GRAPH}
+    AnimInstance "{{8394A2624BA1E044}}Assets/Vehicles/Wheeled/M998/workspaces/M998_player.asi"
    }}
   }}
   MeshObject "{{51DAA09FEFBFC0E7}}" {{
@@ -891,6 +900,11 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
   }}
   TTT_FennekMarkingsComponent {I("markings")} {{
+  }}
+  TTT_FennekDoorComponent {I("doors")} {{
+   m_aSignals {{
+    "Fennek_Door_L" "Fennek_Door_R"
+   }}
   }}
   TTT_FennekWinchComponent {I("winch")} {{
    m_sHookPrefab {ref(HOOK)}

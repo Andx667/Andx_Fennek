@@ -78,6 +78,7 @@ class TTT_FennekTool : NetApiHandler
 			if (s_Vehicle)
 				SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
 			s_Vehicle = null;
+			s_User = null;
 			s_bDriving = false;
 			s_aCamera = null;
 			WorldEditor editor = Workbench.GetModule(WorldEditor);
@@ -95,6 +96,16 @@ class TTT_FennekTool : NetApiHandler
 			return Drive(arg);
 		if (cmd == "signal")
 			return Signal(arg);
+		if (cmd == "crew")
+			return Crew(arg);
+		if (cmd == "user")
+			return User(arg);
+		if (cmd == "bones")
+			return Bones(arg);
+		if (cmd == "actions")
+			return Actions(-1);
+		if (cmd == "act")
+			return Actions(arg.ToInt());
 		if (cmd == "cam")
 			return Camera(arg);
 		if (cmd == "shot")
@@ -257,6 +268,134 @@ class TTT_FennekTool : NetApiHandler
 				signals.SetSignalValue(index, words[i + 1].ToFloat());
 		}
 		return text + "ok";
+	}
+
+	protected static IEntity s_User;
+	protected static ref array<IEntity> s_aNear;
+
+	protected IEntity SpawnSoldier(vector position)
+	{
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = position;
+		return GetGame().SpawnEntityPrefab(Resource.Load("{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"), GetGame().GetWorld(), params);
+	}
+
+	//! "seat [door]": lists the seats without a number; puts a new soldier into a seat, through a door if one is given
+	protected string Crew(string arg)
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		BaseCompartmentManagerComponent manager = BaseCompartmentManagerComponent.Cast(s_Vehicle.FindComponent(BaseCompartmentManagerComponent));
+		if (!manager)
+			return "no seats";
+		array<BaseCompartmentSlot> slots = {};
+		manager.GetCompartments(slots);
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (words.IsEmpty())
+		{
+			string text;
+			foreach (int i, BaseCompartmentSlot slot : slots)
+			{
+				text += i.ToString() + " " + slot.GetCompartmentName() + " type " + typename.EnumToString(ECompartmentType, slot.GetType()) + " occupant " + slot.GetOccupant();
+				if (slot.GetOccupant())
+					text += " at " + s_Vehicle.CoordToLocal(slot.GetOccupant().GetOrigin()).ToString();
+				text += "\n";
+			}
+			return text;
+		}
+		int index = words[0].ToInt();
+		if (index >= slots.Count())
+			return "no such seat";
+		int door = -1;
+		if (words.Count() > 1)
+			door = words[1].ToInt();
+		s_User = SpawnSoldier(s_Vehicle.CoordToParent("-2.2 0 0.3"));
+		CompartmentAccessComponent access = CompartmentAccessComponent.Cast(s_User.FindComponent(CompartmentAccessComponent));
+		return access.GetInVehicle(s_Vehicle, slots[index], door < 0, door, ECloseDoorAfterActions.CLOSE_DOOR, true).ToString();
+	}
+
+	//! "x y z": a soldier on foot at this point of the vehicle
+	protected string User(string arg)
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		vector position = s_Vehicle.CoordToParent(arg.ToVector());
+		position[1] = GetGame().GetWorld().GetSurfaceY(position[0], position[2]);
+		if (!s_User)
+			s_User = SpawnSoldier(position);
+		else
+			s_User.SetOrigin(position);
+		return position.ToString();
+	}
+
+	//! "name part": positions of matching bones of every occupant and of the vehicle, in vehicle space
+	protected string Bones(string part)
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		array<IEntity> entities = {s_Vehicle};
+		array<BaseCompartmentSlot> slots = {};
+		BaseCompartmentManagerComponent.Cast(s_Vehicle.FindComponent(BaseCompartmentManagerComponent)).GetCompartments(slots);
+		foreach (BaseCompartmentSlot slot : slots)
+		{
+			if (slot.GetOccupant())
+				entities.Insert(slot.GetOccupant());
+		}
+		string text;
+		foreach (int i, IEntity entity : entities)
+		{
+			array<string> names = {};
+			entity.GetAnimation().GetBoneNames(names);
+			foreach (string name : names)
+			{
+				if (!name.Contains(part))
+					continue;
+				vector mat[4];
+				entity.GetAnimation().GetBoneMatrix(entity.GetAnimation().GetBoneIndex(name), mat);
+				text += i.ToString() + " " + name + " " + s_Vehicle.CoordToLocal(entity.CoordToParent(mat[3])).ToString() + "\n";
+			}
+		}
+		return text;
+	}
+
+	protected bool AddNear(IEntity entity)
+	{
+		if (entity.GetPrefabData() && entity.GetPrefabData().GetPrefabName().Contains("Fennek") && entity.FindComponent(ActionsManagerComponent))
+			s_aNear.Insert(entity);
+		return true;
+	}
+
+	//! Lists the menu actions of the vehicle and its loose parts for the soldier, or performs one of them
+	protected string Actions(int perform)
+	{
+		if (!s_Vehicle || !s_User)
+			return "no vehicle or no soldier";
+		s_aNear = {};
+		GetGame().GetWorld().QueryEntitiesBySphere(s_Vehicle.GetOrigin(), 60, AddNear);
+		string text;
+		int number;
+		foreach (IEntity entity : s_aNear)
+		{
+			array<BaseUserAction> actions = {};
+			ActionsManagerComponent.Cast(entity.FindComponent(ActionsManagerComponent)).GetActionsList(actions);
+			foreach (BaseUserAction action : actions)
+			{
+				if (perform < 0)
+					text += number.ToString() + " " + action.Type().ToString() + " '" + action.GetActionName() + "' shown " + action.CanBeShown(s_User).ToString() + " allowed " + action.CanBePerformed(s_User).ToString() + "\n";
+				else if (perform == number)
+				{
+					ScriptedUserAction scripted = ScriptedUserAction.Cast(action);
+					if (!scripted)
+						return "cannot be started by a script: " + action.Type().ToString();
+					scripted.PerformAction(entity, s_User);
+					return "performed " + action.Type().ToString();
+				}
+				number++;
+			}
+		}
+		return text;
 	}
 
 	protected static ref array<float> s_aCamera;

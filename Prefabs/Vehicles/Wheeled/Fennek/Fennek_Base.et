@@ -197,6 +197,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
   }
+  VehicleAnimationComponent "{50B803EAA459B0AF}" {
+   AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
+    AnimGraph "{7F16EC188F4F5802}Assets/Vehicles/Wheeled/M998/workspaces/M998.agr"
+    AnimInstance "{8394A2624BA1E044}Assets/Vehicles/Wheeled/M998/workspaces/M998_player.asi"
+   }
+  }
   MeshObject "{51DAA09FEFBFC0E7}" {
    Object "{F61098A294C5F4D0}Assets/Vehicles/Wheeled/Fennek/Fennek_Body.xob"
   }
@@ -624,9 +630,26 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "v_console"
      }
     }
+    ProcAnimParams "{F29283CC6A5F6BEC}" {
+     ResourceName "{096A76FC5405F76A}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Door_L.pap"
+     BoneNames {
+      "v_door_l01"
+     }
+    }
+    ProcAnimParams "{6D84A3096AE73BF7}" {
+     ResourceName "{973724CA839DE386}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Door_R.pap"
+     BoneNames {
+      "v_door_r01"
+     }
+    }
    }
   }
   TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  }
+  TTT_FennekDoorComponent "{112B5A74657D38A1}" {
+   m_aSignals {
+    "Fennek_Door_L" "Fennek_Door_R"
+   }
   }
   TTT_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
    m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
