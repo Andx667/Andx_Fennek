@@ -4,6 +4,12 @@ Bundeswehr Fennek reconnaissance vehicle (KMW 1530 weapon station with 40 mm GMW
 
 **Status:** works in Workbench with one player: driving, crew, doors, hatches, weapons, smoke, sensor, tripod, winch, reversing camera and Game Master. Not tested on a server. Open points: [`docs/known-limits.md`](docs/known-limits.md).
 
+## How the model was made
+
+**The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real vehicle. The AI wrote Python scripts that build the vehicle and its textures in Blender. No existing 3D model was used or converted. People set the requirements and reviewed the results.
+
+The reference images are not part of this repository.
+
 ## User guide
 
 The player guide is in `docs/`. To read it locally:
