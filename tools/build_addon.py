@@ -198,7 +198,7 @@ LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicato
 MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
     "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
-    "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6), "Console": ("v_console", "Translate", 0, 0.24, 1),
+    "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6),
     "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
     "Seat_Left": ("passengerl_idle", "Translate", 2, 0.35, 0.9),       # moves the occupant under the hatch while looking out
 }
@@ -617,7 +617,7 @@ AdditionalActions {{
 
 ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "TTT_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
-           signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"), signal_action("Console", ["console"], "Slide console right", "Slide console back"),
+           signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "TTT_FennekReelFlapAction"),
            *(f'TTT_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
            f'''TTT_FennekSensorAction {I("actSensor")} {{
@@ -637,13 +637,13 @@ ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close 
 }}''',
            f'''TTT_FennekGroundSensorReadAction {I("actBosaRead")} {{
  ParentContextList {{
-  "console" "driver_idle" "ground_sensor"
+  "console" "console_r" "driver_idle" "ground_sensor"
  }}
 }}''']
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
-            context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3),
+            context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3), context("console_r", "socket_console_commander", "0 0 0", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
             context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
             context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4)]
@@ -1385,7 +1385,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
    additionalActions {{
     TTT_FennekLoadAction {I("loadaction")} {{
      ParentContextList {{
-      "passenger_r"
+      "passenger_r" "console_r"
      }}
     }}
 {indent(resupply("gun", mag, 0, count), 4)}

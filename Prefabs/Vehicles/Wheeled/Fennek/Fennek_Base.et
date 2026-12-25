@@ -731,12 +731,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "v_mirror_right"
      }
     }
-    ProcAnimParams "{2D1A16E1D8A1F801}" {
-     ResourceName "{85A6874303603ED1}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Console.pap"
-     BoneNames {
-      "v_console"
-     }
-    }
     ProcAnimParams "{F29283CC6A5F6BEC}" {
      ResourceName "{096A76FC5405F76A}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Door_L.pap"
      BoneNames {
@@ -942,6 +936,15 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.3
      Omnidirectional 1
     }
+    UserActionContext "{55CF5383E20C22ED}" {
+     ContextName "console_r"
+     Position PointInfo "{4D870E9124C441B2}" {
+      PivotID "socket_console_commander"
+      Offset 0 0 0
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
     UserActionContext "{EFC92F5CEDA588ED}" {
      ContextName "mirror_left"
      Position PointInfo "{DD772D8C449E27C5}" {
@@ -1071,14 +1074,6 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Fold mirror"
      m_sTextOff "Unfold mirror"
     }
-    TTT_FennekSignalAction "{2BE88E228B92DCDB}" {
-     ParentContextList {
-      "console"
-     }
-     m_sSignalName "Fennek_Console"
-     m_sTextOn "Slide console right"
-     m_sTextOff "Slide console back"
-    }
     TTT_FennekReelFlapAction "{EF5399A1C7125FF2}" {
      ParentContextList {
       "reel_flap"
@@ -1114,7 +1109,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     TTT_FennekGroundSensorReadAction "{8B62A9DF686B63F8}" {
      ParentContextList {
-      "console" "driver_idle" "ground_sensor"
+      "console" "console_r" "driver_idle" "ground_sensor"
      }
     }
    }

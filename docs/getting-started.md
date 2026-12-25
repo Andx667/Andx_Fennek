@@ -117,7 +117,8 @@ All special functions work like doors: look at the part and use the action that 
 | --- | --- |
 | Roof | Open and close the hatches |
 | Doors | Get in, get out, open and close |
-| Console between the rear seats | Raise the mast, load the weapon station, slide the console aside |
+| Observer's console (rear left) | Raise the mast, read the ground sensor reports |
+| Commander's console (rear right) | Load the weapon station, read the ground sensor reports |
 | Mirrors | Fold and unfold |
 | Left rear flap | Take the sensor off the mast |
 | Front, at the winch | Take or stow the winch hook |

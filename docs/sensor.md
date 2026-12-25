@@ -25,7 +25,7 @@ The night sight amplifies light. A real thermal picture is not possible with the
 
 ![Mast raised above the roof](images/mast.jpg)
 
-At the console, use **Raise sensor mast**. The mast rises by 0.88 m in about six seconds, so the vehicle can stay behind a hedge or a slope. Use **Lower sensor mast** before you drive.
+At the observer's console, use **Raise sensor mast**. The mast rises by 0.88 m in about six seconds, so the vehicle can stay behind a hedge or a slope. Use **Lower sensor mast** before you drive.
 
 ## Set the sensor up on its tripod
 

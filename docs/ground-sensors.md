@@ -27,7 +27,7 @@ A report appears on the screen of everyone sitting in the Fennek:
 > 2 x Ural-4320, 1 x M1025
 
 - Vehicles that follow each other within 6 seconds are reported together.
-- To read the last six reports again, use **Read ground sensor reports** in the driver's seat, at the console or at the right rear of the vehicle.
+- To read the last six reports again, use **Read ground sensor reports** in the driver's seat, at both rear consoles or at the right rear of the vehicle.
 - If the Fennek is more than 10 km away, the station keeps its reports and sends them when you are back in range.
 
 !!! warning "The sensor does not know friend from foe"

@@ -35,7 +35,7 @@ The commander operates the remote-controlled weapon station from the rear right 
 | MG5 | 200 rounds | 5 belts | 200 to 1200 m |
 | M2 | 100 rounds | 4 belts | 200 to 1800 m |
 
-An empty gun loads by itself, which takes 10 seconds. To load earlier, use **Load weapon station** at the console. Rounds left in the gun are kept. Refill the spare magazines at an ammunition point of the game.
+An empty gun loads by itself, which takes 10 seconds. To load earlier, use **Load weapon station** at the commander's console. Rounds left in the gun are kept. Refill the spare magazines at an ammunition point of the game.
 
 ## Aim
 

@@ -315,7 +315,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    additionalActions {
     TTT_FennekLoadAction "{2FA89AB2FC4B8F6B}" {
      ParentContextList {
-      "passenger_r"
+      "passenger_r" "console_r"
      }
     }
     SCR_ResupplyTurretBeltSupportStationAction "{10837F91539E5BBE}" {

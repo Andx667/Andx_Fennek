@@ -25,6 +25,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 - You cannot fire from the hatches.
 - The sensor on the tripod works up to 40 m from the vehicle.
 - The ground sensors do not tell friend from foe and cannot be destroyed.
+- Each rear seat has a fixed console of its own. The real vehicle has one that slides between the seats.
 - The 1A1 has a reversing camera too, although the real one only came with the 1A2.
 
 ## Estimated values

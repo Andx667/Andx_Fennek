@@ -20,13 +20,20 @@
 
 ![Reversing camera picture on the right screen](images/game-driver.jpg)
 
-## Console
+## Consoles
 
-![Console with map and thermal screens](images/console.jpg)
+![The observer's console with sensor screen, camera panel and joystick](images/console.jpg)
 
-The rear crew share a console with a map screen on the left and the sensor screen on the right. It hangs from a rail: use **Slide console right** when you need more room, and **Slide console back** to return it.
+Each rear seat has its own console:
 
-The action **Raise sensor mast** is here as well, except in the Pionier.
+- **Observer** (left): sensor screen, camera panel and joystick. Raise and lower the sensor mast here (not in the Pionier, which has no sensor).
+- **Commander** (right): map screen and keypad. Load the weapon station here.
+
+Both consoles let you read the reports of the [ground sensors](ground-sensors.md).
+
+![The commander's console with map screen and keypad](images/console-commander.jpg)
+
+The real Fennek has one console with both screens, which slides between the two seats. In the game only the observer aims the sensor, so each seat has the half it needs.
 
 ## Hatches
 
