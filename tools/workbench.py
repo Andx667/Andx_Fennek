@@ -95,6 +95,9 @@ def import_all(kinds=ORDER):
     """Build every resource with a meta file, one type after the other, and show what the log says."""
     metas = [f for f in ROOT.rglob("*.meta") if ".git" not in f.parts and "site" not in f.parts]
     bad = 0
+    kinds = [{".fbx": ".xob", ".tif": ".edds"}.get(k, k) for k in kinds]      # source types are accepted as well
+    if set(kinds) - set(ORDER):
+        sys.exit(f"unknown type {' '.join(set(kinds) - set(ORDER))}, use {' '.join(ORDER)}")
     for kind in kinds:
         files, sources = [], []
         for m in sorted(f for f in metas if f.with_suffix("").suffix == kind):

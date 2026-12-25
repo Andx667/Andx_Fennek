@@ -733,8 +733,8 @@ PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB7
  VisiblePercentWhite 100
  VisiblePercentBlack 40
 }''')
-# crew poses of the game's M998 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
-CREW_GRAPH = '"{7F16EC188F4F5802}Assets/Vehicles/Wheeled/M998/workspaces/M998.agr"'
+# crew poses of the game's BTR-70 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
+CREW_GRAPH = '"{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"'
 BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {{
  ID "@ID@"
  components {{
@@ -749,7 +749,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
    AnimInjection AnimationAttachmentInfo "{{50B803EA8AD25BC8}}" {{
     AnimGraph {CREW_GRAPH}
-    AnimInstance "{{8394A2624BA1E044}}Assets/Vehicles/Wheeled/M998/workspaces/M998_player.asi"
+    AnimInstance "{{5F52A6DF918B0033}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
    }}
   }}
   MeshObject "{{51DAA09FEFBFC0E7}}" {{
@@ -768,6 +768,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 {indent(seat_actions("driver", "door_l01", "door_l01_int", "driver_idle"), 5)}
      PassengerPositionInfo EntitySlotInfo "{{A1CB25848A3D93A8}}" {{
       PivotID "driver_idle"
+      Offset 0 -0.03 0.04
      }}
      DoorInfoList {{
       0

@@ -11,4 +11,5 @@ site/
 
 # built by Workbench from the .fbx and .tif sources (tools/workbench.py import)
 *.xob
+*.txo
 *.edds

@@ -15,6 +15,10 @@ MetaFileClass {
      AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
     }
    }
+   MeshParams {
+    MeshParam Fennek_Sensor {
+    }
+   }
    GeometryParams {
     GeometryParam UCX_FG_Sensor {
      LayerPreset "FireGeo"
@@ -35,6 +39,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{2B833D1D34DE2625}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{511D17B72C29B80F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
