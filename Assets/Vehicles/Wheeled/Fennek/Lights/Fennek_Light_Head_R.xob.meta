@@ -4,6 +4,7 @@ MetaFileClass {
   FBXResourceClass PC {
    SourceFile "Fennek_Light_Head_R.fbx"
    MergeMeshes 0
+   ExportSceneHierarchy 1
    MaterialAssigns {
     MaterialAssignClass "{B79784467623280E}" {
      SourceMaterial "Vehicle_Parts"

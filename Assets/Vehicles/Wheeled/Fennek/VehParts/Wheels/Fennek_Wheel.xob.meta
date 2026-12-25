@@ -4,6 +4,7 @@ MetaFileClass {
   FBXResourceClass PC {
    SourceFile "Fennek_Wheel.fbx"
    MergeMeshes 0
+   ExportSceneHierarchy 1
    MaterialAssigns {
     MaterialAssignClass "{B246BC6E61713E55}" {
      SourceMaterial "Paint_Exterior"

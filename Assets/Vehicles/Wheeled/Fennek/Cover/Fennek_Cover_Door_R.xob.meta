@@ -4,6 +4,7 @@ MetaFileClass {
   FBXResourceClass PC {
    SourceFile "Fennek_Cover_Door_R.fbx"
    MergeMeshes 0
+   ExportSceneHierarchy 1
    MaterialAssigns {
     MaterialAssignClass "{6836CCED51FB03BD}" {
      SourceMaterial "Camo_Cover"

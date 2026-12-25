@@ -4,6 +4,7 @@ MetaFileClass {
   FBXResourceClass PC {
    SourceFile "Fennek_Wreck.fbx"
    MergeMeshes 0
+   ExportSceneHierarchy 1
    MaterialAssigns {
     MaterialAssignClass "{5B00FA37AB9DD8E0}" {
      SourceMaterial "Wreck_Burnt"

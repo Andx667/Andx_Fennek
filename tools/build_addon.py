@@ -138,7 +138,7 @@ def model(name, folder="", lamp=None):
     path = "/".join(x for x in (A, folder, name + ".xob") if x)
     if not (ROOT / path).with_suffix(".fbx").is_file():
         sys.exit(f"Missing {path[:-4]}.fbx: run tools/sync_assets.py first")
-    t = [f'SourceFile "{name}.fbx"', "MergeMeshes 0"] + (["ExportSkinning 1"] if m["bones"] else []) + ["MaterialAssigns {"]
+    t = [f'SourceFile "{name}.fbx"', "MergeMeshes 0"] + (["ExportSkinning 1"] if m["bones"] else ["ExportSceneHierarchy 1"]) + ["MaterialAssigns {"]
     for mat in m["materials"]:
         target = f"{A}/Lights/Data/{lamp}.emat" if lamp else MATERIAL[mat]
         t += [f' MaterialAssignClass "{{{guid(path + mat)}}}" {{', f'  SourceMaterial "{mat}"', f"  AssignedMaterial {ref(target)}", " }"]
