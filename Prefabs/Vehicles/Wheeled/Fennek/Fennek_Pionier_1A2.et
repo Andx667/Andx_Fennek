@@ -23,6 +23,9 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition -0.030 1.610 -2.635
   }
+  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+   m_iStations 0
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     EntitySlotInfo Kit {

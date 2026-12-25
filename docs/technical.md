@@ -27,6 +27,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
 - The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
+- The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
 - The console slides 0.24 m to either side on `v_console`.
 - The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
 - `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
@@ -36,4 +37,5 @@ The models are our own, because the game's weapons are built for hand operation.
 
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
+- Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `TTT_FennekGroundSensorComponent` and `m_iStations` in `TTT_FennekGroundSensorStoreComponent`.
 - Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `TTT_FennekWinchComponent`.

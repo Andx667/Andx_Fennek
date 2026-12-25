@@ -4,6 +4,7 @@ SEHEN, OHNE GESEHEN ZU WERDEN
 - Der Sensormast fährt 0,88 m über das Dach aus
 - Sensor mit 4- bis 20-fachem Zoom, Nachtsicht und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
 - Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
+- Zwei Bodensensoren überwachen für euch eine Straße und melden Anzahl, Typ, Geschwindigkeit und Richtung vorbeifahrender Fahrzeuge (1A1 und 1A2)
 
 KÄMPFEN, WENN ES SEIN MUSS
 - Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3, MG5 oder M2

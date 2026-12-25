@@ -1,0 +1,334 @@
+[ComponentEditorProps(category: "TTT/Fennek", description: "Ground sensor stations (BoSA) carried by the vehicle, and their reports")]
+class TTT_FennekGroundSensorStoreComponentClass : ScriptComponentClass
+{
+}
+
+//! Vehicle side of the ground sensors: hands the stations out, takes them back and receives their reports.
+class TTT_FennekGroundSensorStoreComponent : ScriptComponent
+{
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Station", params: "et")]
+	protected ResourceName m_sStationPrefab;
+
+	[Attribute(defvalue: "0", desc: "Stations on board (assumption, only one set per patrol of two vehicles is published)")]
+	protected int m_iStations;
+
+	[Attribute(defvalue: "0 0.7 -3", uiwidget: UIWidgets.Coords, desc: "Where the stations are taken out and put back")]
+	protected vector m_vStowage;
+
+	[RplProp()]
+	protected int m_iOut; // one bit for every station that is not on board
+
+	[RplProp(onRplName: "OnReport")]
+	protected string m_sReports; // newest line last
+
+	protected ref array<IEntity> m_aStations = {}; // server only, index = number - 1
+
+	static const int MAX_REPORTS = 6;
+	static const float STOW_DISTANCE = 4;
+	static const float HINT_DURATION = 12;
+
+	//------------------------------------------------------------------------------------------------
+	int GetStationCount()
+	{
+		return m_iStations;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int GetStationsOnBoard()
+	{
+		int count;
+		for (int i = 0; i < m_iStations; i++)
+		{
+			if (!(m_iOut & (1 << i)))
+				count++;
+		}
+
+		return count;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool HasReports()
+	{
+		return !m_sReports.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsNear(IEntity station)
+	{
+		return vector.Distance(station.GetOrigin(), GetOwner().CoordToParent(m_vStowage)) < STOW_DISTANCE;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: gives the next station into the hands of the user
+	void TakeOut(IEntity user)
+	{
+		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
+		Resource prefab = Resource.Load(m_sStationPrefab);
+		if (!rpl || !prefab.IsValid())
+			return;
+
+		for (int i = 0; i < m_iStations; i++)
+		{
+			if (m_iOut & (1 << i))
+				continue;
+
+			EntitySpawnParams params = new EntitySpawnParams();
+			params.TransformMode = ETransformMode.WORLD;
+			params.Transform[3] = user.GetOrigin();
+			IEntity entity = GetGame().SpawnEntityPrefab(prefab, GetOwner().GetWorld(), params);
+			if (!entity)
+				return;
+
+			TTT_FennekGroundSensorComponent station = TTT_FennekGroundSensorComponent.Cast(entity.FindComponent(TTT_FennekGroundSensorComponent));
+			if (!station)
+				return;
+
+			station.SetNumber(i + 1);
+			station.Setup(rpl.Id(), user.GetOrigin(), user.GetYawPitchRoll()[0]);
+			station.PickUp(user);
+			while (m_aStations.Count() <= i)
+			{
+				m_aStations.Insert(null);
+			}
+
+			m_aStations[i] = entity;
+			m_iOut |= 1 << i;
+			Replication.BumpMe();
+			return;
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server
+	void PutBack(TTT_FennekGroundSensorComponent station)
+	{
+		if (!station || station.GetStore() != this || !IsNear(station.GetOwner()))
+			return;
+
+		m_iOut &= ~(1 << (station.GetNumber() - 1));
+		m_aStations[station.GetNumber() - 1] = null;
+		Replication.BumpMe();
+		RplComponent.DeleteRplEntity(station.GetOwner(), false);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server
+	void AddReport(string line)
+	{
+		array<string> lines = {};
+		m_sReports.Split("\n", lines, true);
+		lines.Insert(line);
+		while (lines.Count() > MAX_REPORTS)
+		{
+			lines.RemoveOrdered(0);
+		}
+
+		m_sReports = SCR_StringHelper.Join("\n", lines);
+		Replication.BumpMe();
+		OnReport();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every machine: the crew sees a new report at once
+	protected void OnReport()
+	{
+		IEntity player = SCR_PlayerController.GetLocalControlledEntity();
+		if (!player || CompartmentAccessComponent.GetVehicleIn(player) != GetOwner())
+			return;
+
+		array<string> lines = {};
+		m_sReports.Split("\n", lines, true);
+		if (!lines.IsEmpty())
+			SCR_HintManagerComponent.ShowCustomHint(Format(lines[lines.Count() - 1]), "Ground sensor", HINT_DURATION);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return all kept reports, newest first, in the language of this machine
+	string GetReportText()
+	{
+		array<string> lines = {};
+		m_sReports.Split("\n", lines, true);
+		string text;
+		for (int i = lines.Count() - 1; i >= 0; i--)
+		{
+			text += Format(lines[i]);
+			if (i > 0)
+				text += "<br/><br/>";
+		}
+
+		return text;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every player reads the vehicle names in their own language, so they are translated here
+	protected string Format(string line)
+	{
+		array<string> f = {};
+		line.Split("|", f, false);
+		if (f.Count() < 7)
+			return line;
+
+		array<string> types = {};
+		f[6].Split(";", types, true);
+		string names;
+		foreach (int i, string type : types)
+		{
+			array<string> pair = {};
+			type.Split("=", pair, true);
+			if (i > 0)
+				names += ", ";
+
+			if (pair.Count() == 2)
+				names += pair[1] + " x " + WidgetManager.Translate(pair[0]);
+		}
+
+		string moving = "1 vehicle";
+		if (f[3] != "1")
+			moving = f[3] + " vehicles";
+
+		return f[0] + "  Sensor " + f[1] + ", grid " + f[2] + "<br/>" + moving + " heading " + f[5] + ", " + f[4] + " km/h<br/>" + names;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void OnDelete(IEntity owner)
+	{
+		if (Replication.IsServer())
+		{
+			foreach (IEntity station : m_aStations)
+			{
+				if (station)
+					RplComponent.DeleteRplEntity(station, false);
+			}
+		}
+
+		super.OnDelete(owner);
+	}
+}
+
+//! At the rear of the vehicle: take a station out, or put back the one that is carried.
+class TTT_FennekGroundSensorStoreAction : ScriptedUserAction
+{
+	protected TTT_FennekGroundSensorStoreComponent m_Store;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Store = TTT_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorStoreComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		return m_Store && m_Store.GetStationCount() > 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!m_Store || m_Store.GetStationsOnBoard() > 0)
+			return m_Store != null;
+
+		SetCannotPerformReason("All stations are out");
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (m_Store && Replication.IsServer())
+			m_Store.TakeOut(pUserEntity);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		if (m_Store)
+			outName = string.Format("Take out ground sensor (%1 of %2 on board)", m_Store.GetStationsOnBoard(), m_Store.GetStationCount());
+
+		return true;
+	}
+}
+
+//! On the station: put it back into its vehicle.
+class TTT_FennekGroundSensorStowAction : ScriptedUserAction
+{
+	protected TTT_FennekGroundSensorComponent m_Station;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Station = TTT_FennekGroundSensorComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		if (!m_Station || (m_Station.GetCarrier() && m_Station.GetCarrier() != user))
+			return false;
+
+		TTT_FennekGroundSensorStoreComponent store = m_Station.GetStore();
+		return store && store.IsNear(m_Station.GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		return CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (!m_Station || !Replication.IsServer())
+			return;
+
+		TTT_FennekGroundSensorStoreComponent store = m_Station.GetStore();
+		if (store)
+			store.PutBack(m_Station);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		outName = "Put ground sensor back into the vehicle";
+		return true;
+	}
+}
+
+//! Reads the last reports, from the seats and at the rear. Only for the player who asks.
+class TTT_FennekGroundSensorReadAction : ScriptedUserAction
+{
+	protected TTT_FennekGroundSensorStoreComponent m_Store;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Store = TTT_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorStoreComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool HasLocalEffectOnlyScript()
+	{
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		return m_Store && m_Store.HasReports();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (m_Store)
+			SCR_HintManagerComponent.ShowCustomHint(m_Store.GetReportText(), "Ground sensor reports", TTT_FennekGroundSensorStoreComponent.HINT_DURATION * 2);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		outName = "Read ground sensor reports";
+		return true;
+	}
+}

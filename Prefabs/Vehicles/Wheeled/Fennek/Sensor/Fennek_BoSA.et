@@ -1,0 +1,44 @@
+GenericEntity {
+ ID "90BB4C8C7AC3B7D7"
+ components {
+  MeshObject "{F481ED10A0B1EAD0}" {
+   Object "{BAE0BA77060555A9}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA.xob"
+  }
+  Hierarchy "{4B934DC3B4F0B988}" {
+  }
+  RplComponent "{5CB7CE17E9820627}" {
+  }
+  RigidBody "{572F9C36E96551A9}" {
+   ModelGeometry 1
+   Static 1
+  }
+  ActionsManagerComponent "{4775B11354722C62}" {
+   ActionContexts {
+    UserActionContext "{A736F7BF734AC3DA}" {
+     ContextName "station"
+     Position PointInfo "{BC4070F1FC72CC59}" {
+      Offset 0 0.2 0.05
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    TTT_FennekGroundSensorAction "{0FC5A1ECEACD059A}" {
+     ParentContextList {
+      "station"
+     }
+    }
+    TTT_FennekGroundSensorStowAction "{9E0937F79703083B}" {
+     ParentContextList {
+      "station"
+     }
+    }
+   }
+  }
+  TTT_FennekGroundSensorComponent "{201F77C6971CAB9A}" {
+   m_sModel "{BAE0BA77060555A9}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA.xob"
+   m_sPackedModel "{16B7305C052A1F16}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA_Packed.xob"
+  }
+ }
+}

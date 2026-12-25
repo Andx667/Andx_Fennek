@@ -79,6 +79,8 @@ class TTT_FennekTool : NetApiHandler
 				GetGame().GetCallqueue().Remove(DriveStep);
 				GetGame().GetCallqueue().Remove(CameraStep);
 				GetGame().GetCallqueue().Remove(PressStep);
+				GetGame().GetCallqueue().Remove(ConvoyStep);
+				s_aConvoy.Clear();
 				s_mPressed.Clear();
 			}
 			if (s_Vehicle)
@@ -136,6 +138,10 @@ class TTT_FennekTool : NetApiHandler
 		}
 		if (cmd == "other")
 			return Other(arg);
+		if (cmd == "convoy")
+			return Convoy(arg);
+		if (cmd == "reports")
+			return Reports();
 		if (cmd == "press")
 			return Press(arg);
 		if (cmd == "me")
@@ -437,13 +443,23 @@ class TTT_FennekTool : NetApiHandler
 		return access.GetInVehicle(s_Vehicle, slots[index], door < 0, door, ECloseDoorAfterActions.CLOSE_DOOR, true).ToString();
 	}
 
+	//! Terrain, or the height of the vehicle in test worlds whose floor is an object
+	protected float GroundY(vector position)
+	{
+		float y = GetGame().GetWorld().GetSurfaceY(position[0], position[2]);
+		if (s_Vehicle && y < s_Vehicle.GetOrigin()[1] - 100)
+			return s_Vehicle.GetOrigin()[1];
+
+		return y;
+	}
+
 	//! "x y z": a soldier on foot at this point of the vehicle
 	protected string User(string arg)
 	{
 		if (!s_Vehicle)
 			return "no vehicle";
 		vector position = s_Vehicle.CoordToParent(arg.ToVector());
-		position[1] = GetGame().GetWorld().GetSurfaceY(position[0], position[2]);
+		position[1] = GroundY(position);
 		if (!s_User)
 			s_User = SpawnSoldier(position);
 		else
@@ -730,6 +746,67 @@ class TTT_FennekTool : NetApiHandler
 		if (!s_Other)
 			return "no second vehicle";
 		return "first " + s_Vehicle.GetOrigin().ToString() + " second " + s_Other.GetOrigin().ToString() + " distance " + vector.Distance(s_Vehicle.GetOrigin(), s_Other.GetOrigin()).ToString();
+	}
+
+	protected static ref array<IEntity> s_aConvoy = {};
+	protected static vector s_vConvoy;
+
+	//! "x z yaw km/h prefab [prefab ...]": vehicles one behind the other that glide along from this point of the first one; without arguments they are removed
+	protected string Convoy(string arg)
+	{
+		GetGame().GetCallqueue().Remove(ConvoyStep);
+		foreach (IEntity old : s_aConvoy)
+		{
+			if (old)
+				SCR_EntityHelper.DeleteEntityAndChildren(old);
+		}
+
+		s_aConvoy.Clear();
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle || words.Count() < 5)
+			return "removed";
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		Math3D.AnglesToMatrix(Vector(words[2].ToFloat(), 0, 0), params.Transform);
+		vector forward = params.Transform[2];
+		s_vConvoy = forward * (words[3].ToFloat() / 3.6);
+		vector start = s_Vehicle.GetOrigin() + Vector(words[0].ToFloat(), 0, words[1].ToFloat());
+		for (int i = 4; i < words.Count(); i++)
+		{
+			vector position = start - forward * (15 * (i - 4));
+			position[1] = GroundY(position) + 0.1;
+			params.Transform[3] = position;
+			s_aConvoy.Insert(GetGame().SpawnEntityPrefab(Resource.Load(words[i]), GetGame().GetWorld(), params));
+		}
+		GetGame().GetCallqueue().CallLater(ConvoyStep, 0, true);
+		return s_aConvoy.Count().ToString() + " vehicles";
+	}
+
+	protected static void ConvoyStep()
+	{
+		foreach (IEntity vehicle : s_aConvoy)
+		{
+			if (vehicle && vehicle.GetPhysics())
+				vehicle.GetPhysics().SetVelocity(s_vConvoy);
+		}
+	}
+
+	//! Ground sensors near the vehicle and the reports it has received
+	protected string Reports()
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		TTT_FennekGroundSensorStoreComponent store = TTT_FennekGroundSensorStoreComponent.Cast(s_Vehicle.FindComponent(TTT_FennekGroundSensorStoreComponent));
+		if (!store)
+			return "no store";
+		string text = "on board " + store.GetStationsOnBoard() + " of " + store.GetStationCount() + "\n" + store.GetReportText();
+		foreach (IEntity vehicle : s_aConvoy)
+		{
+			if (vehicle)
+				text += "\nconvoy at " + s_Vehicle.CoordToLocal(vehicle.GetOrigin()).ToString();
+		}
+		return text;
 	}
 
 	//! "name part": positions of matching bones of every occupant and of the vehicle, in vehicle space

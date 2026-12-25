@@ -94,7 +94,7 @@ emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **layers("Fennek_P
 # no dust on glass, mirrors, guns and the plain-colour parts of weapon stations and sensors: the layer turns black parts brown
 emat("Vehicle_Parts_Clean", DisablePriorityProbes=1, Color="0.6 0.6 0.6 1", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), RoughnessScale=1.1)
 emat("Vehicle_Lens", DisablePriorityProbes=1, BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"))
-GUNS = ("M2", "MG3", "MG5", "GMW")
+GUNS = ("M2", "MG3", "MG5", "GMW", "BoSA")      # parts with a baked texture of their own; BoSA is the ground sensor
 for g in GUNS:
     emat(f"Gun_{g}", DisablePriorityProbes=1, BCRMap=tex(f"Fennek_Gun_{g}_BCR"), NMOMap=tex(f"Fennek_Gun_{g}_NMO"))
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
@@ -189,7 +189,7 @@ def model(name, folder="", lamp=None):
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "JFST_Kit": "Kits", "PI_Kit": "Kits", "MG5": "Weapons",
                                              "Wreck": "Dst", "Wreck_A2": "Dst", "Wreck_JFST": "Dst", "Wreck_PI": "Dst", "Wreck_PIA2": "Dst", "Mast": "Sensor", "Sensor_BAA2": "Sensor",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
@@ -629,13 +629,24 @@ ACTIONS = [signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close 
  ParentContextList {{
   "driver_idle" "convoy_light"
  }}
+}}''',
+           f'''TTT_FennekGroundSensorStoreAction {I("actBosaStore")} {{
+ ParentContextList {{
+  "ground_sensor"
+ }}
+}}''',
+           f'''TTT_FennekGroundSensorReadAction {I("actBosaRead")} {{
+ ParentContextList {{
+  "console" "driver_idle" "ground_sensor"
+ }}
 }}''']
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
             context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
-            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6)]
+            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.45 0.68 1.45", 0.25), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
+            context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4)]
 
 
 def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
@@ -1545,6 +1556,41 @@ TRIPODS = {n: part("Fennek_Tripod" + n, "Sensor", XOB["Tripod"], f'''  RplCompon
    m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
   }}
 ''') for n, sensor in SENSORS.items()}
+BOSA = part("Fennek_BoSA", "Sensor", XOB["BoSA"], f'''  RplComponent {I("bosarpl")} {{
+  }}
+  RigidBody {I("bosabody")} {{
+   ModelGeometry 1
+   Static 1
+  }}
+  ActionsManagerComponent {I("bosaactions")} {{
+   ActionContexts {{
+    UserActionContext {I("ctxbosa")} {{
+     ContextName "station"
+     Position PointInfo {I("ctxposbosa")} {{
+      Offset 0 0.2 0.05
+     }}
+     Radius 0.5
+     Omnidirectional 1
+    }}
+   }}
+   additionalActions {{
+    TTT_FennekGroundSensorAction {I("bosaaction")} {{
+     ParentContextList {{
+      "station"
+     }}
+    }}
+    TTT_FennekGroundSensorStowAction {I("bosastow")} {{
+     ParentContextList {{
+      "station"
+     }}
+    }}
+   }}
+  }}
+  TTT_FennekGroundSensorComponent {I("bosascript")} {{
+   m_sModel {ref(XOB["BoSA"])}
+   m_sPackedModel {ref(XOB["BoSA_Packed"])}
+  }}
+''')
 # Engine, gears, mass: Deutz BF6M 2013C with about 179 kW, 6-speed automatic, about 10.4 t, 115 km/h. Torque, ratios, springs: estimates.
 PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
  ID "@ID@"
@@ -1793,6 +1839,11 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   TTT_FennekSensorComponent {I("sensor")} {{
    m_sTripodPrefab {ref(TRIPODS[""])}
   }}
+  TTT_FennekGroundSensorStoreComponent {I("bosastore")} {{
+   m_sStationPrefab {ref(BOSA)}
+   m_iStations 2
+   m_vStowage 0.75 1.05 -3
+  }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
     RegisteringComponentSlotInfo Sensor {{
@@ -1871,6 +1922,11 @@ def variant(name, title, paint=None, cover=False, gun=None, role=None):
     if role == "JFST":
         role_block += f'''  TTT_FennekSensorComponent {I("sensor")} {{
    m_sTripodPrefab {ref(TRIPODS["_BAA2"])}
+  }}
+'''
+    if role in ("JFST", "PI", "PIA2"):      # the ground sensors belong to the reconnaissance vehicles
+        role_block += f'''  TTT_FennekGroundSensorStoreComponent {I("bosastore")} {{
+   m_iStations 0
   }}
 '''
     paint_block = f'''  MeshObject "{{51DAA09FEFBFC0E7}}" {{

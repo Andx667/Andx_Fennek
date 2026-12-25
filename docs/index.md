@@ -13,6 +13,7 @@ The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. This 
 ## What it offers
 
 - **Sensor mast** that rises above cover. The sensor can also stand on a tripod up to 40 m away from the vehicle: [Sensor mast and tripod](sensor.md)
+- **Ground sensors** that watch a road without you and report passing vehicles: [Ground sensors](ground-sensors.md)
 - **Four vehicles**: scout cars 1A1 and 1A2, JFST for fire support and Pionier for the engineers: [Choose a variant](getting-started.md#choose-a-variant)
 - **Weapon station** with grenade launcher, MG3, MG5 or M2, and smoke launchers: [Weapon station](weapons.md)
 - **Winch** to recover the Fennek or pull another vehicle: [Winch](winch.md)

@@ -777,6 +777,11 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   TTT_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{C3158D74A23D7485}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.et"
   }
+  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+   m_sStationPrefab "{90BB4C8C7AC3B7D7}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA.et"
+   m_iStations 2
+   m_vStowage 0.75 1.05 -3
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     RegisteringComponentSlotInfo Sensor {
@@ -1018,6 +1023,15 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.6
      Omnidirectional 1
     }
+    UserActionContext "{184B13179AE402F1}" {
+     ContextName "ground_sensor"
+     Position PointInfo "{C63C23D208180F11}" {
+      PivotID "v_body"
+      Offset 0.75 0.55 -2.6
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
    }
    additionalActions {
     SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
@@ -1091,6 +1105,16 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     TTT_FennekConvoyLightAction "{FF197909834B43D1}" {
      ParentContextList {
       "driver_idle" "convoy_light"
+     }
+    }
+    TTT_FennekGroundSensorStoreAction "{85922A9ABEA08B67}" {
+     ParentContextList {
+      "ground_sensor"
+     }
+    }
+    TTT_FennekGroundSensorReadAction "{8B62A9DF686B63F8}" {
+     ParentContextList {
+      "console" "driver_idle" "ground_sensor"
      }
     }
    }

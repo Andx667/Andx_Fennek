@@ -25,6 +25,9 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   TTT_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{B5302CFA2088E541}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod_BAA2.et"
   }
+  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+   m_iStations 0
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     EntitySlotInfo Kit {

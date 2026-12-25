@@ -4,6 +4,7 @@ SEE WITHOUT BEING SEEN
 - Sensor mast rises 0.88 m above the roof
 - Sensor with 4x to 20x zoom, night sight and laser rangefinder. It shows direction, distance and map grid of the target
 - Set the sensor up on a tripod up to 40 m from the vehicle and watch its picture from inside
+- Two ground sensors that watch a road for you and report number, type, speed and direction of passing vehicles (1A1 and 1A2)
 
 FIGHT IF YOU HAVE TO
 - Remote weapon station with 40 mm grenade launcher (GMW), MG3, MG5 or M2

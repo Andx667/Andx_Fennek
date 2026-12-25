@@ -13,6 +13,7 @@ nav = [
   { "Using the vehicle" = [
     { "Crew and hatches" = "crew.md" },
     { "Sensor mast and tripod" = "sensor.md" },
+    { "Ground sensors" = "ground-sensors.md" },
     { "Weapon station" = "weapons.md" },
     { "Winch" = "winch.md" },
   ] },

@@ -35,6 +35,8 @@ FILES = {
     "Fennek_Sensor.fbx": "Sensor",
     "Fennek_Tripod.fbx": "Sensor",
     "Fennek_Cable.fbx": "Sensor",
+    "Fennek_BoSA.fbx": "Sensor",
+    "Fennek_BoSA_Packed.fbx": "Sensor",
     "Fennek_Hook.fbx": "Winch",
     "Fennek_Wheel.fbx": "VehParts/Wheels",
 }

@@ -1,0 +1,5 @@
+MatPBRBasic {
+ DisablePriorityProbes 1
+ BCRMap "{29E824A63D4CBFAF}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Gun_BoSA_BCR.edds"
+ NMOMap "{FA652B9E31B73330}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Gun_BoSA_NMO.edds"
+}

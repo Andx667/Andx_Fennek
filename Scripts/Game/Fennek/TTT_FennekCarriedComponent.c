@@ -17,8 +17,6 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	[RplProp(onRplName: "OnStateChanged")]
 	protected float m_fYaw;
 
-	static const float CARRY_DISTANCE = 0.9;
-
 	//------------------------------------------------------------------------------------------------
 	//! Server
 	void Setup(RplId vehicle, vector position, float yaw)
@@ -137,6 +135,13 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Right, up and forward of the carrier's feet
+	protected vector GetCarryOffset()
+	{
+		return "0 0.15 0.9";
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected bool MustDrop(IEntity carrier)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(carrier);
@@ -166,7 +171,7 @@ class TTT_FennekCarriedComponent : ScriptComponent
 			{
 				vector transform[4];
 				carrier.GetWorldTransform(transform);
-				Move(transform[3] + transform[2] * CARRY_DISTANCE + "0 0.15 0", carrier.GetYawPitchRoll()[0]);
+				Move(GetCarryOffset().Multiply4(transform), carrier.GetYawPitchRoll()[0]);
 			}
 
 			if (Replication.IsServer() && MustDrop(carrier))

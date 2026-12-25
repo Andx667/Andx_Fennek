@@ -4,7 +4,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 ## Not tested
 
-- Several players on a server, especially the winch, the tripod and the hatches
+- Several players on a server, especially the winch, the tripod, the ground sensors and the hatches
 - Consoles
 - Balance of armour and damage
 
@@ -24,6 +24,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 - You cannot fire from the hatches.
 - The sensor on the tripod works up to 40 m from the vehicle.
+- The ground sensors do not tell friend from foe and cannot be destroyed.
 - The 1A1 has a reversing camera too, although the real one only came with the 1A2.
 
 ## Estimated values
@@ -33,6 +34,7 @@ No reliable public figures were available for these, so they may change:
 - gear ratios, engine torque and suspension
 - armour thickness
 - pull, speed and cable length of the winch
+- detection range of the ground sensors (150 m) and their number per vehicle (two)
 
 ## Report a problem
 
