@@ -93,6 +93,8 @@ class TTT_FennekTool : NetApiHandler
 			return Report();
 		if (cmd == "drive")
 			return Drive(arg);
+		if (cmd == "signal")
+			return Signal(arg);
 		if (cmd == "cam")
 			return Camera(arg);
 		if (cmd == "shot")
@@ -233,6 +235,28 @@ class TTT_FennekTool : NetApiHandler
 		simulation.SetThrottle(s_fThrottle);
 		simulation.SetSteering(s_fSteering);
 		simulation.SetBreak(s_fBrake, false);
+	}
+
+	//! "name value [name value ...]": sets animation signals of the vehicle
+	protected string Signal(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle)
+			return "no vehicle";
+		SignalsManagerComponent signals = SignalsManagerComponent.Cast(s_Vehicle.FindComponent(SignalsManagerComponent));
+		if (!signals)
+			return "no signals";
+		string text;
+		for (int i = 0; i + 1 < words.Count(); i += 2)
+		{
+			int index = signals.FindSignal(words[i]);
+			if (index < 0)
+				text += "unknown signal " + words[i] + "\n";
+			else
+				signals.SetSignalValue(index, words[i + 1].ToFloat());
+		}
+		return text + "ok";
 	}
 
 	protected static ref array<float> s_aCamera;

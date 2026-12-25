@@ -165,8 +165,8 @@ LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicato
 # ---------------------------------------------------------------- moving parts driven by a signal (0 closed, 1 open)
 # name: bone, kind, axis (0 right, 1 up, 2 forward in the game), range, seconds, label. Directions are checked in Workbench.
 MOVES = {
-    "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, -95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, -95, 0.9),
-    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, -85, 1.2),
+    "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
+    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6), "Console": ("v_console", "Translate", 0, 0.24, 1),
 }
 
