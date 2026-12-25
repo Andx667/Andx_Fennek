@@ -2,7 +2,7 @@
 
 Usage: python tools/build_addon.py [export folder]   (default: ../fennek/export next to this repo)
 Reads manifest.json from the export folder. Every ID is derived from the file path, so a rerun never changes one.
-Structure follows Bohemia's SampleMod_NewCar (Arma Public License, see README).
+Structure follows Bohemia's SampleMod_NewCar (Arma Public License, see ORIGIN.md).
 """
 import hashlib
 import json

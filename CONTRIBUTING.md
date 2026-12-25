@@ -1,0 +1,67 @@
+# Contributing
+
+Bug reports, corrections from people who know the real vehicle, and pull requests are welcome.
+
+## Reporting a problem
+
+Name the version (for example 1A2 with MG5), what you did, what happened, and whether it was Workbench, single player or a server. A screenshot helps. Check the [known limits](docs/known-limits.md) first.
+
+## Making a change
+
+1. Set up the project as described in the [README](README.md#quick-start).
+2. Work on a branch and keep each pull request to one topic.
+3. **Do not edit generated files.** `tools/build_addon.py` overwrites materials, prefabs, animations and import settings. Change the script instead.
+4. Test in Workbench: `python tools/workbench.py import` must finish without errors, then drive and fire the version you changed.
+5. Update the guide in `docs` if players will notice the change.
+
+The scripts that build the model in Blender are not in this repository. For changes to the shape of the vehicle, open an issue.
+
+Only contribute work you made yourself or may pass on. List material from others in [ORIGIN.md](ORIGIN.md). Contributions are published under the [Arma Public License](LICENSE). Do not add files from the game or from other mods.
+
+## Tools
+
+All need only Python 3.9 or newer, except `sync_assets.py`, which also needs Pillow.
+
+| Script | Purpose |
+| --- | --- |
+| `tools/sync_assets.py` | Copies newly exported models and textures into the addon |
+| `tools/build_addon.py` | Writes import settings, materials, animations and prefabs, then checks every link. IDs stay the same on each run |
+| `tools/workbench.py` | Starts Workbench, imports everything, checks the scripts and shows log errors |
+
+## Folders
+
+| Folder | Content |
+| --- | --- |
+| `Assets/Vehicles/Wheeled/Fennek` | Body model; `Turret`, `Weapons`, `Sensor`, `Winch`, `VehParts/Wheels`, `Lights`, `Cover` and `Dst` (wreck) hold the other models |
+| `Assets/Vehicles/Wheeled/Fennek/Data` | Materials and textures: the paint schemes (NATO, green, sand, winter); `Signs` holds one material per character and symbol |
+| `Prefabs/Vehicles/Wheeled/Fennek` | Vehicle, turret, weapon and part prefabs |
+| `Configs/Editor/PlaceableEntities` | List of vehicles for the Game Master |
+| `Prefabs/Editor/Modes` | Adds this list to the game's edit mode (override) |
+| `workshop` | Texts and pictures for the Workshop page |
+| `UI/Textures/EditorPreviews` | Game Master preview images |
+| `Scripts/Game/Fennek` | Actions for hatches, mast, mirrors, console and flap; signs; sensor tripod; winch; gun sectors; convoy marker. `TTT_FennekSignTable.c` is generated |
+
+## Test commands
+
+While Workbench runs, `tools/workbench.py tool <command>` controls it. `Scripts/WorkbenchGame/Fennek/TTT_FennekNetApi.c` lists all commands. The most useful ones:
+
+| Command | Effect |
+| --- | --- |
+| `open <world>`, `play`, `stop` | Load a world, start and end the game |
+| `spawn "<prefab> x z"` | Place a vehicle on the ground |
+| `drive "gear throttle steering brake"` | Drive it. Gear 0 is reverse, 1 neutral |
+| `crew N` | Put the player in seat N |
+| `actions`, `act N` | List all actions of the vehicle, run one |
+| `cam "x y z tx ty tz fov"`, `shot name` | Set the camera, save a picture |
+| `gm Fennek` | Show the Fennek in the Game Master (needs a Game Master world) |
+
+Restart Workbench after a Game Master world. Loading another world right after it crashed Workbench once.
+
+## User guide
+
+```
+pip install zensical==0.1.8
+zensical serve
+```
+
+The workflow "User guide" publishes it on GitHub Pages. It only runs when started by hand.

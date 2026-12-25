@@ -1,0 +1,39 @@
+# Technical notes
+
+For people who change the addon.
+
+## Weapons
+
+The models are our own, because the game's weapons are built for hand operation. Everything else refers to prefabs of the game, so no other mod is needed:
+
+| Weapon | Based on |
+| --- | --- |
+| M2 | M2HB |
+| MG3, MG5 | Coaxial M240, with their own rate of fire |
+| GMW | M203 and its M433 grenade, with 40x53 mm ballistics |
+| Smoke | Launcher of the LAV-25 |
+
+- `TTT_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon.
+- `TTT_FennekSightComponent` adds range setting and laser. `build_addon.py` calculates the angles from the ballistics.
+
+## Model
+
+- Wheel, suspension, door and steering bones use the same names as the sample car: `v_wheel_l01`, `v_suspension_l01`, `v_door_l01`, `v_steering_wheel`.
+- The front wheels steer on `v_rotator_l01` and `v_rotator_r01`.
+- Seat and get-in points: `driver_idle`, `passengerl_idle`, `passengerr_idle`, `driver_getin`, `passengerl_getin`, `passengerr_getin`.
+- Each lamp has its own glowing surface in `Lights`, positioned relative to the vehicle origin.
+- Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
+- The mast travels 0.88 m. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
+- The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
+- The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
+- Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
+- The console slides 0.24 m to either side on `v_console`.
+- The camouflage cover is optional: `Fennek_Cover` attaches to the vehicle origin, the door pieces to the door bones.
+- `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
+- The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
+
+## Estimates
+
+- Engine torque, gear ratios, springs and dampers are estimates.
+- Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
+- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `TTT_FennekWinchComponent`.

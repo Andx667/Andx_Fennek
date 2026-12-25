@@ -20,6 +20,7 @@ nav = [
     { "Paint, cover and signs" = "customise.md" },
   ] },
   { "Known limits" = "known-limits.md" },
+  { "Technical notes" = "technical.md" },
   { "Credits" = "credits.md" },
 ]
 
