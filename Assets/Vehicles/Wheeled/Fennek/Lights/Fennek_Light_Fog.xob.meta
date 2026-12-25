@@ -11,10 +11,6 @@ MetaFileClass {
      AssignedMaterial "{17BFCCD4B4093584}Assets/Vehicles/Wheeled/Fennek/Lights/Data/Lamp_Red.emat"
     }
    }
-   MeshParams {
-    MeshParam Fennek_Light_Fog {
-    }
-   }
    GeometryParams {
     GeometryParam UBX_FG_Light {
      LayerPreset "FireGeo"
@@ -27,9 +23,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{C0EB726540F2B70A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{9E525E03D3209003}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

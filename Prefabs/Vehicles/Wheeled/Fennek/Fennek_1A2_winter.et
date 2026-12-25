@@ -16,6 +16,7 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Fennek (winter)"
+    m_Image "{6539A246D7C08DE0}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_winter.edds"
    }
   }
  }

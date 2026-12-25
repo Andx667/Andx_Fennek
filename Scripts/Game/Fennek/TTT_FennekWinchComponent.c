@@ -27,7 +27,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	[RplProp()]
 	protected bool m_bPulling;
 
-	static const float STOP_DISTANCE = 1.5;
+	static const float STOP_DISTANCE = 2.2;
 
 	//------------------------------------------------------------------------------------------------
 	TTT_FennekHookComponent GetHook()

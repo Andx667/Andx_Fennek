@@ -99,10 +99,6 @@ MetaFileClass {
      AssignedMaterial "{220D6789E2C7B29D}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts_Int.emat"
     }
    }
-   MeshParams {
-    MeshParam Fennek_Body {
-    }
-   }
    GeometryParams {
     GeometryParam UCX_Cabin {
      LayerPreset "Vehicle"
@@ -291,9 +287,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{382BECEB151433A4}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{234D6EFBA242E829}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

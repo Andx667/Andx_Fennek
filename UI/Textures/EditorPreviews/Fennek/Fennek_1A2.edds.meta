@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{E0D61314C3F8047D}UI/Textures/EditorPreviews/Fennek/Fennek_1A2.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_1A2.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

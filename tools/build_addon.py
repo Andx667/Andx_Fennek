@@ -60,6 +60,9 @@ for tif in sorted((ROOT / A / "Data").rglob("*.tif")):
     table, conf = (NORMAL, "TextureNType") if kind == "NMO" else (COLOR, "TextureColorMap") if kind in ("BCR", "BCA") else ({}, "")
     pp = {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/{conf}.conf"' for p, g in table.items()}
     meta(tif.with_suffix(".edds").relative_to(ROOT).as_posix(), "TIFFResourceClass", f'   SourceFile "{tif.name}"', pp)
+PREVIEWS = "UI/Textures/EditorPreviews/Fennek"          # in-game pictures for the Game Master menu
+for tif in sorted((ROOT / PREVIEWS).glob("*.tif")):
+    meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"')
 
 
 # ---------------------------------------------------------------- materials
@@ -1523,7 +1526,31 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     Name "Fennek"
     m_sFaction "US"
     m_aAuthoredLabels + {{
-     1001
+     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_RADIO TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
+    }}
+    m_aAutoLabels {{
+     FACTION_US SIZE_M
+    }}
+    m_EntityBudgetCost {{
+     SCR_EntityBudgetValue {I("budget")} {{
+      m_Value 725
+     }}
+    }}
+    m_bEditorPlaceAsOneGroup 0
+    m_aOccupantFillCompartmentTypes {{
+     CARGO PILOT TURRET
+    }}
+    m_aCrewEntityBudgetCost {{
+     SCR_EntityBudgetValue {I("budgetcrew")} {{
+      m_BudgetType AI
+      m_Value 2
+     }}
+    }}
+    m_aPassengerEntityBudgetCost {{
+     SCR_EntityBudgetValue {I("budgetpassenger")} {{
+      m_BudgetType AI
+      m_Value 1
+     }}
     }}
    }}
   }}
@@ -1734,6 +1761,7 @@ def variant(name, title, paint=None, cover=False, gun=None):
 {paint_block}  SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
    m_UIInfo SCR_EditableEntityUIInfo "{{5298E609432D192D}}" {{
     Name "{title}"
+    m_Image {ref(f"{PREVIEWS}/{name}.edds")}
    }}
   }}
 {cover_block} }}
@@ -1746,11 +1774,27 @@ REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{
  m_sAddon "TTT_Fennek"
  m_sSourceDirectory "{{F9291FCE0C1F7605}}Prefabs/Vehicles"
+ m_bExposed 1
  m_Prefabs {{
   {" ".join(ref(v) for v in VARIANTS)}
  }}
 }}''')
 meta(REG, "CONFResourceClass")
+# The Game Master only offers what its edit mode lists: add the list to the game's prefab (same path and ID = override)
+MODE = "Prefabs/Editor/Modes/EditorModeEdit.et"
+write(MODE, f'''SCR_EditorModeEntity : "{{E56F54E533ACE527}}Prefabs/Editor/Modes/EditorModeBase.et" {{
+ ID "54F0A77282A3AA3B"
+ components {{
+  SCR_PlacingEditorComponent "{{5145484399BAA2E7}}" {{
+   m_Registries {{
+    SCR_PlaceableEntitiesRegistry {I("gamemaster")} : {ref(REG)} {{
+    }}
+   }}
+  }}
+ }}
+}}''')
+meta(MODE, "EntityTemplateResourceClass")
+(ROOT / (MODE + ".meta")).write_text((ROOT / (MODE + ".meta")).read_text(encoding="utf-8").replace(guid(MODE), "59EF8ECAE1DCD417"), encoding="utf-8", newline="\n")
 
 # ---------------------------------------------------------------- checks: every own ID used must exist, braces must match
 names, bad = {}, []

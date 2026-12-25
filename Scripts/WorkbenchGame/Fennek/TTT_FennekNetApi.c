@@ -61,6 +61,10 @@ class TTT_FennekTool : NetApiHandler
 			return Find(arg);
 		if (cmd == "cat")
 			return Cat(arg);
+		if (cmd == "size")
+			return TextureSize(arg);
+		if (cmd == "gm")
+			return GameMaster(arg);
 		if (cmd == "open")
 		{
 			Workbench.OpenModule(WorldEditor);
@@ -121,6 +125,14 @@ class TTT_FennekTool : NetApiHandler
 				return "no weather manager in this world";
 			manager.SetTimeOfTheDay(arg.ToFloat(), true);
 			return "time " + manager.GetTimeOfTheDay();
+		}
+		if (cmd == "speed")
+		{
+			// forward speed in km/h, to check the top speed in a small world
+			if (!s_Vehicle)
+				return "spawn first";
+			s_Vehicle.GetPhysics().SetVelocity(s_Vehicle.VectorToParent(Vector(0, 0, arg.ToFloat() / 3.6)));
+			return "ok";
 		}
 		if (cmd == "other")
 			return Other(arg);
@@ -184,6 +196,72 @@ class TTT_FennekTool : NetApiHandler
 		source.Close();
 		target.Close();
 		return count.ToString() + " lines";
+	}
+
+	//! Width and height from the header of a texture (.edds)
+	protected string TextureSize(string path)
+	{
+		FileHandle file = FileIO.OpenFile(path, FileMode.READ);
+		if (!file)
+			return "cannot open";
+		int value, width, height;
+		file.Read(value, 4);
+		file.Read(value, 4);
+		file.Read(value, 4);
+		file.Read(height, 4);
+		file.Read(width, 4);
+		file.Close();
+		return width.ToString() + " x " + height.ToString();
+	}
+
+	//! Opens the Game Master and lists the vehicles it offers whose path contains the text
+	protected string GameMaster(string part)
+	{
+		SCR_EditorManagerEntity manager = SCR_EditorManagerEntity.GetInstance();
+		if (!manager)
+			return "no editor manager";
+		if (!manager.IsOpened())
+			manager.Open();
+		SCR_PlacingEditorComponentClass data = SCR_PlacingEditorComponentClass.Cast(SCR_PlacingEditorComponentClass.GetInstance(SCR_PlacingEditorComponent, true));
+		if (!data)
+			return "no placing component yet";
+		array<ResourceName> prefabs = {};
+		data.GetPrefabs(prefabs, true);
+		SCR_ContentBrowserEditorComponent browser = SCR_ContentBrowserEditorComponent.Cast(SCR_ContentBrowserEditorComponent.GetInstance(SCR_ContentBrowserEditorComponent, true));
+		string text = "offers " + prefabs.Count().ToString();
+		foreach (ResourceName prefab : prefabs)
+		{
+			if (prefab.Contains(part))
+			{
+				int id = data.GetPrefabID(prefab);
+				text += "\n" + id.ToString() + " " + prefab;
+				if (browser && browser.GetInfo(id))
+				{
+					SCR_EditableEntityUIInfo info = browser.GetInfo(id);
+					array<EEditableEntityLabel> labels = {};
+					info.GetEntityLabels(labels);
+					text += " '" + info.GetName() + "' faction " + info.GetFactionKey() + " picture " + info.GetImage() + " available " + browser.IsPrefabIDAvailable(id).ToString() + " labels";
+					foreach (EEditableEntityLabel label : labels)
+					{
+						text += " " + typename.EnumToString(EEditableEntityLabel, label);
+					}
+				}
+				else
+				{
+					text += " no info";
+				}
+			}
+		}
+		if (browser && !part.IsEmpty())
+		{
+			// show modded vehicles in the bar at the bottom (the text search only knows names from string tables)
+			browser.ResetAllLabels();
+			browser.SetLabel(EEditableEntityLabel.ENTITYTYPE_VEHICLE, true);
+			browser.SetLabel(EEditableEntityLabel.CONTENT_MODDED, true);
+			browser.FilterEntries();
+			text += "\nmodded vehicles in the menu " + browser.GetFilteredPrefabCount().ToString();
+		}
+		return text;
 	}
 
 	protected static IEntity s_Vehicle;
