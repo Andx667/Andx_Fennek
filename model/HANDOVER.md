@@ -10,15 +10,16 @@ This folder holds the model scripts, the two main Blender files and the test hel
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et`.
 
 ## Open
-1. Retake the in-game pictures; they still show the old paint, weapons and console: `docs/images/game-{driver,hatch,master,night,sensor,smoke,terrain}.jpg`, `workshop/{01,02,04,06,07,08,09,10}_*.jpg`, `workshop/preview.jpg`. `session_helpers/ws_out.sh` is an untested start for the outside ones (Arland).
-2. Ground sensors: test with several players on a server, and beyond 10 km.
-3. Publishing the guide, the Workshop item or the repo: only when asked.
+1. Ground sensors: test with several players on a server, and beyond 10 km.
+2. Publishing the guide, the Workshop item or the repo: only when asked.
 
 ## Pipeline
 `build_fennek_functional.py` -> `bake_guns.py`, `make_gun_textures.py` -> `export_fennek.py` -> `write_manifest.py`, `make_palette_texture.py`, `verify_export.py`; then in `TTT_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et`.
 Ground sensors: `build_bosa.py` -> `bake_guns.py -- BoSA` -> `make_gun_textures.py export/Textures BoSA` -> `export_bosa.py`.
 Guide pictures: `render_guide.sh`. Close the Workbench first (4 GB graphics memory).
-Import can strip the last newline of the `emat.meta` files in nested `Data` folders: add it again before committing.
+In-game pictures: `session_helpers/game_pictures.py OUT_FOLDER [name ...]` takes them all on Arland; only the Game Master bar is cut out by hand.
+A full import rewrites every `.meta` file (last newline, `MeshParams`). If only the `.xob` and `.edds` files were needed, restore them with `git restore -- '*.meta'`.
+The Workbench crashes when the scripts are reloaded or the world is opened again after playing on Arland: restart it instead.
 
 `session_helpers/` holds the test scripts. Set `FENNEK_TMP` (a temporary folder with the Python environment in `pv`) and `FENNEK_WS` (the folder that holds `fennek` and `TTT_Fennek`) first. They were written for one machine, so check the paths inside.
 

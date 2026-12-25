@@ -128,6 +128,16 @@ class TTT_FennekTool : NetApiHandler
 			manager.SetTimeOfTheDay(arg.ToFloat(), true);
 			return "time " + manager.GetTimeOfTheDay();
 		}
+		if (cmd == "weather")
+		{
+			// "Clear", "Cloudy", "Overcast", "Rainy": the same light for every picture
+			ChimeraWorld weatherWorld = ChimeraWorld.CastFrom(GetGame().GetWorld());
+			TimeAndWeatherManagerEntity weather = weatherWorld.GetTimeAndWeatherManager();
+			if (!weather)
+				return "no weather manager in this world";
+			weather.ForceWeatherTo(true, arg);
+			return "weather " + weather.GetCurrentWeatherState().GetStateName();
+		}
 		if (cmd == "speed")
 		{
 			// forward speed in km/h, to check the top speed in a small world
