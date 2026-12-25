@@ -83,13 +83,13 @@ emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
 emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
-emat("Interior_Panels", BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=2)
+emat("Interior_Panels", BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 for s in ("Rear", "Map", "Thermal"):
-    emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="1 1 1 1", EmissiveLV=4)
+    emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
-    emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=8.4, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
+    emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=2.5, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
 # signs: one material per character or symbol; the vehicle's sign component assigns them
 SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem[:-4]}_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
         for t in sorted((ROOT / A / "Data/Signs").glob("*_BCA.tif"))}

@@ -3,5 +3,6 @@ MatPBRBasic {
  RoughnessScale 0.3
  EmissiveMap "{F6F654BDE1C83A3A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Thermal_EM.edds"
  Emissive 1 1 1 1
- EmissiveLV 4
+ EmissiveLV 0.5
+ EmissiveAbsoluteLV 0
 }

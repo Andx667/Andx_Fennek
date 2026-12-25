@@ -107,6 +107,10 @@ class TTT_FennekTool : NetApiHandler
 			return User(arg);
 		if (cmd == "seat")
 			return Seat(arg);
+		if (cmd == "lights")
+			return Lights(arg);
+		if (cmd == "health")
+			return Health(arg);
 		if (cmd == "look")
 			return Look();
 		if (cmd == "time")
@@ -421,6 +425,51 @@ class TTT_FennekTool : NetApiHandler
 				}
 			}
 		}
+		return text;
+	}
+
+	//! "0/1": all lights off or on; names: these on
+	protected string Lights(string arg)
+	{
+		BaseLightManagerComponent lights = BaseLightManagerComponent.Cast(s_Vehicle.FindComponent(BaseLightManagerComponent));
+		if (!lights)
+			return "no lights";
+		string text;
+		for (int i = 0; i < 32; i++)
+		{
+			string kind = typename.EnumToString(ELightType, i);
+			if (kind.IsEmpty() || kind.Contains("unknown"))
+				continue;
+			if (arg == "0" || arg == "1")
+				lights.SetLightsState(i, arg == "1");
+			else if (arg.Contains(kind))
+				lights.SetLightsState(i, true);
+			text += kind + "=" + lights.GetLightsState(i) + " ";
+		}
+		array<BaseLightSlot> slots = {};
+		lights.GetLights(slots);
+		return text + " lights " + slots.Count();
+	}
+
+	//! "zone share" sets a hit zone, "all 0" destroys; without arguments: list
+	protected string Health(string arg)
+	{
+		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(s_Vehicle.FindComponent(SCR_DamageManagerComponent));
+		if (!damage)
+			return "no damage manager";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		array<HitZone> zones = {};
+		damage.GetAllHitZones(zones);
+		string text = typename.EnumToString(EDamageState, damage.GetState()) + "\n";
+		foreach (HitZone zone : zones)
+		{
+			if (words.Count() > 1 && (zone.GetName() == words[0]))
+				zone.SetHealthScaled(words[1].ToFloat());
+			text += zone.GetName() + " " + zone.GetHealthScaled() + " of " + zone.GetMaxHealth() + "\n";
+		}
+		if (words.Count() > 0 && words[0] == "all")
+			damage.SetHealthScaled(words[1].ToFloat());
 		return text;
 	}
 
