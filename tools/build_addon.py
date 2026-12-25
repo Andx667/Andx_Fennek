@@ -77,16 +77,29 @@ def emat(name, cls="MatPBRBasic", folder="Data", **props):
     return path
 
 
+def layers(bcr, nmo, dirt, mud, rough, seed, shade=0.75, **more):
+    """Base texture with two layers of the game's own dirt on top. They use the second UV set, which is in metres"""
+    uv = lambda key, scale: f'MatUVTransform "{{{guid(seed + key)}}}" {{\n  TilingU {scale}\n  TilingV {scale}\n }}'
+    return dict(Color_1=f"{shade} {shade} {shade} 1", BCR_1=tex(bcr), NMO_1=tex(nmo), Roughness_1=rough, VFXMap=tex("Fennek_VFX"), **more,
+                UVSrcDirt='"UV set 2"', DirtOpacity=dirt, DirtLayerSharpness=0.8, DirtColor="0.13 0.112 0.085 1", DirtRoughness=1.6,
+                DirtBCRMap='"{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"', DirtMaskMap='"{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"', DirtUVTransform=uv("dirt", 0.7),
+                UVSrcMud='"UV set 2"', MudOpacity=mud, MudColor="0.11 0.098 0.08 1", MudRoughness=2, MudMetalness=0,
+                MudBCRMap='"{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"', MudNMOMap='"{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"', MudMaskMap='"{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"', MudUVTransform=uv("mud", 0.8))
+
+
 PAINTS = ("NATO", "Green", "Sand", "Winter")
 for p in PAINTS:
-    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", BCRMap=tex(f"Fennek_Paint_{p}_BCR"), NMOMap=tex("Fennek_Paint_NMO"), DisablePriorityProbes=1, RoughnessScale=1.4, SpecularMul=0.3)
-emat("Vehicle_Parts", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), DisablePriorityProbes=1, RoughnessScale=1.2, SpecularMul=0.5)
-emat("Vehicle_Parts_Int", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), RoughnessScale=1.2, SpecularMul=0.5)
+    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **layers(f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO", 0.12, 0, 1.3, "paint" + p))
+emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.24, 0.05, 1.2, "parts"))
+# seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
+CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
+emat("Paint_Exterior_Int", "MatPBRBasic", BCRMap=tex("Fennek_Paint_NATO_BCR"), NMOMap=tex("Fennek_Paint_NMO"), RoughnessScale=1.4, SpecularMul=0.3, **CABIN)
+emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.1, 0, 1.2, "partsint", shade=1))
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
 emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
-emat("Interior_Panels", BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
+emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see TTT_FennekRearCameraComponent
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Map", "Thermal"):
@@ -125,7 +138,7 @@ class TTT_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Vehicle_Parts", "Vehicle_Parts_Int", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 
@@ -1529,6 +1542,8 @@ TRIPODS = {n: part("Fennek_Tripod" + n, "Sensor", XOB["Tripod"], f'''  RplCompon
 # Engine, gears, mass: Deutz BF6M 2013C with about 179 kW, 6-speed automatic, about 10.4 t, 115 km/h. Torque, ratios, springs: estimates.
 PROBE = prefab("Fennek_Probe", "Probes", '''GameEnvironmentProbeEntity : "{79BB71A18DF7E99C}Prefabs/Vehicles/Core/Vehicle_Probe_base.et" {
  ID "@ID@"
+ LVReflectionBrightness 0.7
+ LVDiffuseBrightness 0.7
  EnableHDRModifications 1
  VisiblePercentWhite 100
  VisiblePercentBlack 40

@@ -10,6 +10,10 @@ MetaFileClass {
      SourceMaterial "Vehicle_Parts"
      AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
     }
+    MaterialAssignClass "{3DE4E8CC49807526}" {
+     SourceMaterial "Vehicle_Parts_Int"
+     AssignedMaterial "{220D6789E2C7B29D}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts_Int.emat"
+    }
    }
    GeometryParams {
     GeometryParam UCX_FG_Tripod {

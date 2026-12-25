@@ -26,6 +26,10 @@ MetaFileClass {
      SourceMaterial "Paint_Exterior"
      AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
     }
+    MaterialAssignClass "{5590BE7621EA6521}" {
+     SourceMaterial "Paint_Exterior_Int"
+     AssignedMaterial "{1443ABDAAB7447BA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior_Int.emat"
+    }
     MaterialAssignClass "{AC944301204041E6}" {
      SourceMaterial "Plate_Digit1"
      AssignedMaterial "{13E5F81A3B65BFAF}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_1.emat"

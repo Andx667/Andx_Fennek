@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5A09462C17AC70B3}Assets/Vehicles/Wheeled/Fennek/Sensor/Data/Vehicle_Parts_Int.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
