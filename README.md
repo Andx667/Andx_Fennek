@@ -103,6 +103,7 @@ Restart Workbench after a Game Master world. Loading another world right after i
 | `Prefabs/Vehicles/Wheeled/Fennek` | Vehicle, turret, weapon and part prefabs |
 | `Configs/Editor/PlaceableEntities` | List of vehicles for the Game Master |
 | `Prefabs/Editor/Modes` | Adds this list to the game's edit mode (override) |
+| `workshop` | Texts and pictures for the Workshop page |
 | `UI/Textures/EditorPreviews` | Game Master preview images |
 | `Scripts/Game/Fennek` | Actions for hatches, mast, mirrors, console and flap; signs; sensor tripod; winch. `TTT_FennekSignTable.c` is generated |
 

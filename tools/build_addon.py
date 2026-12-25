@@ -1554,6 +1554,14 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     }}
    }}
   }}
+  BaseFlattenGrassComponent "{{55FCDD8048D3AE17}}" {{
+   ParametersCollection {{
+    FlattenGrassParametersObject "{{55FCDD804A371EA5}}" {{
+     SizeX 3.5
+     SizeZ 6.7
+    }}
+   }}
+  }}
   SCR_FuelManagerComponent "{{5622A70CD78A9E2C}}" {{
    FuelNodes {{
     SCR_FuelNode "{{5622A70CD4036C5A}}" {{
