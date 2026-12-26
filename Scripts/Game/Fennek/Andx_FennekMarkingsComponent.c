@@ -38,6 +38,12 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "123456", uiwidget: UIWidgets.EditBox, desc: "Six digits after 'Y-', spaces are ignored", category: "Number plate")]
 	protected string m_sPlateNumber;
 
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.CheckBox, desc: "Both plates are covered with olive tape", category: "Number plate"), RplProp(onRplName: "OnTapedChanged")]
+	protected bool m_bPlateTaped;
+
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Material of a plate covered with tape", params: "emat", category: "Number plate")]
+	protected ResourceName m_sTape;
+
 	[Attribute(defvalue: "2", uiwidget: UIWidgets.ComboBox, desc: "Symbol in the frame", enumType: Andx_EFennekSymbol, category: "Tactical sign")]
 	protected Andx_EFennekSymbol m_eSymbol;
 
@@ -94,13 +100,64 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	bool IsPlateTaped()
+	{
+		return m_bPlateTaped;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: cover both plates with tape, or remove it, for everybody
+	void SetPlateTaped(bool taped)
+	{
+		if (taped == m_bPlateTaped)
+			return;
+
+		m_bPlateTaped = taped;
+		Replication.BumpMe();
+		OnTapedChanged();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OnTapedChanged()
+	{
+		Apply(GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! For players who join later
+	override bool RplSave(ScriptBitWriter writer)
+	{
+		writer.WriteBool(m_bPlateTaped);
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool RplLoad(ScriptBitReader reader)
+	{
+		bool taped;
+		if (!reader.ReadBool(taped))
+			return false;
+
+		if (taped != m_bPlateTaped)
+		{
+			m_bPlateTaped = taped;
+			OnTapedChanged();
+		}
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	void Apply(IEntity owner)
 	{
 		VObject mesh = owner.GetVObject();
 		if (!mesh)
 			return;
 
-		string plate = Clean(m_sPlateNumber);
+		string plate;
+		if (!m_bPlateTaped)
+			plate = Clean(m_sPlateNumber);
+
 		string left = Clean(m_sLeft);
 		string right = Clean(m_sRight);
 
@@ -120,6 +177,9 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 		{
 			remap += Remap("Plate_Digit" + (i + 1).ToString(), Character(plate, i, "Plate_"));
 		}
+
+		if (m_bPlateTaped && !m_sTape.IsEmpty())
+			remap += string.Format("$remap 'Number_Plate' '%1';", m_sTape);
 
 		if (!m_sPaint.IsEmpty())
 			remap += string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint);
@@ -215,4 +275,58 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 		return false;
 	}
 #endif
+}
+
+//! At both number plates, from outside: cover both with tape, or remove it from both.
+class Andx_FennekPlateTapeAction : ScriptedUserAction
+{
+	[Attribute(defvalue: "1", desc: "True covers, false removes")]
+	protected bool m_bTape;
+
+	protected Andx_FennekMarkingsComponent m_Markings;
+
+	//------------------------------------------------------------------------------------------------
+	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
+	{
+		m_Markings = Andx_FennekMarkingsComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekMarkingsComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(user);
+		if (!m_Markings || !character || character.IsInVehicle() || Andx_FennekPartComponent.IsWreck(GetOwner()))
+			return false;
+
+		return m_Markings.IsPlateTaped() != m_bTape;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (Andx_FennekPartComponent.IsStanding(GetOwner()))
+			return true;
+
+		SetCannotPerformReason("The vehicle must stand still");
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Checks again: two players may have started at the same time
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		if (Replication.IsServer() && CanBeShownScript(pUserEntity) && CanBePerformedScript(pUserEntity))
+			m_Markings.SetPlateTaped(m_bTape);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		if (m_bTape)
+			outName = "Tape over number plate";
+		else
+			outName = "Remove tape";
+
+		return true;
+	}
 }

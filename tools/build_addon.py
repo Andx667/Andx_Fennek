@@ -125,6 +125,7 @@ emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **surface("Int", "paintint", 
 emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **surface("Int", "partsint", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.07, 0.03, 1.1, SEATS, tint=False))
 emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**surface("Int", "partsfloor", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.4, 0.45, 1.1, tint=False), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
+emat("Number_Plate_Taped", BCRMap=tex("Fennek_Plate_Tape_BCR"), NMOMap=tex("Fennek_Plate_Tape_NMO"))      # own texture, model/make_tape_texture.py
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
 for p in ("", "_Sand", "_Winter"):      # the cuts are the same in all three
@@ -829,6 +830,14 @@ ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_dr
  }}
  Duration 4
  m_bAttach {k}
+}}''' for k in (0, 1)),
+           *(f'''Andx_FennekPlateTapeAction {I(f"actPlateTape{k}")} {{
+ ParentContextList {{
+  "plate_front" "reel_flap"
+ }}
+ "Sort Priority" 20
+ Duration 5
+ m_bTape {k}
 }}''' for k in (0, 1))]
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
@@ -837,6 +846,7 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0")
             context("bms", "v_body", "-0.135 0.93 0.36", 0.13), context("bms_power", "v_body", "-0.2 0.81 0.34", 0.05),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
             context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_switch", "v_body", "-0.43 0.595 1.45", 0.05), context("driver_screen", "v_body", "0.4 0.68 1.45", 0.08), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.46 0.66 1.46", 0.08), context("light_switch", "v_body", "-0.335 0.69 1.48", 0.06), context("light_hazard", "v_body", "0.21 0.72 1.53", 0.05), context("starter_switch", "v_body", "0.23 0.63 1.53", 0.05), context("handbrake", "v_body", "0.585 0.76 1.31", 0.1), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
+            context("plate_front", "v_body", "0 0.53 2.8", 0.25, "0 0 0"),
             context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4),
             context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0"),
             context("window_covers_l", "v_body", "-1.2 1.3 1.3", 0.4, "0 -90 0"), context("window_covers_r", "v_body", "1.2 1.3 1.3", 0.4, "0 90 0")]
@@ -2191,6 +2201,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    }}
   }}
   Andx_FennekMarkingsComponent {I("markings")} {{
+   m_sTape "{{{guid(f"{A}/Data/Number_Plate_Taped.emat")}}}{A}/Data/Number_Plate_Taped.emat"
   }}
   Andx_FennekOptionsComponent {I("options")} {{
   }}
@@ -2436,6 +2447,8 @@ write(SAVE, f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/P
   Andx_FennekCamouflageComponentSerializer {I("savecamouflage")} {{
   }}
   Andx_FennekGroundSensorStoreComponentSerializer {I("savesensors")} {{
+  }}
+  Andx_FennekMarkingsComponentSerializer {I("savemarkings")} {{
   }}
  }}
 }}''')

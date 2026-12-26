@@ -7,6 +7,7 @@ class Andx_FennekPartComponentClass : ScriptComponentClass
 class Andx_FennekPartComponent : ScriptComponent
 {
 	protected static const int INTERVAL = 250;
+	protected static const float MAX_SPEED = 0.5; // m/s
 
 	protected bool m_bHidden;
 
@@ -16,6 +17,13 @@ class Andx_FennekPartComponent : ScriptComponent
 	{
 		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(entity.GetRootParent().FindComponent(SCR_DamageManagerComponent));
 		return damage && damage.GetState() == EDamageState.DESTROYED;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static bool IsStanding(notnull IEntity entity)
+	{
+		Physics physics = entity.GetPhysics();
+		return !physics || physics.GetVelocity().Length() < MAX_SPEED;
 	}
 
 	//------------------------------------------------------------------------------------------------

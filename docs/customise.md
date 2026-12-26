@@ -13,6 +13,7 @@ This page is for mission makers who work in the Arma Reforger Workbench. Players
 | Setting | Effect | Example |
 | --- | --- | --- |
 | **Plate Number** | Six digits after `Y-` | `123456` |
+| **Plate Taped** | Both plates are covered with olive tape at the start | off |
 | **Symbol** | Sign in the frame | `Recon` |
 | **Echelon** | Unit size above the frame | `Company` |
 | **Left** | Up to 2 characters left of the frame | `4` |
@@ -96,6 +97,20 @@ Dark mesh covers keep the windows from flashing in the sun. Any Fennek can wear 
 The covers go over the windscreen, the side windows and the slits in one step. The crew still sees through them, only a little darker. **Remove window covers** at the same place takes them off again.
 
 Mission makers can tick **Window Covers At Start** in the component `Andx_FennekCamouflageComponent`. The covers appear when the mission starts, not in the editor.
+
+## Tape over the number plates
+
+![Fennek with olive tape over the number plate](images/plate-tape.jpg)
+
+The white plates are easy to see from far away. You can cover them on any Fennek:
+
+1. Stop the vehicle and get out.
+2. Go to the **front plate** or to the **rear plate** on the cable reel flap.
+3. Choose **Tape over number plate** and hold the action key for five seconds.
+
+This always covers both plates. **Remove tape** at the same places takes it off again.
+
+Mission makers can tick **Plate Taped** in the component `Andx_FennekMarkingsComponent`, so that the vehicle starts with covered plates.
 
 ## Camouflage cover
 
