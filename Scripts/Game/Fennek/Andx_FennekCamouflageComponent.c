@@ -88,8 +88,7 @@ class Andx_FennekCamouflageComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	bool IsDestroyed()
 	{
-		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(GetOwner().FindComponent(SCR_DamageManagerComponent));
-		return damage && damage.GetState() == EDamageState.DESTROYED;
+		return Andx_FennekPartComponent.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

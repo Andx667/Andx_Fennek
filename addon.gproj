@@ -16,5 +16,8 @@ GameProject {
   }
   GameProjectConfig PS4 {
   }
+  GameProjectConfig PS5 : PC {
+   PlatformHardware PS5
+  }
  }
 }

@@ -128,7 +128,7 @@ class Andx_FennekWinchComponent : ScriptComponent
 			return;
 
 		Andx_FennekHookComponent hook = GetHook();
-		if (!hook || !hook.IsAttached())
+		if (!hook || !hook.IsAttached() || Andx_FennekPartComponent.IsWreck(owner))
 		{
 			if (Replication.IsServer())
 				SetPulling(false);
@@ -227,7 +227,7 @@ class Andx_FennekWinchHookAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		return m_Winch && character && !character.IsInVehicle();
+		return m_Winch && character && !character.IsInVehicle() && !Andx_FennekPartComponent.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -268,7 +268,7 @@ class Andx_FennekWinchPullAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Winch && m_Winch.GetHook() && m_Winch.GetHook().IsAttached();
+		return m_Winch && m_Winch.GetHook() && m_Winch.GetHook().IsAttached() && !Andx_FennekPartComponent.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

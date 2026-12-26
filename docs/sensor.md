@@ -63,5 +63,6 @@ The whole way is 0.88 m and takes about six seconds. Lower the mast completely b
 ## Pack up
 
 1. Carry the tripod back to within **5 m of the rear flap** and put it down.
-2. At the flap, use **Put sensor back on the mast**.
-3. Close the flap.
+2. If the mast is raised, lower it completely.
+3. At the flap, use **Put sensor back on the mast**.
+4. Close the flap.

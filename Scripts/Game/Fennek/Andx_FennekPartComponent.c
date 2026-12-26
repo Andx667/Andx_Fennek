@@ -11,6 +11,14 @@ class Andx_FennekPartComponent : ScriptComponent
 	protected bool m_bHidden;
 
 	//------------------------------------------------------------------------------------------------
+	//! \return true if the vehicle this entity belongs to is a wreck
+	static bool IsWreck(notnull IEntity entity)
+	{
+		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(entity.GetRootParent().FindComponent(SCR_DamageManagerComponent));
+		return damage && damage.GetState() == EDamageState.DESTROYED;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnPostInit(IEntity owner)
 	{
 		super.OnPostInit(owner);
@@ -26,8 +34,7 @@ class Andx_FennekPartComponent : ScriptComponent
 		if (!owner)
 			return;
 
-		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(owner.GetRootParent().FindComponent(SCR_DamageManagerComponent));
-		bool destroyed = damage && damage.GetState() == EDamageState.DESTROYED;
+		bool destroyed = IsWreck(owner);
 		if (destroyed == m_bHidden)
 			return;
 

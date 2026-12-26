@@ -307,7 +307,7 @@ class Andx_FennekGroundSensorStoreAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Store && m_Store.GetStationCount() > 0;
+		return m_Store && m_Store.GetStationCount() > 0 && !Andx_FennekPartComponent.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -366,7 +366,7 @@ class Andx_FennekGroundSensorStowAction : ScriptedUserAction
 			return false;
 
 		Andx_FennekGroundSensorStoreComponent store = m_Station.GetStore();
-		return store && store.IsNear(m_Station.GetOwner());
+		return store && store.IsNear(m_Station.GetOwner()) && !Andx_FennekPartComponent.IsWreck(store.GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

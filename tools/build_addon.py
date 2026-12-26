@@ -764,7 +764,7 @@ AdditionalActions {{
 
 def game_action(cls, key, conf, contexts=(), more=""):
     """Action as the game's vehicles have it"""
-    where = f"ParentContextList {{\n  " + " ".join(f'"{c}"' for c in contexts) + "\n }" if contexts else ""
+    where = "ParentContextList {\n  " + " ".join(f'"{c}"' for c in contexts) + "\n }" if contexts else ""
     return f'''{cls} {I("gameaction" + key)} : {conf} {{
 {" " + where if where else ""}{more}
 }}'''
