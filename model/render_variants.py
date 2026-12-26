@@ -4,7 +4,7 @@ from mathutils import Vector
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import fennek_look; fennek_look.dress()
 sc=bpy.context.scene; O=bpy.data.objects; sc.frame_set(1)
 for c in('Pivots','Points'): bpy.data.collections[c].hide_render=True
-for m,(n,k) in {'Paint_Green':('Fennek_Paint_NATO_BCR',.25),'Camo_Cover':('Fennek_Cover_BCA',.5)}.items():
+for m,(n,k) in {'Paint_Green':('Fennek_Paint_Flecktarn_BCR',.25),'Camo_Cover':('Fennek_Cover_BCA',.5)}.items():
     N=bpy.data.materials[m].node_tree; p=next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); i=N.nodes.new('ShaderNodeTexImage'); i.image=fennek_look.img(n); i.projection='BOX'; g=N.nodes.new('ShaderNodeNewGeometry'); s=N.nodes.new('ShaderNodeVectorMath'); s.operation='SCALE'; s.inputs['Scale'].default_value=k; N.links.new(g.outputs['Position'],s.inputs[0]); N.links.new(s.outputs[0],i.inputs[0]); N.links.new(i.outputs[0],p.inputs['Base Color'])
     if m=='Camo_Cover':
         for l in list(p.inputs['Alpha'].links): N.links.remove(l)

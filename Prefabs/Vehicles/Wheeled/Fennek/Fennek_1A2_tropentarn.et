@@ -1,22 +1,22 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
- ID "68A5DD9D32C0BFC6"
+ ID "80B83C94DE47B044"
  components {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
-    MaterialAssignClass "{026DE76C0CDBAE5F}" {
+    MaterialAssignClass "{14213A01162EDA70}" {
      SourceMaterial "Paint_Exterior"
-     AssignedMaterial "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
+     AssignedMaterial "{7D65110D58F73837}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Tropentarn.emat"
     }
    }
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
-   m_sPaint "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
+   m_sPaint "{7D65110D58F73837}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Tropentarn.emat"
    m_bDarkSign 1
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Fennek 1A2 (sand)"
-    m_Image "{E55D5391A1070C83}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_sand.edds"
+    Name "Fennek 1A2 (Tropentarn)"
+    m_Image "{EF8CCF3D4711AB4C}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_tropentarn.edds"
     m_aAuthoredLabels {
      ENTITYTYPE_VEHICLE TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Tropentarn
     }
@@ -35,11 +35,11 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
    m_vPosition -0.030 1.610 -2.635
   }
   Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
-   m_sLeaves "{5BB3C374E5601D10}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_leaves.et"
-   m_sConifer "{29215F61EC6385E9}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_A2_conifer.et"
-   m_sFabric "{28E66C6B83993D2D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Sand.et"
-   m_sFabricDoorL "{9EA20D2E7F2F1EC1}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Sand.et"
-   m_sFabricDoorR "{F6584B87F763BF2A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R_Sand.et"
+   m_sLeaves ""
+   m_sConifer ""
+   m_sFabric "{E75E7DAFD930A3EC}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Tropentarn.et"
+   m_sFabricDoorL "{929C3AFF8E44CEEA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Tropentarn.et"
+   m_sFabricDoorR "{29876CACCC809F5A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R_Tropentarn.et"
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {

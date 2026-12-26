@@ -68,10 +68,10 @@ def paint(name, base, *layers, wear=1., size=2048):
     im = Image.fromarray(np.dstack([np.clip(a, 0, 255), rough * 255]).round().astype('uint8'), 'RGBA')
     if size != SZ: im = im.resize((size, size), Image.BOX)
     im.save(os.path.join(OUT, 'Fennek_Paint_%s_BCR.tif' % name), compression='tiff_lzw')
-paint('NATO', (66, 72, 56), (brown4, (86, 69, 58)), (black4, (43, 43, 42)), size=SZ)
+paint('Flecktarn', (66, 72, 56), (brown4, (86, 69, 58)), (black4, (43, 43, 42)), size=SZ)
 paint('Green', (66, 72, 56))
-brown_s = shapes('N', CP.VIEW_SAND); olive_s = shapes('O', CP.VIEW_SAND) * (1 - brown_s)
-paint('Sand', (158, 139, 107), (olive_s, (101, 100, 74)), (brown_s, (109, 91, 69)), wear=.7, size=SZ)      # RAL 1039, 6040 and 8031 with a film of dust: the photos show little contrast
+brown_s = shapes('N', CP.VIEW_TROPENTARN); olive_s = shapes('O', CP.VIEW_TROPENTARN) * (1 - brown_s)
+paint('Tropentarn', (158, 139, 107), (olive_s, (101, 100, 74)), (brown_s, (109, 91, 69)), wear=.7, size=SZ)      # RAL 1039, 6040 and 8031 with a film of dust: the photos show little contrast
 # winter: washable white, brushed by hand over the three colours. Parts of the dark patches stay bare, the pattern shines through thin spots, edges are rubbed off, rain washes it down
 def soft(m, r): return np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r * PM)), 'float32') / 255
 brush4 = smear(tiled(noise(74, 40, 260, .5)), 60); body4 = shapes('B', lid=False); near = soft(body4, .13)

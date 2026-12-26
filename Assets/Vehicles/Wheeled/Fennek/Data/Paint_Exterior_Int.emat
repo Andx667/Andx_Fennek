@@ -2,7 +2,7 @@ MatPBRMulti {
  DisableInteriorProbes 0
  DisablePriorityProbes 0
  Color_1 1.0 1.0 1.0 1
- BCR_1 "{9FD2E6AFC89CB61B}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_NATO_BCR.edds"
+ BCR_1 "{3DDB64184DB60310}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_Flecktarn_BCR.edds"
  NMO_1 "{A661033FD45243D6}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Paint_NMO.edds"
  Roughness_1 1.4
  UVSrcGlobalMaps "UV set 2"

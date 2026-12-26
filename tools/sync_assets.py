@@ -63,7 +63,7 @@ for source, target in jobs:
 # The engine takes opacity from the red channel, so every colour + alpha texture gets its alpha as a greyscale "_A" texture
 from PIL import Image  # noqa: E402
 for source in sorted((DST / "Data").rglob("*_BCA.tif")):
-    if source.name.startswith(("Fennek_Cover_Sand", "Fennek_Cover_Winter")):
+    if source.name.startswith(("Fennek_Cover_Tropentarn", "Fennek_Cover_Winter")):
         continue      # same cuts as Fennek_Cover_A
     target = source.with_name(source.name.replace("_BCA", "_A"))
     if not target.is_file() or target.stat().st_mtime < source.stat().st_mtime:

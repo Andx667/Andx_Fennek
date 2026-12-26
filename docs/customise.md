@@ -18,7 +18,7 @@ This page is for mission makers who work in the Arma Reforger Workbench. Players
 | **Echelon** | Unit size above the frame | `Company` |
 | **Left** | Up to 2 characters left of the frame | `4` |
 | **Right** | Up to 3 characters right of the frame | `L3` |
-| **Dark Sign** | Black instead of white, for light paint | on for sand and winter |
+| **Dark Sign** | Black instead of white, for light paint | on for Tropentarn and winter |
 
 Letters A-Z and digits work. Any other character leaves an empty space.
 
@@ -38,9 +38,9 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 
 ## Paint
 
-The variants cover NATO camouflage, green, sand (the three-colour desert scheme of the Bundeswehr in Afghanistan) and winter (white brushed over the NATO camouflage). The fabric cover of the sand and winter variants has matching colours. To use your own paint, set **Paint** in the same component to your material (`.emat`). **Wheel Paint** gives the rims a paint of their own.
+The variants cover Flecktarn (green, brown and black), plain green, Tropentarn (the three-colour desert scheme of the Bundeswehr in Afghanistan) and winter (white brushed over the Flecktarn). The fabric cover of the Tropentarn and winter variants has matching colours. To use your own paint, set **Paint** in the same component to your material (`.emat`). **Wheel Paint** gives the rims a paint of their own.
 
-The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_NATO_BCR.tif` in the addon as a template.
+The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_Flecktarn_BCR.tif` in the addon as a template.
 
 ## Night sight and laser of the 1530
 
@@ -75,7 +75,15 @@ Use the night sight from dusk on. By day it only shows a bright green.
 
 ![Actions for the camouflage at the rear side](images/game-camouflage.jpg)
 
-You can camouflage any Fennek during the game, with the fabric cover, leaves or conifer branches:
+You can camouflage a Fennek during the game. What it can wear depends on the paint:
+
+| Paint | Fabric cover | Leaves and conifer |
+| --- | --- | --- |
+| Flecktarn, green | yes | yes |
+| Winter | yes, in white | yes |
+| Tropentarn | yes, in desert colours | no |
+
+A vehicle wears one kind at a time:
 
 1. Stop the vehicle and get out.
 2. Go to the side of the hull, **above a rear wheel**.
@@ -126,7 +134,7 @@ The variant **Fennek (camouflage cover)** wears a fitted fabric cover. Windows, 
 
 Every version also comes as a variant covered in cut branches:
 
-- **(leaves)**: hazel, hornbeam, willow and fern on NATO camouflage
+- **(leaves)**: hazel, hornbeam, willow and fern on Flecktarn
 - **(conifer)**: spruce and pine on green paint
 
 Windows, lights, plates, hatches and the views of sensor and weapon stay free. For that reason the roof is only thinly covered. The branches on the doors move with them, and all of them disappear when the vehicle is destroyed.

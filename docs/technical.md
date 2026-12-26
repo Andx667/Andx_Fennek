@@ -37,7 +37,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - Camouflage sits in three slots: `Camouflage` at the vehicle origin, `Camouflage_Door_L` and `Camouflage_Door_R` on the door bones. `Andx_FennekCamouflageComponent` fills them. Only the kind is sent over the network, each machine creates the parts itself. The mesh covers of the windows work the same way in the slot `Window_Covers`. Their mesh is two sheets with different materials: `Window_Mesh` seen from outside, `Window_Mesh_In` seen from the seats.
 - Leaves and conifer: prefabs in `VehParts/Foliage` with 230 branches on the hull and 35 to 45 on each door. They only link to plant models of the game. The positions are in `tools/foliage.json`, which a Blender script calculates for each version.
 - `Andx_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
-- The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
+- The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The Flecktarn scheme is traced from photos of real vehicles, which all carry the same pattern.
 
 ## Systems of the game
 
@@ -47,7 +47,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Exhaust smoke:** effect of the LAV-25 at `v_fx_exhaust`. It only starts when a driver starts the engine.
 - **AI:** counts as a medium vehicle, so AI soldiers choose their weapons accordingly. The AI driver looks 4 to 6 m ahead instead of 2 to 4 m. With less it moves back and forth on the spot, because its path begins at the seat, which lies on the centre line.
 - **Dampening:** `BaseCoverage` of each seat sets how much the cabin muffles sounds from outside. 0.4 as in the BTR-70 and BRDM-2; a seat without it hears the engine as if standing outside.
-- **Side:** faction `BWAR` of the Bundeswehr Mod, with its label `FACTION_BWAR` and its crewman as default crew. The camouflage labels `BWAR_CAMO_Flecktarn` and `BWAR_CAMO_Tropentarn` (sand paint) feed that mod's filter in the Game Master. In game modes without this faction the vehicle has no side until someone gets in.
+- **Side:** faction `BWAR` of the Bundeswehr Mod, with its label `FACTION_BWAR` and its crewman as default crew. The camouflage labels `BWAR_CAMO_Flecktarn` and `BWAR_CAMO_Tropentarn` feed that mod's filter in the Game Master. In game modes without this faction the vehicle has no side until someone gets in.
 - **Ground and grass:** `Fennek_shadow.et` is the soft shadow under the hull that all vehicles of the game have. `BaseFlattenGrassComponent` presses the grass down while the vehicle moves. A vehicle placed in tall grass has stalks in the cabin until it drives. Bushes and trees are objects of their own and are not affected.
 - **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.

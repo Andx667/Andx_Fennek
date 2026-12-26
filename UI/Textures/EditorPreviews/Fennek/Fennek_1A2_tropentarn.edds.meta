@@ -1,8 +1,8 @@
 MetaFileClass {
- Name "{084B499F8583AEB2}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_sand.edds"
+ Name "{EF8CCF3D4711AB4C}UI/Textures/EditorPreviews/Fennek/Fennek_1A2_tropentarn.edds"
  Configurations {
   TIFFResourceClass PC {
-   SourceFile "Fennek_1A1_sand.tif"
+   SourceFile "Fennek_1A2_tropentarn.tif"
   }
   TIFFResourceClass XBOX_ONE : PC {
   }

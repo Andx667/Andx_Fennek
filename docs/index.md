@@ -1,6 +1,6 @@
 # Andx' Fennek
 
-![Fennek with NATO camouflage on a farm track](images/hero.jpg)
+![Fennek in Flecktarn on a farm track](images/hero.jpg)
 
 The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. This addon brings it to **Arma Reforger** with a crew of three, a raisable sensor mast and a remote weapon station.
 

@@ -19,13 +19,13 @@ INNENRAUM UND TECHNIK
 - Kommandant und Richtschütze können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten
-- Tarnung im Spiel anbringen oder abnehmen: Tarnüberzug, Laub oder Nadelholz
+- Tarnung im Spiel anbringen oder abnehmen: Tarnüberzug, Laub oder Nadelholz (Tropentarn: nur Tarnüberzug)
 - Netzabdeckungen gegen Spiegelungen auf den Scheiben, ebenfalls zum Anbringen und Abnehmen
 - Olivfarbenes Klebeband, um die weißen Kennzeichen abzudecken
 
 VARIANTEN
-- Fennek 1A1: Waffenstation KMW 1530 mit GMW oder MG3. Anstrich in NATO-Tarnung, Grün, Sand und Winter, dazu ein Tarnüberzug
-- Fennek 1A2: Waffenstation FLW 200 mit M2, GMW, MG3 oder MG5, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). NATO-Tarnung und Sand
+- Fennek 1A1: Waffenstation KMW 1530 mit GMW oder MG3. Anstrich in Flecktarn, Grün, Tropentarn und Winter, dazu ein Tarnüberzug
+- Fennek 1A2: Waffenstation FLW 200 mit M2, GMW, MG3 oder MG5, Nebelwerfer drehen mit, Bugschutz und Störsender (nur optisch). Flecktarn und Tropentarn
 - Fennek JFST: Feuerunterstützung, mit neuerem Sensorkopf und zusätzlichen Antennen (Antennen nur optisch)
 - Fennek Pionier: Pioniererkundung, Staukasten und Ablage statt Sensor. Auf Basis des 1A1 oder 1A2
 - Alle auch mit Zweigen getarnt: Laub oder Nadelholz
