@@ -16,6 +16,8 @@ The models are our own, because the game's weapons are built for hand operation.
 - `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
 - `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards. With `m_bScreen 0` (day sight of the KMW 1530) the round eyepiece stays.
+- **Zoom keys:** the game activates `TurretWeaponMagnificationContext` only for its own turret controllers. `Andx_FennekSightComponent` does it itself while somebody looks through the sight.
+- **Near targets:** the lens sits beside and below the barrel (`m_fLensRight`, `m_fLensBelow`). Up to 150 m the component measures the distance along the line of sight and turns the lens to the point where the bullet hits. Beyond that the set range counts.
 - `HEADS` in `build_addon.py` holds zoom steps, laser range and cameras of both sensor heads. `Andx_FennekZoomFOVInfo` allows steps of any size.
 - `Andx_FennekOptionsComponent` holds the two optional functions. Only the server reads the mission header, the vehicle passes the values on to the players. `Andx_FennekSightSwitch` steps over the night sight if it is switched off.
 - **Thermal camera:** `Thermal_WhiteHot.emat` (and `Thermal_WhiteHot_Soft.emat` for the older sensor and the reversing camera of the JFST) is a `ThermalImagingEffect`, which the sight sets as effect of the current camera. Without `SimOverrideValues 1` the picture is one even grey. The palette is `Fennek_Thermal_UI`, made by `make_reticle.py`. Bohemia has not finished this effect. `build_addon.py` calculates the angles from the ballistics.
@@ -25,6 +27,9 @@ The models are our own, because the game's weapons are built for hand operation.
 - Wheel, suspension, door and steering bones use the same names as the sample car: `v_wheel_l01`, `v_suspension_l01`, `v_door_l01`, `v_steering_wheel`.
 - The front wheels steer on `v_rotator_l01` and `v_rotator_r01`.
 - Seat and get-in points: `driver_idle`, `passengerl_idle`, `passengerr_idle`, `driver_getin`, `passengerl_getin`, `passengerr_getin`.
+- **Steering wheel:** `Fennek_Steering_Wheel.siga` reads the game's signal `steering0` (degrees of the front wheels) and turns `v_steering_wheel` half a turn at full lock, as the hands in the crew animations do. Position and tilt of the wheel (20.7 degrees) are fitted to these hands.
+- **Crew animations:** `Fennek_crew.asi`, built from `tools/crew_animations.json`, is the list of the BTR-70 with the door clips of the M998. All clips stay in the game. `DOOR_CLIP` in `build_addon.py` holds the entry points and the way each clip covers.
+- **Bullets:** the colliders `UTM_FG_*` and `UCX_FG_*` carry `armor_14mm_clamp` (hull, doors, hatches) and `glass_armored_15mm` (windows). The hull mesh has holes at the windows, so each window has a collider of its own.
 - Each lamp has its own glowing surface in `Lights`, positioned relative to the vehicle origin.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
 - The mast travels 0.88 m. `Andx_FennekMastAction` moves its signal while the key is held. The animation itself does not smooth: the smoothing would start anew with every step and make the movement uneven. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
@@ -56,6 +61,7 @@ The models are our own, because the game's weapons are built for hand operation.
 ## Estimates
 
 - Engine torque, gear ratios, springs and dampers are estimates.
-- Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
+- Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
+- Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
 - Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.

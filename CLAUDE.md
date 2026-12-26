@@ -49,6 +49,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - Game: x right, y up, z forward. Blender: x right, y forward, z up. `manifest.json` positions are in Blender order. Prefab `angles X Y Z` have the opposite sign of the usual matrices for pitch and roll.
 - An offset with a `PivotID` counts from that bone, not from the ground.
 - Colliders: `UCX_`, `UBX_`, `UTM_` with a `usage` property. `BOXVOL_Cabin` must enclose floor, rear wall and hatch undersides, or they get the blue light of the sky.
+- Every `_FG_` collider needs a real armour material: `metal_1mm` lets rifle rounds through both sides. Windows need colliders of their own. The engine silently drops thin `UCX_` shapes, so use `UTM_` there and check with the `trace` and `shoot` tool commands.
 - LOD 2 and 3 need their cabin materials assigned as well, or the cabin takes camouflage colours at a distance.
 - For scale: the body has 104,000 triangles at LOD 0, then 32,000, 16,000 and 6,000.
 
@@ -62,6 +63,11 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 **Vehicle**
 - The engine brings two default axles with fixed IDs (`AXLE_IDS`). Reuse these IDs: with others the empty default axles remain and stop the simulation ("Tyre - configuration is missing!").
 - Easy to miss: `BaseCoverage` per seat (dampens outside noise, 0.3 to 0.4 in the game's armoured vehicles), the `ShadowAO` slot, `BaseFlattenGrassComponent`. `ClutterOccluder` does nothing on vehicles.
+- `MaxFuel` alone spawns a nearly empty tank: set `m_fInitialFuelTankState` too.
+- The steering wheel does not turn by itself: drive its bone with the signal `steering0` (degrees).
+- Crew clips can be mixed from several vehicles with an own `.asi` (class `AnimSetInstanceResourceClass`). The entry point must fit the clip's way: check with picture sequences and a new soldier each time, because one whose vehicle was deleted keeps sitting.
+- A render target camera needs the HDR exposure effect, or its picture is far too dark.
+- An own sight must activate `TurretWeaponMagnificationContext` itself, or the zoom keys do nothing. Test functions through the input action, not only by calling the script. Simulated key presses do not reach the game in the Workbench.
 - An AI driver's path begins at the seat. With the game's look-ahead of 2 to 4 m it rocked back and forth; 4 to 6 m works.
 - Take the engine sound from a vehicle with a similar rev range and engine position.
 - When the vehicle is destroyed only the hull is swapped. Attached parts must hide themselves (`Andx_FennekPartComponent`), and actions must check for a wreck.

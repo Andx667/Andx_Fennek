@@ -24,6 +24,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 ## By design
 
 - You cannot fire from the hatches.
+- The crew gets in and out with the movements of the game's Humvee. They were not made for the Fennek, so an arm or the backpack can briefly pass through the door frame.
 - The commander's map screen shows map markers and drawings, but does not track friendly units. The Bundeswehr Mod does not offer that yet.
 - Bushes that the vehicle stands in can reach into the cabin. Tall grass does so only where the vehicle was placed, until it drives off: moving flattens the grass.
 - The sensor on the tripod works up to 40 m from the vehicle.
@@ -40,7 +41,7 @@ No reliable public figures were available for these, so they may change:
 
 - zoom steps of sensor and weapon sights, laser range of the sensors
 - gear ratios, engine torque and suspension
-- armour thickness
+- thickness of armour (14 mm steel) and windows (15 mm armoured glass)
 - pull, speed and cable length of the winch
 - detection range of the ground sensors (150 m) and their number per vehicle (two)
 

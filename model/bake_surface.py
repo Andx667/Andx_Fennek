@@ -81,7 +81,8 @@ def islands(lv, uv, sel):
     num = {}; out = np.full(len(lv), -1)
     for i in idx: out[i] = num.setdefault(find((int(lv[i, 0]), int(q[i, 0, 0]), int(q[i, 0, 1]))), len(num))
     return out, len(num)
-BOOST = {'Fennek_Wheel': 1.25}; ISL = {}
+BOOST = {'Fennek_Wheel': 1.25}; ISL = {}; SOFT_SCALE = .6
+SOFT = [NAMES.index(n) for n in ('Interior_Liner', 'Interior_Foam', 'Seat_Fabric', 'Seat_Leather', 'Canvas') if n in NAMES]      # their grain comes from the game's tiled textures: less room on the sheet, more for the rest
 for s in SHEET:
     G = [(n, o) for n, o in BASE.items() if any(m and m.name in SHEET[s] for m in o.data.materials)]
     bpy.ops.object.select_all(action='DESELECT')
@@ -92,12 +93,13 @@ for s in SHEET:
     for n, o in G:                                             # rescale every piece around its corner
         v, lv, no, sh, _ = geometry(o.data); uv = getuv(o.data, 'UV_Metres'); sel = sh == s; isl, cnt = islands(lv, uv, sel); f = isl >= 0
         ar = np.linalg.norm(np.cross(v[lv[:, 1]] - v[lv[:, 0]], v[lv[:, 2]] - v[lv[:, 0]]), axis=1) / 2; tot = np.bincount(isl[f], ar[f], cnt); vis = np.bincount(isl[f], (ar * VIS[n])[f], cnt) / np.maximum(tot, 1e-12)
-        k = np.where(vis > .02, 1., .22) * BOOST.get(n, 1); lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv); say(s, n, 'pieces', cnt, 'hidden', int((vis <= .02).sum()))
+        sw = np.empty(len(lv), 'i4'); o.data.attributes['swatch'].data.foreach_get('value', sw); mild = np.bincount(isl[f], (ar * np.isin(sw, SOFT))[f], cnt) / np.maximum(tot, 1e-12) > .5
+        k = np.where(vis > .02, 1., .22) * BOOST.get(n, 1) * np.where(mild & (s == 'Int'), SOFT_SCALE, 1); lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv); say(s, n, 'pieces', cnt, 'hidden', int((vis <= .02).sum()))
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method=os.environ.get('PACK', 'CONCAVE'), scale=True, margin_method='FRACTION', margin=.0006); bpy.ops.object.mode_set(mode='OBJECT')
     ta = tu = 0
     for n, o in G:
         v, lv, no, sh, _ = geometry(o.data); uv = getuv(o.data, 'UV_Metres'); f = sh == s; e1, e2 = uv[f][:, 1] - uv[f][:, 0], uv[f][:, 2] - uv[f][:, 0]; tu += np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum() / 2
-        isl, cnt = islands(lv, uv, f); ISL[n, s] = (isl, cnt); ar = np.linalg.norm(np.cross(v[lv[f][:, 1]] - v[lv[f][:, 0]], v[lv[f][:, 2]] - v[lv[f][:, 0]]), axis=1) / 2; big = ar > np.quantile(ar, .5); w = VIS[n][f] & big; dens = np.median(np.sqrt((np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2)[w] / ar[w])) * SIZE; say(s, n, 'pixels per metre %.0f' % dens)
+        isl, cnt = islands(lv, uv, f); ISL[n, s] = (isl, cnt); ar = np.linalg.norm(np.cross(v[lv[f][:, 1]] - v[lv[f][:, 0]], v[lv[f][:, 2]] - v[lv[f][:, 0]]), axis=1) / 2; big = ar > np.quantile(ar, .5); w = VIS[n][f] & big; dens = np.median(np.sqrt((np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2)[w] / ar[w])) * SIZE; soft = VIS[n][f] & np.isin(np.array([a.value for a in o.data.attributes['swatch'].data])[f], SOFT); dn = lambda q: np.median(np.sqrt((np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2)[q & big] / ar[q & big])) * SIZE if (q & big).any() else 0; say(s, n, 'pixels per metre %.0f, soft parts %.0f, others %.0f' % (dens, dn(soft), dn(VIS[n][f] & ~soft)))
         o.data.polygons.foreach_set('hide', np.zeros(len(o.data.polygons), bool))
     say(s, 'sheet used %.0f %%' % (tu * 100)); json.dump({'fill': float(tu)}, open(os.path.join(OUT, 'surf_%s.json' % s), 'w'))
 

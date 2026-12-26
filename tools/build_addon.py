@@ -81,7 +81,8 @@ def emat(name, cls="MatPBRBasic", folder="Data", **props):
 
 
 # Every part has its own place on one of two sheets, the second UV set (see model/bake_surface.py): Ext outside, Int in the cabin.
-SHEET_METRES = {"Ext": 14.7, "Int": 9.2}
+SHEET_METRES = {"Ext": 14.8, "Int": 6.95}      # 4096 / pixels per metre ("others") in export/logs/surface.txt
+SOFT_METRES = 11.7      # the same for "soft parts": felt, cloth and leather, which get less room
 SHARED = {"steel": ("{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds", "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds"),
           "leather": ("{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds", "{D6F07D5F999E24BB}Assets/_SharedData/Fabric/ST_Leather_01_N.edds"),
           "cloth": ("{83D6368ED58C1925}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_BCR.edds", "{BB0E8D1C0CFB4BBB}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_NMO.edds"),
@@ -120,7 +121,7 @@ for g in GUNS:
     emat(f"Gun_{g}", DisablePriorityProbes=1, BCRMap=tex(f"Fennek_Gun_{g}_BCR"), NMOMap=tex(f"Fennek_Gun_{g}_NMO"))
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
-SEATS = {3: ("leather", "0.03 0.03 0.032", 5 * SHEET_METRES["Int"], 1.1, 0, 1.0), 4: ("cloth", "0.16 0.155 0.1", 2 * SHEET_METRES["Int"], 1.2, 0, 0.8)}
+SEATS = {2: ("leather", "0.15 0.152 0.146", 6 * SOFT_METRES, 1.4, 0, 0.45), 3: ("leather", "0.03 0.03 0.032", 5 * SOFT_METRES, 1.1, 0, 1.0), 4: ("cloth", "0.16 0.155 0.1", 2 * SOFT_METRES, 1.2, 0, 0.8)}      # felt and lining, leather, seat cloth
 emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **surface("Int", "paintint", ("Fennek_Paint_Flecktarn_BCR", "Fennek_Paint_NMO"), 0.12, 0.02, 1.4, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
 emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **surface("Int", "partsint", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.07, 0.03, 1.1, SEATS, tint=False))
 emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**surface("Int", "partsfloor", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.4, 0.45, 1.1, tint=False), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
@@ -188,7 +189,7 @@ MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Eche
 
 
 # ---------------------------------------------------------------- models
-GAMEMAT = {"glass_4mm": "Glass/glass_4mm", "metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/drive_shaft",
+GAMEMAT = {"armor_14mm_clamp": "Armor/armor_14mm_clamp", "glass_armored_15mm": "GlassArmored/glass_armored_15mm", "glass_4mm": "Glass/glass_4mm", "metal_1mm": "Metal/metal_1mm", "vehicle_battery": "VehicleParts/vehicle_battery", "differential": "VehicleParts/differential", "driveshaft": "VehicleParts/drive_shaft",
            "engine": "VehicleParts/engine", "fuel_tank": "VehicleParts/fuel_tank", "rubber_tire": "rubber_tire", "rubber_tire_4mm_min": "RubberTire/rubber_tire_4mm_min"}
 COMMON = {"PC": "0877E7C4BB2B2C9A", "XBOX_ONE": "9D5B6207F7628CE2", "XBOX_SERIES": "DD9F02115C764647", "PS4": "53EC476BC921D99A", "HEADLESS": "3A5B3356978039E8"}
 
@@ -231,22 +232,32 @@ XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
+CREW_LIST = f"{A}/Anims/Fennek_crew.asi"
+write(CREW_LIST, 'AnimSetInstanceSource {\n Template "{F72BAD026EB5A506}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.ast"\n Lines {\n' + "".join(
+    f'  AnimSetInstanceSource_Line "{line}" {{\n   Resource "{clip}"\n  }}\n' for line, clip in json.loads((ROOT / "tools/crew_animations.json").read_text()).items())
+    + f' }}\n RBF AnimSetInstanceSourceRBFArray "{{{guid("crewrbf")}}}" {{\n }}\n}}')
+meta(CREW_LIST, "AnimSetInstanceResourceClass")
+CREW = ref(CREW_LIST)
+
 # ---------------------------------------------------------------- moving parts driven by a signal (0 closed, 1 open)
 # name: bone, kind, axis (0 right, 1 up, 2 forward in the game), range, seconds, label. Directions are checked in Workbench.
 REAR_SEAT = 0.12      # the crew of the two rear seats sits this far forward (m), so that a thick vest stays in front of the backrest
+STEER = 35      # largest angle of the front wheels in degrees
 MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
     "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 0.001),      # no smoothing: Andx_FennekMastAction moves the signal at the speed of the mast
     "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6),
     "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
+    "Steering_Wheel": ("v_steering_wheel", "Rotation", 1, round(180 / STEER, 3), 0.001, "steering0"),      # half a turn at full lock, as the hands of the crew animations do
     "Seat_Left": ("passengerl_idle", "Translate", 2, round(0.35 - REAR_SEAT, 3), 0.9),       # moves the occupant under the hatch while looking out
 }
 
 
-def animation(name, bone, kind, axis, rng, secs):
+def animation(name, bone, kind, axis, rng, secs, signal=None):
+    """signal = one that the game sets itself"""
     siga, pap = f"{A}/Anims/Fennek_{name}.siga", f"{A}/Anims/Fennek_{name}.pap"
-    signal = f"Fennek_{name}"
+    signal = signal or f"Fennek_{name}"
     link = lambda i, port=0: f"ConnectionClass connection {{\n id {i}\n port {port}\n}}"
     write(siga, f'''ProcAnimSignalResClass {{
  Inputs {{
@@ -682,20 +693,29 @@ def door_actions(key, contexts):
 }}''' for kind, g in (("Open", "6404F19156C91DC4"), ("Close", "9D90716578926759")))
 
 
-def door(side, index, bone, getin, idle):
+# The door clips of the HMMWV carry the soldier from the entry point to a seat: this far inwards, up and forward (measured between its points). From there the game puts him on his seat
+DOOR_CLIP = {"L": ((-1.95, 0, 0.42), (1.404, 0.785, 0.031)), "R": ((1.75, 0, -0.17), (-1.215, 0.819, 0.5))}
+
+
+def door(side, index, bone):
+    entry, way = DOOR_CLIP[side]
+    turn = 90 if side == "L" else -90
+    seat = " ".join(f"{p + q:.3f}" for p, q in zip(entry, way))
+    entry = " ".join(f"{p:g}" for p in entry)
     return f'''CompartmentDoorInfo {I("door" + bone)} {{
  AnimDoorIndex {index}
  ContextName "door_{bone}"
 {indent(door_actions(bone, [f"door_{bone}", f"door_{bone}_int"]), 1)}
  EntryPositionInfo PointInfo {I("entry" + bone)} {{
-  PivotID "{getin}"
+  Offset {entry}
+  Angles 0 {turn} 0
  }}
  ExitPositionInfo PointInfo {I("exit" + bone)} {{
-  Offset {-0.2 if side == "R" else 0.2} 0.715 0.45
-  Angles 0 {90 if side == "R" else -90} 0
+  Offset {seat}
  }}
  ExitTeleportPositionInfo PointInfo {I("exittele" + bone)} {{
-  PivotID "{getin}"
+  Offset {entry}
+  Angles 0 {turn} 0
  }}
  AlignDuringGetOut 1
  GetInAligningTeleport 1
@@ -1476,7 +1496,9 @@ LID_ZONES = {"1530": [("Driver", 280, 334), ("Left", 188, 265)], "FLW_M2": [("Dr
 
 def turret(name, gun, mag, count, *ballistics, flw=False):
     """KMW 1530 of the 1A1 (hatch turns with it) or FLW 200 of the 1A2 (own bearing in front of the hatch)."""
-    lens, above = (0.365, 0.005, 0.2), 0.36
+    t = MAN["Fennek_Turret"]["bones"]
+    lens = (0.365, 0.005, 0.2)
+    above = t["v_weapon_slot"]["pos"][2] + 0.08 - t["v_turret_gun"]["pos"][2] - lens[1]      # the barrel over the lens
     stock = mag if mag == MG3_BELT else M2_BOX
     if flw:
         b, p = MAN["Fennek_FLW"]["bones"], MAN["Fennek_FLW"]["points"]["socket_flw_camera"]
@@ -1485,6 +1507,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
         lens = tuple(round(v, 3) for v in lens)
     ranges = sight_ranges(*ballistics, above=above) + ("" if flw else nl + "m_bOptionalLaser 1")      # no source gives the 1530 a rangefinder
     # sectors where the station would hit an open lid, degrees clockwise from the front (fennek/check_traverse.py)
+    ranges += f"\nm_fLensRight {lens[0]}\nm_fLensBelow {above:.3f}\nm_fMuzzleSpeed {ballistics[0]}"      # for near targets
     blocked = LID_ZONES["FLW_" + name.rsplit("_", 1)[1] if flw else "1530"]
     zones = nl.join(f'Andx_FennekTraverseZone {I("zone" + lid)} {{\n m_sSignalName "Fennek_Hatch_{lid}"\n m_fFrom {a}\n m_fTo {b}\n}}' for lid, a, b in blocked)
     return prefab(name, "Turret", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
@@ -1632,14 +1655,15 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
    AnimInstance "{{F2DBB12250B5F75A}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_vehicle.asi"
    AnimInjection AnimationAttachmentInfo "{{5242E42C74AC2BF7}}" {{
     AnimGraph {CREW_GRAPH}
-    AnimInstance "{{5F52A6DF918B0033}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+    AnimInstance {CREW}
    }}
   }}
  }}
 }}''')
 
 
-# crew poses of the game's BTR-70 (only referenced), seats 0, 2 and 3; its vehicle half would move the Fennek's own bones
+# crew poses of the game's BTR-70 (only referenced); its vehicle half would move the Fennek's own bones.
+# Its crew climbs through a hatch in the side, so everything around the doors comes from the HMMWV with its side doors: own list of clips, all of them in the game
 CREW_GRAPH = '"{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"'
 MG3_BELT = '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"'
 GUNS = {"GMW": (GMW, ref(GMW_MAG), 3, 241, 0.00012, 0.24, range(100, 1600, 100)),
@@ -1997,7 +2021,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
    AnimInjection AnimationAttachmentInfo "{{50B803EA8AD25BC8}}" {{
     AnimGraph {CREW_GRAPH}
-    AnimInstance "{{5F52A6DF918B0033}}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+    AnimInstance {CREW}
    }}
   }}
   MeshObject "{{51DAA09FEFBFC0E7}}" {{
@@ -2008,8 +2032,8 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   SCR_BaseCompartmentManagerComponent "{{20FB66C5DCB8DF72}}" {{
    DoorInfoList {{
-{indent(door("L", 0, "l01", "passengerl_getin", "passengerl_idle"), 4)}
-{indent(door("R", 1, "r01", "passengerr_getin", "passengerr_idle"), 4)}
+{indent(door("L", 0, "l01"), 4)}
+{indent(door("R", 1, "r01"), 4)}
     CompartmentDoorInfo {I("doorhatchleft")} {{
      AnimDoorIndex 3
      ContextName "hatch_left"
@@ -2034,7 +2058,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 {indent(seat_actions(PILOT_IDS, "door_l01", "door_l01_int", "driver_idle"), 5)}
      PassengerPositionInfo EntitySlotInfo "{{A1CB25848A3D93A8}}" {{
       PivotID "driver_idle"
-      Offset 0 -0.03 0.04
+      Offset -0.012 -0.03 0.04
      }}
      DoorInfoList {{
       0
@@ -2092,6 +2116,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     SCR_FuelNode "{{5622A70CD4036C5A}}" {{
      FuelType Diesel
      MaxFuel 230
+     m_fInitialFuelTankState 230
      FuelCapPosition EntitySlotInfo Fuel {{
       PivotID "v_fuel_cap"
      }}
@@ -2163,7 +2188,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      }}
     }}
     Axles {{
-{indent(axle(0, 0.5, 35), 5)}
+{indent(axle(0, 0.5, STEER), 5)}
 {indent(axle(1, 0.5, 0), 5)}
     }}
     Aerodynamics Aerodynamics {I("aero")} {{

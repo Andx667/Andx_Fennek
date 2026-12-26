@@ -246,6 +246,12 @@ class Andx_FennekTool : NetApiHandler
 			return Actions(arg.ToInt());
 		if (cmd == "cam")
 			return Camera(arg);
+		if (cmd == "trace")
+			return Trace(arg);
+		if (cmd == "shoot")
+			return Shoot(arg);
+		if (cmd == "fuel")
+			return Fuel();
 		if (cmd == "shot")
 			return System.MakeScreenshot("$profile:" + arg).ToString();
 		return "unknown command " + cmd;
@@ -536,6 +542,8 @@ class Andx_FennekTool : NetApiHandler
 		if (!signals)
 			return "no signals";
 		string text;
+		if (words.Count() == 1)
+			return words[0] + " " + signals.GetSignalValue(signals.FindSignal(words[0]));
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
 			// the doors follow the game's own door state every frame: leave them to this signal
@@ -672,10 +680,10 @@ class Andx_FennekTool : NetApiHandler
 			return "no vehicle";
 		vector position = s_Vehicle.CoordToParent(arg.ToVector());
 		position[1] = GroundY(position);
-		if (!s_User)
-			s_User = SpawnSoldier(position);
-		else
-			s_User.SetOrigin(position);
+		// always a new one: a soldier whose vehicle was deleted under them keeps the pose of the seat
+		if (s_User)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_User);
+		s_User = SpawnSoldier(position);
 		return position.ToString();
 	}
 
@@ -926,7 +934,7 @@ class Andx_FennekTool : NetApiHandler
 			done += " fov " + own.GetFOV() + " base " + own.GetFovZoomed() + " range " + own.GetRange() + " lens " + mount[3] + " " + mount[2];
 			vector view[4];
 			GetGame().GetWorld().GetCurrentCamera(view);
-			done += " camera " + view[3] + " looks " + view[2] + " up " + view[1];
+			done += " camera " + view[3] + " looks " + view[2] + " up " + view[1] + " from vehicle " + s_Vehicle.CoordToLocal(view[3]) + " " + s_Vehicle.VectorToLocal(view[2]);
 			Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(turret.GetOwner().GetRootParent().FindComponent(Andx_FennekSensorComponent));
 			if (sensor && sensor.GetTripodSensor())
 			{
@@ -979,7 +987,7 @@ class Andx_FennekTool : NetApiHandler
 			}
 			text = "mask " + turret.GetContextIDs() + " optics " + ETurretContextID.TURRET_OPSCONTEXT + " ";
 		}
-		array<string> names = {"TurretContext", "TurretMovementContext", "TurretOpticsContext", "TurretWeaponContext", "TurretWeaponAimContext", "VehicleContext", "CharacterMovementContext"};
+		array<string> names = {"TurretContext", "TurretMovementContext", "TurretOpticsContext", "TurretWeaponContext", "TurretWeaponAimContext", "TurretWeaponMagnificationContext", "VehicleContext", "CharacterMovementContext"};
 		foreach (string name : names)
 			text += name + "=" + GetGame().GetInputManager().IsContextActive(name) + " ";
 		return text;
@@ -1120,7 +1128,77 @@ class Andx_FennekTool : NetApiHandler
 		return text;
 	}
 
-	//! "name part": positions of matching bones of every occupant and of the vehicle, in vehicle space
+	//! "x y z x y z", from and to in the axes of the vehicle: first collider in the way of a bullet, with material and place
+	protected string Trace(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle || words.Count() < 6)
+			return "no vehicle or too few values";
+
+		TraceParam trace = new TraceParam();
+		trace.Start = s_Vehicle.CoordToParent(Vector(words[0].ToFloat(), words[1].ToFloat(), words[2].ToFloat()));
+		trace.End = s_Vehicle.CoordToParent(Vector(words[3].ToFloat(), words[4].ToFloat(), words[5].ToFloat()));
+		trace.Flags = TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		float share = s_Vehicle.GetWorld().TraceMove(trace, null);
+		if (share >= 1)
+			return "nothing";
+
+		string material;
+		GameMaterial surface = trace.SurfaceProps;
+		if (surface)
+			material = surface.GetName();
+		return trace.ColliderName + " " + material + " at " + s_Vehicle.CoordToLocal(vector.Lerp(trace.Start, trace.End, share));
+	}
+
+	//! "prefab x y z x y z": fires a bullet from the first to the second point, in the axes of the vehicle
+	protected string Shoot(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle || words.Count() < 7)
+			return "no vehicle or too few values";
+
+		vector from = s_Vehicle.CoordToParent(Vector(words[1].ToFloat(), words[2].ToFloat(), words[3].ToFloat()));
+		vector to = s_Vehicle.CoordToParent(Vector(words[4].ToFloat(), words[5].ToFloat(), words[6].ToFloat()));
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		Math3D.MatrixFromForwardVec(vector.Direction(from, to).Normalized(), params.Transform);
+		params.Transform[3] = from;
+		IEntity bullet = GetGame().SpawnEntityPrefab(Resource.Load(words[0]), s_Vehicle.GetWorld(), params);
+		if (!bullet)
+			return "no such bullet";
+
+		ProjectileMoveComponent move = ProjectileMoveComponent.Cast(bullet.FindComponent(ProjectileMoveComponent));
+		move.Launch(params.Transform[2], vector.Zero, 1, bullet, null, null, null, null);
+		return "ok";
+	}
+
+	//! Litres in every tank, and the health of everybody on board
+	protected string Fuel()
+	{
+		string text;
+		FuelManagerComponent manager = FuelManagerComponent.Cast(s_Vehicle.FindComponent(FuelManagerComponent));
+		array<BaseFuelNode> nodes = {};
+		manager.GetFuelNodesList(nodes);
+		foreach (BaseFuelNode node : nodes)
+			text += "tank " + node.GetFuel() + " of " + node.GetMaxFuel() + "\n";
+
+		array<BaseCompartmentSlot> slots = {};
+		BaseCompartmentManagerComponent.Cast(s_Vehicle.FindComponent(BaseCompartmentManagerComponent)).GetCompartments(slots);
+		foreach (int i, BaseCompartmentSlot slot : slots)
+		{
+			if (!slot.GetOccupant())
+				continue;
+
+			SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(slot.GetOccupant().FindComponent(SCR_DamageManagerComponent));
+			text += "seat " + i + " health " + damage.GetHealthScaled() + " " + typename.EnumToString(EDamageState, damage.GetState()) + "\n";
+		}
+		return text;
+	}
+
+	//! "name part": positions of matching bones of every occupant and of the vehicle, in vehicle space. "+name part": the three axes as well
 	protected string Bones(string part)
 	{
 		if (!s_Vehicle)
@@ -1133,6 +1211,10 @@ class Andx_FennekTool : NetApiHandler
 			if (slot.GetOccupant())
 				entities.Insert(slot.GetOccupant());
 		}
+		bool axes = part.StartsWith("+");
+		if (axes)
+			part = part.Substring(1, part.Length() - 1);
+
 		string text;
 		foreach (int i, IEntity entity : entities)
 		{
@@ -1144,7 +1226,10 @@ class Andx_FennekTool : NetApiHandler
 					continue;
 				vector mat[4];
 				entity.GetAnimation().GetBoneMatrix(entity.GetAnimation().GetBoneIndex(name), mat);
-				text += i.ToString() + " " + name + " " + s_Vehicle.CoordToLocal(entity.CoordToParent(mat[3])).ToString() + "\n";
+				text += i.ToString() + " " + name + " " + s_Vehicle.CoordToLocal(entity.CoordToParent(mat[3])).ToString();
+				for (int axis = 0; axes && axis < 3; axis++)
+					text += " " + s_Vehicle.VectorToLocal(entity.VectorToParent(mat[axis])).ToString();
+				text += "\n";
 			}
 		}
 		return text;

@@ -61,14 +61,14 @@ for i,(x_,w_) in enumerate(((-.585,.110),(-.335,.300),(0,.300),(.335,.300),(.585
     for s_ in(-1,1): lbox('Dash_Defrost_Rim_%d%d'%(i,s_+1),Mv,(0,s_*.0235,.002),(w_,.005,.010),DASH,.0015); lbox('Dash_Defrost_End_%d%d'%(i,s_+1),Mv,(s_*(w_/2-.0025),0,.002),(.005,.046,.010),DASH,.0015)
     n_=round(w_/.0125); [lbox('Dash_Defrost_Fin_%d_%d'%(i,q),Mv,((q+.5-n_/2)*(w_-.012)/n_,0,.0035),(.0026,.043,.006),DARK,0) for q in range(n_)]; lbox('Dash_Defrost_Bar_%d'%i,Mv,(0,0,.0045),(w_-.010,.0030,.0045),DARK,0)
 # steering wheel, stalks, pedals, selector
-st=pivot('Pivot_Steering_Wheel',(0,1.290,1.137)); st.rotation_euler=(math.radians(38),0,0); bpy.context.view_layer.update()
+st=pivot('Pivot_Steering_Wheel',(0,1.267,1.147)); st.rotation_euler=(math.radians(20.7),0,0)      # place and tilt fit the hands of the crew animations (BTR-70): the hands follow this circle while steering; bpy.context.view_layer.update()
 tube('Steering_Rim',[(.215*math.cos(a*math.pi/18),.215*math.sin(a*math.pi/18),0) for a in range(36)],.0155,LEATHER,8,parent=st,closed=True)
 _o=[(-.075,-.055),(-.040,-.075),(.040,-.075),(.075,-.055),(.085,.03),(.06,.05),(-.06,.05),(-.085,.03)]; k=8
 mesh('Steering_Hub',[(x*s_,y*s_,z) for z,s_ in((-.045,.55),(-.012,1),(.012,.94),(.020,.80)) for x,y in _o],[tuple(range(8)),tuple(range(24,32))]+[(8*l+i,8*l+(i+1)%8,8*l+8+(i+1)%8,8*l+8+i) for l in range(3) for i in range(8)],LEATHER,st,.004)
 for i,(a,w_) in enumerate(((8,.040),(172,.040),(232,.045),(308,.045))): 
     a=math.radians(a); o=box('Steering_Spoke_%d'%i,(0,0,0),(.165,w_,.014),LEATHER,.005,parent=st); o.location=(.135*math.cos(a),.135*math.sin(a)-.01,-.004); o.rotation_euler=(0,0,a)
-tube('Steering_Column',[(0,1.345,1.07),(0,1.56,.84)],.034,DARK,12); 
-for i in(-1,1): tube('Steering_Stalk_%d'%(i+1),[(i*.03,1.385,1.055),(i*.155,1.392,1.062)],.008,BLACK,6); box('Steering_Stalk_Grip_%d'%(i+1),(i*.165,1.392,1.063),(.055,.018,.020),BLACK,.006)
+tube('Steering_Column',[(0,1.288,1.09),(0,1.335,.965),(0,1.56,.80)],.034,DARK,12); 
+for i in(-1,1): tube('Steering_Stalk_%d'%(i+1),[(i*.03,1.300,1.062),(i*.155,1.307,1.069)],.008,BLACK,6); box('Steering_Stalk_Grip_%d'%(i+1),(i*.165,1.307,1.070),(.055,.018,.020),BLACK,.006)
 for n,x,w_ in(('Accelerator',.16,.06),('Brake',.0,.09)): box('Pedal_'+n,(x,1.62,.60),(w_,.014,.11),STEEL if n=='Brake' else BLACK,.004,rot=(math.radians(-28),0,0)); tube('Pedal_Arm_'+n,[(x,1.632,.62),(x,1.70,.78)],.010,DARK,6)
 Mg=frame((.585,1.33,1.225),-50,-14); lbox('Selector_Box',Mg,(0,.045,0),(.125,.09,.125),DASH,.01); quad('Selector_Plate',Mg,.118,.118,PANEL,region('shifter'),off=.0012); tube('Selector_Lever',[Mg@Vector((-.001,0,.01)),Mg@Vector((-.001,-.12,.035))],.007,STEEL,8); o=lcyl('Selector_Knob',Mg,(-.001,-.13,.037),.018,.05,BLACK,14)
 # hand brake, blue air line, type plate, map tray with bag
