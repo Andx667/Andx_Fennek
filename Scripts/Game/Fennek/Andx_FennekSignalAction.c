@@ -35,6 +35,13 @@ class Andx_FennekSignalAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Nothing moves on a wreck
+	override bool CanBeShownScript(IEntity user)
+	{
+		return !Andx_FennekPartComponent.IsWreck(GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
 		return FindSignal();

@@ -4,7 +4,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 ## Not tested
 
-- Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
+- Several players on a server, especially the sensor mast, the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
 - Consoles (Xbox, PlayStation)
 - The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage

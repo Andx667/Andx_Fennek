@@ -245,16 +245,17 @@ class Andx_FennekSensorAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Sensor && m_Sensor.GetMastSensor() && IsOpen("Fennek_Reel_Flap");
+		return m_Sensor && m_Sensor.GetMastSensor() && IsOpen("Fennek_Reel_Flap") && !Andx_FennekPartComponent.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Nobody reaches the head of a raised mast, neither to take the sensor off nor to put it back
 	override bool CanBePerformedScript(IEntity user)
 	{
 		if (!m_Sensor)
 			return false;
 
-		if (!m_Sensor.IsDeployed() && !Andx_FennekMastAction.IsLowered(m_Signals))
+		if (!Andx_FennekMastAction.IsLowered(m_Signals))
 		{
 			SetCannotPerformReason("Lower the mast first");
 			return false;

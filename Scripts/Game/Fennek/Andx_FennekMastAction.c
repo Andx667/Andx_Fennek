@@ -59,7 +59,7 @@ class Andx_FennekMastAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(GetOwner().FindComponent(Andx_FennekSensorComponent));
-		if (!m_Signals || !sensor || !sensor.GetMastSensor())
+		if (!m_Signals || !sensor || !sensor.GetMastSensor() || Andx_FennekPartComponent.IsWreck(GetOwner()))
 			return false;
 
 		if (m_bRaise)
