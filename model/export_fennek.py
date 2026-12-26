@@ -9,11 +9,12 @@ for o in O: o.animation_data_clear(); o.hide_set(False)
 bpy.context.view_layer.update()
 SRC=[o for o in O if o.type=='MESH' and o.users_collection]; PT=[o for o in bpy.data.collections['Points'].objects]
 for d in O['Screen_Rear_View'].data.uv_layers.active.data: d.uv.x=1-d.uv.x      # the live picture is mirrored, like a rear-view mirror
-GM={k:(bpy.data.materials.get(k) or bpy.data.materials.new(k)) for k in('metal_1mm_BF7032579F3C450F','engine_0B9EB7B9C8DCC6A5','fuel_tank_2E934203697527B6','vehicle_battery_5D38201F93B9DE65','differential_427C6C77966E41CB','driveshaft_BAD01E74E21D5031','rubber_tire_8F1BCCA995D7FA4B','rubber_tire_4mm_min_C2BF4F9689827271','glass_4mm_979682359EDD197C')}
+GM={k:(bpy.data.materials.get(k) or bpy.data.materials.new(k)) for k in('metal_1mm_BF7032579F3C450F','engine_0B9EB7B9C8DCC6A5','fuel_tank_2E934203697527B6','vehicle_battery_5D38201F93B9DE65','differential_427C6C77966E41CB','driveshaft_BAD01E74E21D5031','rubber_tire_8F1BCCA995D7FA4B','rubber_tire_4mm_min_C2BF4F9689827271','glass_4mm_979682359EDD197C','armor_14mm_clamp_436E9BE1E8BD1D53','glass_armored_15mm_C97BA59A04D0889A')}
 PL=bpy.data.materials['Plate_White'].copy(); PL.name='Number_Plate'
 for n in('Plate_Front','Plate_Rear'): O[n].data.materials[0]=PL
 bpy.data.materials['Paint_Green'].name='Paint_Exterior'   # carries the camouflage
-ARMOUR='metal_1mm_BF7032579F3C450F'                       # placeholder: pick a thicker armour material in Workbench
+SHEET='metal_1mm_BF7032579F3C450F'                        # weapons, sensors and other thin parts
+ARMOUR='armor_14mm_clamp_436E9BE1E8BD1D53'; GLASS='glass_armored_15mm_C97BA59A04D0889A'      # hull, doors and hatches; windows: keep out rifle and machine gun fire, not .50 (estimate)
 W=lambda n:O[n].matrix_world.copy()
 BODY=[('v_root',None,Matrix()),('v_body','v_root',Matrix.Translation((0,0,.5)))]
 BODY+=[(b,'v_body',W(p)) for b,p in(('v_door_l01','Pivot_Door_L'),('v_door_r01','Pivot_Door_R'),('v_hatch_driver','Pivot_Hatch_Driver'),('v_hatch_left','Pivot_Hatch_Left'),('v_mirror_left','Pivot_Mirror_L'),('v_mirror_right','Pivot_Mirror_R'),('v_steering_wheel','Pivot_Steering_Wheel'),('v_mast_lift','Pivot_Mast_Lift'),('v_console','Pivot_Console'))]
@@ -188,7 +189,7 @@ def armature(name,bones,inv,col):
 def link(o,col,arm,b):
     m=o.matrix_world.copy(); col.objects.link(o)
     if arm: o.parent=arm; o.parent_type='BONE'; o.parent_bone=b; bpy.context.view_layer.update(); o.matrix_world=m
-def collider(name,me,col,arm,b,usage,gm=ARMOUR):
+def collider(name,me,col,arm,b,usage,gm=SHEET):
     me.materials.clear(); me.materials.append(GM[gm]); 
     for p in me.polygons: p.material_index=0
     o=O.new(name,me); link(o,col,arm,b); o['usage']=usage; return o
@@ -205,7 +206,7 @@ def hullof(b,x=9,y=(-9,9),z=(-9,9)):
     bmesh.ops.recalc_face_normals(b,faces=b.faces); me=bpy.data.meshes.new('c'); b.to_mesh(me); b.free(); return me
 def tri(b):
     bmesh.ops.triangulate(b,faces=b.faces); bmesh.ops.dissolve_degenerate(b,dist=.0005,edges=b.edges); bmesh.ops.triangulate(b,faces=b.faces); me=bpy.data.meshes.new('c'); b.to_mesh(me); b.free(); return me
-def ubx(name,c,s,col,arm,b,usage,gm=ARMOUR):
+def ubx(name,c,s,col,arm,b,usage,gm=SHEET):
     b_=bmesh.new(); bmesh.ops.create_cube(b_,size=1); me=bpy.data.meshes.new(name); b_.to_mesh(me); b_.free(); me.transform(Matrix.Diagonal((*s,1)))
     me.materials.append(GM[gm]); o=O.new(name,me); o.location=c; bpy.context.view_layer.update(); o.matrix_world=Matrix.Translation(c); link(o,col,arm,b); o['usage']=usage; return o
 # names Bohemia's sample car uses for its seats; get-in points face the vehicle
@@ -242,10 +243,11 @@ def rename(col):                                          # each file has its ow
 C=coll('Fennek_Body'); A=armature('Fennek_Body',BODY,I,C)
 for k in range(4): lod('Fennek_Body',by['Body'],I,A,k,C)
 for n,x,y,z in(('Cabin',9,(-.85,.79),(.3,1.8)),('Rear_Upper',9,(-3,-.85),(1.19,1.8)),('Rear_Lower',.67,(-3,-.85),(.3,1.21)),('Front_Upper',9,(.79,3),(1.13,1.8)),('Front_Lower',.67,(.79,3),(.3,1.15))): collider('UCX_'+n,hullof(grab(['Hull'],I),x,y,z),C,A,'v_body','Vehicle')
-collider('UTM_FG_Hull',tri(grab(['Hull'],I)),C,A,'v_body','FireGeo')
-for t,b in(('L','v_door_l01'),('R','v_door_r01')): collider('UCX_FG_Door_'+t,hullof(grab(['Door_Leaf_'+t],I)),C,A,b,'FireGeo')
-for t,b in(('Driver','v_hatch_driver'),('Left','v_hatch_left')): collider('UCX_FG_Hatch_'+t,hullof(grab(['Hatch_Lid_'+t],I)),C,A,b,'FireGeo')
-for n,c,s,g in(('Engine',(0,-1.75,.98),(.75,1.0,.70),'engine_0B9EB7B9C8DCC6A5'),('Gearbox',(0,-1.05,.80),(.50,.32,.45),'differential_427C6C77966E41CB'),('Radiator',(.62,-1.70,1.42),(.62,1.2,.16),ARMOUR),('FuelTank',(-.55,-1.85,.95),(.26,.70,.45),'fuel_tank_2E934203697527B6'),('Battery',(-.55,-1.20,.95),(.22,.35,.24),'vehicle_battery_5D38201F93B9DE65'),('DriveShaft',(0,.2,.37),(.09,2.0,.045),'driveshaft_BAD01E74E21D5031'),('Differential',(0,1.44,.42),(.30,.26,.05),'differential_427C6C77966E41CB')): ubx('UCX_FG_'+n,c,s,C,A,'v_body','FireGeo',g)   # names the damage zones look up
+collider('UTM_FG_Hull',tri(grab(['Hull'],I)),C,A,'v_body','FireGeo',ARMOUR)
+for t in('Windscreen','SideL','SideR','SlitL','SlitR'): collider('UTM_FG_Glass_'+t,hullof(grab(['Glass_'+t,'Gasket_'+t],I)),C,A,'v_body','FireGeo',GLASS)      # the hull has holes there. Triangle meshes: the engine drops such thin UCX shapes
+for t,b in(('L','v_door_l01'),('R','v_door_r01')): collider('UCX_FG_Door_'+t,hullof(grab(['Door_Leaf_'+t],I)),C,A,b,'FireGeo',ARMOUR)
+for t,b in(('Driver','v_hatch_driver'),('Left','v_hatch_left')): collider('UCX_FG_Hatch_'+t,hullof(grab(['Hatch_Lid_'+t],I)),C,A,b,'FireGeo',ARMOUR)
+for n,c,s,g in(('Engine',(0,-1.75,.98),(.75,1.0,.70),'engine_0B9EB7B9C8DCC6A5'),('Gearbox',(0,-1.05,.80),(.50,.32,.45),'differential_427C6C77966E41CB'),('Radiator',(.62,-1.70,1.42),(.62,1.2,.16),SHEET),('FuelTank',(-.55,-1.85,.95),(.26,.70,.45),'fuel_tank_2E934203697527B6'),('Battery',(-.55,-1.20,.95),(.22,.35,.24),'vehicle_battery_5D38201F93B9DE65'),('DriveShaft',(0,.2,.37),(.09,2.0,.045),'driveshaft_BAD01E74E21D5031'),('Differential',(0,1.44,.42),(.30,.26,.05),'differential_427C6C77966E41CB')): ubx('UCX_FG_'+n,c,s,C,A,'v_body','FireGeo',g)   # names the damage zones look up
 ubx('BOXVOL_Cabin',(0,.445,1.13),(2.44,2.61,1.54),C,A,'v_body','Interior'); del O['BOXVOL_Cabin']['usage']; O['BOXVOL_Cabin'].data.materials.clear()      # tells the engine where the cabin is: without it the light probe does nothing. Must hold floor (.40), rear wall (-.82) and the undersides of the hatches, or they get the blue light of the sky
 for n,x,y in(('l01',-1.06,1.44),('r01',1.06,1.44),('l02',-1.06,-1.44),('r02',1.06,-1.44)): ubx('UCX_MT_wheel_'+n,(x,y,.51),(.33,.70,1.0),C,A,'v_body','MineTrigger','rubber_tire_8F1BCCA995D7FA4B')
 for n,p,r in EXTRA: e=O.new(n,None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(p)@Matrix.Rotation(math.radians(r),4,'Z'); link(e,C,A,'v_body')
@@ -256,7 +258,7 @@ collider('UCX_FG_Mast_Box',hullof(grab(['Mast_Box'],inv)),C,None,None,'FireGeo')
 # turret, weapon, wheel: origin at their own mounting point
 C=coll('Fennek_Turret'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_Turret',TUR,inv,C)
 for k in range(4): lod('Fennek_Turret',by['Turret'],inv,A,k,C)
-for n,src,b in(('Turntable',['WS_Turntable'],'v_turret_base'),('Column',['WS_Column'],'v_turret_base'),('Sight',['WS_Sight'],'v_turret_gun'),('Ammo_Box',['WS_Ammo_Box'],'v_turret_gun'),('Hatch_Gunner',['Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo')
+for n,src,b in(('Turntable',['WS_Turntable'],'v_turret_base'),('Column',['WS_Column'],'v_turret_base'),('Sight',['WS_Sight'],'v_turret_gun'),('Ammo_Box',['WS_Ammo_Box'],'v_turret_gun'),('Hatch_Gunner',['Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo',ARMOUR if n in('Turntable','Hatch_Gunner') else SHEET)
 sockets(C,A,inv,'Turret'); save(C,'Fennek_Turret'); rename(C)
 C=coll('Fennek_GMW'); inv=W('Mount_Weapon').inverted(); A=armature('Fennek_GMW',GUN,inv,C)
 for k in range(4): lod('Fennek_GMW',by['GMW'],inv,A,k,C)
@@ -270,7 +272,7 @@ for w in('MG3','M2','MG5'):
 # 1A2: FLW 200 with six smoke launchers; what only one version carries hangs on the body as a kit
 C=coll('Fennek_FLW'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_FLW',FLW,inv,C)
 for k in range(4): lod('Fennek_FLW',by['FLW'],inv,A,k,C)
-for n,src,b in(('Base',['FLW_Base_Plate'],'v_root'),('Station',['FLW_Body','FLW_Ammo_Left','FLW_Drive_Right','FLW_Turn_Ring'],'v_turret_base'),('Sight',['FLW_Sight'],'v_turret_gun'),('Hatch_Gunner',['FLW_Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo')
+for n,src,b in(('Base',['FLW_Base_Plate'],'v_root'),('Station',['FLW_Body','FLW_Ammo_Left','FLW_Drive_Right','FLW_Turn_Ring'],'v_turret_base'),('Sight',['FLW_Sight'],'v_turret_gun'),('Hatch_Gunner',['FLW_Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo',ARMOUR if n in('Base','Hatch_Gunner') else SHEET)
 sockets(C,A,inv,'FLW'); save(C,'Fennek_FLW'); rename(C)
 for w in('A1_Kit','A2_Kit','JFST_Kit','PI_Kit'):
     C=coll('Fennek_'+w)
@@ -332,7 +334,7 @@ for wn,WR in() if NOWRECK else (('Fennek_Wreck',WRECK('Turret','A1_Kit','Sensor'
         for p in n.data.polygons: p.material_index=0
         uvbox(n.data)
     for n,x,y,z in(('Cabin',9,(-.85,.79),(.3,1.8)),('Rear',9,(-3,-.85),(.3,1.8)),('Front',9,(.79,3),(.3,1.8))): collider('UCX_'+n,hullof(grab(['Hull'],DN),x,y,(z[0]-.235,z[1])),C,None,None,'Vehicle')
-    collider('UTM_FG_Hull_Wreck',tri(grab(['Hull'],DN)),C,None,None,'FireGeo'); save(C,wn)
+    collider('UTM_FG_Hull_Wreck',tri(grab(['Hull'],DN)),C,None,None,'FireGeo',ARMOUR); save(C,wn)
 # one glowing surface per lamp, 1.5 mm in front of the unlit lens on the body
 LIGHTS={'Fog':['Rear_FogLens'],'Convoy':['Convoy_Cross']}
 for t in 'LR': LIGHTS.update({'Head_'+t:['Headlight_Lens_'+t],'Park_'+t:['Lamp_Park_'+t],'Indicator_F'+t:['Lamp_Turn_'+t,'Side_Turn_'+t],'Indicator_R'+t:['Rear_Lens_%s_0'%t],'Rear_'+t:['Rear_Lens_%s_1'%t],'Reverse_'+t:['Rear_Lens_%s_2'%t]})

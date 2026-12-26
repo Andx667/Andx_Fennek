@@ -139,7 +139,7 @@ MetaFileClass {
     GeometryParam UCX_FG_Door_L {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0
@@ -147,7 +147,7 @@ MetaFileClass {
     GeometryParam UCX_FG_Door_R {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0
@@ -187,7 +187,7 @@ MetaFileClass {
     GeometryParam UCX_FG_Hatch_Driver {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0
@@ -195,7 +195,7 @@ MetaFileClass {
     GeometryParam UCX_FG_Hatch_Left {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0
@@ -272,10 +272,50 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
+    GeometryParam UTM_FG_Glass_SideL {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C97BA59A04D0889A}Common/Materials/Game/GlassArmored/glass_armored_15mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Glass_SideR {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C97BA59A04D0889A}Common/Materials/Game/GlassArmored/glass_armored_15mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Glass_SlitL {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C97BA59A04D0889A}Common/Materials/Game/GlassArmored/glass_armored_15mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Glass_SlitR {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C97BA59A04D0889A}Common/Materials/Game/GlassArmored/glass_armored_15mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UTM_FG_Glass_Windscreen {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{C97BA59A04D0889A}Common/Materials/Game/GlassArmored/glass_armored_15mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
     GeometryParam UTM_FG_Hull {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0

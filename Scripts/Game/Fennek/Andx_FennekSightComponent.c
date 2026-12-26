@@ -14,6 +14,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 {
 	protected const string ACTION_RANGE = "WeaponZeroing";
 	protected const string CONTEXT_AIM = "TurretMovementContext";
+	protected const string CONTEXT_ZOOM = "TurretWeaponMagnificationContext";
+	protected const float NEAR_REACH = 150; // up to this distance the lens is turned to where the barrel hits
+	protected const float NEAREST = 5;
 
 	// The crew looks at the picture of a camera on a screen: 4:3, with a data line above and below. The game's own layout for sights is a round eyepiece, whose parts are hidden meanwhile
 	protected const string LAYOUT_ROOT = "Optic_DefaultLayout";
@@ -32,6 +35,15 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 
 	[Attribute("", UIWidgets.Auto, desc: "Angle between barrel and line of sight for each range, in degrees")]
 	protected ref array<float> m_aAngles;
+
+	[Attribute("0", UIWidgets.EditBox, desc: "How far the lens sits to the right of the barrel in metres")]
+	protected float m_fLensRight;
+
+	[Attribute("0", UIWidgets.EditBox, desc: "How far the lens sits below the barrel in metres")]
+	protected float m_fLensBelow;
+
+	[Attribute("0", UIWidgets.EditBox, desc: "Speed of the bullet at the muzzle in m/s, 0: no correction for near targets")]
+	protected float m_fMuzzleSpeed;
 
 	[Attribute("3000", UIWidgets.EditBox, desc: "Reach of the laser rangefinder in metres")]
 	protected float m_fLaserReach;
@@ -74,6 +86,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected static int s_iLastZoom;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
+	protected float m_fYaw;
 	protected Andx_FennekLoaderComponent m_Loader;
 	protected Andx_FennekSensorComponent m_Sensor;
 	protected bool m_bLoadingShown;
@@ -145,6 +158,69 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		}
 
 		return m_aAngles[m_aAngles.Count() - 1];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Angles from the barrel to the line of sight that meets the bullet at this distance: left and down positive, in degrees
+	protected void AnglesForDistance(float distance, out float left, out float down)
+	{
+		left = 0;
+		down = AngleForRange(distance);
+		if (m_fMuzzleSpeed <= 0 || !m_aRanges || m_aRanges.IsEmpty())
+			return;
+
+		distance = Math.Max(distance, NEAREST);
+		left = Math.Atan2(m_fLensRight, distance) * Math.RAD2DEG;
+		if (distance >= m_aRanges[0])
+			return;
+
+		// nearer than the table: drop without air resistance
+		float time = distance / m_fMuzzleSpeed;
+		down = Math.Atan2(4.905 * time * time - m_fLensBelow, distance) * Math.RAD2DEG;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return distance to what the lens sees with these angles, NEAR_REACH if there is nothing nearer
+	protected float LookDistance(IEntity owner, notnull TraceParam trace, vector mount[4], float left, float down)
+	{
+		vector turn[3], view[3];
+		Math3D.AnglesToMatrix(Vector(-left, -down, 0), turn);
+		Math3D.MatrixMultiply3(mount, turn, view);
+		trace.End = trace.Start + view[2] * NEAR_REACH;
+		return owner.GetWorld().TraceMove(trace, null) * NEAR_REACH;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The lens sits beside and below the barrel. On near targets the shots would land next to the crosshair, so the distance there is measured all the time.
+	//! Only depends on where the barrel points, not on where the camera looks at the moment: otherwise the picture would swing at edges
+	protected float AimDistance(IEntity owner)
+	{
+		if (m_fMuzzleSpeed <= 0 || m_bObserver)
+			return m_fRange;
+
+		vector bone[4], lens[4];
+		BoneTransform(owner, bone);
+		Math3D.MatrixMultiply4(bone, m_aMount, lens);
+
+		TraceParam trace = new TraceParam();
+		trace.Start = lens[3];
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		trace.Exclude = owner.GetRootParent();
+
+		float left, down;
+		float distance = m_fRange;
+		for (int i = 0; i < 3; i++)
+		{
+			AnglesForDistance(distance, left, down);
+			float seen = LookDistance(owner, trace, lens, left, down);
+			if (seen >= Math.Min(NEAR_REACH, m_fRange))
+				break;
+
+			distance = seen;
+		}
+
+		return distance;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -221,13 +297,21 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 				m_wDark.SetVisible(m_bNoSignal);
 		}
 
+		// the game only listens to the zoom keys for its own turret controllers
+		if (m_SightsFovInfo && m_SightsFovInfo.GetStepsCount() > 1)
+			GetGame().GetInputManager().ActivateContext(CONTEXT_ZOOM);
+
 		if (m_wZoom && m_SightsFovInfo && m_fShownZoom != m_SightsFovInfo.GetCurrentZoom())
 		{
 			m_fShownZoom = m_SightsFovInfo.GetCurrentZoom();
 			m_wZoom.SetText(Math.Round(m_fShownZoom).ToString() + "x");
 		}
 
-		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
+		float left, down;
+		AnglesForDistance(AimDistance(owner), left, down);
+		float speed = Math.Min(1, timeSlice * 8);
+		m_fTilt = Math.Lerp(m_fTilt, down, speed);
+		m_fYaw = Math.Lerp(m_fYaw, left, speed);
 		if (!m_Loader)
 			m_Loader = Andx_FennekLoaderComponent.Cast(owner.FindComponent(Andx_FennekLoaderComponent));
 		if (m_Loader && m_Loader.IsLoading() != m_bLoadingShown)
@@ -237,7 +321,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		}
 
 		vector tilt[3], transform[4];
-		Math3D.AnglesToMatrix(Vector(0, -m_fTilt, 0), tilt);
+		Math3D.AnglesToMatrix(Vector(-m_fYaw, -m_fTilt, 0), tilt);
 		Math3D.MatrixMultiply3(m_aMount, tilt, transform);
 		transform[3] = m_aMount[3];
 
@@ -481,7 +565,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		else
 			Math3D.MatrixIdentity4(straight);
 
-		Math3D.AnglesToMatrix(Vector(0, -AngleForRange(GetSelectedRange()), 0), tilt);
+		float left, down;
+		AnglesForDistance(GetSelectedRange(), left, down);
+		Math3D.AnglesToMatrix(Vector(-left, -down, 0), tilt);
 		Math3D.MatrixMultiply3(straight, tilt, mount);
 		mount[3] = straight[3];
 	}

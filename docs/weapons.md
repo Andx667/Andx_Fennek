@@ -51,6 +51,7 @@ To refill, park next to an ammunition vehicle of the game, for example the M923A
 | ++page-up++ / ++page-down++ | Set the range |
 | Hold middle mouse button | Laser rangefinder of the **FLW 200**: measures up to 3000 m and sets the range. The KMW 1530 has none |
 | Middle mouse button | Switch between day sight and thermal camera (`WBG`). See [Sensor](sensor.md#look-through-the-sensor) |
+| ++alt++ + mouse wheel, or ++num-plus++ / ++num-minus++ | Zoom |
 | Hold ++v++ | Switch between weapon and smoke launchers |
 
 ![Screen of the weapon sight with range and zoom](images/game-gunsight.jpg)
@@ -68,6 +69,8 @@ With the FLW 200:
 3. Fire.
 
 With the KMW 1530, estimate the distance or ask the commander, whose sensor measures it. Set it with ++page-up++ and ++page-down++, then aim and fire.
+
+Closer than 150 m the sight measures the distance to the target by itself, so the shots land on the cross no matter which range is set.
 
 If `MAX` appears, the target is beyond the reach of the weapon.
 

@@ -1,0 +1,484 @@
+AnimSetInstanceSource {
+ Template "{F72BAD026EB5A506}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.ast"
+ Lines {
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_CloseDoor_In" {
+   Resource "{9A5C1BC44D457B3D}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_closeDoor_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_CloseDoor_Out" {
+   Resource "{5F0B3E7599A04764}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_closeDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_GetIn_NoDoor" {
+   Resource "{919E44CDBB825B17}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_getIn_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_GetOut_NoDoor" {
+   Resource "{2BBED0E574DC05E7}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_getOut_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_OpenDoor_In" {
+   Resource "{0BC39D5274E71D39}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_openDoor_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.01_OpenDoor_Out" {
+   Resource "{12BAD4987FFF84D5}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_codriver_armored_roof_openDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Death" {
+   Resource "{51EB245ED0E193F5}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.GetIn" {
+   Resource "{F786281AF5707823}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.GetOut" {
+   Resource "{0AE25803DC217067}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.HeadLook" {
+   Resource "{C0E76AA975603BB1}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_aimspace.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Idle" {
+   Resource "{20298CDF52557D1F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.SpineBrakeHard" {
+   Resource "{7746199D4037B65F}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_hardF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.SpineBrakeSoft" {
+   Resource "{B8F3F974880C02B3}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_softF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.SwitchIn" {
+   Resource "{7296A8B983CE76F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.SwitchOut" {
+   Resource "{E75B991BB8B509E6}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_Aimspace" {
+   Resource "{9752D8154DAAE82A}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_aimspace.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_Death" {
+   Resource "{81ED805EBA39FB89}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_Idle" {
+   Resource "{31DD47E24606AEC4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_Trans_In" {
+   Resource "{9970FEE5F05DE45E}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_Trans_Out" {
+   Resource "{A16550636B7B1F92}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_UnconsciousDeath" {
+   Resource "{0692419108A11A14}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_unconscious_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_UnconsciousIdle" {
+   Resource "{0692419108A11A14}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_unconscious_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_UnconsciousIn" {
+   Resource "{8B2393B0197D9574}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Turnout_UnconsciousOut" {
+   Resource "{044ED3359845BD18}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_turnout_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.UnconsciousIdle" {
+   Resource "{E5ADE21448163ED6}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.UnconsciousIn" {
+   Resource "{B950958D242CCD4E}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.UnconsciousOut" {
+   Resource "{58EEA4DF2BEB640F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver.Wobble" {
+   Resource "{7FFC79A519FDE2CF}Assets/Vehicles/Wheeled/UAZ469/anm/p_UAZ469_passenger_wobbling.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_CloseDoor_In" {
+   Resource "{87110C342E579702}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_close_hatch_interior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_CloseDoor_Out" {
+   Resource "{F6407CBAD176BB43}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_close_hatch_exterior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_GetIn_NoDoor" {
+   Resource "{45DE1FB5AFCB5072}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_hatch_getin.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_GetOut_NoDoor" {
+   Resource "{8B89584EF8CDB6BD}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_hatch_getout.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_OpenDoor_In" {
+   Resource "{7944B79A54BA31FC}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_open_hatch_interior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.CoDriver_Hatch.01_OpenDoor_Out" {
+   Resource "{0815C714AB9B1DBD}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_codriver_open_hatch_exterior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_CloseDoor_In" {
+   Resource "{F4815D388C50CD88}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_closeDoor_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_CloseDoor_Out" {
+   Resource "{CA86584606AA80D2}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_closeDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_GetIn_NoDoor" {
+   Resource "{FF4302317A97EDA2}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_getIn_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_GetOut_NoDoor" {
+   Resource "{BE33B6D6EBD6C251}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_getOut_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_OpenDoor_In" {
+   Resource "{086A5136B4DC36D4}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_openDoor_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.01_OpenDoor_Out" {
+   Resource "{7C679264BEEA3260}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_driver_armored_roof_openDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.Death" {
+   Resource "{07FA5B5F59F344F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.GetIn" {
+   Resource "{F6291BB002206B33}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.GetOut" {
+   Resource "{E721131F25D856F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.HeadLook" {
+   Resource "{FF0B58392AF13AC0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_aimspace.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.Idle" {
+   Resource "{04FAD437E9F3EE2F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.SpineBrakeHard" {
+   Resource "{7746199D4037B65F}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_hardF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.SpineBrakeSoft" {
+   Resource "{B8F3F974880C02B3}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_softF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.SwitchIn" {
+   Resource "{28A739154B14E711}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.SwitchOut" {
+   Resource "{7D75406457F8FCBE}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.UnconsciousIdle" {
+   Resource "{F2AA6D31396A3DF8}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.UnconsciousIn" {
+   Resource "{5F188A75864D7200}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.UnconsciousOut" {
+   Resource "{3CA6EFC5A15FF5CA}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver.Wobble" {
+   Resource "{2273F9A13A6A257D}Assets/Vehicles/Wheeled/UAZ469/anm/p_UAZ469_driver_wobbling.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_CloseDoor_In" {
+   Resource "{5CFBE032974CBC59}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_close_hatch_interior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_CloseDoor_Out" {
+   Resource "{2DAA90BC686D9018}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_close_hatch_exterior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_GetIn_NoDoor" {
+   Resource "{2FA1D42A7AFA5283}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_hatch_getin.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_GetOut_NoDoor" {
+   Resource "{F5BA3B2C4D31D9D4}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_hatch_getout.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_OpenDoor_In" {
+   Resource "{4EBB38BB2B4674EE}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_open_hatch_interior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Driver_Hatch.01_OpenDoor_Out" {
+   Resource "{3FEA4835D46758AF}Assets/Vehicles/Wheeled/BTR70/anm/Test/p_BTR70_driver_open_hatch_exterior.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.Death" {
+   Resource "{51EB245ED0E193F5}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.GetInL" {
+   Resource "{F6291BB002206B33}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.GetInR" {
+   Resource "{F786281AF5707823}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.GetOutL" {
+   Resource "{E721131F25D856F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.GetOutR" {
+   Resource "{0AE25803DC217067}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.HeadLook" {
+   Resource "{60F5A756FD2B026C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_gunner_headlook.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.Idle" {
+   Resource "{86451022F094C028}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_gunner_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.SwitchIn" {
+   Resource "{58E6BBF7D91C4781}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.SwitchOut" {
+   Resource "{4CB529E30416C3A0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.UnconsciousIdle" {
+   Resource "{5B787FAF89FCD601}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_gunner_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.UnconsciousIn" {
+   Resource "{5890CD3148B5E3B7}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_gunner_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.Gunner.UnconsciousOut" {
+   Resource "{3AC3EF72ADB2F5A0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_gunner_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.01_CloseDoor_Out" {
+   Resource "{68CB4D83E350BA02}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerL_armored_roof_closeDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.01_GetIn_NoDoor" {
+   Resource "{62E82DF2A424E96A}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerL_armored_roof_getIn_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.01_GetOut_NoDoor" {
+   Resource "{1C7EA3130E2CF881}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerL_armored_roof_getOut_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.01_OpenDoor_Out" {
+   Resource "{E1CCBDA7605936A8}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerL_armored_roof_openDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Death" {
+   Resource "{51EB245ED0E193F5}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.GetIn" {
+   Resource "{F6291BB002206B33}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.GetOut" {
+   Resource "{E721131F25D856F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.HeadLook" {
+   Resource "{93B633E2EDBA5A7F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_aimspace.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle" {
+   Resource "{B476A201C783E255}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle01" {
+   Resource "{232D2C043A52503C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle01.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle02" {
+   Resource "{BA33959D27B561AC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle02.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle03" {
+   Resource "{CD39FD15D3178EDC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle03.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle04" {
+   Resource "{CAFE0744B591341F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle04.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.Idle05" {
+   Resource "{BDF46FCC4133DB6F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle05.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.SpineBrakeHard" {
+   Resource "{E610AEF7F65B488A}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_hardL.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.SpineBrakeSoft" {
+   Resource "{B8F3F974880C02B3}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_softF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.SwitchIn" {
+   Resource "{58E6BBF7D91C4781}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.SwitchOut" {
+   Resource "{4CB529E30416C3A0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.UnconsciousIdle" {
+   Resource "{45E6EF28DD7138BB}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.UnconsciousIn" {
+   Resource "{2BBD074663F1654C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerL.UnconsciousOut" {
+   Resource "{A05A31704844FA0B}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.01_CloseDoor_Out" {
+   Resource "{A89C0EB0B320DD20}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerR_armored_roof_closeDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.01_CloseDoor_OutBack" {
+   Resource "{B4CFFD2F8D659157}Assets/Vehicles/Wheeled/UAZ469/anm/Test/p_closeDoor_out_back_low_R.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.01_GetIn_NoDoor" {
+   Resource "{F2B8BD2CA8994AFC}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerR_armored_roof_getIn_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.01_GetOut_NoDoor" {
+   Resource "{DC29E0205E5C9FA3}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerR_armored_roof_getOut_noDoor.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.01_OpenDoor_Out" {
+   Resource "{719C2D796CE4953E}Assets/Vehicles/Wheeled/M998/anm/Test/p_M998_passengerR_armored_roof_openDoor_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Death" {
+   Resource "{51EB245ED0E193F5}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.GetIn" {
+   Resource "{F786281AF5707823}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.GetOut" {
+   Resource "{0AE25803DC217067}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.HeadLook" {
+   Resource "{93B633E2EDBA5A7F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_aimspace.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle" {
+   Resource "{B476A201C783E255}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle01" {
+   Resource "{232D2C043A52503C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle01.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle02" {
+   Resource "{BA33959D27B561AC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle02.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle03" {
+   Resource "{CD39FD15D3178EDC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle03.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle04" {
+   Resource "{CAFE0744B591341F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle04.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.Idle05" {
+   Resource "{BDF46FCC4133DB6F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle05.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.SpineBrakeHard" {
+   Resource "{171B96A385047D66}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_hardR.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.SpineBrakeSoft" {
+   Resource "{B8F3F974880C02B3}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_softF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.SwitchIn" {
+   Resource "{58E6BBF7D91C4781}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.SwitchOut" {
+   Resource "{4CB529E30416C3A0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.UnconsciousIdle" {
+   Resource "{45E6EF28DD7138BB}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.UnconsciousIn" {
+   Resource "{2BBD074663F1654C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.PassengerR.UnconsciousOut" {
+   Resource "{A05A31704844FA0B}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Death" {
+   Resource "{51EB245ED0E193F5}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_codriver_death.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.GetInL" {
+   Resource "{F6291BB002206B33}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.GetInR" {
+   Resource "{F786281AF5707823}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getIn.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.GetOutL" {
+   Resource "{E721131F25D856F4}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_L01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.GetOutR" {
+   Resource "{0AE25803DC217067}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_door_R01_getOut.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.HeadLook" {
+   Resource "{0A793F4ADA000847}anims/anm/player/layered/look/p_headlook.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle" {
+   Resource "{B476A201C783E255}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle01" {
+   Resource "{232D2C043A52503C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle01.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle02" {
+   Resource "{BA33959D27B561AC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle02.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle03" {
+   Resource "{CD39FD15D3178EDC}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle03.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle04" {
+   Resource "{CAFE0744B591341F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle04.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.Idle05" {
+   Resource "{BDF46FCC4133DB6F}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_idle05.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.SpineBrakeHard" {
+   Resource "{7746199D4037B65F}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_hardF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.SpineBrakeSoft" {
+   Resource "{B8F3F974880C02B3}Assets/Vehicles/Wheeled/UAZ469/anm/p_vehicle_collision_softF.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.SwitchIn" {
+   Resource "{58E6BBF7D91C4781}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.SwitchOut" {
+   Resource "{4CB529E30416C3A0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_Switch_out.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.UnconsciousIdle" {
+   Resource "{45E6EF28DD7138BB}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_loop.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.UnconsciousIn" {
+   Resource "{2BBD074663F1654C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_in.anm"
+  }
+  AnimSetInstanceSource_Line "Vehicle.UniqueSeat.UnconsciousOut" {
+   Resource "{A05A31704844FA0B}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_passenger_unconscious_out.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.Brake" {
+   Resource "{D73D184407CEA030}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_brake.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.Clutch" {
+   Resource "{20C24CAFE53E3B2C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_clutch.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.EngineStartIn" {
+   Resource "{3CFA0B00E571701A}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_turn_on_engine_in.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.EngineStartLoop" {
+   Resource "{70587300E11DAC7C}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_turn_on_engine_loop.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.EngineStartOut" {
+   Resource "{325852071BEC9375}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_turn_on_engine_out_on.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.EngineStartOutOff" {
+   Resource "{F45640DAC1A8B7D6}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_turn_on_engine_out_off.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.EngineStop" {
+   Resource "{6875D370EFE8DE20}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_turn_off.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HandBrakeIn" {
+   Resource "{769D8B5EAAA6D936}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_handbrake_in.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HandBrakeLoop" {
+   Resource "{5F0C6F106604D0F7}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_handbrake_loop.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HandBrakeOn" {
+   Resource "{CB4DD9D9D5BDC528}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_handbrake_on.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HandBrakeOut" {
+   Resource "{A54B1877DE582739}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_handbrake_out.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HandBrakeoff" {
+   Resource "{B7F3DDA003EDDE28}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_handbrake_off.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HornIn" {
+   Resource "{99F9FDB4920A1686}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_horn_in.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HornLoop" {
+   Resource "{EAD9DF573CD2106B}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_horn_loop.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.HornOut" {
+   Resource "{3DFC6C962CF3A7D1}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_horn_out.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.LightsOff" {
+   Resource "{B6F283D1053A1930}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_light_out.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.LightsOn" {
+   Resource "{34D1D604CEC40344}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_light_in.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.ShiftGear" {
+   Resource "{F0E2C7B41BE4B732}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_shift_gear.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.SteeringExtreme" {
+   Resource "{6C7528C472736B1E}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_steering_poses_extreme.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.SteeringMain" {
+   Resource "{21E9FF059557A1F0}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_steering_poses_main.anm"
+  }
+  AnimSetInstanceSource_Line "VehicleActions.Veh/Play.Throttle" {
+   Resource "{45834B623C35D9FF}Assets/Vehicles/Wheeled/BTR70/anm/p_BTR70_driver_throttle.anm"
+  }
+ }
+ RBF AnimSetInstanceSourceRBFArray "{8A1FC4EEEB30A886}" {
+ }
+}

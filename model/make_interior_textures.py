@@ -5,12 +5,24 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); os.makedirs(OUT, exist_ok=True)
 L = json.load(open(os.path.join(H, 'panel_layout.json'))); K = json.load(open(os.path.join(H, 'marking_layout.json')))
-F = lambda s, b=False: ImageFont.truetype('bahnschrift.ttf', s)
+Z = 4      # the panels are drawn four times as fine as panel_layout.json counts and saved at half of that: smooth lines and letters
+FONT = [Z]
+F = lambda s, b=False: ImageFont.truetype('bahnschrift.ttf', s * FONT[0])
+class Fine:
+    """ImageDraw in the coordinates of the layout"""
+    def __init__(s, im): s.d = ImageDraw.Draw(im)
+    def __getattr__(s, name):
+        def call(xy, *a, **k):
+            xy = [tuple(q * Z for q in p) for p in xy] if isinstance(xy[0], (tuple, list)) else tuple(q * Z for q in xy)
+            if name != 'text': k['width'] = k.get('width', 1) * Z
+            if name == 'rounded_rectangle': a = (a[0] * Z, *a[1:])
+            return getattr(s.d, name)(xy, *a, **k)
+        return call
 GREY, DARK, WHITE, GREEN, YEL, RED = (58, 66, 76), (22, 23, 25), (222, 222, 216), (74, 86, 62), (226, 178, 32), (196, 28, 26)
-im = Image.new('RGB', L['size'], DARK); em = Image.new('RGB', L['size'], 0); rng = np.random.default_rng(4)
+FULL = [q * Z for q in L['size']]; im = Image.new('RGB', FULL, DARK); em = Image.new('RGB', FULL, 0); rng = np.random.default_rng(4)
 class P:
     """drawing surface of one panel, coordinates in its own pixels"""
-    def __init__(s, k, bg): s.x, s.y, s.w, s.h = L[k]; s.a = Image.new('RGB', (s.w, s.h), bg); s.e = Image.new('RGB', (s.w, s.h)); s.d = ImageDraw.Draw(s.a); s.g = ImageDraw.Draw(s.e)
+    def __init__(s, k, bg): s.x, s.y, s.w, s.h = L[k]; s.a = Image.new('RGB', (s.w * Z, s.h * Z), bg); s.e = Image.new('RGB', (s.w * Z, s.h * Z)); s.d = Fine(s.a); s.g = Fine(s.e)
     def screws(s, m=16, c=(120, 122, 124), nx=2, ny=2):
         for i in range(nx):
             for j in range(ny):
@@ -33,7 +45,7 @@ class P:
     def knob(s, x, y, r, t=''):
         for i in range(9): a = math.radians(150 + 30 * i); s.d.line((x + r * 1.15 * math.cos(a), y + r * 1.15 * math.sin(a), x + r * 1.4 * math.cos(a), y + r * 1.4 * math.sin(a)), fill=WHITE, width=2)
         s.d.ellipse((x - r, y - r, x + r, y + r), fill=(16, 16, 17), outline=(70, 70, 70), width=2); s.d.line((x, y, x + r * .6, y - r * .7), fill=WHITE, width=3); t and s.text(x, y + r * 1.65, t, 14)
-    def done(s): im.paste(s.a, (s.x, s.y)); em.paste(s.e, (s.x, s.y))
+    def done(s): im.paste(s.a, (s.x * Z, s.y * Z)); em.paste(s.e, (s.x * Z, s.y * Z))
 p = P('cluster', GREY); p.screws(18, nx=4)
 p.box((110, 78, 850, 392), (30, 32, 35), rad=16)
 for i in range(16): p.lamp((180 + 40 * i, 36, 214 + 40 * i, 66), YEL if i in (0, 1, 5, 12) else RED, i in (3,))
@@ -90,20 +102,21 @@ p.done()
 p = P('breaker', (44, 46, 46)); p.screws(14, nx=4)
 for i in range(24): x, y = 40 + 53 * (i % 12), 60 + 120 * (i // 12); p.d.ellipse((x, y, x + 36, y + 36), fill=(12, 12, 12), outline=(150, 150, 150), width=3); p.text(x + 18, y + 18, str((5, 10, 15, 25)[i % 4]), 15); p.d.rectangle((x - 2, y + 46, x + 40, y + 66), fill=(180, 180, 172))
 p.done()
-a = np.asarray(im, float); n = rng.standard_normal(a.shape[:2]); d = np.asarray(Image.fromarray(((n * 40 + 128).clip(0, 255)).astype('uint8')).filter(ImageFilter.GaussianBlur(6)), float) - 128
+FONT[0] = 1; HALF = [q // 2 for q in FULL]; im, em = im.resize(HALF, Image.BOX), em.resize(HALF, Image.BOX)
+a = np.asarray(im, 'float32'); n = rng.standard_normal(a.shape[:2]); d = np.asarray(Image.fromarray(((n * 40 + 128).clip(0, 255)).astype('uint8')).filter(ImageFilter.GaussianBlur(12)), float) - 128
 a = a * (1 + .012 * n + .02 * d / 3)[..., None]
 # use: dust that settled, rubbed grime, fine scratches down to the metal
 def soft(seed, r_, lo, hi):
     q = 0; g_ = np.random.default_rng(seed); k_ = 4; h_, b_ = a.shape[0] // k_, a.shape[1] // k_; fy, fx = np.fft.fftfreq(h_)[:, None], np.fft.rfftfreq(b_)
-    for f_, w_ in ((r_, 1), (r_ / 2.5, .55), (r_ / 6, .3)):      # clouds in three sizes, blurred: no squares
+    for f_, w_ in ((2 * r_, 1), (r_ / 1.25, .55), (r_ / 3, .3)):      # clouds in three sizes, blurred: no squares
         n_ = np.fft.irfft2(np.fft.rfft2(g_.normal(0, 1, (h_, b_))) * np.exp(-2 * (math.pi * max(f_ / k_ / 2, .8)) ** 2 * (fx ** 2 + fy ** 2)), (h_, b_)); q = q + w_ * (n_ - n_.mean()) / n_.std()
     q = np.asarray(Image.fromarray(((q - q.mean()) / q.std()).astype('float32')).resize((a.shape[1], a.shape[0]), Image.BICUBIC), float); return ((q - lo) / (hi - lo)).clip(0, 1)
 dust = (.08 + .16 * soft(31, 90, -.6, 1.8) + .10 * soft(32, 14, .2, 2.2))[..., None]; a = a * (1 - dust) + np.array((112, 100, 80)) * dust
 a *= 1 - .24 * soft(33, 46, .5, 2.4)[..., None]
-sc_ = Image.new('L', (a.shape[1], a.shape[0])); sd = ImageDraw.Draw(sc_); g_ = np.random.default_rng(34)
+sc_ = Image.new('L', (2 * a.shape[1], 2 * a.shape[0])); sd = ImageDraw.Draw(sc_); g_ = np.random.default_rng(34)
 for _ in range(420):
-    x_, y_, w_, l_ = g_.uniform(0, 2048), g_.uniform(0, 2048), g_.uniform(-.5, .5) + (math.pi if g_.random() < .5 else 0) + (math.pi / 2 if g_.random() < .3 else 0), g_.exponential(26) + 5; sd.line((x_, y_, x_ + l_ * math.cos(w_), y_ + l_ * math.sin(w_)), fill=int(g_.uniform(15, 80)), width=1)
-sq = np.asarray(sc_, float)[..., None] / 255; a = a * (1 - sq) + np.array((150, 150, 146)) * sq
+    x_, y_, w_, l_ = g_.uniform(0, 2048), g_.uniform(0, 2048), g_.uniform(-.5, .5) + (math.pi if g_.random() < .5 else 0) + (math.pi / 2 if g_.random() < .3 else 0), g_.exponential(26) + 5; sd.line((x_ * 4, y_ * 4, (x_ + l_ * math.cos(w_)) * 4, (y_ + l_ * math.sin(w_)) * 4), fill=int(g_.uniform(15, 80)), width=2)
+sq = np.asarray(sc_.resize((a.shape[1], a.shape[0]), Image.BOX), float)[..., None] / 255; a = a * (1 - sq) + np.array((150, 150, 146)) * sq
 Image.fromarray(np.dstack([a.clip(0, 255), np.full(a.shape[:2], 135) + d]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Interior_Panels_BCR.tif', compression='tiff_lzw'); em.save(f'{OUT}/Fennek_Interior_Panels_EM.tif', compression='tiff_lzw')
 # ---- screens ----
 def nz(w, h, s, lo, hi, p):

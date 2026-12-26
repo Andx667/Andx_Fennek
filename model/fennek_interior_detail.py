@@ -43,7 +43,7 @@ for i in range(4): key('Dash_Tyre_Key_%d'%i,'leftpanel',Ml,.245,(346,256+36*i,41
 for i in(-1,1):
     c=roof(i*.36,1.235,.018); box('Visor_%d'%(i+1),c,(.40,.17,.014),DASH,.006,rot=(math.radians(4),0,0)); tube('Visor_Rod_%d'%(i+1),[c+Vector((-.19,.085,.004)),c+Vector((.19,.085,.004))],.005,STEEL,6)
     for j in(-1,1): box('Visor_Clip_%d%d'%(i+1,j+1),c+Vector((j*.15,.085,.012)),(.024,.024,.016),BLACK,.003)
-box('Steering_Shroud',(0,1.405,1.012),(.095,.14,.085),BLACK,.022,rot=(math.radians(-42),0,0)); lathe('Steering_Badge',[(0,0),(.021,0),(.019,.003),(0,.0035)],'z',(0,0,.020),STEEL,20,parent=st)
+box('Steering_Shroud',(0,1.311,1.028),(.095,.125,.085),BLACK,.022,rot=(math.radians(-68),0,0)); lathe('Steering_Badge',[(0,0),(.021,0),(.019,.003),(0,.0035)],'z',(0,0,.020),STEEL,20,parent=st)
 tube('Hand_Lever',fillet([(.30,1.06,.50),(.30,1.08,.76),(.29,1.13,.86)],.06),.010,BLACK,8); lathe('Hand_Lever_Knob',[(0,-.055),(.014,-.052),(.019,-.03),(.019,.03),(.014,.052),(0,.055)],'y',(.288,1.155,.885),FOAM,12)
 for i,(x,y,z) in enumerate(((.47,1.36,.94),(.47,1.15,.90),(.46,.98,.74))): cyl('Hose_Clamp_%d'%i,.010,.012,'y',(x,y,z),BLACK,10)
 for i in range(7): tube('Foot_Net_V%d'%i,[(-.30+.028*i,1.548,.985),(-.30+.028*i,1.535,.86)],.0016,BLACK,3)

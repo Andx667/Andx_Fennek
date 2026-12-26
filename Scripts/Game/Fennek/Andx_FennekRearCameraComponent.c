@@ -130,6 +130,11 @@ class Andx_FennekRearCameraComponent : ScriptComponent
 
 		// always set: another vehicle may have left its effect on this camera
 		world.SetCameraPostProcessEffect(CAMERA, THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial);
+		// exposure as in the game's own cameras: without it the picture is far too dark. The thermal picture has its own brightness
+		ResourceName exposure;
+		if (m_sThermalMaterial.IsEmpty())
+			exposure = SCR_NV2DSightsComponentClass.DEFAULT_HDR_EFFECT_MATERIAL;
+		world.SetCameraPostProcessEffect(CAMERA, SCR_NV2DSightsComponentClass.HDR_PRIORITY, PostProcessEffectType.HDR, exposure);
 		if (m_fDim > 0)
 			Cover(new Color(0, 0, 0, m_fDim), 10);
 

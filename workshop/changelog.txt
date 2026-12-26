@@ -1,2 +1,24 @@
+1.0.1
+Fixes from the first playtest.
+- Armour: hull, doors, hatches and windows now stop rifle and 7.62 mm machine gun fire. Bullets used to go through both sides, and the windows had no collision at all
+- The vehicle starts with a full tank
+- The zoom keys work in the sensor and in the weapon sights (Alt + mouse wheel, or + and - on the number pad)
+- Shots on targets closer than 150 m land on the crosshair
+- The reversing camera is no longer too dark
+- Sharper textures in the cabin and on the instruments
+- The steering wheel turns, and the driver's hands stay on it
+- New animations for getting in and out through the side doors
+
+1.0.1 (Deutsch)
+Korrekturen aus dem ersten Praxistest.
+- Panzerung: Wanne, Türen, Luken und Fenster halten jetzt Gewehre und Maschinengewehre im Kaliber 7,62 mm ab. Bisher gingen Geschosse durch beide Seiten, und die Fenster hatten gar keine Kollision
+- Das Fahrzeug startet mit vollem Tank
+- Die Zoomtasten funktionieren im Sensor und in den Waffenoptiken (Alt + Mausrad oder + und - auf dem Ziffernblock)
+- Auf Ziele unter 150 m treffen die Schüsse das Fadenkreuz
+- Die Rückfahrkamera ist nicht mehr zu dunkel
+- Schärfere Texturen im Innenraum und an den Instrumenten
+- Das Lenkrad dreht sich, und die Hände des Fahrers bleiben daran
+- Neue Animationen beim Ein- und Aussteigen durch die Seitentüren
+
 0.1.0
 First version: Fennek 1A1, 1A2, JFST and Pionier in 25 variants, GMW, MG3, MG5 and M2, smoke launchers, sensor mast and tripod, reversing camera, roof hatches, camouflage and window covers to attach in the game, winch, convoy marker, plate and tactical sign. Trunk, supplies, switches in the cab, AI crew and saved games.

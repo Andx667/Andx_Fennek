@@ -8,6 +8,10 @@
 | Commander (sensor, except Pionier) | Rear left | Left |
 | Gunner (weapon station) | Rear right | Right |
 
+## Protection
+
+Hull, doors, hatches and windows stop fire from rifles and 7.62 mm machine guns, including .50 calibre ball rounds. Armour-piercing .50 calibre rounds go through, and so do modern armour-piercing 7.62 mm rounds (M993). An open door or hatch protects nobody.
+
 ![Left door open, with seats and console visible](images/doors.jpg)
 
 ## Driver

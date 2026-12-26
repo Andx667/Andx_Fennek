@@ -39,7 +39,7 @@ MetaFileClass {
     GeometryParam UTM_FG_Hull_Wreck {
      LayerPreset "FireGeo"
      SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+      "{436E9BE1E8BD1D53}Common/Materials/Game/Armor/armor_14mm_clamp.gamemat"
      }
      Mass 0
      Margin 0

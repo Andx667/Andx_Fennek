@@ -210,6 +210,9 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.089 0.130 0.176 0.227 0.282 0.343 0.411 0.483 0.564 0.651 0.747 0.851 0.967 1.092 1.231 1.382 1.549
      }
+     m_fLensRight 0.465
+     m_fLensBelow -0.037
+     m_fMuzzleSpeed 890
      m_sMountBone "v_turret_gun"
      m_sCamera "WAFFENSTATION   TAGSICHT"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
@@ -249,6 +252,9 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.089 0.130 0.176 0.227 0.282 0.343 0.411 0.483 0.564 0.651 0.747 0.851 0.967 1.092 1.231 1.382 1.549
      }
+     m_fLensRight 0.465
+     m_fLensBelow -0.037
+     m_fMuzzleSpeed 890
      m_bOptionalSight 1
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
@@ -291,6 +297,9 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.089 0.130 0.176 0.227 0.282 0.343 0.411 0.483 0.564 0.651 0.747 0.851 0.967 1.092 1.231 1.382 1.549
      }
+     m_fLensRight 0.465
+     m_fLensBelow -0.037
+     m_fMuzzleSpeed 890
      m_sThermalMaterial "{19BD9E1A9820A381}Assets/Vehicles/Wheeled/Fennek/Data/Thermal_WhiteHot.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
      m_sMountBone "v_turret_gun"
@@ -452,7 +461,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    AnimInstance "{F2DBB12250B5F75A}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_vehicle.asi"
    AnimInjection AnimationAttachmentInfo "{5242E42C74AC2BF7}" {
     AnimGraph "{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"
-    AnimInstance "{5F52A6DF918B0033}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+    AnimInstance "{B287FCF22EBFD6F3}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_crew.asi"
    }
   }
  }

@@ -234,7 +234,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   VehicleAnimationComponent "{50B803EAA459B0AF}" {
    AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
     AnimGraph "{E5D9CB02597071F5}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR70.agr"
-    AnimInstance "{5F52A6DF918B0033}Assets/Vehicles/Wheeled/BTR70/workspaces/BTR_player.asi"
+    AnimInstance "{B287FCF22EBFD6F3}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_crew.asi"
    }
   }
   MeshObject "{51DAA09FEFBFC0E7}" {
@@ -265,14 +265,15 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "Sort Priority" 5
      }
      EntryPositionInfo PointInfo "{0BFFBAB62C363B7B}" {
-      PivotID "passengerl_getin"
+      Offset -1.95 0 0.42
+      Angles 0 90 0
      }
      ExitPositionInfo PointInfo "{E9FD0A9596FCB29B}" {
-      Offset 0.2 0.715 0.45
-      Angles 0 -90 0
+      Offset -0.546 0.785 0.451
      }
      ExitTeleportPositionInfo PointInfo "{A8AAB5BD7601AFD7}" {
-      PivotID "passengerl_getin"
+      Offset -1.95 0 0.42
+      Angles 0 90 0
      }
      AlignDuringGetOut 1
      GetInAligningTeleport 1
@@ -304,14 +305,15 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       "Sort Priority" 5
      }
      EntryPositionInfo PointInfo "{CA4F26FCD0A8AFFA}" {
-      PivotID "passengerr_getin"
+      Offset 1.75 0 -0.17
+      Angles 0 -90 0
      }
      ExitPositionInfo PointInfo "{E8FA39D2E20CBE1B}" {
-      Offset -0.2 0.715 0.45
-      Angles 0 90 0
+      Offset 0.535 0.819 0.330
      }
      ExitTeleportPositionInfo PointInfo "{C6729045702B6455}" {
-      PivotID "passengerr_getin"
+      Offset 1.75 0 -0.17
+      Angles 0 -90 0
      }
      AlignDuringGetOut 1
      GetInAligningTeleport 1
@@ -393,7 +395,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      PassengerPositionInfo EntitySlotInfo "{A1CB25848A3D93A8}" {
       PivotID "driver_idle"
-      Offset 0 -0.03 0.04
+      Offset -0.012 -0.03 0.04
      }
      DoorInfoList {
       0
@@ -662,6 +664,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_FuelNode "{5622A70CD4036C5A}" {
      FuelType Diesel
      MaxFuel 230
+     m_fInitialFuelTankState 230
      FuelCapPosition EntitySlotInfo Fuel {
       PivotID "v_fuel_cap"
      }
@@ -924,6 +927,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      ResourceName "{973724CA839DE386}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Door_R.pap"
      BoneNames {
       "v_door_r01"
+     }
+    }
+    ProcAnimParams "{3D936ABFF5E4BEDF}" {
+     ResourceName "{2D6312AB75618178}Assets/Vehicles/Wheeled/Fennek/Anims/Fennek_Steering_Wheel.pap"
+     BoneNames {
+      "v_steering_wheel"
      }
     }
     ProcAnimParams "{9084B09F0E4E466A}" {
