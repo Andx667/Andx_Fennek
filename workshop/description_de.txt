@@ -1,5 +1,7 @@
 Der Fennek ist der leichte, gepanzerte Spähwagen der Bundeswehr. Er hat drei Mann Besatzung, einen Sensor, der über die Deckung schaut, und eine fernbedienbare Waffenstation.
 
+Diese Mod ist zu großen Teilen mit KI entstanden. Mehr dazu unten unter „Mit KI erstellt“.
+
 SEHEN, OHNE GESEHEN ZU WERDEN
 - Der Sensormast fährt 0,88 m über das Dach aus
 - Sensor mit Tagkamera, Wärmebild, vier Zoomstufen bis 20-fach (JFST 28-fach) und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
@@ -14,7 +16,7 @@ KÄMPFEN, WENN ES SEIN MUSS
 INNENRAUM UND TECHNIK
 - Detaillierter Innenraum mit Instrumenten, Funkgeräten und Konsole
 - Rückfahrkamera mit Livebild für den Fahrer, beim JFST als Wärmebild mit Linien für die Fahrzeugbreite
-- Beobachter und Kommandant können aus ihren Dachluken schauen
+- Kommandant und Richtschütze können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten
 - Tarnung im Spiel anbringen oder abnehmen: Tarnüberzug, Laub oder Nadelholz
@@ -49,7 +51,13 @@ BEKANNTE GRENZEN
 BENÖTIGTE MOD
 Bundeswehr Mod (etwa 4 GB). Der Kartenbildschirm des Kommandanten nutzt deren Führungssystem.
 
-DANK
-Erstellt von Andx. Das Modell ist selbst gebaut. Der Fahrzeugaufbau basiert auf der Beispielmod SampleMod_NewCar von Bohemia Interactive. Waffenfunktionen, Geräusche und Effekte stammen aus Arma Reforger.
+MIT KI ERSTELLT
+Der größte Teil dieser Mod stammt von einer KI, Claude von Anthropic: 3D-Modell, Texturen, Skripte und Texte. Das Modell hat sie nach Fotos des echten Fahrzeugs von Grund auf gebaut, ohne ein vorhandenes 3D-Modell zu verwenden. Andx hat die Arbeit geleitet, die Entscheidungen getroffen und im Spiel getestet.
 
-Fanprojekt, nicht verbunden mit oder unterstützt von Bohemia Interactive, KNDS oder der Bundeswehr.
+DANK AN DIE BUNDESWEHR MOD
+Vielen Dank an das Team von BWmod für seine Arbeit. Von der Bundeswehr Mod kommen die Fraktion, die Besatzung und der Kartenbildschirm des Kommandanten. Der Fennek greift auf diese Teile zu und enthält keine Dateien daraus.
+
+QUELLEN
+Ein Projekt von Andx. Der Fahrzeugaufbau basiert auf der Beispielmod SampleMod_NewCar von Bohemia Interactive. Waffenfunktionen, Geräusche und Effekte stammen aus Arma Reforger.
+
+Fanprojekt, nicht verbunden mit oder unterstützt von dem BWmod-Team, Bohemia Interactive, KNDS oder der Bundeswehr.

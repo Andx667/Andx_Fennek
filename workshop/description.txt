@@ -1,5 +1,7 @@
 The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. It carries a crew of three, a sensor that looks over cover and a remote weapon station.
 
+This mod was made with major contributions from AI. See "Made with AI" below.
+
 SEE WITHOUT BEING SEEN
 - Sensor mast rises 0.88 m above the roof
 - Sensor with day camera, thermal camera, four zoom steps up to 20x (JFST 28x) and laser rangefinder. It shows direction, distance and map grid of the target
@@ -49,7 +51,13 @@ KNOWN LIMITS
 REQUIRED MOD
 Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
 
-CREDITS
-Made by Andx. The model is original work. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger.
+MADE WITH AI
+Most of this mod was made by an AI, Claude by Anthropic: the 3D model, the textures, the scripts and the texts. It built the model from scratch, following reference photos of the real vehicle. No existing 3D model was used. Andx directed the work, made the decisions and tested it in the game.
 
-Fan project, not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.
+THANKS TO THE BUNDESWEHR MOD
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Fennek its faction, its crew and the commander's map screen. The Fennek uses these parts from their mod and contains none of its files.
+
+CREDITS
+Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger.
+
+Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, KNDS or the Bundeswehr.
