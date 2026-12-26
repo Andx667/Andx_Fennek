@@ -41,7 +41,7 @@ Each rear seat has its own console:
 - **Commander** (left): sensor screen, camera panel and joystick. Raise and lower the sensor mast to any height here (not in the Pionier, which has no sensor).
 - **Gunner** (right): screen of the weapon sight, keypad and control handle. To aim, look through the sight.
 
-The screens show a **live picture** of the sensor or the weapon station, with the camera and zoom you last used in the sight. On the commander's screen you can watch the view change while the mast rises. The KMW 1530 has a periscope without a camera by day, so its screen always shows the thermal camera or the optional night sight.
+The screens show a **live picture** of the sensor or the weapon station, with the camera and zoom you last used in the sight. On the commander's screen you can watch the view change while the mast rises.
 
 Only the player at the console sees the live picture. Everyone else sees a fixed one, which saves computing power. The live picture costs that player some frames per second: in our test the rate fell from about 60 to just under 50.
 

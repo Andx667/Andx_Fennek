@@ -51,9 +51,6 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	[Attribute("TAGSICHT", UIWidgets.EditBox, desc: "Name of station and camera, shown above the picture as on the screen of the console")]
 	protected string m_sCamera;
 
-	[Attribute("1", UIWidgets.CheckBox, desc: "The crew looks at a screen. Off: directly through a periscope, with a round picture")]
-	protected bool m_bScreen;
-
 	[Attribute("0", UIWidgets.CheckBox, desc: "Night sight that only exists if the vehicle has the option")]
 	protected bool m_bOptionalSight;
 
@@ -65,12 +62,6 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 
 	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Thermal camera: material of the effect", params: "emat")]
 	protected ResourceName m_sThermalMaterial;
-
-	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Periscope: thermal material for the console, whose screen cannot show the view through the glass", params: "emat")]
-	protected ResourceName m_sConsoleMaterial;
-
-	[Attribute("", UIWidgets.EditBox, desc: "Periscope: name of the camera on the console")]
-	protected string m_sConsoleCamera;
 
 	[Attribute("0", UIWidgets.CheckBox, desc: "Sensor head: shows direction and target grid, and looks from the tripod while the sensor is deployed")]
 	protected bool m_bObserver;
@@ -463,6 +454,13 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! \return sight the player is looking through at the moment, null if there is none
+	static Andx_FennekSightComponent GetOpen()
+	{
+		return s_ScreenUser;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Has the soldier just switched to a sight the vehicle does not have?
 	static bool IsMissing(IEntity soldier)
 	{
@@ -484,19 +482,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	string GetCameraName()
 	{
-		if (!m_sConsoleCamera.IsEmpty())
-			return m_sConsoleCamera;
-
 		return m_sCamera;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected ResourceName GetConsoleThermal()
-	{
-		if (!m_sConsoleMaterial.IsEmpty())
-			return m_sConsoleMaterial;
-
-		return m_sThermalMaterial;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -509,7 +495,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	bool IsThermalOnConsole()
 	{
-		return !GetConsoleThermal().IsEmpty();
+		return !m_sThermalMaterial.IsEmpty();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -528,7 +514,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		if (data)
 			grain = data.GetGrainMaterial();
 
-		world.SetCameraPostProcessEffect(camera, THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, GetConsoleThermal());
+		world.SetCameraPostProcessEffect(camera, THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial);
 		world.SetCameraPostProcessEffect(camera, COLOR_PRIORITY, PostProcessEffectType.Colors, m_sColorMaterial);
 		world.SetCameraPostProcessEffect(camera, SCR_NV2DSightsComponentClass.HDR_PRIORITY, PostProcessEffectType.HDR, exposure);
 		world.SetCameraPostProcessEffect(camera, SCR_NV2DSightsComponentClass.FILM_GRAIN_PRIORITY, PostProcessEffectType.FilmGrain, grain);
@@ -612,7 +598,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected bool HasLaser()
+	bool HasLaser()
 	{
 		if (!m_bOptionalLaser)
 			return true;
@@ -725,15 +711,6 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		FrameSlot.SetOffsets(m_wScreen, 0, 0, 0, 0);
 
 		float height = workspace.DPIUnscale(workspace.GetHeight());
-		if (!m_bScreen)
-		{
-			// the round picture of the periscope, only the range is shown in it
-			m_wRange = Line(0, height * 0.34, 0.5);
-			if (m_wRange)
-				m_wRange.SetShadow(12, ARGB(255, 0, 0, 0), 1);
-			return;
-		}
-
 		ShowEyepiece(root, false);
 		s_ScreenUser = this;
 

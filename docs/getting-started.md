@@ -20,7 +20,7 @@ The scout car comes in two versions. The 1A2 is an upgrade of the 1A1 that the B
 | --- | --- | --- |
 | Weapon station | KMW 1530, hatch turns with it | FLW 200, hatch fixed to the roof |
 | Weapons | GMW or MG3 | M2, GMW, MG3 or MG5 |
-| Weapon sight | Periscope by day, thermal camera | Day and thermal camera, laser rangefinder |
+| Weapon sight | Day and thermal camera | Day and thermal camera, laser rangefinder |
 | Smoke launchers | Six at the rear | Six on the weapon station, they turn with it |
 | Extras | None | Bow guard, jammer, satellite antenna, larger rear camera |
 | Paint | Flecktarn, green, Tropentarn, winter, camouflage cover, leaves, conifer | Flecktarn, Tropentarn, leaves, conifer |

@@ -442,7 +442,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       PivotID "passengerl_idle"
       Offset 0 0 0.12
      }
-     ForcedFreeLook 1
+     ForcedFreeLook 0
      SeatType 1
      DoorInfoList {
       0 2
@@ -1405,7 +1405,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_ToggleHandbrakeAction "{60DE778F7045386D}" : "{42CDFCACBE35291A}Prefabs/Vehicles/Core/Configs/ToggleHandBrakeFromInsideAction.conf" {
      m_eShownInVehicleState IN_VEHICLE_PILOT
     }
-    SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
+    SCR_PushVehicleAction "{60DA85DB5FFC6E4F}" : "{CC50486DDD691603}Prefabs/Vehicles/Core/Configs/PushVehicleAction.conf" {
      ParentContextList {
       "push" "engine_repair"
      }

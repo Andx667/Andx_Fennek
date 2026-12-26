@@ -15,8 +15,10 @@ The models are our own, because the game's weapons are built for hand operation.
 
 - `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
-- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards. With `m_bScreen 0` (day sight of the KMW 1530) the round eyepiece stays.
+- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards.
 - **Zoom keys:** the game activates `TurretWeaponMagnificationContext` only for its own turret controllers. `Andx_FennekSightComponent` does it itself while somebody looks through the sight.
+- **Free look in the sights:** free look has its own mouse context with a higher priority than the turret's, so the turret does not turn while it is on. The game ends it in the sights of a gunner, but not for a passenger with a connected turret, which is what the commander is. That seat therefore has `ForcedFreeLook 0`, and `Andx_FennekCameraHandler.c` switches free look on in the cabin and off in the sight. It also keeps the sight open while Alt is held, which is both free look and the first half of the zoom keys.
+- **Key hints:** `Andx_FennekKeyHints.c` adds zoom, range, laser and camera switch to the game's own list, only while a sight of the Fennek is open.
 - **Near targets:** the lens sits beside and below the barrel (`m_fLensRight`, `m_fLensBelow`). Up to 150 m the component measures the distance along the line of sight and turns the lens to the point where the bullet hits. Beyond that the set range counts.
 - `HEADS` in `build_addon.py` holds zoom steps, laser range and cameras of both sensor heads. `Andx_FennekZoomFOVInfo` allows steps of any size.
 - `Andx_FennekOptionsComponent` holds the two optional functions. Only the server reads the mission header, the vehicle passes the values on to the players. `Andx_FennekSightSwitch` steps over the night sight if it is switched off.
@@ -62,6 +64,7 @@ The models are our own, because the game's weapons are built for hand operation.
 
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
+- The day sight of the KMW 1530 is a periscope on the real vehicle. In the game it shows its picture on a screen like the other sights.
 - Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
 - Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.

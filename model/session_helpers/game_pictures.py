@@ -390,15 +390,6 @@ def gunsight():
     t("gun", f"aim 0 {elevation() + 0.35:.2f}", 2)
     save(display("gunsight"), "game-gunsight", 1040, 835)
     t("press", wait=1)
-    put("Fennek_1A1", f"{FIELD} 40")      # periscope of the KMW 1530
-    t("crew", "2", 3)
-    control()
-    t("other", f"{TARGET} 0 110", 1.5)
-    t("press", "TurretADSHold 1", 1)
-    t("gun", "range 100", 1)
-    t("gun", f"aim 0 {elevation() + 0.35:.2f}", 2.5)
-    save(display("periscope"), "game-periscope", 1040, 835)
-    t("press", wait=1)
 
 
 PICTURES = (guide, variants, extras, winch, mast, cover, tropentarn, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
