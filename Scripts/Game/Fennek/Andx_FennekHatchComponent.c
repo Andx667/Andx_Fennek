@@ -1,11 +1,11 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Moves the lid of a roof hatch with the hatch door of the seat below it")]
-class TTT_FennekHatchComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Moves the lid of a roof hatch with the hatch door of the seat below it")]
+class Andx_FennekHatchComponentClass : ScriptComponentClass
 {
 }
 
 //! Belongs on the entity with the seat. The game handles the hatch as a door and moves the occupant (turn-out key),
 //! this component moves the lid and shifts the occupant under the middle of the opening.
-class TTT_FennekHatchComponent : ScriptComponent
+class Andx_FennekHatchComponent : ScriptComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.EditBox, desc: "Signal of the lid's procedural animation")]
 	protected string m_sSignalName;

@@ -1,4 +1,4 @@
 # t_fire.sh prefab... : gunner fires 2 s, rounds before and after, gunner's sight picture and one from outside while firing
-S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/TTT_Fennek; D=Prefabs/Vehicles/Wheeled/Fennek; F=""
+S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/Andx_Fennek; D=Prefabs/Vehicles/Wheeled/Fennek; F=""
 for v in "$@"; do G=$(grep -oE '\{[0-9A-F]{16}\}' $D/$v.et.meta | head -1); bash $S/player.sh "$G$D/$v.et" 2 "20 30" >/dev/null; $W tool time 12 >/dev/null; $W tool gun "aim 0 0" >/dev/null; sleep 1; a=$($W tool gun | grep selected | grep -oE "rounds [0-9/]*"); $W tool press "TurretADSHold 1" >/dev/null; sleep 1; pic s_$v; $W tool gun "fire 1" >/dev/null; sleep 1; pic f_$v; sleep 1; $W tool gun "fire 0" >/dev/null; $W tool press >/dev/null; echo "$v  $a -> $($W tool gun | grep selected | grep -oE "rounds [0-9/]*")"; F="$F $S/s_$v.png $S/f_$v.png"; done
 $P $S/sh.py $S/fire.jpg 4 640 $F; $W log | grep -E "SCRIPT.*\(E\)|crashed|Fennek.*(not found|can't|failed)" | sort | uniq -c | tail -5; echo "FIRE DONE"

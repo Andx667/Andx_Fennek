@@ -1,7 +1,7 @@
 GameProject {
- ID "TTT_Fennek"
+ ID "Andx_Fennek"
  GUID "1C5C9F3FEE5F81AF"
- TITLE "TTT Fennek"
+ TITLE "Andx' Fennek"
  Dependencies {
   "58D0FB3206B6F859" "59673B087BFF710C"
  }

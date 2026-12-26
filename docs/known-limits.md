@@ -43,4 +43,4 @@ No reliable public figures were available for these, so they may change:
 
 ## Report a problem
 
-Open an [issue on GitHub](https://github.com/Andx667/TTT_Fennek/issues) with what you did, what happened and whether you played alone or on a server.
+Open an [issue on GitHub](https://github.com/Andx667/Andx_Fennek/issues) with what you did, what happened and whether you played alone or on a server.

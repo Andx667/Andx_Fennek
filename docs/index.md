@@ -1,4 +1,4 @@
-# TTT Fennek
+# Andx' Fennek
 
 ![Fennek with NATO camouflage on a farm track](images/hero.jpg)
 

@@ -7,7 +7,7 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     m_Image "{3CA289CA243FF9C5}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_cover.edds"
    }
   }
-  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
    m_eStart 1
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {

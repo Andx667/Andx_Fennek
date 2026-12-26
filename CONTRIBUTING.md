@@ -40,11 +40,11 @@ All need only Python 3.9 or newer, except `sync_assets.py`, which also needs Pil
 | `Prefabs/Editor/Modes` | Adds this list to the game's edit mode (override) |
 | `workshop` | Texts and pictures for the Workshop page |
 | `UI/Textures/EditorPreviews` | Game Master preview images |
-| `Scripts/Game/Fennek` | Actions for hatches, mast, mirrors, console and flap; signs; sensor tripod; winch; gun sectors; convoy marker. `TTT_FennekSignTable.c` is generated |
+| `Scripts/Game/Fennek` | Actions for hatches, mast, mirrors, console and flap; signs; sensor tripod; winch; gun sectors; convoy marker. `Andx_FennekSignTable.c` is generated |
 
 ## Test commands
 
-While Workbench runs, `tools/workbench.py tool <command>` controls it. `Scripts/WorkbenchGame/Fennek/TTT_FennekNetApi.c` lists all commands. The most useful ones:
+While Workbench runs, `tools/workbench.py tool <command>` controls it. `Scripts/WorkbenchGame/Fennek/Andx_FennekNetApi.c` lists all commands. The most useful ones:
 
 | Command | Effect |
 | --- | --- |

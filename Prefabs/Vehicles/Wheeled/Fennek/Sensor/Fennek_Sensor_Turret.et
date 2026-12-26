@@ -41,7 +41,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
   }
   TurretComponent "{520F5081216EC0A3}" {
    components {
-    TTT_FennekSightComponent "{F2170D7EA4A22981}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+    Andx_FennekSightComponent "{F2170D7EA4A22981}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_sensor_tilt"
       Offset 0.115 0.025 0.270
@@ -72,7 +72,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_fReticleBaseZoom 4
      m_fMagnification 4
     }
-    TTT_FennekSightComponent "{0C40E247F3C417B7}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+    Andx_FennekSightComponent "{0C40E247F3C417B7}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_sensor_tilt"
       Offset 0.115 0.025 0.270

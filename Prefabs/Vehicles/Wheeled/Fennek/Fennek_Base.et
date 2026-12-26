@@ -213,17 +213,17 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
    LightAction {
-    TTT_FennekLightsAction "{D3C0463ACE14224A}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
+    Andx_FennekLightsAction "{D3C0463ACE14224A}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    TTT_FennekHighBeamAction "{2D84910613F0FA12}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
+    Andx_FennekHighBeamAction "{2D84910613F0FA12}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    TTT_FennekHazardAction "{33A3F712D451B2FD}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
+    Andx_FennekHazardAction "{33A3F712D451B2FD}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
      ParentContextList {
       "light_hazard"
      }
@@ -934,16 +934,16 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
   }
-  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
   }
-  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+  Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition 0.070 1.535 -2.689
   }
-  TTT_FennekHatchComponent "{3F683B44094DA691}" {
+  Andx_FennekHatchComponent "{3F683B44094DA691}" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
   }
-  TTT_FennekDoorComponent "{112B5A74657D38A1}" {
+  Andx_FennekDoorComponent "{112B5A74657D38A1}" {
    m_aSignals {
     "Fennek_Door_L" "Fennek_Door_R"
    }
@@ -961,18 +961,18 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     "Loading map data" "Checking position" "Starting data link"
    }
   }
-  TTT_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
+  Andx_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
    m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
   }
-  TTT_FennekSensorComponent "{066EAF27697C4777}" {
+  Andx_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{C3158D74A23D7485}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.et"
   }
-  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+  Andx_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
    m_sStationPrefab "{90BB4C8C7AC3B7D7}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA.et"
    m_iStations 2
    m_vStowage 0.75 1.05 -3
   }
-  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
    m_sFabric "{BA88F54640EFF231}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover.et"
    m_sFabricDoorL "{BD37221243D2B497}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L.et"
    m_sFabricDoorR "{87378C73104E1405}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R.et"
@@ -1438,7 +1438,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       Name "#BWAR-BMS-PowerOn"
      }
     }
-    TTT_FennekSignalAction "{8CB0B22369A6FEBB}" {
+    Andx_FennekSignalAction "{8CB0B22369A6FEBB}" {
      ParentContextList {
       "hatch_driver"
      }
@@ -1446,7 +1446,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open hatch"
      m_sTextOff "Close hatch"
     }
-    TTT_FennekMastAction "{70C970F0E4AEE1A8}" {
+    Andx_FennekMastAction "{70C970F0E4AEE1A8}" {
      ParentContextList {
       "console"
      }
@@ -1454,7 +1454,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Raise sensor mast"
      m_sTextOff "Lower sensor mast"
     }
-    TTT_FennekSignalAction "{79DA6D5D55223DCC}" {
+    Andx_FennekSignalAction "{79DA6D5D55223DCC}" {
      ParentContextList {
       "mirror_left"
      }
@@ -1462,7 +1462,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Fold mirror"
      m_sTextOff "Unfold mirror"
     }
-    TTT_FennekSignalAction "{144B6265C025817C}" {
+    Andx_FennekSignalAction "{144B6265C025817C}" {
      ParentContextList {
       "mirror_right"
      }
@@ -1470,7 +1470,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Fold mirror"
      m_sTextOff "Unfold mirror"
     }
-    TTT_FennekReelFlapAction "{EF5399A1C7125FF2}" {
+    Andx_FennekReelFlapAction "{EF5399A1C7125FF2}" {
      ParentContextList {
       "reel_flap"
      }
@@ -1478,37 +1478,37 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open cable reel flap"
      m_sTextOff "Close cable reel flap"
     }
-    TTT_FennekWinchHookAction "{F981461AB67E8C0A}" {
+    Andx_FennekWinchHookAction "{F981461AB67E8C0A}" {
      ParentContextList {
       "winch"
      }
     }
-    TTT_FennekWinchPullAction "{4C89B8FBA78AC109}" {
+    Andx_FennekWinchPullAction "{4C89B8FBA78AC109}" {
      ParentContextList {
       "winch_panel"
      }
     }
-    TTT_FennekSensorAction "{00207CB546A96745}" {
+    Andx_FennekSensorAction "{00207CB546A96745}" {
      ParentContextList {
       "reel_flap"
      }
     }
-    TTT_FennekConvoyLightAction "{FF197909834B43D1}" {
+    Andx_FennekConvoyLightAction "{FF197909834B43D1}" {
      ParentContextList {
       "convoy_switch"
      }
     }
-    TTT_FennekGroundSensorStoreAction "{85922A9ABEA08B67}" {
+    Andx_FennekGroundSensorStoreAction "{85922A9ABEA08B67}" {
      ParentContextList {
       "ground_sensor"
      }
     }
-    TTT_FennekGroundSensorReadAction "{8B62A9DF686B63F8}" {
+    Andx_FennekGroundSensorReadAction "{8B62A9DF686B63F8}" {
      ParentContextList {
       "console" "console_r" "driver_screen" "ground_sensor"
      }
     }
-    TTT_FennekCamouflageAction "{3553B345D9010611}" {
+    Andx_FennekCamouflageAction "{3553B345D9010611}" {
      ParentContextList {
       "camouflage_l" "camouflage_r"
      }
@@ -1516,7 +1516,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_eKind 0
      m_sText "Remove camouflage"
     }
-    TTT_FennekCamouflageAction "{292F54A369A5F14E}" {
+    Andx_FennekCamouflageAction "{292F54A369A5F14E}" {
      ParentContextList {
       "camouflage_l" "camouflage_r"
      }
@@ -1524,7 +1524,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_eKind 1
      m_sText "Attach fabric cover"
     }
-    TTT_FennekCamouflageAction "{ADC65D14154AB9A5}" {
+    Andx_FennekCamouflageAction "{ADC65D14154AB9A5}" {
      ParentContextList {
       "camouflage_l" "camouflage_r"
      }
@@ -1532,7 +1532,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_eKind 2
      m_sText "Attach leaves"
     }
-    TTT_FennekCamouflageAction "{38AE3CAEBC98A8CD}" {
+    Andx_FennekCamouflageAction "{38AE3CAEBC98A8CD}" {
      ParentContextList {
       "camouflage_l" "camouflage_r"
      }
@@ -1540,14 +1540,14 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_eKind 3
      m_sText "Attach conifer branches"
     }
-    TTT_FennekWindowCoverAction "{935571550F97B0AE}" {
+    Andx_FennekWindowCoverAction "{935571550F97B0AE}" {
      ParentContextList {
       "window_covers_l" "window_covers_r"
      }
      Duration 4
      m_bAttach 0
     }
-    TTT_FennekWindowCoverAction "{BC1C0F3DE56073BE}" {
+    Andx_FennekWindowCoverAction "{BC1C0F3DE56073BE}" {
      ParentContextList {
       "window_covers_l" "window_covers_r"
      }

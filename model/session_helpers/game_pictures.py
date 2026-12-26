@@ -4,7 +4,7 @@
 
 Start the Workbench freshly first (tools/workbench.py start); set REFORGER_TOOLS and REFORGER_GAME if it is not in the
 default Steam folder. Opening the world a second time in the same session crashes the Workbench, so the script only opens it
-if no game is running. Needs Pillow and pwsh, and finds TTT_Fennek next to the folder "fennek".
+if no game is running. Needs Pillow and pwsh, and finds Andx_Fennek next to the folder "fennek".
 """
 import math
 import re
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent / "TTT_Fennek"
+ROOT = HERE.parent.parent / "Andx_Fennek"
 sys.path.insert(0, str(ROOT / "tools"))
 import workbench as wb
 

@@ -1,27 +1,27 @@
 //! Saved games: camouflage and window covers.
 //! Values have to be read in the order in which they were written, all of them: the game's format has no names
-class TTT_FennekCamouflageComponentSerializer : ScriptedComponentSerializer
+class Andx_FennekCamouflageComponentSerializer : ScriptedComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
 	override static typename GetTargetType()
 	{
-		return TTT_FennekCamouflageComponent;
+		return Andx_FennekCamouflageComponent;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
 	{
-		return Write(TTT_FennekCamouflageComponent.Cast(component), context);
+		return Write(Andx_FennekCamouflageComponent.Cast(component), context);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
 	{
-		return Read(TTT_FennekCamouflageComponent.Cast(component), context);
+		return Read(Andx_FennekCamouflageComponent.Cast(component), context);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static ESerializeResult Write(notnull TTT_FennekCamouflageComponent camouflage, notnull SaveContext context)
+	static ESerializeResult Write(notnull Andx_FennekCamouflageComponent camouflage, notnull SaveContext context)
 	{
 		int kind = camouflage.GetKind();
 		bool covers = camouflage.AreWindowCoversAttached();
@@ -32,7 +32,7 @@ class TTT_FennekCamouflageComponentSerializer : ScriptedComponentSerializer
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static bool Read(notnull TTT_FennekCamouflageComponent camouflage, notnull LoadContext context)
+	static bool Read(notnull Andx_FennekCamouflageComponent camouflage, notnull LoadContext context)
 	{
 		int version;
 		context.ReadValue("version", version);
@@ -49,30 +49,30 @@ class TTT_FennekCamouflageComponentSerializer : ScriptedComponentSerializer
 }
 
 //! Saved games: ground sensors outside and their reports
-class TTT_FennekGroundSensorStoreComponentSerializer : ScriptedComponentSerializer
+class Andx_FennekGroundSensorStoreComponentSerializer : ScriptedComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
 	override static typename GetTargetType()
 	{
-		return TTT_FennekGroundSensorStoreComponent;
+		return Andx_FennekGroundSensorStoreComponent;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
 	{
-		return Write(TTT_FennekGroundSensorStoreComponent.Cast(component), context);
+		return Write(Andx_FennekGroundSensorStoreComponent.Cast(component), context);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
 	{
-		return Read(TTT_FennekGroundSensorStoreComponent.Cast(component), context);
+		return Read(Andx_FennekGroundSensorStoreComponent.Cast(component), context);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static ESerializeResult Write(notnull TTT_FennekGroundSensorStoreComponent store, notnull SaveContext context)
+	static ESerializeResult Write(notnull Andx_FennekGroundSensorStoreComponent store, notnull SaveContext context)
 	{
-		array<ref TTT_FennekSavedStation> stations = {};
+		array<ref Andx_FennekSavedStation> stations = {};
 		store.GetStationsOutside(stations);
 		string reports = store.GetReports();
 		if (stations.IsEmpty() && reports.IsEmpty())
@@ -87,13 +87,13 @@ class TTT_FennekGroundSensorStoreComponentSerializer : ScriptedComponentSerializ
 	}
 
 	//------------------------------------------------------------------------------------------------
-	static bool Read(notnull TTT_FennekGroundSensorStoreComponent store, notnull LoadContext context)
+	static bool Read(notnull Andx_FennekGroundSensorStoreComponent store, notnull LoadContext context)
 	{
 		int version;
 		context.ReadValue("version", version);
 		string reports;
 		context.ReadValue("reports", reports);
-		array<ref TTT_FennekSavedStation> stations = {};
+		array<ref Andx_FennekSavedStation> stations = {};
 		bool previous = context.EnableTypeDiscriminator(false);
 		context.ReadValue("stations", stations);
 		context.EnableTypeDiscriminator(previous);

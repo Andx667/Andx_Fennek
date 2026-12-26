@@ -9,7 +9,7 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     }
    }
   }
-  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_sPaint "{9A82F95898E381AA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Sand.emat"
    m_bDarkSign 1
   }

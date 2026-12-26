@@ -1,3 +1,3 @@
 # drive.sh "label|cmd|samples" ...
-cd ${FENNEK_WS}/TTT_Fennek; S=${FENNEK_TMP}; P=$S/pv/Scripts/python.exe; W="timeout 60 $P tools/workbench.py"
+cd ${FENNEK_WS}/Andx_Fennek; S=${FENNEK_TMP}; P=$S/pv/Scripts/python.exe; W="timeout 60 $P tools/workbench.py"
 for a in "$@"; do IFS='|' read -r l c n <<< "$a"; echo "-- $l ($c)"; $W tool drive "$c" | grep -v '^ok'; for i in $(seq $n); do sleep 1; $W tool report | awk '/^origin/{o=$0} /^simulation/{s=$6" "$7" gear "$9" km/h "$11} /contact true/{c++} END{gsub("origin |angles ","",o); print "  "o" | "s" | contacts "c}'; done; done

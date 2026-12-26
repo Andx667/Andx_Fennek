@@ -1,6 +1,6 @@
 # Credits
 
-**TTT Fennek** is made by the [Tactical Training Team](https://wiki.tacticalteam.de).
+**Andx' Fennek** is made by the [Andx](https://github.com/Andx667).
 
 - Vehicle layout, prefabs and animation files are adapted from Bohemia Interactive's [SampleMod_NewCar](https://github.com/BohemiaInteractive/Arma-Reforger-Samples/tree/main/SampleMod_NewCar), used under the [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license). It allows non-commercial use in Arma games only.
 - Weapon functions, ammunition, sounds and effects come from Arma Reforger itself. The addon only refers to them and contains no files from the game.

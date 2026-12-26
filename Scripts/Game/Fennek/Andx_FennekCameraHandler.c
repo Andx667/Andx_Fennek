@@ -5,14 +5,14 @@ modded class SCR_CharacterCameraHandlerComponent
 	//------------------------------------------------------------------------------------------------
 	override float GetCameraTransitionTime(int pFrom, int pTo)
 	{
-		if ((pFrom == CharacterCameraSet.CHARACTERCAMERA_ADS_VEHICLE || pTo == CharacterCameraSet.CHARACTERCAMERA_ADS_VEHICLE) && TTT_IsInFennek())
+		if ((pFrom == CharacterCameraSet.CHARACTERCAMERA_ADS_VEHICLE || pTo == CharacterCameraSet.CHARACTERCAMERA_ADS_VEHICLE) && Andx_IsInFennek())
 			return 0;
 
 		return super.GetCameraTransitionTime(pFrom, pTo);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected bool TTT_IsInFennek()
+	protected bool Andx_IsInFennek()
 	{
 		if (!m_OwnerCharacter)
 			return false;
@@ -21,6 +21,6 @@ modded class SCR_CharacterCameraHandlerComponent
 		if (!access || !access.GetCompartment())
 			return false;
 
-		return access.GetCompartment().GetOwner().GetRootParent().FindComponent(TTT_FennekMarkingsComponent) != null;
+		return access.GetCompartment().GetOwner().GetRootParent().FindComponent(Andx_FennekMarkingsComponent) != null;
 	}
 }

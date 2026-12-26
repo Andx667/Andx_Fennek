@@ -1,4 +1,4 @@
-S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/TTT_Fennek
+S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/Andx_Fennek
 one(){ $W tool find "et $2" | tr -d '\r' | grep "/$2\.et" | head -1; }
 shots(){ n=$1; p="$3"; s=$2; echo "$n $p"
  $W tool stop >/dev/null; sleep 2; $W tool open worlds/Tests/TestFramework/Autotest_GameMode_Plain.ent >/dev/null; sleep 3; $W tool play >/dev/null; sleep 8; $W tool spawn "$p 20 30"; sleep 4; $W tool time 12 >/dev/null

@@ -24,19 +24,19 @@ GenericEntity {
     }
    }
    additionalActions {
-    TTT_FennekGroundSensorAction "{0FC5A1ECEACD059A}" {
+    Andx_FennekGroundSensorAction "{0FC5A1ECEACD059A}" {
      ParentContextList {
       "station"
      }
     }
-    TTT_FennekGroundSensorStowAction "{9E0937F79703083B}" {
+    Andx_FennekGroundSensorStowAction "{9E0937F79703083B}" {
      ParentContextList {
       "station"
      }
     }
    }
   }
-  TTT_FennekGroundSensorComponent "{201F77C6971CAB9A}" {
+  Andx_FennekGroundSensorComponent "{201F77C6971CAB9A}" {
    m_sModel "{BAE0BA77060555A9}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA.xob"
    m_sPackedModel "{16B7305C052A1F16}Assets/Vehicles/Wheeled/Fennek/Sensor/Fennek_BoSA_Packed.xob"
   }

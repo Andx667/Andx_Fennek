@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Tripod with the sensor: can be carried and is connected to the vehicle by cable")]
-class TTT_FennekTripodComponentClass : TTT_FennekCarriedComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Tripod with the sensor: can be carried and is connected to the vehicle by cable")]
+class Andx_FennekTripodComponentClass : Andx_FennekCarriedComponentClass
 {
 }
 
 //! Tripod with the sensor and the cable to its vehicle.
-class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
+class Andx_FennekTripodComponent : Andx_FennekCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "One metre of cable", params: "et")]
 	protected ResourceName m_sCablePrefab;
@@ -23,20 +23,20 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 	static const float CABLE_INTERVAL = 0.25;
 
 	//------------------------------------------------------------------------------------------------
-	protected TTT_FennekSensorComponent GetVehicleSensor()
+	protected Andx_FennekSensorComponent GetVehicleSensor()
 	{
 		IEntity vehicle = FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
-		return TTT_FennekSensorComponent.Cast(vehicle.FindComponent(TTT_FennekSensorComponent));
+		return Andx_FennekSensorComponent.Cast(vehicle.FindComponent(Andx_FennekSensorComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Is the tripod still within reach of the cable?
 	override bool IsConnected()
 	{
-		TTT_FennekSensorComponent sensor = GetVehicleSensor();
+		Andx_FennekSensorComponent sensor = GetVehicleSensor();
 		return sensor && vector.Distance(sensor.GetCableStart(), GetOwner().GetOrigin()) <= sensor.GetCableLength();
 	}
 
@@ -62,7 +62,7 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 	//! The sensor on the tripod turns with the aiming of the operator in the vehicle
 	protected void UpdateSensor(IEntity owner)
 	{
-		TTT_FennekSensorComponent vehicleSensor = GetVehicleSensor();
+		Andx_FennekSensorComponent vehicleSensor = GetVehicleSensor();
 		if (!vehicleSensor)
 			return;
 
@@ -115,7 +115,7 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 	//! Runs the cable from the drum over the edge of the flap to the ground, then in one-metre pieces to the tripod. Only on this machine, nothing is sent.
 	protected void UpdateCable()
 	{
-		TTT_FennekSensorComponent sensor = GetVehicleSensor();
+		Andx_FennekSensorComponent sensor = GetVehicleSensor();
 		if (!sensor || !IsConnected() || m_sCablePrefab.IsEmpty())
 		{
 			ClearCable(0);
@@ -194,14 +194,14 @@ class TTT_FennekTripodComponent : TTT_FennekCarriedComponent
 }
 
 //! Action on the tripod: carry it or put it down.
-class TTT_FennekTripodAction : ScriptedUserAction
+class Andx_FennekTripodAction : ScriptedUserAction
 {
-	protected TTT_FennekTripodComponent m_Tripod;
+	protected Andx_FennekTripodComponent m_Tripod;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Tripod = TTT_FennekTripodComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekTripodComponent));
+		m_Tripod = Andx_FennekTripodComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekTripodComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -217,9 +217,9 @@ class TTT_FennekTripodAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Tripod.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Tripod.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
 			return false;
 		}
 

@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Ground sensor stations (BoSA) carried by the vehicle, and their reports")]
-class TTT_FennekGroundSensorStoreComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Ground sensor stations (BoSA) carried by the vehicle, and their reports")]
+class Andx_FennekGroundSensorStoreComponentClass : ScriptComponentClass
 {
 }
 
 //! One station outside, in a saved game
-class TTT_FennekSavedStation
+class Andx_FennekSavedStation
 {
 	int m_iNumber;
 	vector m_vPosition;
@@ -12,7 +12,7 @@ class TTT_FennekSavedStation
 }
 
 //! Vehicle side of the ground sensors: hands the stations out, takes them back and receives their reports.
-class TTT_FennekGroundSensorStoreComponent : ScriptComponent
+class Andx_FennekGroundSensorStoreComponent : ScriptComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Station", params: "et")]
 	protected ResourceName m_sStationPrefab;
@@ -69,7 +69,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: puts a station on the ground outside
-	protected TTT_FennekGroundSensorComponent SpawnStation(int index, vector position, float yaw)
+	protected Andx_FennekGroundSensorComponent SpawnStation(int index, vector position, float yaw)
 	{
 		RplComponent rpl = RplComponent.Cast(GetOwner().FindComponent(RplComponent));
 		Resource prefab = Resource.Load(m_sStationPrefab);
@@ -83,7 +83,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 		if (!entity)
 			return null;
 
-		TTT_FennekGroundSensorComponent station = TTT_FennekGroundSensorComponent.Cast(entity.FindComponent(TTT_FennekGroundSensorComponent));
+		Andx_FennekGroundSensorComponent station = Andx_FennekGroundSensorComponent.Cast(entity.FindComponent(Andx_FennekGroundSensorComponent));
 		if (!station)
 			return null;
 
@@ -104,7 +104,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 	//! Server: gives the next station into the hands of the user
 	void TakeOut(IEntity user)
 	{
-		if (TTT_FennekCarriedComponent.IsCarrying(user))
+		if (Andx_FennekCarriedComponent.IsCarrying(user))
 			return;
 
 		for (int i = 0; i < m_iStations; i++)
@@ -112,7 +112,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 			if (m_iOut & (1 << i))
 				continue;
 
-			TTT_FennekGroundSensorComponent station = SpawnStation(i, user.GetOrigin(), user.GetYawPitchRoll()[0]);
+			Andx_FennekGroundSensorComponent station = SpawnStation(i, user.GetOrigin(), user.GetYawPitchRoll()[0]);
 			if (station)
 				station.PickUp(user);
 
@@ -122,7 +122,7 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server
-	void PutBack(TTT_FennekGroundSensorComponent station)
+	void PutBack(Andx_FennekGroundSensorComponent station)
 	{
 		if (!station || station.GetStore() != this || !IsNear(station.GetOwner()))
 			return;
@@ -213,14 +213,14 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: stations that stand outside, for saved games. A carried one counts as put down where its carrier is
-	void GetStationsOutside(notnull array<ref TTT_FennekSavedStation> stations)
+	void GetStationsOutside(notnull array<ref Andx_FennekSavedStation> stations)
 	{
 		foreach (int i, IEntity entity : m_aStations)
 		{
 			if (!entity)
 				continue;
 
-			TTT_FennekSavedStation saved = new TTT_FennekSavedStation();
+			Andx_FennekSavedStation saved = new Andx_FennekSavedStation();
 			saved.m_iNumber = i + 1;
 			saved.m_vPosition = entity.GetOrigin();
 			saved.m_fYaw = entity.GetYawPitchRoll()[0];
@@ -236,10 +236,10 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: puts the stations of a saved game back where they stood
-	void Restore(notnull array<ref TTT_FennekSavedStation> stations, string reports)
+	void Restore(notnull array<ref Andx_FennekSavedStation> stations, string reports)
 	{
 		m_sReports = reports;
-		foreach (TTT_FennekSavedStation saved : stations)
+		foreach (Andx_FennekSavedStation saved : stations)
 		{
 			int i = saved.m_iNumber - 1;
 			if (i < 0 || i >= m_iStations || (m_iOut & (1 << i)))
@@ -294,14 +294,14 @@ class TTT_FennekGroundSensorStoreComponent : ScriptComponent
 }
 
 //! At the rear of the vehicle: take a station out, or put back the one that is carried.
-class TTT_FennekGroundSensorStoreAction : ScriptedUserAction
+class Andx_FennekGroundSensorStoreAction : ScriptedUserAction
 {
-	protected TTT_FennekGroundSensorStoreComponent m_Store;
+	protected Andx_FennekGroundSensorStoreComponent m_Store;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Store = TTT_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorStoreComponent));
+		m_Store = Andx_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekGroundSensorStoreComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -322,9 +322,9 @@ class TTT_FennekGroundSensorStoreAction : ScriptedUserAction
 			return false;
 		}
 
-		if (TTT_FennekCarriedComponent.IsCarrying(user))
+		if (Andx_FennekCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
 			return false;
 		}
 
@@ -349,14 +349,14 @@ class TTT_FennekGroundSensorStoreAction : ScriptedUserAction
 }
 
 //! On the station: put it back into its vehicle.
-class TTT_FennekGroundSensorStowAction : ScriptedUserAction
+class Andx_FennekGroundSensorStowAction : ScriptedUserAction
 {
-	protected TTT_FennekGroundSensorComponent m_Station;
+	protected Andx_FennekGroundSensorComponent m_Station;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Station = TTT_FennekGroundSensorComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorComponent));
+		m_Station = Andx_FennekGroundSensorComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekGroundSensorComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -365,7 +365,7 @@ class TTT_FennekGroundSensorStowAction : ScriptedUserAction
 		if (!m_Station || (m_Station.GetCarrier() && m_Station.GetCarrier() != user))
 			return false;
 
-		TTT_FennekGroundSensorStoreComponent store = m_Station.GetStore();
+		Andx_FennekGroundSensorStoreComponent store = m_Station.GetStore();
 		return store && store.IsNear(m_Station.GetOwner());
 	}
 
@@ -381,7 +381,7 @@ class TTT_FennekGroundSensorStowAction : ScriptedUserAction
 		if (!m_Station || !Replication.IsServer())
 			return;
 
-		TTT_FennekGroundSensorStoreComponent store = m_Station.GetStore();
+		Andx_FennekGroundSensorStoreComponent store = m_Station.GetStore();
 		if (store)
 			store.PutBack(m_Station);
 	}
@@ -395,14 +395,14 @@ class TTT_FennekGroundSensorStowAction : ScriptedUserAction
 }
 
 //! Reads the last reports, from the seats and at the rear. Only for the player who asks.
-class TTT_FennekGroundSensorReadAction : ScriptedUserAction
+class Andx_FennekGroundSensorReadAction : ScriptedUserAction
 {
-	protected TTT_FennekGroundSensorStoreComponent m_Store;
+	protected Andx_FennekGroundSensorStoreComponent m_Store;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Store = TTT_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorStoreComponent));
+		m_Store = Andx_FennekGroundSensorStoreComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekGroundSensorStoreComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -421,7 +421,7 @@ class TTT_FennekGroundSensorReadAction : ScriptedUserAction
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		if (m_Store)
-			SCR_HintManagerComponent.ShowCustomHint(m_Store.GetReportText(), "Ground sensor reports", TTT_FennekGroundSensorStoreComponent.HINT_DURATION * 2);
+			SCR_HintManagerComponent.ShowCustomHint(m_Store.GetReportText(), "Ground sensor reports", Andx_FennekGroundSensorStoreComponent.HINT_DURATION * 2);
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 //! Switches on the dashboard are for the driver. The game offers them to every seat of the same section, and different sections
 //! would stop the crew from changing seats.
-class TTT_FennekDriver
+class Andx_FennekDriver
 {
 	//------------------------------------------------------------------------------------------------
 	//! \return true if the user sits in the driver's seat of the vehicle that owns the action
@@ -19,29 +19,29 @@ class TTT_FennekDriver
 	}
 }
 
-class TTT_FennekLightsAction : SCR_LightsPresenceUserAction
+class Andx_FennekLightsAction : SCR_LightsPresenceUserAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return TTT_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
+		return Andx_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
 	}
 }
 
-class TTT_FennekHighBeamAction : SCR_LightsHiBeamsUserAction
+class Andx_FennekHighBeamAction : SCR_LightsHiBeamsUserAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return TTT_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
+		return Andx_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
 	}
 }
 
-class TTT_FennekHazardAction : SCR_LightsHazardUserAction
+class Andx_FennekHazardAction : SCR_LightsHazardUserAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return TTT_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
+		return Andx_FennekDriver.IsDriver(user, GetOwner()) && super.CanBeShownScript(user);
 	}
 }

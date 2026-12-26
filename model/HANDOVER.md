@@ -1,10 +1,10 @@
 # Fennek hand-over, 2026-12-26
 
-State: `TTT_Fennek` main is pushed (vehicle, JFST, Pionier, weapons, BoSA ground sensors, one fixed console per rear seat).
+State: `Andx_Fennek` main is pushed (vehicle, JFST, Pionier, weapons, BoSA ground sensors, one fixed console per rear seat).
 This folder holds the model scripts, the two main Blender files and the test helpers.
 
 ## Setting up on another machine
-1. Copy this folder to `fennek` next to `TTT_Fennek`: the scripts expect the two side by side. Copy changes back here before committing.
+1. Copy this folder to `fennek` next to `Andx_Fennek`: the scripts expect the two side by side. Copy changes back here before committing.
 2. Install Blender 5.3, Python with Pillow, and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game: the addon depends on it.
 3. Not included: reference photos (`refs`, sources listed there), render backgrounds (`render_assets`, see `SOURCES.txt`; only needed for pictures), `export` and `renders` (created by the scripts).
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et .conf`.
@@ -28,7 +28,7 @@ Tests in the Workbench: the world only moves near the camera, so call `cam` afte
 Saved games: test with `PersistenceSystem.Save` and `RequestSpawn` (collection "Vehicle"), not with JSON, which hides a wrong reading order. `DeserializeSpawn` with JSON crashes the Workbench even for game vehicles. GM_Arland opened as a plain world has no save system: add `SCR_PersistenceSystem` from `GameMasterSystems.conf` to an override of `ChimeraSystemsConfig.conf` for the test.
 
 ## Pipeline
-`build_all.sh <blender> <python>` builds the model, bakes, exports and makes all textures; `rebuild.sh` leaves out the wear and weapon bakes and runs the checks instead. Then in `TTT_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et .conf`.
+`build_all.sh <blender> <python>` builds the model, bakes, exports and makes all textures; `rebuild.sh` leaves out the wear and weapon bakes and runs the checks instead. Then in `Andx_Fennek`: `tools/sync_assets.py` -> `tools/build_addon.py` -> `tools/workbench.py start | validate | import .edds .emat .xob .et .conf`.
 Close the Workbench before baking: with 8 GB of graphics memory the bakes hang otherwise.
 
 Surfaces: `bake_surface.py` runs after the export, gives every part its own place on one of two 4096 sheets and writes the `.fbx` files again, so run it after every export. `Ext` holds the outside (278 px/m), `Int` the cabin (446 px/m). The sheets are in the second UV set; the first one keeps the camouflage of painted parts. `make_surface_textures.py` turns the bakes into colour, normals, dirt overlay (MCR), layer mask and dust map. `surface()` in `tools/build_addon.py` builds the materials and adds the game's own detail textures (steel, leather, cloth, rubber) by reference.
@@ -38,13 +38,13 @@ Surfaces: `bake_surface.py` runs after the export, gives every part its own plac
 - The cable reel flap is opened for the bake (`opened()`), or its inside turns black. Parts that only show when something opens need the same.
 Ground sensors: `build_bosa.py` -> `bake_guns.py -- BoSA` -> `make_gun_textures.py export/Textures BoSA` -> `export_bosa.py`.
 Window covers: `Cover_Windows` in `fennek_extras.py`, texture from `make_mesh_texture.py export/Textures`.
-Leaves and conifer: `place_foliage.py` (about 1 minute) writes `TTT_Fennek/tools/foliage.json`, then `tools/build_addon.py`. Run it again when the hull, cover, hatches or roof equipment change. `check_foliage.py` then has to report 0 branches in the cabin (it tests against the inner wall; the distance from the cover alone misses the door edges). The angles are in the engine's order: yaw, then pitch and roll with the opposite sign of the usual matrices.
+Leaves and conifer: `place_foliage.py` (about 1 minute) writes `Andx_Fennek/tools/foliage.json`, then `tools/build_addon.py`. Run it again when the hull, cover, hatches or roof equipment change. `check_foliage.py` then has to report 0 branches in the cabin (it tests against the inner wall; the distance from the cover alone misses the door edges). The angles are in the engine's order: yaw, then pitch and roll with the opposite sign of the usual matrices.
 All pictures (guide, `workshop`, Game Master previews `.tif`) come from the game since 2026-12-26. The Blender renderings (`render_guide.sh`, `render_hq.py`) are no longer used and do not show the new surfaces.
 `session_helpers/game_pictures.py OUT_FOLDER [scene ...] [=picture ...]` takes them all on Arland; copy the results by name. Only the Game Master bar and the camouflage menu are cut out of the window pictures by hand. Import new previews before the `master` scene. The world stands still while the Game Master is closed and no soldier is controlled.
 A full import rewrites every `.meta` file (last newline, `MeshParams`). If only the `.xob` and `.edds` files were needed, restore them with `git restore -- '*.meta'`.
 The Workbench crashes when the scripts are reloaded or the world is opened again after playing on Arland: restart it instead.
 
-`session_helpers/` holds the test scripts. Set `FENNEK_TMP` (a temporary folder with the Python environment in `pv`) and `FENNEK_WS` (the folder that holds `fennek` and `TTT_Fennek`) first. They were written for one machine, so check the paths inside.
+`session_helpers/` holds the test scripts. Set `FENNEK_TMP` (a temporary folder with the Python environment in `pv`) and `FENNEK_WS` (the folder that holds `fennek` and `Andx_Fennek`) first. They were written for one machine, so check the paths inside.
 
 ## Rules
 Reference photos in `refs/` are not to be published, `refs/37` in particular. BWmod files: view only, never copy.

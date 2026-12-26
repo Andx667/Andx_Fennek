@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Ground sensor station (BoSA): watches its surroundings and reports passing vehicles to its Fennek")]
-class TTT_FennekGroundSensorComponentClass : TTT_FennekCarriedComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Ground sensor station (BoSA): watches its surroundings and reports passing vehicles to its Fennek")]
+class Andx_FennekGroundSensorComponentClass : Andx_FennekCarriedComponentClass
 {
 }
 
 //! One vehicle the station is following
-class TTT_FennekTrack
+class Andx_FennekTrack
 {
 	IEntity m_Vehicle;
 	vector m_vPosition;
@@ -13,7 +13,7 @@ class TTT_FennekTrack
 }
 
 //! Station on the ground. Folded while it is carried, watching while it stands. Only the server watches.
-class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
+class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Model while it stands", params: "xob")]
 	protected ResourceName m_sModel;
@@ -36,7 +36,7 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 	[RplProp()]
 	protected int m_iNumber;
 
-	protected ref array<ref TTT_FennekTrack> m_aTracks = {};
+	protected ref array<ref Andx_FennekTrack> m_aTracks = {};
 	protected ref array<IEntity> m_aSeen = {};
 	protected ref array<string> m_aGroupTypes = {};
 	protected ref array<int> m_aGroupCounts = {};
@@ -65,13 +65,13 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	TTT_FennekGroundSensorStoreComponent GetStore()
+	Andx_FennekGroundSensorStoreComponent GetStore()
 	{
 		IEntity vehicle = FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
-		return TTT_FennekGroundSensorStoreComponent.Cast(vehicle.FindComponent(TTT_FennekGroundSensorStoreComponent));
+		return Andx_FennekGroundSensorStoreComponent.Cast(vehicle.FindComponent(Andx_FennekGroundSensorStoreComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -183,7 +183,7 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 		// vehicles that have left are forgotten after a few seconds, so that turning back at the edge is not a new contact
 		for (int i = m_aTracks.Count() - 1; i >= 0; i--)
 		{
-			TTT_FennekTrack track = m_aTracks[i];
+			Andx_FennekTrack track = m_aTracks[i];
 			if (track.m_Vehicle && m_aSeen.Contains(track.m_Vehicle))
 				track.m_iMissed = 0;
 			else
@@ -211,8 +211,8 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 	protected void Follow(IEntity vehicle, float seconds)
 	{
 		vector position = vehicle.GetOrigin();
-		TTT_FennekTrack track;
-		foreach (TTT_FennekTrack known : m_aTracks)
+		Andx_FennekTrack track;
+		foreach (Andx_FennekTrack known : m_aTracks)
 		{
 			if (known.m_Vehicle == vehicle)
 				track = known;
@@ -220,7 +220,7 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 
 		if (!track)
 		{
-			track = new TTT_FennekTrack();
+			track = new Andx_FennekTrack();
 			track.m_Vehicle = vehicle;
 			track.m_vPosition = position;
 			m_aTracks.Insert(track);
@@ -328,7 +328,7 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 		if (m_aWaiting.IsEmpty())
 			return;
 
-		TTT_FennekGroundSensorStoreComponent store = GetStore();
+		Andx_FennekGroundSensorStoreComponent store = GetStore();
 		if (!store || vector.Distance(store.GetOwner().GetOrigin(), GetOwner().GetOrigin()) > m_fRadioRange)
 			return;
 
@@ -342,14 +342,14 @@ class TTT_FennekGroundSensorComponent : TTT_FennekCarriedComponent
 }
 
 //! Carry the station or set it up.
-class TTT_FennekGroundSensorAction : ScriptedUserAction
+class Andx_FennekGroundSensorAction : ScriptedUserAction
 {
-	protected TTT_FennekGroundSensorComponent m_Station;
+	protected Andx_FennekGroundSensorComponent m_Station;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Station = TTT_FennekGroundSensorComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekGroundSensorComponent));
+		m_Station = Andx_FennekGroundSensorComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekGroundSensorComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -364,9 +364,9 @@ class TTT_FennekGroundSensorAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Station.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Station.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
 			return false;
 		}
 

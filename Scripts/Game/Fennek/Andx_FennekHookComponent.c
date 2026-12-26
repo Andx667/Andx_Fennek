@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Winch hook: is carried and attached to something solid")]
-class TTT_FennekHookComponentClass : TTT_FennekCarriedComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Winch hook: is carried and attached to something solid")]
+class Andx_FennekHookComponentClass : Andx_FennekCarriedComponentClass
 {
 }
 
 //! Hook on the winch cable. Attached to terrain or buildings it keeps its place, attached to a vehicle it moves along.
-class TTT_FennekHookComponent : TTT_FennekCarriedComponent
+class Andx_FennekHookComponent : Andx_FennekCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "One metre of cable", params: "et")]
 	protected ResourceName m_sCablePrefab;
@@ -37,19 +37,19 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected TTT_FennekWinchComponent GetWinch()
+	protected Andx_FennekWinchComponent GetWinch()
 	{
 		IEntity vehicle = FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
-		return TTT_FennekWinchComponent.Cast(vehicle.FindComponent(TTT_FennekWinchComponent));
+		return Andx_FennekWinchComponent.Cast(vehicle.FindComponent(Andx_FennekWinchComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool IsConnected()
 	{
-		TTT_FennekWinchComponent winch = GetWinch();
+		Andx_FennekWinchComponent winch = GetWinch();
 		return winch && vector.Distance(winch.GetCableStart(), GetOwner().GetOrigin()) <= winch.GetCableLength();
 	}
 
@@ -96,7 +96,7 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 		if (target && !isVehicle && target.GetPhysics() && target.GetPhysics().IsDynamic())
 			return false;
 
-		TTT_FennekWinchComponent winch = GetWinch();
+		Andx_FennekWinchComponent winch = GetWinch();
 		if (!winch || vector.Distance(winch.GetCableStart(), position) > winch.GetCableLength())
 			return false;
 
@@ -139,7 +139,7 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 		if (m_TargetId.IsValid() && !GetTarget())
 			return false;
 
-		TTT_FennekWinchComponent winch = GetWinch();
+		Andx_FennekWinchComponent winch = GetWinch();
 		return winch && vector.Distance(winch.GetCableStart(), GetOwner().GetOrigin()) <= winch.GetCableLength() + SPARE_LENGTH;
 	}
 
@@ -156,7 +156,7 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 	//! One piece of cable, stretched from the winch to the hook. Only on this machine.
 	protected void UpdateCable()
 	{
-		TTT_FennekWinchComponent winch = GetWinch();
+		Andx_FennekWinchComponent winch = GetWinch();
 		if (!winch || m_sCablePrefab.IsEmpty())
 			return;
 
@@ -188,14 +188,14 @@ class TTT_FennekHookComponent : TTT_FennekCarriedComponent
 }
 
 //! Action on the hook: attach it while carrying, take it otherwise.
-class TTT_FennekHookAction : ScriptedUserAction
+class Andx_FennekHookAction : ScriptedUserAction
 {
-	protected TTT_FennekHookComponent m_Hook;
+	protected Andx_FennekHookComponent m_Hook;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Hook = TTT_FennekHookComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekHookComponent));
+		m_Hook = Andx_FennekHookComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekHookComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -210,9 +210,9 @@ class TTT_FennekHookAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Hook.GetCarrier() && TTT_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Hook.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
 			return false;
 		}
 

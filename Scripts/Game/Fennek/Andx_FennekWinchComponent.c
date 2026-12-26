@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Front winch: carry the hook to something solid and pull the vehicle there")]
-class TTT_FennekWinchComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Front winch: carry the hook to something solid and pull the vehicle there")]
+class Andx_FennekWinchComponentClass : ScriptComponentClass
 {
 }
 
 //! Vehicle side of the winch. The machine that simulates the vehicle applies the pull.
-class TTT_FennekWinchComponent : ScriptComponent
+class Andx_FennekWinchComponent : ScriptComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Hook", params: "et")]
 	protected ResourceName m_sHookPrefab;
@@ -30,13 +30,13 @@ class TTT_FennekWinchComponent : ScriptComponent
 	static const float STOP_DISTANCE = 2.2;
 
 	//------------------------------------------------------------------------------------------------
-	TTT_FennekHookComponent GetHook()
+	Andx_FennekHookComponent GetHook()
 	{
-		IEntity hook = TTT_FennekCarriedComponent.FromId(m_HookId);
+		IEntity hook = Andx_FennekCarriedComponent.FromId(m_HookId);
 		if (!hook)
 			return null;
 
-		return TTT_FennekHookComponent.Cast(hook.FindComponent(TTT_FennekHookComponent));
+		return Andx_FennekHookComponent.Cast(hook.FindComponent(Andx_FennekHookComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	//! Server: give the hook to a soldier
 	void TakeHook(IEntity user)
 	{
-		if (GetHook() || m_sHookPrefab.IsEmpty() || TTT_FennekCarriedComponent.IsCarrying(user))
+		if (GetHook() || m_sHookPrefab.IsEmpty() || Andx_FennekCarriedComponent.IsCarrying(user))
 			return;
 
 		Resource prefab = Resource.Load(m_sHookPrefab);
@@ -76,10 +76,10 @@ class TTT_FennekWinchComponent : ScriptComponent
 		if (!hook)
 			return;
 
-		TTT_FennekHookComponent component = TTT_FennekHookComponent.Cast(hook.FindComponent(TTT_FennekHookComponent));
+		Andx_FennekHookComponent component = Andx_FennekHookComponent.Cast(hook.FindComponent(Andx_FennekHookComponent));
 		component.Setup(rpl.Id(), GetCableStart(), 0);
 		component.PickUp(user);
-		m_HookId = TTT_FennekCarriedComponent.ToId(hook);
+		m_HookId = Andx_FennekCarriedComponent.ToId(hook);
 		Replication.BumpMe();
 	}
 
@@ -87,7 +87,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	//! Server
 	void StowHook()
 	{
-		TTT_FennekHookComponent hook = GetHook();
+		Andx_FennekHookComponent hook = GetHook();
 		if (hook)
 			RplComponent.DeleteRplEntity(hook.GetOwner(), false);
 
@@ -100,7 +100,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	//! Server
 	void SetPulling(bool pulling)
 	{
-		TTT_FennekHookComponent hook = GetHook();
+		Andx_FennekHookComponent hook = GetHook();
 		m_bPulling = pulling && hook && hook.IsAttached();
 		Replication.BumpMe();
 	}
@@ -127,7 +127,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 		if (!m_bPulling)
 			return;
 
-		TTT_FennekHookComponent hook = GetHook();
+		Andx_FennekHookComponent hook = GetHook();
 		if (!hook || !hook.IsAttached())
 		{
 			if (Replication.IsServer())
@@ -187,7 +187,7 @@ class TTT_FennekWinchComponent : ScriptComponent
 	{
 		if (Replication.IsServer())
 		{
-			TTT_FennekHookComponent hook = GetHook();
+			Andx_FennekHookComponent hook = GetHook();
 			if (hook)
 				RplComponent.DeleteRplEntity(hook.GetOwner(), false);
 		}
@@ -197,14 +197,14 @@ class TTT_FennekWinchComponent : ScriptComponent
 }
 
 //! Action at the front: take the hook or stow it.
-class TTT_FennekWinchHookAction : ScriptedUserAction
+class Andx_FennekWinchHookAction : ScriptedUserAction
 {
-	protected TTT_FennekWinchComponent m_Winch;
+	protected Andx_FennekWinchComponent m_Winch;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Winch = TTT_FennekWinchComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekWinchComponent));
+		m_Winch = Andx_FennekWinchComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekWinchComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -213,9 +213,9 @@ class TTT_FennekWinchHookAction : ScriptedUserAction
 		if (!m_Winch || m_Winch.IsPulling())
 			return false;
 
-		if (!m_Winch.GetHook() && TTT_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Winch.GetHook() && Andx_FennekCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(TTT_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
 			return false;
 		}
 
@@ -255,14 +255,14 @@ class TTT_FennekWinchHookAction : ScriptedUserAction
 }
 
 //! Action at the winch panel: start or stop winding.
-class TTT_FennekWinchPullAction : ScriptedUserAction
+class Andx_FennekWinchPullAction : ScriptedUserAction
 {
-	protected TTT_FennekWinchComponent m_Winch;
+	protected Andx_FennekWinchComponent m_Winch;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Winch = TTT_FennekWinchComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekWinchComponent));
+		m_Winch = Andx_FennekWinchComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekWinchComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,9 +1,9 @@
-class TTT_FennekCarriedComponentClass : ScriptComponentClass
+class Andx_FennekCarriedComponentClass : ScriptComponentClass
 {
 }
 
 //! Something a soldier carries in front of them. While carried, every machine places it locally; when it is put down the server sends the final position.
-class TTT_FennekCarriedComponent : ScriptComponent
+class Andx_FennekCarriedComponent : ScriptComponent
 {
 	[RplProp(onRplName: "OnStateChanged")]
 	protected RplId m_VehicleId = RplId.Invalid();
@@ -20,7 +20,7 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	static const string HANDS_FULL = "You are already carrying something";
 	protected static const float NODE_STEP = 5; // metres
 
-	protected static ref array<TTT_FennekCarriedComponent> s_aItems = {}; // all of them on this machine
+	protected static ref array<Andx_FennekCarriedComponent> s_aItems = {}; // all of them on this machine
 
 	protected vector m_vNode; // where the replication believes the item to be, server only
 
@@ -68,7 +68,7 @@ class TTT_FennekCarriedComponent : ScriptComponent
 	//! Is this soldier carrying one of the items? Works on every machine
 	static bool IsCarrying(IEntity user)
 	{
-		foreach (TTT_FennekCarriedComponent item : s_aItems)
+		foreach (Andx_FennekCarriedComponent item : s_aItems)
 		{
 			if (item && user && item.GetCarrier() == user)
 				return true;
@@ -166,7 +166,7 @@ class TTT_FennekCarriedComponent : ScriptComponent
 			if (Vehicle.Cast(check))
 				return true;
 
-			if (ChimeraCharacter.Cast(check) || check.FindComponent(InventoryItemComponent) || check.FindComponent(TTT_FennekCarriedComponent))
+			if (ChimeraCharacter.Cast(check) || check.FindComponent(InventoryItemComponent) || check.FindComponent(Andx_FennekCarriedComponent))
 				return false;
 
 			check = check.GetParent();

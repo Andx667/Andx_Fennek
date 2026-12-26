@@ -1,2 +1,2 @@
-S=${FENNEK_TMP}; cd $S; source fn.sh; cd ${FENNEK_WS}/TTT_Fennek
+S=${FENNEK_TMP}; cd $S; source fn.sh; cd ${FENNEK_WS}/Andx_Fennek
 $W tool stop >/dev/null; bash $S/restart.sh 2>&1 | tail -4; bash $S/player.sh "$1" 2; $W tool press "TurretADSHold 1"; sleep 3; $W tool gun | head -1; ui u1; $W tool gun "aim 30 5" >/dev/null; $W tool gun "range 700" >/dev/null; sleep 2; $W tool gun | head -1; ui u2; $W tool gun "aim 30 -1" >/dev/null; $W tool gun "range 100" >/dev/null; sleep 1.5; $W tool gun laser | head -1; sleep 2;  $W tool gun | head -1; ui u3; $W tool press "TurretFire 1"; sleep 1.2; ui u4; $W tool press; sheet u u1 u2 u3 u4

@@ -7,7 +7,7 @@ This page is for mission makers who work in the Arma Reforger Workbench. Players
 ![Front of the vehicle with number plate and tactical sign](images/sign.jpg)
 
 1. Place a Fennek in the **World Editor** and select it.
-2. In the object properties, open **TTT_FennekMarkingsComponent**.
+2. In the object properties, open **Andx_FennekMarkingsComponent**.
 3. Change the values. The vehicle updates at once, front and rear together.
 
 | Setting | Effect | Example |
@@ -53,7 +53,7 @@ You can camouflage any Fennek during the game, with the fabric cover, leaves or 
 
 **Remove camouflage** at the same place takes it off again. To change the kind, remove the old one first. The paint stays as it is.
 
-Mission makers can set **Start** in the component `TTT_FennekCamouflageComponent`. It must match the parts in the three `Camouflage` slots, so the easiest way is to start from a variant that already wears them.
+Mission makers can set **Start** in the component `Andx_FennekCamouflageComponent`. It must match the parts in the three `Camouflage` slots, so the easiest way is to start from a variant that already wears them.
 
 ## Window covers
 
@@ -66,7 +66,7 @@ Dark mesh covers keep the windows from flashing in the sun. Any Fennek can wear 
 
 The covers go over the windscreen, the side windows and the slits in one step. The crew still sees through them, only a little darker. **Remove window covers** at the same place takes them off again.
 
-Mission makers can tick **Window Covers At Start** in the component `TTT_FennekCamouflageComponent`. The covers appear when the mission starts, not in the editor.
+Mission makers can tick **Window Covers At Start** in the component `Andx_FennekCamouflageComponent`. The covers appear when the mission starts, not in the editor.
 
 ## Camouflage cover
 

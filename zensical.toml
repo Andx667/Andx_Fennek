@@ -1,11 +1,11 @@
 # User guide, built with Zensical (https://zensical.org): pip install zensical, then "zensical serve"
 [project]
-site_url = "https://andx667.github.io/TTT_Fennek/"
-site_name = "TTT Fennek"
+site_url = "https://andx667.github.io/Andx_Fennek/"
+site_name = "Andx' Fennek"
 site_description = "User guide for the Fennek reconnaissance vehicle in Arma Reforger"
-copyright = "Tactical Training Team. Not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr."
-repo_url = "https://github.com/Andx667/TTT_Fennek"
-repo_name = "Andx667/TTT_Fennek"
+copyright = "Andx. Not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr."
+repo_url = "https://github.com/Andx667/Andx_Fennek"
+repo_name = "Andx667/Andx_Fennek"
 
 nav = [
   { "Overview" = "index.md" },

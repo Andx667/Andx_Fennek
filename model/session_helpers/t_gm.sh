@@ -1,4 +1,4 @@
-S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/TTT_Fennek
+S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/Andx_Fennek
 # driver's screen in reverse and wreck
 $W tool crew 0 >/dev/null; sleep 2; $W tool drive "0 0.3 0 0"; sleep 2; pic a2rev; $W tool drive "0 0 0 1" >/dev/null; $W tool stop >/dev/null; sleep 2
 $W tool open worlds/Tests/TestFramework/Autotest_GameMode_Plain.ent >/dev/null; sleep 3; $W tool play >/dev/null; sleep 8; $W tool spawn "{6FAE368B36BDDC00}Prefabs/Vehicles/Wheeled/Fennek/Fennek_1A2.et 0 30"; sleep 2

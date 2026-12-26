@@ -7,7 +7,7 @@ public class W{[DllImport("user32.dll")]public static extern bool PrintWindow(In
 public delegate bool E(IntPtr h,IntPtr p);[DllImport("user32.dll")]public static extern bool EnumWindows(E e,IntPtr p);[DllImport("user32.dll")]public static extern uint GetWindowThreadProcessId(IntPtr h,out uint id);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern int GetWindowText(IntPtr h,System.Text.StringBuilder s,int n);}
 "@
 [W]::SetProcessDPIAware()|Out-Null
-$ids=(Get-CimInstance Win32_Process|?{$_.CommandLine -like '*TTT_Fennek_workbench.ini*' -and $_.Name -like '*Workbench*'}).ProcessId
+$ids=(Get-CimInstance Win32_Process|?{$_.CommandLine -like '*Andx_Fennek_workbench.ini*' -and $_.Name -like '*Workbench*'}).ProcessId
 $script:i=0
 [W]::EnumWindows({param($h,$p) $id=0;[W]::GetWindowThreadProcessId($h,[ref]$id)|Out-Null
  if($ids -contains $id -and [W]::IsWindowVisible($h)){ $r=New-Object W+R;[W]::GetWindowRect($h,[ref]$r)|Out-Null;$w=$r.Rt-$r.L;$hh=$r.B-$r.T;$t=New-Object Text.StringBuilder 200;[W]::GetWindowText($h,$t,200)|Out-Null

@@ -1,5 +1,5 @@
 //! Opens or closes one moving part (hatch, mast, mirror, console) by switching its animation signal between 0 and 1.
-class TTT_FennekSignalAction : ScriptedUserAction
+class Andx_FennekSignalAction : ScriptedUserAction
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.EditBox, desc: "Signal of the procedural animation")]
 	protected string m_sSignalName;

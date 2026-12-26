@@ -7,7 +7,7 @@
     The addon is not on the Arma Reforger Workshop yet. Once it is released:
 
 1. Open the **Workshop** in the Arma Reforger main menu.
-2. Search for **TTT Fennek** and subscribe.
+2. Search for **Andx' Fennek** and subscribe.
 3. Enable the addon, or join a server that uses it.
 
 The Fennek needs the **Bundeswehr Mod** (about 4 GB). The Workshop offers to download it together with the Fennek.
