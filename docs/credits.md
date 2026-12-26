@@ -13,6 +13,8 @@ The FLW 200 weapon station and the guns follow photos on [Wikimedia Commons](htt
 
 The sensor's operation on a tripod up to 40 m from the vehicle is described by [Europäische Sicherheit & Technik](https://esut.de/2024/11/meldungen/54720/neue-beobachtungs-und-aufklaerungsausstattung-baa-iii-fuer-spaehwagen-fennek/).
 
+The differences between the sensors follow Hensoldt on the [newer sensor head](https://www.hensoldt.net/products/baa-ii-observation-and-reconnaissance-platform) and [hartpunkt](https://www.hartpunkt.de/hensoldt-liefert-aufklaerungstechnik-fuer-die-artillerie/) on the equipment of the JFST with its thermal reversing camera.
+
 The function of the ground sensors follows the section on BoSA in the [German Wikipedia article](https://de.wikipedia.org/wiki/Sp%C3%A4hwagen_Fennek). The model follows a photo of an exhibited station.
 
 This is a fan project. It is not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.

@@ -2,7 +2,7 @@
 
 The sensor head holds a thermal camera, a daylight camera and a laser rangefinder. Use it from the mast, or set it up away from the vehicle and keep the Fennek hidden.
 
-The JFST carries a newer sensor head that looks different but works the same. The Pionier has no sensor: this page does not apply to it.
+The JFST carries a newer sensor head with better cameras. Operation is the same. The Pionier has no sensor: this page does not apply to it.
 
 ## Look through the sensor
 
@@ -12,18 +12,25 @@ Take the **commander's seat** (rear left) and aim as with a weapon.
 
 | Key (default) | Effect |
 | --- | --- |
-| Hold middle mouse button | Laser rangefinder: distance and map grid of the target, up to 5000 m |
-| Middle mouse button | Next camera: day, night, thermal |
+| Hold middle mouse button | Laser rangefinder: distance and map grid of the target, up to 5000 m, JFST up to 10,000 m |
+| Middle mouse button | Switch between day and thermal camera |
 
-You see the picture of the camera on a screen. The top line names the camera (`TAGSICHT` for day, `NACHTSICHT` for night, `WBG` for thermal) and the zoom. The line at the bottom shows the direction in degrees (`AZ`), the distance in metres (`LRF`) and the position of the target on the map (`GRID`). The sensor zooms from 4x to 20x.
+You see the picture of the camera on a screen. The top line names the camera (`TAGSICHT` for day, `WBG` for thermal) and the zoom. The line at the bottom shows the direction in degrees (`AZ`), the distance in metres (`LRF`) and the position of the target on the map (`GRID`).
 
-![Night sight](images/game-night.jpg)
+| | Fennek 1A1 and 1A2 | JFST |
+| --- | --- | --- |
+| Day camera | Black and white | Colour |
+| Thermal camera | Softer picture | Sharp picture |
+| Zoom steps | 4x, 8x, 12x, 20x | 4x, 8x, 16x, 28x |
+| Laser rangefinder | 5000 m | 10,000 m |
 
-The night sight amplifies light. Use it from dusk on, by day it only shows a bright green.
+The zoom has four fixed steps. It stays as it is when you switch the camera.
 
 ![Thermal picture at two in the morning](images/game-thermal.jpg)
 
 The thermal camera shows temperatures, brighter means warmer. It needs no light. In the sun, walls, fences and vehicles heat up more than grass and bushes.
+
+A green night sight that amplifies light is available as an [option for mission makers](customise.md#night-sight-and-laser-of-the-1530). It is off by default, because the real vehicle has thermal cameras instead.
 
 !!! note
     The game does not give people and engines any heat of their own yet. They look as warm as their surroundings.

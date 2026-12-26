@@ -19,6 +19,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected const float SCREEN_ASPECT = 1.3333;
 	protected const float SCREEN_EDGE = 3;
 	protected const int TEXT_SIZE = 28;
+	protected const int COLOR_PRIORITY = 12;
 	protected const int THERMAL_PRIORITY = 11; // free slot in the game's chain of camera effects
 
 	[Attribute("", UIWidgets.Auto, desc: "Ranges in metres, rising")]
@@ -33,6 +34,18 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	[Attribute("TAGSICHT", UIWidgets.EditBox, desc: "Name of station and camera, shown above the picture as on the screen of the console")]
 	protected string m_sCamera;
 
+	[Attribute("1", UIWidgets.CheckBox, desc: "The crew looks at a screen. Off: directly through a periscope, with a round picture")]
+	protected bool m_bScreen;
+
+	[Attribute("0", UIWidgets.CheckBox, desc: "Night sight that only exists if the vehicle has the option")]
+	protected bool m_bOptionalSight;
+
+	[Attribute("0", UIWidgets.CheckBox, desc: "The laser rangefinder only works if the vehicle has the option")]
+	protected bool m_bOptionalLaser;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Material that changes the colors, for a black and white camera", params: "emat")]
+	protected ResourceName m_sColorMaterial;
+
 	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Thermal camera: material of the effect", params: "emat")]
 	protected ResourceName m_sThermalMaterial;
 
@@ -45,6 +58,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected bool m_bNoSignal;
 	protected static IEntity s_LastOwner; // all sights of one station share the range
 	protected static float s_fLastRange;
+	protected static bool s_bLastMeasured;
+	protected static IEntity s_ZoomOwner; // and the zoom
+	protected static int s_iLastZoom;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
 	protected Andx_FennekLoaderComponent m_Loader;
@@ -80,6 +96,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 
 		s_LastOwner = GetOwner();
 		s_fLastRange = range;
+		s_bLastMeasured = measured;
 		m_fRange = Math.Clamp(range, m_aRanges[0], m_aRanges[m_aRanges.Count() - 1]);
 		m_bMeasured = measured;
 		ShowRange(range);
@@ -276,7 +293,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	void Measure()
 	{
-		if (m_bNoSignal)
+		if (m_bNoSignal || !HasLaser())
 			return;
 
 		IEntity owner = GetOwner();
@@ -312,14 +329,78 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	{
 		super.UpdateCameraMaterials(useDefaultMaterials);
 
+		SetEffect(THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial, !useDefaultMaterials);
+		SetEffect(COLOR_PRIORITY, PostProcessEffectType.Colors, m_sColorMaterial, !useDefaultMaterials);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void SetEffect(int priority, PostProcessEffectType type, ResourceName material, bool on)
+	{
 		BaseWorld world = GetOwner().GetWorld();
-		if (m_sThermalMaterial.IsEmpty() || !world)
+		if (material.IsEmpty() || !world)
 			return;
 
-		if (useDefaultMaterials)
-			world.SetCameraPostProcessEffect(world.GetCurrentCameraId(), THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, "");
-		else
-			world.SetCameraPostProcessEffect(world.GetCurrentCameraId(), THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial);
+		if (!on)
+			material = "";
+
+		world.SetCameraPostProcessEffect(world.GetCurrentCameraId(), priority, type, material);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Has the soldier just switched to a sight the vehicle does not have?
+	static bool IsMissing(IEntity soldier)
+	{
+		ChimeraCharacter character = ChimeraCharacter.Cast(soldier);
+		if (!character || !character.GetCompartmentAccessComponent())
+			return false;
+
+		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
+		if (!seat)
+			return false;
+
+		TurretControllerComponent controller = TurretControllerComponent.Cast(seat.GetController());
+		if (!controller)
+			controller = seat.GetAttachedTurret();
+		if (!controller || !controller.GetTurretComponent())
+			return false;
+
+		Andx_FennekSightComponent sight = Andx_FennekSightComponent.Cast(controller.GetTurretComponent().GetSights());
+		if (!sight || !sight.m_bOptionalSight)
+			return false;
+
+		Andx_FennekOptionsComponent options = Andx_FennekOptionsComponent.Find(sight.GetOwner());
+		return !options || !options.HasNightVision();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected bool HasLaser()
+	{
+		if (!m_bOptionalLaser)
+			return true;
+
+		Andx_FennekOptionsComponent options = Andx_FennekOptionsComponent.Find(GetOwner());
+		return options && options.HasRangefinder1530();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! One step up (1) or down (-1), as the keys do
+	void StepZoom(float direction)
+	{
+		AdjustZoom(direction);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! All cameras of a station have the same steps and keep the one that is set
+	protected override void SelectZoomLevel(int id)
+	{
+		super.SelectZoomLevel(id);
+		if (!m_SightsFovInfo)
+			return;
+
+		// the game counts one step too far at the end
+		m_iSelectedZoomLevel = Math.ClampInt(id, 0, m_SightsFovInfo.GetStepsCount() - 1);
+		s_ZoomOwner = GetOwner();
+		s_iLastZoom = m_iSelectedZoomLevel;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -404,10 +485,19 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		FrameSlot.SetAnchorMax(m_wScreen, 1, 1);
 		FrameSlot.SetOffsets(m_wScreen, 0, 0, 0, 0);
 
+		float height = workspace.DPIUnscale(workspace.GetHeight());
+		if (!m_bScreen)
+		{
+			// the round picture of the periscope, only the range is shown in it
+			m_wRange = Line(0, height * 0.34, 0.5);
+			if (m_wRange)
+				m_wRange.SetShadow(12, ARGB(255, 0, 0, 0), 1);
+			return;
+		}
+
 		ShowEyepiece(root, false);
 		s_ScreenUser = this;
 
-		float height = workspace.DPIUnscale(workspace.GetHeight());
 		float y = height * SCREEN_HEIGHT * 0.5;
 		float x = y * SCREEN_ASPECT;
 		float line = (y + height * 0.5) * 0.5; // middle of the strip above and below the picture
@@ -442,6 +532,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 			SetObjectiveFov(GetFovZoomed());
 		}
 
+		if (s_ZoomOwner == GetOwner())
+			m_iSelectedZoomLevel = s_iLastZoom;
+
 		super.OnSightADSActivated();
 		GetGame().GetInputManager().AddActionListener(ACTION_RANGE, EActionTrigger.DOWN, ActionRange);
 
@@ -451,7 +544,10 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 			m_fRange = m_aRanges[Math.Min(2, m_aRanges.Count() - 1)];
 
 		if (s_LastOwner == GetOwner())
+		{
 			m_fRange = s_fLastRange;
+			m_bMeasured = s_bLastMeasured;
+		}
 
 		m_sShown = "";
 		SetRange(m_fRange, m_bMeasured);

@@ -18,7 +18,7 @@ nav = [
     { "Winch" = "winch.md" },
   ] },
   { "For mission makers" = [
-    { "Paint, cover and signs" = "customise.md" },
+    { "Paint, signs and options" = "customise.md" },
   ] },
   { "Known limits" = "known-limits.md" },
   { "Technical notes" = "technical.md" },

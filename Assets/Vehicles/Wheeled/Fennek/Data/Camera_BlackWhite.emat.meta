@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{82F70CBED58AF514}Assets/Vehicles/Wheeled/Fennek/Data/Camera_BlackWhite.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

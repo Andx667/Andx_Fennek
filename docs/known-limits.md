@@ -6,6 +6,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 - Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
 - Consoles (Xbox, PlayStation)
+- The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage
 
 ## Missing
@@ -30,12 +31,14 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 - The Fennek is not offered in Conflict.
 - The ground sensors do not tell friend from foe and cannot be destroyed.
 - Each rear seat has a fixed console of its own. The real vehicle has one that slides between the seats.
+- The 1A1, 1A2 and JFST have different sensors, as the real ones do. The green night sight and the laser of the KMW 1530 are off by default, see [options](customise.md#night-sight-and-laser-of-the-1530).
 - The 1A1 has a reversing camera too, although the real one only came with the 1A2.
 
 ## Estimated values
 
 No reliable public figures were available for these, so they may change:
 
+- zoom steps of sensor and weapon sights, laser range of the sensors
 - gear ratios, engine torque and suspension
 - armour thickness
 - pull, speed and cable length of the winch

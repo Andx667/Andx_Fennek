@@ -49,17 +49,25 @@ To refill, park next to an ammunition vehicle of the game, for example the M923A
 | Key (default) | Effect |
 | --- | --- |
 | ++page-up++ / ++page-down++ | Set the range |
-| Hold middle mouse button | Laser rangefinder: measures up to 3000 m and sets the range |
-| Middle mouse button | Next camera: day, night, thermal (`WBG`). See [Sensor](sensor.md#look-through-the-sensor) |
+| Hold middle mouse button | Laser rangefinder of the **FLW 200**: measures up to 3000 m and sets the range. The KMW 1530 has none |
+| Middle mouse button | Switch between day sight and thermal camera (`WBG`). See [Sensor](sensor.md#look-through-the-sensor) |
 | Hold ++v++ | Switch between weapon and smoke launchers |
 
 ![Screen of the weapon sight with range and zoom](images/game-gunsight.jpg)
 
-The sight zooms from 3x to 12x. The current zoom is at the top right of the screen, the range at the bottom.
+The sight zooms in four steps: 3x, 6x, 9x and 12x. The current zoom is at the top right of the screen, the range at the bottom.
+
+![Round picture of the periscope with range](images/game-periscope.jpg)
+
+With the KMW 1530 you look through a **periscope** by day, so the picture is round. Its thermal camera shows on a screen like the FLW 200.
+
+With the FLW 200:
 
 1. Point the cross at the target and measure with the laser.
 2. The picture moves, because the barrel needs more elevation. **Point the cross at the target again.**
 3. Fire.
+
+With the KMW 1530, estimate the distance or ask the commander, whose sensor measures it. Set it with ++page-up++ and ++page-down++, then aim and fire.
 
 If `MAX` appears, the target is beyond the reach of the weapon.
 

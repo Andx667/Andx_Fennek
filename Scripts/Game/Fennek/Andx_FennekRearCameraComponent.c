@@ -25,6 +25,16 @@ class Andx_FennekRearCameraComponent : ScriptComponent
 	[Attribute(defvalue: "4", uiwidget: UIWidgets.EditBox, desc: "Seconds the picture stays on after reversing")]
 	protected float m_fAfter;
 
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Material of the thermal effect if it is a thermal camera", params: "emat")]
+	protected ResourceName m_sThermalMaterial;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Picture that lies over the camera's, such as the width of the vehicle", params: "edds")]
+	protected ResourceName m_sOverlay;
+
+	[Attribute("0", UIWidgets.EditBox, desc: "How much the picture is darkened, 0 to 1. The thermal effect is much brighter than the cabin")]
+	protected float m_fDim;
+
+	protected static const int THERMAL_PRIORITY = 11;
 	protected static const int CAMERA = 9;
 	protected static const int INTERVAL = 200;
 	protected static const float SPEED = -0.3;
@@ -117,6 +127,31 @@ class Andx_FennekRearCameraComponent : ScriptComponent
 		target.SetWorld(world, CAMERA);
 		target.SetResolutionScale(m_fResolution, m_fResolution);
 		m_wTexture.SetRenderTarget(owner);
+
+		// always set: another vehicle may have left its effect on this camera
+		world.SetCameraPostProcessEffect(CAMERA, THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial);
+		if (m_fDim > 0)
+			Cover(new Color(0, 0, 0, m_fDim), 10);
+
+		ImageWidget overlay;
+		if (!m_sOverlay.IsEmpty())
+			overlay = Cover(Color.White, 11);
+		if (overlay)
+			overlay.LoadImageTexture(0, m_sOverlay);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Area over the whole picture
+	protected ImageWidget Cover(Color color, int order)
+	{
+		ImageWidget area = ImageWidget.Cast(GetGame().GetWorkspace().CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.STRETCH | WidgetFlags.BLEND, color, order, m_wTexture));
+		if (!area)
+			return null;
+
+		FrameSlot.SetAnchorMin(area, 0, 0);
+		FrameSlot.SetAnchorMax(area, 1, 1);
+		FrameSlot.SetOffsets(area, 0, 0, 0, 0);
+		return area;
 	}
 
 	//------------------------------------------------------------------------------------------------

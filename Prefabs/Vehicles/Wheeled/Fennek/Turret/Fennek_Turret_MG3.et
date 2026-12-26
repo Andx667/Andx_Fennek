@@ -197,10 +197,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.365 0.005 0.100
      }
      SightsPriority 1
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{01986910DAFF317E}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200
@@ -208,12 +210,15 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.000 0.073 0.149 0.225 0.306 0.396 0.496 0.610 0.737 0.881 1.045
      }
+     m_bOptionalLaser 1
      m_sMountBone "v_turret_gun"
      m_sCamera "WAFFENSTATION   TAGSICHT"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
      m_sReticleGlowTexture ""
      m_bHasIllumination 0
-     m_ReticleColor 1 1 1 1
+     m_ReticleColor 0 0 0 1
+     m_bScreen 0
+     m_fVignetteScale 1.6
      m_fRollScale 0
      m_fReticleAngularSize 4.584
      m_fReticlePortion 1
@@ -234,10 +239,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.365 0.005 0.100
      }
      SightsPriority 0
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{50C27DE855A4CC22}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200
@@ -245,6 +252,8 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.000 0.073 0.149 0.225 0.306 0.396 0.496 0.610 0.737 0.881 1.045
      }
+     m_bOptionalLaser 1
+     m_bOptionalSight 1
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
      m_sMountBone "v_turret_gun"
@@ -273,10 +282,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.365 0.005 0.100
      }
      SightsPriority 0
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{5CB61055D16CFC7F}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200
@@ -284,6 +295,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.000 0.073 0.149 0.225 0.306 0.396 0.496 0.610 0.737 0.881 1.045
      }
+     m_bOptionalLaser 1
      m_sThermalMaterial "{19BD9E1A9820A381}Assets/Vehicles/Wheeled/Fennek/Data/Thermal_WhiteHot.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
      m_sMountBone "v_turret_gun"
