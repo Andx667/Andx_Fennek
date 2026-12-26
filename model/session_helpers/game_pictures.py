@@ -350,7 +350,7 @@ def sensor():
     up = elevation()
     t("press", "TurretADSHold 1", 1)
     t("gun", f"aim 0 {up:.2f}", 2.5)
-    for name, hour, sight in (("sensor", 14, 0), ("night", 20.4, 1)):      # later it is too dark for the night sight, earlier too bright
+    for name, hour, sight in (("sensor", 14, 0), ("night", 20.4, 1), ("thermal", 2, 2)):      # later it is too dark for the night sight, earlier too bright
         t("time", str(hour))
         t("gun", f"sight {sight}", 2.5)
         t("gun", "laser", 0.8)

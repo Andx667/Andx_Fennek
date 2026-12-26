@@ -29,3 +29,10 @@ rgb.putalpha(img[0.42].point(lambda v: int(v * 0.9)))
 out = Path(__file__).parent / "export" / "Textures" / "Fennek_Reticle_UI.tif"
 rgb.save(out, compression="tiff_lzw")
 print(out)
+
+# palette of the thermal camera: coldest left, hottest right (white = hot), never quite black or white like a real display
+ramp = Image.new("RGB", (256, 16))
+for x in range(256):
+    v = round(10 + 240 * x / 255)
+    ramp.paste((v, v, v), (x, 0, x + 1, 16))
+ramp.save(out.with_name("Fennek_Thermal_UI.tif"), compression="tiff_lzw")

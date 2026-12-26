@@ -131,6 +131,8 @@ for p in ("", "_Sand", "_Winter"):      # the cuts are the same in all three
     emat(f"Camo_Cover{p}", BCRMap=tex(f"Fennek_Cover{p}_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
+# Thermal camera of sensor and weapon sight. Without SimOverrideValues the engine has no temperatures at all and the picture stays one grey
+emat("Thermal_WhiteHot", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=30)
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Weapon", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
@@ -1292,6 +1294,9 @@ NIGHT = '''m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision
 m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"'''
 
 
+THERMAL = f'm_sThermalMaterial {ref(f"{A}/Data/Thermal_WhiteHot.emat")}\nm_rScopeGrainMaterial "{{84CB4AF59D629394}}Common/Postprocess/NightVision/NV_FilmGrain.emat"'
+
+
 def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 12, 3)):
     at = lambda back=0.0: f'PivotID "{bone}"\n  Offset {lens[0]} {lens[1]} {lens[2] - back:.3f}'
     return f'''Andx_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
@@ -1312,7 +1317,7 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
  }}
 {indent(extra, 1)}
  m_sMountBone "{bone}"
- m_sCamera "{'BAA' if key.startswith('sensor') else 'WAFFENSTATION'}   {'NACHTSICHT' if key.endswith('night') else 'TAGSICHT'}"
+ m_sCamera "{'BAA' if key.startswith('sensor') else 'WAFFENSTATION'}   {'WBG' if key.endswith('thermal') else 'NACHTSICHT' if key.endswith('night') else 'TAGSICHT'}"
  m_sReticleTexture {tex("Fennek_Reticle_UI")}
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
@@ -1545,6 +1550,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
    components {{
 {indent(sight("day", 1, ranges, lens=lens), 4)}
 {indent(sight("night", 0, ranges + nl + NIGHT, lens=lens), 4)}
+{indent(sight("thermal", 0, ranges + nl + THERMAL, lens=lens), 4)}
    }}
    SignalsSourceAccess SignalsSourceAccessClass {I("turretsig")} {{
     signalsSuffix "Turret"
@@ -1654,6 +1660,7 @@ def sensor_turret(name, xob, lens):
    components {{
 {indent(sight("sensorday", 1, OBSERVER, **LENS), 4)}
 {indent(sight("sensornight", 0, OBSERVER + nl + NIGHT, **LENS), 4)}
+{indent(sight("sensorthermal", 0, OBSERVER + nl + THERMAL, **LENS), 4)}
    }}
    SignalsSourceAccess SignalsSourceAccessClass {I("sensorsig")} {{
     signalsSuffix "Turret"

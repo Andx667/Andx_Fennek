@@ -167,6 +167,13 @@ class Andx_FennekTool : NetApiHandler
 			return Me();
 		if (cmd == "gun")
 			return Gun(arg);
+		if (cmd == "thermal")
+		{
+			// material of the thermal effect for the current camera, or nothing to switch it off
+			BaseWorld thermalWorld = GetGame().GetWorld();
+			thermalWorld.SetCameraPostProcessEffect(thermalWorld.GetCurrentCameraId(), 11, PostProcessEffectType.ThermalImaging, arg);
+			return "ok";
+		}
 		if (cmd == "widgets")
 			return Widgets(GetGame().GetWorkspace().FindAnyWidget(arg), "");
 		if (cmd == "dampening")
@@ -771,7 +778,7 @@ class Andx_FennekTool : NetApiHandler
 		return text;
 	}
 
-	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
+	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | sight N | next | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
 	protected string Gun(string arg)
 	{
 		TurretControllerComponent turret;
@@ -805,6 +812,8 @@ class Andx_FennekTool : NetApiHandler
 			turret.SetWeaponADS(words[1] == "1");
 		if (words.Count() > 1 && words[0] == "sight")
 			turret.GetTurretComponent().SetSights(words[1].ToInt());
+		if (words.Count() > 0 && words[0] == "next" && s_User)
+			SCR_CharacterControllerComponent.Cast(s_User.FindComponent(SCR_CharacterControllerComponent)).SetNextSights(); // as the key does
 		if (words.Count() > 0 && words[0] == "reload")
 		{
 			Andx_FennekLoaderComponent loader = Andx_FennekLoaderComponent.Cast(turret.GetOwner().FindComponent(Andx_FennekLoaderComponent));

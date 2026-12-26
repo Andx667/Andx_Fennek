@@ -15,7 +15,8 @@ The models are our own, because the game's weapons are built for hand operation.
 
 - `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
-- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards. `build_addon.py` calculates the angles from the ballistics.
+- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards.
+- **Thermal camera:** `Thermal_WhiteHot.emat` is a `ThermalImagingEffect`, which the sight sets as effect of the current camera. Without `SimOverrideValues 1` the picture is one even grey. The palette is `Fennek_Thermal_UI`, made by `make_reticle.py`. Bohemia has not finished this effect. `build_addon.py` calculates the angles from the ballistics.
 
 ## Model
 

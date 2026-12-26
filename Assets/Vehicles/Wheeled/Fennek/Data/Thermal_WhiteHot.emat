@@ -1,0 +1,6 @@
+ThermalImagingEffect {
+ TempConversionTex "{159E2DA1ED37B117}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Thermal_UI.edds"
+ TemperatureConversionMethod AutomaticLowHighPL
+ SimOverrideValues 1
+ DegradeFPS 30
+}

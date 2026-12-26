@@ -50,7 +50,7 @@ To refill, park next to an ammunition vehicle of the game, for example the M923A
 | --- | --- |
 | ++page-up++ / ++page-down++ | Set the range |
 | Hold middle mouse button | Laser rangefinder: measures up to 3000 m and sets the range |
-| Middle mouse button | Switch between day and night sight |
+| Middle mouse button | Next camera: day, night, thermal (`WBG`). See [Sensor](sensor.md#look-through-the-sensor) |
 | Hold ++v++ | Switch between weapon and smoke launchers |
 
 ![Screen of the weapon sight with range and zoom](images/game-gunsight.jpg)

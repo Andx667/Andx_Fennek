@@ -109,6 +109,41 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_fReticleBaseZoom 4
      m_fMagnification 4
     }
+    Andx_FennekSightComponent "{2823C57C8FD99E8E}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+     SightsPosition PointInfo "{64B2EBD96481BD4D}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointFront PointInfo "{64B2EBD96481BC81}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.270
+     }
+     SightsPointRear PointInfo "{64B2EBD96481BC8E}" {
+      PivotID "v_sensor_tilt"
+      Offset 0.115 0.025 0.170
+     }
+     SightsPriority 0
+     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+      m_fBaseZoom 4
+      m_fZoomMax 20
+      m_fStepZoomSize 4
+     }
+     m_bObserver 1
+     m_fLaserReach 5000
+     m_sThermalMaterial "{19BD9E1A9820A381}Assets/Vehicles/Wheeled/Fennek/Data/Thermal_WhiteHot.emat"
+     m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
+     m_sMountBone "v_sensor_tilt"
+     m_sCamera "BAA   WBG"
+     m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
+     m_sReticleGlowTexture ""
+     m_bHasIllumination 0
+     m_ReticleColor 1 1 1 1
+     m_fRollScale 0
+     m_fReticleAngularSize 4.584
+     m_fReticlePortion 1
+     m_fReticleBaseZoom 4
+     m_fMagnification 4
+    }
    }
    SignalsSourceAccess SignalsSourceAccessClass "{111EBD8A38EA3B9A}" {
     signalsSuffix "Turret"

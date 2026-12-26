@@ -2,13 +2,13 @@ Der Fennek ist der leichte, gepanzerte Spähwagen der Bundeswehr. Er hat drei Ma
 
 SEHEN, OHNE GESEHEN ZU WERDEN
 - Der Sensormast fährt 0,88 m über das Dach aus
-- Sensor mit 4- bis 20-fachem Zoom, Nachtsicht und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
+- Sensor mit 4- bis 20-fachem Zoom, Nachtsicht, Wärmebild und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
 - Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
 - Zwei Bodensensoren überwachen für euch eine Straße und melden Anzahl, Typ, Geschwindigkeit und Richtung vorbeifahrender Fahrzeuge (1A1 und 1A2)
 
 KÄMPFEN, WENN ES SEIN MUSS
 - Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3, MG5 oder M2
-- Visier mit Entfernungseinstellung, Laser-Entfernungsmesser und Nachtsicht
+- Visier mit Entfernungseinstellung, Laser-Entfernungsmesser, Nachtsicht und Wärmebild
 - Sechs Nebelwerfer
 
 INNENRAUM UND TECHNIK
@@ -36,7 +36,7 @@ Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich i
 TASTEN (STANDARD)
 - Bild auf / Bild ab: Entfernung
 - Mittlere Maustaste halten: Laser-Entfernungsmesser
-- Mittlere Maustaste: Tag- oder Nachtsicht
+- Mittlere Maustaste: Tagsicht, Nachtsicht oder Wärmebild
 - V halten: zwischen Waffe und Nebel wechseln
 - Z halten: aus der Luke schauen, wieder hinsetzen
 Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
@@ -44,7 +44,7 @@ Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
 BEKANNTE GRENZEN
 - Frühe Version. Bisher nur von einem einzelnen Spieler getestet, noch nicht auf einem Server
 - Der Fahrer kann nicht aus der Luke schauen
-- Die Nachtsicht verstärkt Restlicht, sie ist kein Wärmebild
+- Im Wärmebild sind Menschen und Motoren nur so warm wie ihre Umgebung, weil das Spiel ihnen noch keine Wärme gibt
 
 BENÖTIGTE MOD
 Bundeswehr Mod (etwa 4 GB). Der Kartenbildschirm des Kommandanten nutzt deren Führungssystem.

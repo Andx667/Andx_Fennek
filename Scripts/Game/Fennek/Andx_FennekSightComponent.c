@@ -3,7 +3,7 @@ class Andx_FennekSightComponentClass : SCR_NV2DSightsComponentClass
 {
 }
 
-//! Sight of the weapon station and of the sensor head, by day or (with the night materials set) by night. The game has no range setting for turrets, so this one tilts the picture against the
+//! Sight of the weapon station and of the sensor head, by day, by night (with the night materials set) or as a thermal picture (with the thermal material set). The game has no range setting for turrets, so this one tilts the picture against the
 //! barrel by the angle the selected weapon needs. Range keys: steps; illumination key: laser rangefinder.
 class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 {
@@ -19,6 +19,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected const float SCREEN_ASPECT = 1.3333;
 	protected const float SCREEN_EDGE = 3;
 	protected const int TEXT_SIZE = 28;
+	protected const int THERMAL_PRIORITY = 11; // free slot in the game's chain of camera effects
 
 	[Attribute("", UIWidgets.Auto, desc: "Ranges in metres, rising")]
 	protected ref array<float> m_aRanges;
@@ -32,6 +33,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	[Attribute("TAGSICHT", UIWidgets.EditBox, desc: "Name of station and camera, shown above the picture as on the screen of the console")]
 	protected string m_sCamera;
 
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Thermal camera: material of the effect", params: "emat")]
+	protected ResourceName m_sThermalMaterial;
+
 	[Attribute("0", UIWidgets.CheckBox, desc: "Sensor head: shows direction and target grid, and looks from the tripod while the sensor is deployed")]
 	protected bool m_bObserver;
 
@@ -39,7 +43,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected string m_sTarget;
 	protected string m_sShown;
 	protected bool m_bNoSignal;
-	protected static IEntity s_LastOwner; // day and night sight of one station share the range
+	protected static IEntity s_LastOwner; // all sights of one station share the range
 	protected static float s_fLastRange;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
@@ -52,7 +56,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected TextWidget m_wRange;
 	protected Widget m_wDark; // covers the picture without a signal
 	protected float m_fShownZoom;
-	protected static Andx_FennekSightComponent s_ScreenUser; // day and night sight use the same layout
+	protected static Andx_FennekSightComponent s_ScreenUser; // all sights use the same layout
 	protected vector m_aMount[4];
 	protected bool m_bMountStored;
 
@@ -304,6 +308,21 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	protected override void UpdateCameraMaterials(bool useDefaultMaterials)
+	{
+		super.UpdateCameraMaterials(useDefaultMaterials);
+
+		BaseWorld world = GetOwner().GetWorld();
+		if (m_sThermalMaterial.IsEmpty() || !world)
+			return;
+
+		if (useDefaultMaterials)
+			world.SetCameraPostProcessEffect(world.GetCurrentCameraId(), THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, "");
+		else
+			world.SetCameraPostProcessEffect(world.GetCurrentCameraId(), THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, m_sThermalMaterial);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! Hides or shows the round eyepiece of the game's layout for sights. The opacity of all these parts is 1 there
 	protected static void ShowEyepiece(Widget root, bool show)
 	{
@@ -475,6 +494,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	//------------------------------------------------------------------------------------------------
 	override void OnDelete(IEntity owner)
 	{
+		if (s_ScreenUser == this)
+			UpdateCameraMaterials(true); // the vehicle vanished while the player looked through it
+
 		Close();
 		super.OnDelete(owner);
 	}
