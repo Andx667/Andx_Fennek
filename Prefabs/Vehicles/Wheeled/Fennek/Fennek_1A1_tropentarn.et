@@ -1,0 +1,33 @@
+Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
+ ID "2F5403B4C5B57F1D"
+ components {
+  MeshObject "{51DAA09FEFBFC0E7}" {
+   Materials {
+    MaterialAssignClass "{56F94F64D03A64DA}" {
+     SourceMaterial "Paint_Exterior"
+     AssignedMaterial "{7D65110D58F73837}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Tropentarn.emat"
+    }
+   }
+  }
+  Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_sPaint "{7D65110D58F73837}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Tropentarn.emat"
+   m_bDarkSign 1
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Fennek 1A1 (Tropentarn)"
+    m_Image "{CBBE97DEA6CDD4D4}UI/Textures/EditorPreviews/Fennek/Fennek_1A1_tropentarn.edds"
+    m_aAuthoredLabels {
+     ENTITYTYPE_VEHICLE TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Tropentarn
+    }
+   }
+  }
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+   m_sLeaves ""
+   m_sConifer ""
+   m_sFabric "{E75E7DAFD930A3EC}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Tropentarn.et"
+   m_sFabricDoorL "{929C3AFF8E44CEEA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Tropentarn.et"
+   m_sFabricDoorR "{29876CACCC809F5A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R_Tropentarn.et"
+  }
+ }
+}

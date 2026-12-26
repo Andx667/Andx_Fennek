@@ -34,7 +34,7 @@ All need only Python 3.9 or newer, except `sync_assets.py`, which also needs Pil
 | Folder | Content |
 | --- | --- |
 | `Assets/Vehicles/Wheeled/Fennek` | Body model; `Turret`, `Weapons`, `Sensor`, `Winch`, `VehParts/Wheels`, `Lights`, `Cover` and `Dst` (wreck) hold the other models |
-| `Assets/Vehicles/Wheeled/Fennek/Data` | Materials and textures: the paint schemes (NATO, green, sand, winter); `Signs` holds one material per character and symbol |
+| `Assets/Vehicles/Wheeled/Fennek/Data` | Materials and textures: the paint schemes (Flecktarn, green, Tropentarn, winter); `Signs` holds one material per character and symbol |
 | `Prefabs/Vehicles/Wheeled/Fennek` | Vehicle, turret, weapon and part prefabs |
 | `Configs/Editor/PlaceableEntities` | List of vehicles for the Game Master |
 | `Prefabs/Editor/Modes` | Adds this list to the game's edit mode (override) |

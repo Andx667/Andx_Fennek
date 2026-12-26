@@ -23,7 +23,7 @@ The scout car comes in two versions. The 1A2 is an upgrade of the 1A1 that the B
 | Weapon sight | Periscope by day, thermal camera | Day and thermal camera, laser rangefinder |
 | Smoke launchers | Six at the rear | Six on the weapon station, they turn with it |
 | Extras | None | Bow guard, jammer, satellite antenna, larger rear camera |
-| Paint | NATO, green, sand, winter, camouflage cover, leaves, conifer | NATO, sand, leaves, conifer |
+| Paint | Flecktarn, green, Tropentarn, winter, camouflage cover, leaves, conifer | Flecktarn, Tropentarn, leaves, conifer |
 
 The bow guard, jammer, antenna and infrared lights are **for looks only**. The plain names carry the GMW (1A1) or the M2 (1A2). Other weapons are given in brackets.
 
@@ -70,8 +70,8 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 </figure>
 
 <figure markdown="span">
-  ![NATO camouflage](images/paint-nato.jpg)
-  <figcaption>Fennek 1A1: NATO camouflage</figcaption>
+  ![Flecktarn paint](images/paint-flecktarn.jpg)
+  <figcaption>Fennek 1A1: Flecktarn</figcaption>
 </figure>
 
 <figure markdown="span">
@@ -80,8 +80,8 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 </figure>
 
 <figure markdown="span">
-  ![Sand paint](images/paint-sand.jpg)
-  <figcaption>Fennek 1A1 (sand)</figcaption>
+  ![Tropentarn paint](images/paint-tropentarn.jpg)
+  <figcaption>Fennek 1A1 (Tropentarn)</figcaption>
 </figure>
 
 <figure markdown="span">

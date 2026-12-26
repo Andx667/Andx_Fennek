@@ -27,7 +27,7 @@ VIEWS = {
     'a2_GMW': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'a2_MG3': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'a2_M2': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
-    'a2_Sand': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
+    'a2_Tropentarn': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'a1_MG3': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'a2_MG5': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'jfst_MG3': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
@@ -39,9 +39,9 @@ VIEWS = {
     'pi_roof_MG3': ((-3.9, -4.3, 3.7), (-.45, -.9, 1.7), 44, 16 / 10, 0, None, 8),
     'weapon_MG5': ((-1.7, 3.9, 2.85), (.45, .75, 2.18), 62, 16 / 10, 0, None, 8),
     'paint_Green': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
-    'paint_Sand': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
+    'paint_Tropentarn': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'paint_Winter': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, -.4, None, 5.6),
-    'paint_NATO': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
+    'paint_Flecktarn': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'cover': ((-5.6, 7.6, 1.75), (-.12, .15, 1.12), 44, 16 / 10, 0, None, 5.6),
     'bosa': ((-3.75, 6.45, .80), (-2.55, 5.38, .34), 40, 16 / 10, 0, None, 8),
     'inside_console': ((-.44, -.14, 1.44), (-.42, .6, 1.24), 21, 3 / 2, 1.3, None, 0),
@@ -102,7 +102,7 @@ for m in bpy.data.materials:
     if not m.use_nodes: continue
     p = bsdf(m); T = m.node_tree
     if n in ('Paint_Exterior', 'Paint_Exterior_Int'):
-        i = T.nodes.new('ShaderNodeTexImage'); i.image = fennek_look.img('Fennek_Paint_%s_BCR' % (view[6:] if view.startswith('paint_') else 'Sand' if view == 'a2_Sand' else 'NATO')); T.links.new(i.outputs[0], p.inputs['Base Color']); T.links.new(i.outputs[1], p.inputs['Roughness']); game_normal(m, 'Fennek_Paint_NMO')
+        i = T.nodes.new('ShaderNodeTexImage'); i.image = fennek_look.img('Fennek_Paint_%s_BCR' % (view[6:] if view.startswith('paint_') else 'Tropentarn' if view == 'a2_Tropentarn' else 'Flecktarn')); T.links.new(i.outputs[0], p.inputs['Base Color']); T.links.new(i.outputs[1], p.inputs['Roughness']); game_normal(m, 'Fennek_Paint_NMO')
     elif n in ('Vehicle_Parts', 'Vehicle_Parts_Int', 'Vehicle_Parts_Clean', 'Vehicle_Lens'): game_normal(m, 'Fennek_Parts_NMO')
     elif n.startswith('Gun_') and n[4:] in ('M2', 'MG3', 'MG5', 'GMW'): i = next(q for q in T.nodes if q.type == 'TEX_IMAGE'); T.links.new(i.outputs[1], p.inputs['Roughness']); game_normal(m, 'Fennek_Gun_%s_NMO' % n[4:])
     elif n == 'Glass':

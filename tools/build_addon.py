@@ -107,9 +107,9 @@ def surface(sheet, seed, base, dirt, mud, rough, over=None, shade=1.0, tint=True
     return out
 
 
-PAINTS = ("NATO", "Green", "Sand", "Winter")
+PAINTS = ("Flecktarn", "Green", "Tropentarn", "Winter")
 for p in PAINTS:
-    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "paint" + p, (f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO"), 0.11, 0.2, 1.3, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
+    emat("Paint_Exterior" if p == "Flecktarn" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "paint" + p, (f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO"), 0.11, 0.2, 1.3, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
 RUBBER = {4: ("rubber", "0.045 0.045 0.045", 2 * SHEET_METRES["Ext"], 1.2, 0, 0.25)}
 emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "parts", ("Fennek_Ext_BCR", "Fennek_Ext_Metal_NMO"), 0.2, 0.25, 1.1, RUBBER, tint=False))
 # no dust on glass, mirrors, guns and the plain-colour parts of weapon stations and sensors: the layer turns black parts brown
@@ -121,14 +121,14 @@ for g in GUNS:
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
 SEATS = {3: ("leather", "0.03 0.03 0.032", 5 * SHEET_METRES["Int"], 1.1, 0, 1.0), 4: ("cloth", "0.16 0.155 0.1", 2 * SHEET_METRES["Int"], 1.2, 0, 0.8)}
-emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **surface("Int", "paintint", ("Fennek_Paint_NATO_BCR", "Fennek_Paint_NMO"), 0.12, 0.02, 1.4, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
+emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **surface("Int", "paintint", ("Fennek_Paint_Flecktarn_BCR", "Fennek_Paint_NMO"), 0.12, 0.02, 1.4, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
 emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **surface("Int", "partsint", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.07, 0.03, 1.1, SEATS, tint=False))
 emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**surface("Int", "partsfloor", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.4, 0.45, 1.1, tint=False), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Number_Plate_Taped", BCRMap=tex("Fennek_Plate_Tape_BCR"), NMOMap=tex("Fennek_Plate_Tape_NMO"))      # own texture, model/make_tape_texture.py
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
-for p in ("", "_Sand", "_Winter"):      # the cuts are the same in all three
+for p in ("", "_Tropentarn", "_Winter"):      # the cuts are the same in all three
     emat(f"Camo_Cover{p}", BCRMap=tex(f"Fennek_Cover{p}_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
@@ -524,7 +524,7 @@ def part(name, folder, xob, extra="", remap=None):
 
 HIDE = lambda n: f"  Andx_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
-COVER_PAINT = {p: tuple(part(f"Fennek_{n}_{p}", "VehParts", XOB[n], HIDE(n), ("Camo_Cover", f"{A}/Data/Camo_Cover_{p}.emat")) for n in COVER) for p in ("Sand", "Winter")}      # cover in the colours of the paint
+COVER_PAINT = {p: tuple(part(f"Fennek_{n}_{p}", "VehParts", XOB[n], HIDE(n), ("Camo_Cover", f"{A}/Data/Camo_Cover_{p}.emat")) for n in COVER) for p in ("Tropentarn", "Winter")}      # cover in the colours of the paint
 WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
 # second screen of the commander: map of the battle management system ("LOST") of the Bundeswehr Mod (dependency). Only its components, layout and material are linked, no files copied.
 # Its component hides the whole entity while the screen is dark, so the glass is an own model; the dark glass behind it belongs to the body
@@ -2357,7 +2357,7 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
    }}
   }}
 ''' if paint else ""
-    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_bDarkSign {int(paint in ("Sand", "Winter"))}'] if paint else []) + (
+    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_bDarkSign {int(paint in ("Tropentarn", "Winter"))}'] if paint else []) + (
         [f'm_sWheelPaint {ref(f"{A}/Data/Paint_Green.emat")}'] if paint == "Winter" else []) + (      # nobody paints rims white
         [f"m_eSymbol {SYMBOLS[role]}"] if role in SYMBOLS else []) + (
         [f'm_sSensorScreen {ref(f"{A}/Data/Screen_Off.emat")}'] if role in ("PI", "PIA2") else [])      # no sensor, no thermal picture
@@ -2369,10 +2369,11 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
     labels = """    m_aAuthoredLabels {
      ENTITYTYPE_VEHICLE TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Tropentarn
     }
-""" if paint == "Sand" else ""      # filter "camouflage" of the Bundeswehr Mod
+""" if paint == "Tropentarn" else ""      # filter "camouflage" of the Bundeswehr Mod
     slot = lambda n, prefab_, pivot=None, kind="EntitySlotInfo": f"    {kind} {n} {{\n" + (f"     PivotID \"{pivot}\"\n" if pivot else "") + f"     Prefab {ref(prefab_) if prefab_ else chr(34) * 2}\n    }}\n"
     slots_ = "".join(slot(n, p) for (n, _), p in zip(CAMO_SLOTS, CAMO[camo](role or "A1"))) if camo else ""
-    lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else []) + (
+    lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role and paint != "Tropentarn" else []) + (
+        ['m_sLeaves ""', 'm_sConifer ""'] if paint == "Tropentarn" else []) + (      # no green branches in the desert
         [f"m_sFabric{k} {ref(c)}" for k, c in zip(("", "DoorL", "DoorR"), COVER_PAINT[paint])] if paint in COVER_PAINT else [])
     if lines:
         role_block += f'''  Andx_FennekCamouflageComponent {I("camouflage")} {{
@@ -2406,9 +2407,9 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
 
 
 VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fennek 1A1 (MG3)", gun="MG3"), variant("Fennek_1A1_green", "Fennek 1A1 (green)", "Green"),
-            variant("Fennek_1A1_sand", "Fennek 1A1 (sand)", "Sand"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", camo="Fabric"),
+            variant("Fennek_1A1_tropentarn", "Fennek 1A1 (Tropentarn)", "Tropentarn"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", camo="Fabric"),
             *(variant("Fennek_1A2" + n, "Fennek 1A2" + t, paint, gun="FLW_" + g, role="A2") for n, t, paint, g in (
-                ("", "", None, "M2"), ("_GMW", " (GMW)", None, "GMW"), ("_MG3", " (MG3)", None, "MG3"), ("_MG5", " (MG5)", None, "MG5"), ("_sand", " (sand)", "Sand", "M2"))),
+                ("", "", None, "M2"), ("_GMW", " (GMW)", None, "GMW"), ("_MG3", " (MG3)", None, "MG3"), ("_MG5", " (MG5)", None, "MG5"), ("_tropentarn", " (Tropentarn)", "Tropentarn", "M2"))),
             variant("Fennek_JFST", "Fennek JFST", gun="MG3", role="JFST"), variant("Fennek_JFST_GMW", "Fennek JFST (GMW)", gun="GMW", role="JFST"),
             variant("Fennek_Pionier", "Fennek Pionier", gun="MG3", role="PI"), variant("Fennek_Pionier_1A2", "Fennek Pionier 1A2", gun="FLW_M2", role="PIA2"),
             *(variant(f"{n}_{f}", f"{t} ({f})", paint, gun=g, role=r, camo=f.capitalize()) for n, t, g, r in (

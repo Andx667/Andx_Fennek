@@ -8,7 +8,7 @@ for o in O: o.animation_data_clear()
 for c in('Pivots','Points','Cover'): bpy.data.collections[c].hide_render=True
 for c in('A2','Weapons_Alternative'): bpy.data.collections[c].hide_render=False
 import fennek_modes; fennek_modes.a2(wp)
-N=bpy.data.materials['Paint_Green'].node_tree; p=next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); i=N.nodes.new('ShaderNodeTexImage'); i.image=fennek_look.img('Fennek_Paint_NATO_BCR'); i.projection='BOX'; g=N.nodes.new('ShaderNodeNewGeometry'); s=N.nodes.new('ShaderNodeVectorMath'); s.operation='SCALE'; s.inputs['Scale'].default_value=.25; N.links.new(g.outputs['Position'],s.inputs[0]); N.links.new(s.outputs[0],i.inputs[0])
+N=bpy.data.materials['Paint_Green'].node_tree; p=next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); i=N.nodes.new('ShaderNodeTexImage'); i.image=fennek_look.img('Fennek_Paint_Flecktarn_BCR'); i.projection='BOX'; g=N.nodes.new('ShaderNodeNewGeometry'); s=N.nodes.new('ShaderNodeVectorMath'); s.operation='SCALE'; s.inputs['Scale'].default_value=.25; N.links.new(g.outputs['Position'],s.inputs[0]); N.links.new(s.outputs[0],i.inputs[0])
 PL=bpy.data.materials['Paint_Green'].copy(); q=PL.node_tree; b=next(n for n in q.nodes if n.type=='BSDF_PRINCIPLED')
 for l in list(b.inputs['Base Color'].links): q.links.remove(l)
 b.inputs['Base Color'].default_value=(.075,.105,.05,1)

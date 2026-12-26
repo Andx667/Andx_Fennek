@@ -174,7 +174,7 @@ def guide():
 def variants():
     """Every variant from the same place: guide pictures and the Game Master previews (.tif)"""
     t("time", "9.5")
-    guide_names = {"1A1": "paint-nato", "1A1_green": "paint-green", "1A1_sand": "paint-sand", "1A1_winter": "paint-winter", "1A1_cover": "cover", "Pionier_1A2": "pionier-1a2"}
+    guide_names = {"1A1": "paint-flecktarn", "1A1_green": "paint-green", "1A1_tropentarn": "paint-tropentarn", "1A1_winter": "paint-winter", "1A1_cover": "cover", "Pionier_1A2": "pionier-1a2"}
     for meta in sorted((ROOT / "Prefabs/Vehicles/Wheeled/Fennek").glob("Fennek_*.et.meta")):
         name = meta.name[:-8]
         short = name[7:]
@@ -193,7 +193,7 @@ def variants():
             save(image, "game-" + short[4:], 1040, 656)
         if short == "1A1":
             save(image, "hero", 1800, 1012)
-            save(image, "01_nato")
+            save(image, "01_flecktarn")
             save(image, "preview")
         print("  ", name, flush=True)
 
@@ -263,10 +263,10 @@ def cover():
     save(shot("cover"), "09_camouflage_cover", y=0.4)
 
 
-def sand():
+def tropentarn():
     t("time", "14")
-    outside("Fennek_1A1_sand", f"{HILL} 240", "-4.8 1.7 7.3 0 1.5 0.2 35")
-    save(shot("sand"), "10_sand", y=0.45)
+    outside("Fennek_1A1_tropentarn", f"{HILL} 240", "-4.8 1.7 7.3 0 1.5 0.2 35")
+    save(shot("tropentarn"), "10_tropentarn", y=0.45)
 
 
 def terrain():
@@ -401,7 +401,7 @@ def gunsight():
     t("press", wait=1)
 
 
-PICTURES = (guide, variants, extras, winch, mast, cover, sand, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
+PICTURES = (guide, variants, extras, winch, mast, cover, tropentarn, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)

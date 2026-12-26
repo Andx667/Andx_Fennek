@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{107D2F89E22489BC}Prefabs/Vehicles/Wheeled/Fennek/Fennek_1A1_sand.et"
+ Name "{929C3AFF8E44CEEA}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Tropentarn.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

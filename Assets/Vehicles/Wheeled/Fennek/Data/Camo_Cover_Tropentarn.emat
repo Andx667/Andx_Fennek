@@ -1,5 +1,5 @@
 MatPBRBasic {
- BCRMap "{A880A3DC74FE60F5}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_Sand_BCA.edds"
+ BCRMap "{494D7C817907D251}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_Tropentarn_BCA.edds"
  NMOMap "{25F6917BF06E3E83}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_NMO.edds"
  OpacityMap "{9772BEE8B54279F5}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Cover_A.edds"
  AlphaTest 0.5
