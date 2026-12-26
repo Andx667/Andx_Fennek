@@ -1,8 +1,8 @@
 MetaFileClass {
- Name "{83D407C19E66182D}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Map_EM.edds"
+ Name "{540CB730CE4F47CC}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Screen_Weapon_EM.edds"
  Configurations {
   TIFFResourceClass PC {
-   SourceFile "Fennek_Screen_Map_EM.tif"
+   SourceFile "Fennek_Screen_Weapon_EM.tif"
   }
   TIFFResourceClass XBOX_ONE : PC {
   }

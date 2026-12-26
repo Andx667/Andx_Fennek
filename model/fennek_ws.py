@@ -30,5 +30,13 @@ for i,x in enumerate((-.21,.0,.21)): box('WS_Ammo_Rib_%d'%i,(tx+x,ty+.657,1.985 
 prof('WS_Ammo_Lid',tx-.272,tx-.118,[(ty+.480,2.143),(ty+.660,2.143),(ty+.660,2.150),(ty+.480,2.150)],GREEN,.0015); prof('WS_Ammo_Lid_R',tx+.105,tx+.270,[(ty+.480,2.088),(ty+.660,2.088),(ty+.660,2.095),(ty+.480,2.095)],GREEN,.0015)
 for i,(x,z) in enumerate(((-.24,2.118),(-.15,2.118),(.135,2.064),(.245,2.064))): box('WS_Ammo_Clip_%d'%i,(tx+x,ty+.6585,z),(.022,.007,.034),GS,.0012)
 for i,(x,y) in enumerate([(x,y) for x in(-.262,-.128,.115,.260) for y in(.492,.648)]): screw('WS_Ammo_Screw_%d'%i,(tx+x,ty+y,2.150 if x<0 else 2.095),(0,0,1),.0040)
-prof('WS_Ammo_Tray',tx-.252,tx-.150,[(ty+.270,2.050),(ty+.488,2.050),(ty+.488,2.054),(ty+.270,2.054)],GREEN,.001)
-for i,(x,s) in enumerate(((-.252,1),(-.150,-1))): outward(perf('WS_Ammo_Tray_Side_%d'%i,(lambda x,s:lambda u,v,d:(tx+x+s*d,ty+.270+u,2.050+v))(x,s),3,1,.218/3,.046,(.024,.013),GREEN,.003),lambda c:Vector((tx-.201,c.y,c.z))); outward(perf('WS_Ammo_Tray_In_%d'%i,(lambda x,s:lambda u,v,d:(tx+x+s*(.003-d),ty+.270+u,2.050+v))(x,s),3,1,.218/3,.046,(.024,.013),GREEN,.0001),lambda c:Vector((2*(tx+x)-(tx-.201),c.y,c.z)))
+# feed can behind the box: the belt of the MG3 or the GMW runs over the roller and disappears under the hood. Everything here elevates with the gun
+xo,xi,yb,yf=tx-.262,tx-.132,ty+.142,ty+.487; xm,ym=(xo+xi)/2,(yb+yf)/2
+prof('WS_Ammo_Can_Out',xo,xo+.004,[(yb,2.030),(yb+.040,2.002),(yf,2.002),(yf,2.160),(yb,2.160)],GREEN,.001); prof('WS_Ammo_Can_In',xi-.004,xi,[(yb,2.030),(yb+.040,2.002),(yf,2.002),(yf,2.134),(yb,2.134)],GREEN,.001)
+box('WS_Ammo_Can_Rear',(xm,yb+.002,2.081),(.130,.004,.106),GREEN,.001); box('WS_Ammo_Can_Front',(xm,yf-.002,2.075),(.130,.004,.118),GREEN,.001); box('WS_Ammo_Can_Floor',(xm,ym+.018,2.006),(.126,.300,.008),GREEN,.001); box('WS_Ammo_Can_Dark',(xm,ym,2.090),(.120,.334,.002),DARK,0)
+sect('WS_Ammo_Can_Hood',yb,yf,[(xo,2.150),(xo,2.174),(xo+.020,2.198),(tx-.160,2.198),(tx-.160,2.194),(xo+.022,2.194),(xo+.004,2.172),(xo+.004,2.150)],GREEN,.0006)
+for i,(a,b) in enumerate(((yb,yb+.004),(yf-.004,yf))): sect('WS_Ammo_Can_Cap_%d'%i,a,b,[(xo,2.128),(xo,2.174),(xo+.020,2.198),(tx-.160,2.198),(tx-.160,2.128)],GREEN,.0006)
+cyl('WS_Ammo_Can_Roller',.0060,yf-yb-.012,'y',(xi-.002,ym,2.136),GS,12); box('WS_Ammo_Can_Lip',(tx-.160,ym,2.196),(.006,yf-yb,.008),GREEN,.001)
+for i in range(3): prof('WS_Ammo_Can_Rib_%d'%i,xo-.004,xo,[(yb+.050+.105*i,2.018),(yb+.120+.105*i,2.018),(yb+.120+.105*i,2.128),(yb+.050+.105*i,2.128)],GREEN,.0015)
+for i,(y,z) in enumerate(((yb+.020,2.142),(ym,2.142),(yf-.020,2.142))): screw('WS_Ammo_Can_Screw_%d'%i,(xo,y,z),(-1,0,0),.0040)
+for i,y in enumerate((yb+.070,yf-.070)): cyl('WS_Ammo_Can_Hinge_%d'%i,.0045,.046,'y',(xo+.012,y,2.192),GS,10)

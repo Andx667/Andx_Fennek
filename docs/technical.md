@@ -26,12 +26,13 @@ The models are our own, because the game's weapons are built for hand operation.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
 - The mast travels 0.88 m. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
 - The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
-- The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` and `Screen_Map` are the two console displays.
+- The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays, both with a fixed picture.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
-- Each rear seat has a fixed console. `v_console` marks the observer's, `socket_console_commander` the commander's.
+- Each rear seat has a fixed console. `v_console` marks the commander's (left), `socket_console_commander` the gunner's (right). In the code the left seat is called `Observer`: the name is stored in saved games and stays.
+- **Map screen of the commander:** `BWAR_BMSComponent` of the Bundeswehr Mod sits on the vehicle, its screen component on `VehParts/Fennek_BMS_Screen.et`, its four actions on the contexts `bms` and `bms_power`. Seat: `Observer`. The glass is a model of its own, because the component hides the whole entity while the screen is dark. All of it is in `BMS` and `BMS_ACTIONS` in `build_addon.py`. An update of the Bundeswehr Mod that renames these classes breaks the vehicle prefabs.
 - Camouflage sits in three slots: `Camouflage` at the vehicle origin, `Camouflage_Door_L` and `Camouflage_Door_R` on the door bones. `TTT_FennekCamouflageComponent` fills them. Only the kind is sent over the network, each machine creates the parts itself. The mesh covers of the windows work the same way in the slot `Window_Covers`. Their mesh is two sheets with different materials: `Window_Mesh` seen from outside, `Window_Mesh_In` seen from the seats.
-- Leaves and conifer: prefabs in `VehParts/Foliage` with 230 branches on the hull and 40 to 50 on each door. They only link to plant models of the game. The positions are in `tools/foliage.json`, which a Blender script calculates for each version.
+- Leaves and conifer: prefabs in `VehParts/Foliage` with 230 branches on the hull and 35 to 45 on each door. They only link to plant models of the game. The positions are in `tools/foliage.json`, which a Blender script calculates for each version.
 - `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
 - The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
 
@@ -42,7 +43,10 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Sounds:** engine, rain and wheels of the LAV-25 and other wheeled armour, horn of the Humvee.
 - **Exhaust smoke:** effect of the LAV-25 at `v_fx_exhaust`. It only starts when a driver starts the engine.
 - **AI:** counts as a medium vehicle, so AI soldiers choose their weapons accordingly. The AI driver looks 4 to 6 m ahead instead of 2 to 4 m. With less it moves back and forth on the spot, because its path begins at the seat, which lies on the centre line.
-- **Side:** US. Default crew: US vehicle crew.
+- **Dampening:** `BaseCoverage` of each seat sets how much the cabin muffles sounds from outside. 0.4 as in the BTR-70 and BRDM-2; a seat without it hears the engine as if standing outside.
+- **Side:** faction `BWAR` of the Bundeswehr Mod, with its label `FACTION_BWAR` and its crewman as default crew. The camouflage labels `BWAR_CAMO_Flecktarn` and `BWAR_CAMO_Tropentarn` (sand paint) feed that mod's filter in the Game Master. In game modes without this faction the vehicle has no side until someone gets in.
+- **Ground and grass:** `Fennek_shadow.et` is the soft shadow under the hull that all vehicles of the game have. `BaseFlattenGrassComponent` presses the grass down while the vehicle moves. A vehicle placed in tall grass has stalks in the cabin until it drives. Bushes and trees are objects of their own and are not affected.
+- **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
 - **Saved games:** `TTT_FennekSerializers.c` stores camouflage, window covers, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these two entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
 

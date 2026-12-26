@@ -65,6 +65,9 @@ for tif in sorted((ROOT / PREVIEWS).glob("*.tif")):
     meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"')
 
 
+FACTION = "BWAR"      # Bundeswehr of the Bundeswehr Mod (dependency), which brings flag, label, soldiers and radio settings
+
+
 # ---------------------------------------------------------------- materials
 def tex(name):
     return ref(f"{A}/Data/{name}.edds")
@@ -99,8 +102,9 @@ for g in GUNS:
     emat(f"Gun_{g}", DisablePriorityProbes=1, BCRMap=tex(f"Fennek_Gun_{g}_BCR"), NMOMap=tex(f"Fennek_Gun_{g}_NMO"))
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
-emat("Paint_Exterior_Int", "MatPBRBasic", BCRMap=tex("Fennek_Paint_NATO_BCR"), NMOMap=tex("Fennek_Paint_NMO"), RoughnessScale=1.4, SpecularMul=0.3, **CABIN)
-emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.1, 0, 1.2, "partsint", shade=1))
+emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Paint_NATO_BCR", "Fennek_Paint_NMO", 0.16, 0.02, 1.4, "paintint", shade=1))
+emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.3, 0.06, 1.2, "partsint", shade=1))
+emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.5, 0.45, 1.2, "partsfloor", shade=1), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
@@ -108,7 +112,7 @@ emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see TTT_FennekRearCameraComponent
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
-for s in ("Map", "Thermal"):
+for s in ("Weapon", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
 # window covers: the mesh is two sheets, dense seen from outside and thin seen from the seats.
 # SortBias: the outer one is drawn after the glass, the inner one before it, whatever the angle
@@ -148,7 +152,8 @@ class TTT_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Screen_Map", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Floor", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Screen_Weapon", "Screen_Thermal", "Glass")}
+MATERIAL["Screen_BMS"] = f"{A}/Data/Screen_Off.emat"      # the prefab puts the live picture of the Bundeswehr Mod on it
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
 
@@ -193,18 +198,19 @@ def model(name, folder="", lamp=None):
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "JFST_Kit": "Kits", "PI_Kit": "Kits", "MG5": "Weapons",
                                              "Wreck": "Dst", "Wreck_A2": "Dst", "Wreck_JFST": "Dst", "Wreck_PI": "Dst", "Wreck_PIA2": "Dst", "Mast": "Sensor", "Sensor_BAA2": "Sensor",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "BMS_Screen": "VehParts", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
 # ---------------------------------------------------------------- moving parts driven by a signal (0 closed, 1 open)
 # name: bone, kind, axis (0 right, 1 up, 2 forward in the game), range, seconds, label. Directions are checked in Workbench.
+REAR_SEAT = 0.12      # the crew of the two rear seats sits this far forward (m), so that a thick vest stays in front of the backrest
 MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
     "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6),
     "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
-    "Seat_Left": ("passengerl_idle", "Translate", 2, 0.35, 0.9),       # moves the occupant under the hatch while looking out
+    "Seat_Left": ("passengerl_idle", "Translate", 2, round(0.35 - REAR_SEAT, 3), 0.9),       # moves the occupant under the hatch while looking out
 }
 
 
@@ -413,7 +419,7 @@ def animation(name, bone, kind, axis, rng, secs):
     return pap
 
 
-TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9), "Seat_Gunner": ("v_seat_gunner", "Translate", 2, 0.32, 0.9)}
+TURRET_MOVES = {"Hatch_Gunner": ("v_hatch_gunner", "Rotation", 0, 95, 0.9), "Seat_Gunner": ("v_seat_gunner", "Translate", 2, round(0.32 - REAR_SEAT, 3), 0.9)}
 PAP = {n: animation(n, *v) for n, v in {**MOVES, **TURRET_MOVES}.items()}
 
 
@@ -429,6 +435,14 @@ def I(key):
     return f'"{{{guid(key)}}}"'
 
 
+# soft dark patch on the ground under the hull, like every vehicle of the game has one. Only 0.8 m deep: must not reach the cabin floor
+SHADOW = prefab("Fennek_shadow", "VehParts", f'''DeferredDecalEntity : "{{2E838C00E0B47DA5}}Prefabs/Vehicles/Core/Vehicle_shadow_base.et" {{
+ ID "@ID@"
+ Box BoundingVolume {I("shadowbox")} {{
+  Size 3.9 7 0.8
+ }}
+ Material "{{803671986C620359}}Assets/Vehicles/Wheeled/M998/Data/M998_shadow.emat"
+}}''')
 WHEEL = prefab("Fennek_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
  ID "@ID@"
  components {{
@@ -473,6 +487,56 @@ def part(name, folder, xob, extra=""):
 HIDE = lambda n: f"  TTT_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
 WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
+# second screen of the commander: map of the battle management system ("LOST") of the Bundeswehr Mod (dependency). Only its components, layout and material are linked, no files copied.
+# Its component hides the whole entity while the screen is dark, so the glass is an own model; the dark glass behind it belongs to the body
+BMS_SCREEN = prefab("Fennek_BMS_Screen", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  BWAR_BMSScreenComponent {I("bmsscreen")} {{
+   m_aViewerCompartments {{
+    "Observer"
+   }}
+   m_fMapPhysicalWidth 0.2
+   m_iDayEmissive 110
+   m_iNightEmissive 1
+  }}
+  MeshObject {I("bmsmesh")} {{
+   Object {ref(XOB["BMS_Screen"])}
+   Materials {{
+    MaterialAssignClass {I("bmsassign")} {{
+     SourceMaterial "Screen_BMS"
+     AssignedMaterial "{{3C7A9E15B2D84F60}}Assets/Vehicles/Wheeled/Boxer/Modules/ModuleParts/Data/BWAR_Boxer_BMS_Screen.emat"
+    }}
+   }}
+  }}
+  Hierarchy {I("bmshierarchy")} {{
+  }}
+  ParametricMaterialInstanceComponent {I("bmsmaterial")} {{
+  }}
+ }}
+}}''')
+BMS = f'''  BWAR_BMSComponent {I("bms")} {{
+   m_aUserCompartments {{
+    "Observer"
+   }}
+   m_OwnSymbol SCR_MilitarySymbol {I("bmssymbol")} {{
+    m_Identity BLUFOR
+    m_Dimension LAND
+    m_Icons 258
+   }}
+   m_aBootCredits {{
+    "Loading map data" "Checking position" "Starting data link"
+   }}
+  }}
+'''      # icons: 256 reconnaissance + 2 motorized
+BMS_ACTIONS = [f'''BWAR_BMS{k}UserAction {I("actBms" + k)} {{
+ ParentContextList {{
+  "{c}"
+ }}
+ UIInfo SCR_ActionUIInfo {I("actBmsInfo" + k)} {{
+  Name "#BWAR-BMS-{n}"
+ }}{x}
+}}''' for k, c, n, x in (("Open", "bms", "Open", ""), ("Zoom", "bms", "Zoom", "\n Duration -1\n PerformPerFrame 1"), ("Follow", "bms", "FollowOn", ""), ("Power", "bms_power", "PowerOn", ""))]
 # vegetation camouflage: branches of the game, placed by place_foliage.py (model scripts). Only links, no files of the game
 FOLIAGE = {}
 for key, sprigs in json.loads((ROOT / "tools" / "foliage.json").read_text()).items():
@@ -658,17 +722,17 @@ def game_action(cls, key, conf, contexts=(), more=""):
 
 
 CORE = "Prefabs/Vehicles/Core/"
-LIGHT_ACTIONS = [      # work only inside the light component
-    game_action("SCR_LightsPresenceUserAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]),
-    game_action("SCR_LightsHiBeamsUserAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
-    game_action("SCR_LightsHazardUserAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard")]
+LIGHT_ACTIONS = [      # work only inside the light component; own classes, because the game offers them to the whole crew
+    game_action("TTT_FennekLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]),
+    game_action("TTT_FennekHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
+    game_action("TTT_FennekHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard")]
 GAME_ACTIONS = [
     game_action("SCR_EngineAction", "engineon", f'"{{FEEF05EC7DFE19F2}}{CORE}Configs/Actions/EngineOnAction.conf"'),
     game_action("SCR_EngineAction", "engineoff", f'"{{B67160046438840C}}{CORE}Configs/Actions/EngineOffAction.conf"'),
     game_action("SCR_OpenVehicleStorageAction", "trunk", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_l01", "door_r01"], '\n "Sort Priority" 16'),
     game_action("SCR_ResourceContainerVehicleLoadAction", "supplyload", '"{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf"', ["door_l01", "door_r01"]),
     game_action("SCR_ResourceContainerVehicleUnloadAction", "supplyunload", '"{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf"', ["door_l01", "door_r01"])]
-ACTIONS = [*GAME_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
+ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
            signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "TTT_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "TTT_FennekReelFlapAction"),
@@ -680,7 +744,7 @@ ACTIONS = [*GAME_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open 
 }}''',
            f'''TTT_FennekConvoyLightAction {I("actConvoyLight")} {{
  ParentContextList {{
-  "driver_idle" "convoy_light"
+  "convoy_switch"
  }}
 }}''',
            f'''TTT_FennekGroundSensorStoreAction {I("actBosaStore")} {{
@@ -690,7 +754,7 @@ ACTIONS = [*GAME_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open 
 }}''',
            f'''TTT_FennekGroundSensorReadAction {I("actBosaRead")} {{
  ParentContextList {{
-  "console" "console_r" "driver_idle" "ground_sensor"
+  "console" "console_r" "driver_screen" "ground_sensor"
  }}
 }}''',
            *(f'''TTT_FennekCamouflageAction {I(f"actCamouflage{k}")} {{
@@ -711,18 +775,22 @@ ACTIONS = [*GAME_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open 
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0.25 -0.55", 0.6, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0.25 -0.55", 0.6, "0 90 0"),
             context("door_l01_int", "v_door_l01", "0.1 0.3 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.3 -0.5", 0.35, "0 -90 0"),
             context("driver_idle", "driver_idle", "0 0.15 0.15"), context("passenger_l", "passengerl_idle", "0 0.15 0.05"), context("passenger_r", "passengerr_idle", "0 0.15 0.05"),
-            context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.3), context("console_r", "socket_console_commander", "0 0 0", 0.3),
+            context("hatch_driver", "v_hatch_driver", "0.1 0 0.25"), context("hatch_left", "v_hatch_left", "0 0 0.25"), context("console", "v_console", "0 -0.25 -0.05", 0.2), context("console_r", "socket_console_commander", "0 0 0", 0.3),
+            context("bms", "v_body", "-0.135 0.93 0.36", 0.13), context("bms_power", "v_body", "-0.2 0.81 0.34", 0.05),
             context("mirror_left", "v_mirror_left", "-0.15 0.1 0", 0.3), context("mirror_right", "v_mirror_right", "0.15 0.1 0", 0.3),
-            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_light", "v_body", "-0.32 0.47 -2.4", 0.25), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.46 0.66 1.46", 0.08), context("light_switch", "v_body", "-0.335 0.69 1.48", 0.06), context("light_hazard", "v_body", "0.21 0.72 1.53", 0.05), context("starter_switch", "v_body", "0.23 0.63 1.53", 0.05), context("handbrake", "v_body", "0.585 0.76 1.31", 0.1), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
+            context("reel_flap", "v_reel_flap", "0 0.2 -0.15", 0.4), context("convoy_switch", "v_body", "-0.43 0.595 1.45", 0.05), context("driver_screen", "v_body", "0.4 0.68 1.45", 0.08), context("winch", "v_body", "0.19 0.3 2.85", 0.4), context("winch_panel", "v_body", "-0.46 0.66 1.46", 0.08), context("light_switch", "v_body", "-0.335 0.69 1.48", 0.06), context("light_hazard", "v_body", "0.21 0.72 1.53", 0.05), context("starter_switch", "v_body", "0.23 0.63 1.53", 0.05), context("handbrake", "v_body", "0.585 0.76 1.31", 0.1), context("fuel_cap", "v_fuel_cap"), context("engine_repair", "v_body", "0 0.9 -2.75", 0.6), context("push", "v_body", "0 0.6 2.7", 0.6),
             context("ground_sensor", "v_body", "0.75 0.55 -2.6", 0.4),
             context("camouflage_l", "v_body", "-1.15 1.15 -1.75", 0.6, "0 -90 0"), context("camouflage_r", "v_body", "1.15 1.15 -1.75", 0.6, "0 90 0"),
             context("window_covers_l", "v_body", "-1.2 1.3 1.3", 0.4, "0 -90 0"), context("window_covers_r", "v_body", "1.2 1.3 1.3", 0.4, "0 90 0")]
 
 
+COVERAGE = 0.4      # how much the cabin dampens engine, wheels and shots outside: as in the BTR-70 and BRDM-2. Without it a seat hears everything as if outside
+
+
 def occupant(key):
-    """Soldier for this seat when the Game Master places the vehicle with its crew or fills it. US like the rest: the game has no Bundeswehr."""
+    """Soldier for this seat when the Game Master places the vehicle with its crew or fills it. Crewman of the Bundeswehr Mod."""
     return f'''m_DefaultOccupantData SCR_DefaultOccupantData {I("occupant" + key)} {{
- m_sDefaultOccupantPrefab "{{E1CB513B8B9B08F4}}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+ m_sDefaultOccupantPrefab "{{F75723B07DC7667B}}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
 }}'''
 
 
@@ -731,6 +799,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
 {indent(seat_actions(CARGO_IDS, "door_" + bone, f"door_{bone}_int", ctx), 1)}
  PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
   PivotID "{idle}"
+  Offset 0 0 {REAR_SEAT}
  }}
  ForcedFreeLook 1
  SeatType {seat}
@@ -740,6 +809,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
  UIInfo SCR_ActionUIInfo "{{50870A10CE897250}}" {{
   Name "{label}"
  }}
+ BaseCoverage {COVERAGE}
  ContextName "{ctx}"{extra}
 {indent(occupant(key), 1)}
 }}'''
@@ -1279,6 +1349,7 @@ AdditionalActions {{
 }}
 PassengerPositionInfo EntitySlotInfo "{{B1CB25848A3D93A8}}" {{
  PivotID "v_seat_gunner"
+ Offset 0 0 {REAR_SEAT}
 }}
 ForcedFreeLook 1
 SeatType 1
@@ -1288,10 +1359,10 @@ DoorInfoList {{
  0 1
 }}
 UIInfo SCR_ActionUIInfo "{{50870A10DCCDED83}}" {{
- Name "Commander (weapon station)"
+ Name "Gunner (weapon station)"
  m_sIconName "veh_gunner"
 }}
-BaseCoverage 1
+BaseCoverage {COVERAGE}
 AllowAiming 0'''
 
 
@@ -1742,7 +1813,7 @@ SCR_MotorExhaustEffectGeneralComponent {I("exhaust")} {{
  m_sDamagedParticle "{{838A58A1470EA1CD}}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_damaged_01.ptc"
 }}
 SCR_VehicleFactionAffiliationComponent "{{5882CBD9AC741CEC}}" {{
- "faction affiliation" "US"
+ "faction affiliation" "{FACTION}"
 }}
 ChimeraAIVehicleControlComponent "{{61C2E46781A66E82}}" {{
  components {{
@@ -1882,20 +1953,21 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      DoorInfoList {{
       0
      }}
+     BaseCoverage {COVERAGE}
 {indent(occupant("pilot"), 5)}
     }}
-{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", "0 2", 1, "Observer (sensor)", OBSERVER_SEAT), 4)}
+{indent(cargo("Observer", "l01", "passengerl_idle", "passenger_l", "0 2", 1, "Commander (sensor)", OBSERVER_SEAT), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
     Name "Fennek"
-    m_sFaction "US"
+    m_sFaction "{FACTION}"
     m_aAuthoredLabels + {{
-     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
+     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Flecktarn
     }}
     m_aAutoLabels {{
-     FACTION_US SIZE_M
+     FACTION_BWAR SIZE_M
     }}
     m_EntityBudgetCost {{
      SCR_EntityBudgetValue {I("budget")} {{
@@ -2056,7 +2128,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     "Fennek_Door_L" "Fennek_Door_R"
    }}
   }}
-  TTT_FennekWinchComponent {I("winch")} {{
+{BMS}  TTT_FennekWinchComponent {I("winch")} {{
    m_sHookPrefab {ref(HOOK)}
   }}
   TTT_FennekSensorComponent {I("sensor")} {{
@@ -2077,6 +2149,16 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      PivotID "{b}"
      Prefab ""
     }}''' for n, b in (*CAMO_SLOTS, ("Window_Covers", "v_root")))}
+    EntitySlotInfo BMS_Screen {{
+     PivotID "v_root"
+     Prefab {ref(BMS_SCREEN)}
+    }}
+    EntitySlotInfo ShadowAO {{
+     PivotID "v_body"
+     Offset 0 -0.6 0
+     Angles 90 0 0
+     Prefab {ref(SHADOW)}
+    }}
     RegisteringComponentSlotInfo Sensor {{
      PivotID "v_sensor_slot"
      Prefab {ref(SENSOR_TURRETS[""])}
@@ -2111,6 +2193,9 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 {indent(nl.join(CONTEXTS), 4)}
    }}
    additionalActions {{
+    SCR_ToggleHandbrakeAction "{{60DE778F7045386D}}" : "{{42CDFCACBE35291A}}Prefabs/Vehicles/Core/Configs/ToggleHandBrakeFromInsideAction.conf" {{
+     m_eShownInVehicleState IN_VEHICLE_PILOT
+    }}
     SCR_PushVehicleAction {I("push")} {{
      ParentContextList {{
       "push" "engine_repair"
@@ -2177,6 +2262,10 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
 {indent(nl.join(marks), 3)}
   }}
 '''
+    labels = """    m_aAuthoredLabels {
+     ENTITYTYPE_VEHICLE TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Tropentarn
+    }
+""" if paint == "Sand" else ""      # filter "camouflage" of the Bundeswehr Mod
     slot = lambda n, prefab_, pivot=None, kind="EntitySlotInfo": f"    {kind} {n} {{\n" + (f"     PivotID \"{pivot}\"\n" if pivot else "") + f"     Prefab {ref(prefab_) if prefab_ else chr(34) * 2}\n    }}\n"
     slots_ = "".join(slot(n, p) for (n, _), p in zip(CAMO_SLOTS, CAMO[camo](role or "A1"))) if camo else ""
     lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else [])
@@ -2205,7 +2294,7 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
     Name "{title}"
     m_Image {ref(f"{PREVIEWS}/{name}.edds")}
-   }}
+{labels}   }}
   }}
 {role_block}{slots_block} }}
 }}''')

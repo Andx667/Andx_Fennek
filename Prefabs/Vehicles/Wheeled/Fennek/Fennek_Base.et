@@ -213,17 +213,17 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
    LightAction {
-    SCR_LightsPresenceUserAction "{D3C0463ACE14224A}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
+    TTT_FennekLightsAction "{D3C0463ACE14224A}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    SCR_LightsHiBeamsUserAction "{2D84910613F0FA12}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
+    TTT_FennekHighBeamAction "{2D84910613F0FA12}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    SCR_LightsHazardUserAction "{33A3F712D451B2FD}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
+    TTT_FennekHazardAction "{33A3F712D451B2FD}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
      ParentContextList {
       "light_hazard"
      }
@@ -398,8 +398,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      DoorInfoList {
       0
      }
+     BaseCoverage 0.4
      m_DefaultOccupantData SCR_DefaultOccupantData "{000AD9F81DA8EB40}" {
-      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
      }
     }
     CargoCompartmentSlot Observer : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
@@ -437,6 +438,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
       PivotID "passengerl_idle"
+      Offset 0 0 0.12
      }
      ForcedFreeLook 1
      SeatType 1
@@ -444,15 +446,16 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       0 2
      }
      UIInfo SCR_ActionUIInfo "{50870A10CE897250}" {
-      Name "Observer (sensor)"
+      Name "Commander (sensor)"
      }
+     BaseCoverage 0.4
      ContextName "passenger_l"
      CanTurnOut 1
      TurnOutDoorIdx 2
      AutoConnectToTurret "SensorTurret"
      AutoConnectContextIndices 0x4 0
      m_DefaultOccupantData SCR_DefaultOccupantData "{48E18D9658501B7A}" {
-      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
      }
     }
    }
@@ -460,12 +463,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
     Name "Fennek"
-    m_sFaction "US"
+    m_sFaction "BWAR"
     m_aAuthoredLabels + {
-     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED
+     TRAIT_ARMOR TRAIT_ARMED TRAIT_OPTICS TRAIT_PASSENGERS_SMALL TRAIT_SUPPLYSTORAGE_SMALL VEHICLE_APC CONTENT_MODDED BWAR_CAMO_Flecktarn
     }
     m_aAutoLabels {
-     FACTION_US SIZE_M
+     FACTION_BWAR SIZE_M
     }
     m_EntityBudgetCost {
      SCR_EntityBudgetValue "{38DB4C2C47446B33}" {
@@ -548,7 +551,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    m_sDamagedParticle "{838A58A1470EA1CD}Particles/Vehicle/Vehicle_smoke_LAV25_exhaust_damaged_01.ptc"
   }
   SCR_VehicleFactionAffiliationComponent "{5882CBD9AC741CEC}" {
-   "faction affiliation" "US"
+   "faction affiliation" "BWAR"
   }
   ChimeraAIVehicleControlComponent "{61C2E46781A66E82}" {
    components {
@@ -945,6 +948,19 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     "Fennek_Door_L" "Fennek_Door_R"
    }
   }
+  BWAR_BMSComponent "{EE89D323A25C6124}" {
+   m_aUserCompartments {
+    "Observer"
+   }
+   m_OwnSymbol SCR_MilitarySymbol "{2784170B2BE5443B}" {
+    m_Identity BLUFOR
+    m_Dimension LAND
+    m_Icons 258
+   }
+   m_aBootCredits {
+    "Loading map data" "Checking position" "Starting data link"
+   }
+  }
   TTT_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
    m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
   }
@@ -985,6 +1001,16 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     EntitySlotInfo Window_Covers {
      PivotID "v_root"
      Prefab ""
+    }
+    EntitySlotInfo BMS_Screen {
+     PivotID "v_root"
+     Prefab "{443CD7D22966F049}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_BMS_Screen.et"
+    }
+    EntitySlotInfo ShadowAO {
+     PivotID "v_body"
+     Offset 0 -0.6 0
+     Angles 90 0 0
+     Prefab "{6EDC0D5E8CDB4B68}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_shadow.et"
     }
     RegisteringComponentSlotInfo Sensor {
      PivotID "v_sensor_slot"
@@ -1141,7 +1167,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       PivotID "v_console"
       Offset 0 -0.25 -0.05
      }
-     Radius 0.3
+     Radius 0.2
      Omnidirectional 1
     }
     UserActionContext "{55CF5383E20C22ED}" {
@@ -1151,6 +1177,24 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
       Offset 0 0 0
      }
      Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{2B677B95A46A4F29}" {
+     ContextName "bms"
+     Position PointInfo "{E4C0C4178FD60F19}" {
+      PivotID "v_body"
+      Offset -0.135 0.93 0.36
+     }
+     Radius 0.13
+     Omnidirectional 1
+    }
+    UserActionContext "{15C8D68B0A90196B}" {
+     ContextName "bms_power"
+     Position PointInfo "{16C66B377243DC95}" {
+      PivotID "v_body"
+      Offset -0.2 0.81 0.34
+     }
+     Radius 0.05
      Omnidirectional 1
     }
     UserActionContext "{EFC92F5CEDA588ED}" {
@@ -1180,13 +1224,22 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.4
      Omnidirectional 1
     }
-    UserActionContext "{1764570A7DECE152}" {
-     ContextName "convoy_light"
-     Position PointInfo "{CE83A6319CF40167}" {
+    UserActionContext "{EF7E3946FA70814E}" {
+     ContextName "convoy_switch"
+     Position PointInfo "{454EFD9A2CC627C3}" {
       PivotID "v_body"
-      Offset -0.32 0.47 -2.4
+      Offset -0.43 0.595 1.45
      }
-     Radius 0.25
+     Radius 0.05
+     Omnidirectional 1
+    }
+    UserActionContext "{C5CCEAB1AEC653D4}" {
+     ContextName "driver_screen"
+     Position PointInfo "{B46B2CE194A5D656}" {
+      PivotID "v_body"
+      Offset 0.4 0.68 1.45
+     }
+     Radius 0.08
      Omnidirectional 1
     }
     UserActionContext "{8E2C7638CB8CEF22}" {
@@ -1321,6 +1374,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
    }
    additionalActions {
+    SCR_ToggleHandbrakeAction "{60DE778F7045386D}" : "{42CDFCACBE35291A}Prefabs/Vehicles/Core/Configs/ToggleHandBrakeFromInsideAction.conf" {
+     m_eShownInVehicleState IN_VEHICLE_PILOT
+    }
     SCR_PushVehicleAction "{F30B2F832E3EA2DA}" {
      ParentContextList {
       "push" "engine_repair"
@@ -1346,6 +1402,40 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     SCR_ResourceContainerVehicleUnloadAction "{AE0B8E66CC3345B1}" : "{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf" {
      ParentContextList {
       "door_l01" "door_r01"
+     }
+    }
+    BWAR_BMSOpenUserAction "{5D6FB253E29A273A}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{EAACB65E42F7F679}" {
+      Name "#BWAR-BMS-Open"
+     }
+    }
+    BWAR_BMSZoomUserAction "{1813F33A9424BFD8}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{667B4D2792E80953}" {
+      Name "#BWAR-BMS-Zoom"
+     }
+     Duration -1
+     PerformPerFrame 1
+    }
+    BWAR_BMSFollowUserAction "{7D42404C89912AA0}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{94E724E4C532C76C}" {
+      Name "#BWAR-BMS-FollowOn"
+     }
+    }
+    BWAR_BMSPowerUserAction "{98EAB9635F679154}" {
+     ParentContextList {
+      "bms_power"
+     }
+     UIInfo SCR_ActionUIInfo "{A7031CCEB988EEF7}" {
+      Name "#BWAR-BMS-PowerOn"
      }
     }
     TTT_FennekSignalAction "{8CB0B22369A6FEBB}" {
@@ -1405,7 +1495,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     TTT_FennekConvoyLightAction "{FF197909834B43D1}" {
      ParentContextList {
-      "driver_idle" "convoy_light"
+      "convoy_switch"
      }
     }
     TTT_FennekGroundSensorStoreAction "{85922A9ABEA08B67}" {
@@ -1415,7 +1505,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     }
     TTT_FennekGroundSensorReadAction "{8B62A9DF686B63F8}" {
      ParentContextList {
-      "console" "console_r" "driver_idle" "ground_sensor"
+      "console" "console_r" "driver_screen" "ground_sensor"
      }
     }
     TTT_FennekCamouflageAction "{3553B345D9010611}" {

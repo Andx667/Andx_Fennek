@@ -110,6 +110,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      }
      PassengerPositionInfo EntitySlotInfo "{B1CB25848A3D93A8}" {
       PivotID "v_seat_gunner"
+      Offset 0 0 0.12
      }
      ForcedFreeLook 1
      SeatType 1
@@ -119,13 +120,13 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       0 1
      }
      UIInfo SCR_ActionUIInfo "{50870A10DCCDED83}" {
-      Name "Commander (weapon station)"
+      Name "Gunner (weapon station)"
       m_sIconName "veh_gunner"
      }
-     BaseCoverage 1
+     BaseCoverage 0.4
      AllowAiming 0
      m_DefaultOccupantData SCR_DefaultOccupantData "{DB42E39FA270B1FB}" {
-      m_sDefaultOccupantPrefab "{E1CB513B8B9B08F4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Crew.et"
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
      }
     }
    }

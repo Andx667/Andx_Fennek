@@ -7,7 +7,7 @@ MatPBRMulti {
  Roughness_1 1.2
  VFXMap "{E9602B753B4E7BBA}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_VFX.edds"
  UVSrcDirt "UV set 2"
- DirtOpacity 0.1
+ DirtOpacity 0.3
  DirtLayerSharpness 0.8
  DirtColor 0.13 0.112 0.085 1
  DirtRoughness 1.6
@@ -18,7 +18,7 @@ MatPBRMulti {
   TilingV 0.7
  }
  UVSrcMud "UV set 2"
- MudOpacity 0
+ MudOpacity 0.06
  MudColor 0.11 0.098 0.08 1
  MudRoughness 2
  MudMetalness 0

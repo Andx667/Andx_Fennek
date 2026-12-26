@@ -10,6 +10,8 @@
 2. Search for **TTT Fennek** and subscribe.
 3. Enable the addon, or join a server that uses it.
 
+The Fennek needs the **Bundeswehr Mod** (about 4 GB). The Workshop offers to download it together with the Fennek.
+
 ## Choose a variant
 
 The scout car comes in two versions. The 1A2 is an upgrade of the 1A1 that the Bundeswehr introduced [from 2012 for Afghanistan](http://tank-masters.de/?page_id=401).
@@ -113,11 +115,11 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 
 !!! note "The search box does not find it"
 
-    The game's text search only knows names from its own translation tables. Use the filters instead. The Fennek is listed under the US faction, because the game has no Bundeswehr.
+    The game's text search only knows names from its own translation tables. Use the filters instead. The Fennek is listed under the **Bundeswehr** faction of the Bundeswehr Mod.
 
 !!! tip "With a crew"
 
-    The Fennek can be placed or filled with a crew. The soldiers are US vehicle crew, for the same reason. AI soldiers drive it and fire the weapon station.
+    The Fennek can be placed or filled with a crew. The soldiers are Bundeswehr crewmen from the Bundeswehr Mod. AI soldiers drive it and fire the weapon station.
 
 ## Your first drive
 
@@ -133,8 +135,8 @@ All special functions work like doors: look at the part and use the action that 
 | --- | --- |
 | Roof | Open and close the hatches |
 | Doors | Get in, get out, open and close. From outside also the trunk, and loading or unloading supplies |
-| Observer's console (rear left) | Raise the mast, read the ground sensor reports |
-| Commander's console (rear right) | Read the ground sensor reports |
+| Commander's console (rear left) | Raise the mast, read the ground sensor reports |
+| Gunner's console (rear right) | Read the ground sensor reports |
 | Mirrors | Fold and unfold |
 | Left rear flap | Take the sensor off the mast |
 | Front, at the winch | Take or stow the winch hook |

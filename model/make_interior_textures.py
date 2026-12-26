@@ -50,6 +50,7 @@ for i in range(4): x, y = 196 + 48 * (i % 2), 160 + 52 * (i // 2); p.d.ellipse((
 p.text(170, 60, 'WINDE', 20); p.text(170, 274, 'EIN   AUS', 16); p.knob(395, 120, 40, 'LICHT'); p.knob(490, 230, 28, 'GEBLÄSE'); p.knob(490, 340, 28, 'HEIZUNG'); p.box((330, 210, 430, 410), (150, 152, 150)); p.text(380, 235, 'REIFEN', 15, DARK)
 for i in range(4): p.lamp((346 + 0, 256 + 36 * i, 414, 284 + 36 * i), (60, 90, 60) if i else (70, 200, 90), i == 0); p.text(380, 270 + 36 * i, ('STRASSE', 'GELÄNDE', 'SAND', 'NOT')[i], 13)
 for i in range(5): p.lamp((40 + 54 * i, 330, 84 + 54 * i, 392), DARK)
+p.d.rectangle((166, 402, 174, 432), fill=WHITE); p.d.rectangle((155, 413, 185, 421), fill=WHITE)      # white cross: convoy marker, switch above it
 p.done()
 p = P('monitor', (40, 45, 52)); p.screws(14)
 for i in range(9): p.d.line((14, 40 + 34 * i, 40, 40 + 34 * i), fill=(12, 12, 13), width=9); p.d.line((368, 40 + 34 * i, 394, 40 + 34 * i), fill=(12, 12, 13), width=9)
@@ -61,11 +62,11 @@ for i, t in enumerate(('⇧', '−', '+', '↵')): p.box((190 + 72 * i, 24, 234 
 for x, y, r, t in ((80, 60, 24, 'HELL'), (80, 200, 24, 'KONTR'), (80, 330, 24, 'FILTER'), (250, 160, 22, 'BEREICH'), (250, 290, 22, 'NIVEAU'), (390, 160, 22, 'POL'), (390, 300, 26, 'FOKUS'), (545, 80, 32, 'BETRIEB'), (545, 210, 22, 'TV FELD'), (545, 330, 26, 'TV FOKUS')): p.knob(x, y, r, t)
 p.done()
 p = P('keypad', (28, 29, 30)); p.box((40, 40, 260, 230), (24, 38, 28), rad=6)
-for i, t in enumerate(('ZIEL 1  4210 m', 'AZ 0372  EL +12', '32U NC 481 902', 'LASER BEREIT')): p.text(54, 66 + 42 * i, t, 22, (130, 230, 120), True, 'lm')
+for i, t in enumerate(('WAFFE GESICHERT', 'AZ 0372  EL +12', 'E 0600 m', 'LASER BEREIT')): p.text(54, 66 + 42 * i, t, 22, (130, 230, 120), True, 'lm')
 p.d.ellipse((310, 50, 450, 190), fill=(16, 17, 17), outline=WHITE, width=3)
 for i in range(12): a = math.radians(30 * i); p.d.line((380 + 50 * math.cos(a), 120 + 50 * math.sin(a), 380 + 62 * math.cos(a), 120 + 62 * math.sin(a)), fill=WHITE, width=3)
 for i in range(16): x, y = 44 + 73 * (i % 8), 262 + 72 * (i // 8); p.box((x, y, x + 58, y + 54), RED if i == 7 else (44, 46, 46), (150, 150, 146)); p.text(x + 29, y + 27, ('1', '2', '3', '4', '5', 'F1', 'F2', 'LSR', '6', '7', '8', '9', '0', 'F3', 'F4', 'ENT')[i], 19)
-for i in range(3): p.box((490, 48 + 62 * i, 600, 94 + 62 * i), (44, 46, 46), (150, 150, 146)); p.text(545, 71 + 62 * i, ('MESSEN', 'NORD', 'KARTE')[i], 18)
+for i in range(3): p.box((490, 48 + 62 * i, 600, 94 + 62 * i), (44, 46, 46), (150, 150, 146)); p.text(545, 71 + 62 * i, ('MESSEN', 'STAB', 'SICHERN')[i], 18)
 p.done()
 p = P('atm', GREEN); p.screws(20, nx=3, ny=3); p.box((70, 50, 718, 536), (14, 15, 15), rad=6)
 for i in range(4): p.lamp((90 + 66 * i, 566, 112 + 66 * i, 588), ((60, 200, 80), RED)[i % 2], i in (0, 2))
@@ -90,7 +91,20 @@ p = P('breaker', (44, 46, 46)); p.screws(14, nx=4)
 for i in range(24): x, y = 40 + 53 * (i % 12), 60 + 120 * (i // 12); p.d.ellipse((x, y, x + 36, y + 36), fill=(12, 12, 12), outline=(150, 150, 150), width=3); p.text(x + 18, y + 18, str((5, 10, 15, 25)[i % 4]), 15); p.d.rectangle((x - 2, y + 46, x + 40, y + 66), fill=(180, 180, 172))
 p.done()
 a = np.asarray(im, float); n = rng.standard_normal(a.shape[:2]); d = np.asarray(Image.fromarray(((n * 40 + 128).clip(0, 255)).astype('uint8')).filter(ImageFilter.GaussianBlur(6)), float) - 128
-a = a * (1 + .012 * n + .02 * d / 3)[..., None]; Image.fromarray(np.dstack([a.clip(0, 255), np.full(a.shape[:2], 135) + d]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Interior_Panels_BCR.tif', compression='tiff_lzw'); em.save(f'{OUT}/Fennek_Interior_Panels_EM.tif', compression='tiff_lzw')
+a = a * (1 + .012 * n + .02 * d / 3)[..., None]
+# use: dust that settled, rubbed grime, fine scratches down to the metal
+def soft(seed, r_, lo, hi):
+    q = 0; g_ = np.random.default_rng(seed); k_ = 4; h_, b_ = a.shape[0] // k_, a.shape[1] // k_; fy, fx = np.fft.fftfreq(h_)[:, None], np.fft.rfftfreq(b_)
+    for f_, w_ in ((r_, 1), (r_ / 2.5, .55), (r_ / 6, .3)):      # clouds in three sizes, blurred: no squares
+        n_ = np.fft.irfft2(np.fft.rfft2(g_.normal(0, 1, (h_, b_))) * np.exp(-2 * (math.pi * max(f_ / k_ / 2, .8)) ** 2 * (fx ** 2 + fy ** 2)), (h_, b_)); q = q + w_ * (n_ - n_.mean()) / n_.std()
+    q = np.asarray(Image.fromarray(((q - q.mean()) / q.std()).astype('float32')).resize((a.shape[1], a.shape[0]), Image.BICUBIC), float); return ((q - lo) / (hi - lo)).clip(0, 1)
+dust = (.08 + .16 * soft(31, 90, -.6, 1.8) + .10 * soft(32, 14, .2, 2.2))[..., None]; a = a * (1 - dust) + np.array((112, 100, 80)) * dust
+a *= 1 - .24 * soft(33, 46, .5, 2.4)[..., None]
+sc_ = Image.new('L', (a.shape[1], a.shape[0])); sd = ImageDraw.Draw(sc_); g_ = np.random.default_rng(34)
+for _ in range(420):
+    x_, y_, w_, l_ = g_.uniform(0, 2048), g_.uniform(0, 2048), g_.uniform(-.5, .5) + (math.pi if g_.random() < .5 else 0) + (math.pi / 2 if g_.random() < .3 else 0), g_.exponential(26) + 5; sd.line((x_, y_, x_ + l_ * math.cos(w_), y_ + l_ * math.sin(w_)), fill=int(g_.uniform(15, 80)), width=1)
+sq = np.asarray(sc_, float)[..., None] / 255; a = a * (1 - sq) + np.array((150, 150, 146)) * sq
+Image.fromarray(np.dstack([a.clip(0, 255), np.full(a.shape[:2], 135) + d]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Interior_Panels_BCR.tif', compression='tiff_lzw'); em.save(f'{OUT}/Fennek_Interior_Panels_EM.tif', compression='tiff_lzw')
 # ---- screens ----
 def nz(w, h, s, lo, hi, p):
     f = np.hypot(np.fft.fftfreq(h, 1 / h)[:, None], np.fft.rfftfreq(w, 1 / w)[None]); q = np.where(f > 0, f, 1); n = np.fft.irfft2(np.fft.rfft2(np.random.default_rng(s).standard_normal((h, w))) * np.exp(-(q / hi) ** 4) * (f >= lo) * q ** -p, s=(h, w)); return (n - n.mean()) / n.std()
@@ -106,11 +120,13 @@ crt(np.asarray(r, float), 'Fennek_Screen_Rear_EM.tif')
 g = 255 - scene(1024, 768, 9, .45); r = Image.fromarray(np.dstack([g * .75] * 3).clip(0, 255).astype('uint8')); d = ImageDraw.Draw(r); W = (245, 245, 245)
 for a_, b_ in (((512, 300), (512, 364)), ((512, 404), (512, 468)), ((400, 384), (492, 384)), ((532, 384), (624, 384))): d.line((*a_, *b_), fill=W, width=3)
 d.rectangle((640, 372, 664, 386), fill=(250, 250, 250)); d.rectangle((632, 384, 676, 396), fill=(235, 235, 235)); d.text((40, 36), 'WBG  NFOV  WEISS HEISS', font=F(26), fill=W); d.text((40, 700), 'AZ 0372   EL +0012', font=F(26), fill=W); d.text((760, 700), 'E 4210 m', font=F(26), fill=W); crt(np.asarray(r, float), 'Fennek_Screen_Thermal_EM.tif')
-h = nz(1024, 768, 21, 1, 14, 1.4); wood = nz(1024, 768, 22, 2, 30, .9) > .7; a = np.where(wood[..., None], (150, 190, 130), (226, 224, 204)).astype(float); c = np.abs((h * 5) % 1 - .5) > .46; a[c] = (170, 120, 80); r = Image.fromarray(a.astype('uint8')); d = ImageDraw.Draw(r)
-for i in range(1, 8): d.line((i * 128, 0, i * 128, 768), fill=(90, 120, 170)); d.line((0, i * 128, 1024, i * 128), fill=(90, 120, 170))
-d.line([(0, 520), (260, 470), (500, 520), (760, 380), (1024, 340)], fill=(200, 60, 50), width=7); d.line([(500, 520), (560, 768)], fill=(235, 200, 90), width=5)
-def unit(x, y, c, t): d.rectangle((x - 34, y - 22, x + 34, y + 22), fill=c, outline=(0, 0, 0), width=3); d.line((x - 34, y + 22, x + 34, y - 22), fill=(0, 0, 0), width=3); d.text((x + 42, y - 14), t, font=F(24), fill=(0, 0, 0))
-unit(500, 470, (128, 200, 255), '4/L3'); unit(330, 560, (128, 200, 255), '4/L2'); unit(790, 200, (255, 128, 128), '?'); d.rectangle((0, 0, 1024, 40), fill=(60, 70, 60)); d.text((14, 6), 'LAGEKARTE   32U NC 481 902   1:50 000', font=F(24), fill=(235, 235, 225)); crt(np.asarray(r, float) * .85, 'Fennek_Screen_Map_EM.tif')
+# commander: day picture of the weapon station's sight with range, rounds and aiming mark
+g = scene(1024, 768, 15, .42); r = Image.fromarray(np.dstack([g * .30, g * .34, g * .27]).clip(0, 255).astype('uint8')); d = ImageDraw.Draw(r); W = (150, 255, 140)
+for a_, b_ in (((512, 250), (512, 356)), ((512, 412), (512, 560)), ((330, 384), (484, 384)), ((540, 384), (694, 384))): d.line((*a_, *b_), fill=W, width=4)
+d.ellipse((508, 380, 516, 388), fill=W)
+for q in range(1, 5): d.line((512 - 26 + 4 * q, 412 + 34 * q, 512 + 26 - 4 * q, 412 + 34 * q), fill=W, width=3); [d.line((512 + s_ * (60 + 34 * q), 374, 512 + s_ * (60 + 34 * q), 394), fill=W, width=3) for s_ in (-1, 1)]
+d.rectangle((0, 0, 1024, 58), fill=(16, 22, 16)); d.rectangle((0, 706, 1024, 768), fill=(16, 22, 16)); d.text((24, 12), 'WAFFENSTATION   TAGSICHT   3x', font=F(30), fill=W); d.text((770, 12), 'GESICHERT', font=F(30), fill=(255, 190, 70)); d.text((24, 720), 'AZ 0372   EL +012', font=F(30), fill=W); d.text((440, 720), 'E 0600 m', font=F(30), fill=W); d.text((770, 720), 'LSR BEREIT', font=F(30), fill=W)
+crt(np.asarray(r, float), 'Fennek_Screen_Weapon_EM.tif')
 # ---- markings, alpha = coverage ----
 S = 2; W, H_ = K['size']; m = Image.new('RGBA', (W * S, H_ * S), (128, 128, 128, 0)); d = ImageDraw.Draw(m); R = lambda k: [q * S for q in K[k]]
 x, y, w, h = R('cross'); U = w / 2                         # traced from photo 01: dark cross between broad white edges

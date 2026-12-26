@@ -11,13 +11,15 @@ Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, by the [Tactical Tra
 | JFST | KMW 1530 | Fire support |
 | Pionier | KMW 1530 or FLW 200 | Engineers |
 
-All have a crew of three, a winch, smoke launchers, a reversing camera, four paint schemes and changeable plates and signs. All but the Pionier carry a sensor mast; the sensor also works on a tripod. No other mod is needed.
+All have a crew of three, a winch, smoke launchers, a reversing camera, four paint schemes and changeable plates and signs. All but the Pionier carry a sensor mast; the sensor also works on a tripod.
+
+**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). The commander's map screen is its battle management system.
 
 **Status:** works in Workbench with one player. Not tested on a server. See the [known limits](docs/known-limits.md).
 
 ## Quick start
 
-1. Install Arma Reforger and Arma Reforger Tools.
+1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop.
 2. In the Workbench launcher, add the existing project `addon.gproj` and open it.
 3. Run `python tools/workbench.py import` to build the resources.
 4. Place a prefab from `Prefabs/Vehicles/Wheeled/Fennek`, or pick the Fennek in the Game Master.

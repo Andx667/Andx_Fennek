@@ -26,7 +26,7 @@ The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. This 
 
 | | |
 | --- | --- |
-| Crew | 3 (driver, observer, commander) |
+| Crew | 3 (driver, commander, gunner) |
 | Weight | about 10 t |
 | Engine | 179 kW diesel |
 | Fuel | 230 l |

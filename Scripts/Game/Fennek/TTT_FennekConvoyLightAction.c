@@ -1,4 +1,4 @@
-//! Switches the lamp of the convoy marker at the rear, from the driver's place or at the marker itself.
+//! Switches the lamp of the convoy marker at the rear, with a switch on the dashboard. Only the driver can use it.
 //! The marker uses the game's search light type, which nothing else on the vehicle needs.
 class TTT_FennekConvoyLightAction : ScriptedUserAction
 {
@@ -13,7 +13,7 @@ class TTT_FennekConvoyLightAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Lights != null;
+		return m_Lights && TTT_FennekDriver.IsDriver(user, GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

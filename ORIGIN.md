@@ -15,6 +15,8 @@ The Blender scripts are in [`model`](model/HANDOVER.md). The reference images ar
 
 Weapon functions, ammunition, sounds and effects belong to Arma Reforger. The addon refers to them and contains no files from the game.
 
+The map system on the commander's second screen (scripts, layout and screen material) belongs to the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C). The addon depends on that mod, refers to these parts and contains none of its files.
+
 ## References
 
 Used for shape and equipment only. None of these pictures or texts are in the addon.

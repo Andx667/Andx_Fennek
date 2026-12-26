@@ -1,0 +1,7 @@
+DeferredDecalEntity : "{2E838C00E0B47DA5}Prefabs/Vehicles/Core/Vehicle_shadow_base.et" {
+ ID "6EDC0D5E8CDB4B68"
+ Box BoundingVolume "{92D4AF81C2855C4C}" {
+  Size 3.9 7 0.8
+ }
+ Material "{803671986C620359}Assets/Vehicles/Wheeled/M998/Data/M998_shadow.emat"
+}
