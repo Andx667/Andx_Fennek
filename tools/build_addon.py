@@ -1312,10 +1312,12 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
  }}
 {indent(extra, 1)}
  m_sMountBone "{bone}"
+ m_sCamera "{'BAA' if key.startswith('sensor') else 'WAFFENSTATION'}   {'NACHTSICHT' if key.endswith('night') else 'TAGSICHT'}"
  m_sReticleTexture {tex("Fennek_Reticle_UI")}
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
- m_fVignetteScale 1.6
+ m_ReticleColor 1 1 1 1
+ m_fRollScale 0
  m_fReticleAngularSize 4.584
  m_fReticlePortion 1
  m_fReticleBaseZoom 4

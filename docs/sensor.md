@@ -15,7 +15,7 @@ Take the **commander's seat** (rear left) and aim as with a weapon.
 | Hold middle mouse button | Laser rangefinder: distance and map grid of the target, up to 5000 m |
 | Middle mouse button | Switch between day and night sight |
 
-The line at the bottom shows the direction in degrees (`AZ`), the distance in metres (`LRF`) and the position of the target on the map (`GRID`). The sensor zooms from 4x to 20x.
+You see the picture of the camera on a screen. The top line names the camera (`TAGSICHT` for day, `NACHTSICHT` for night) and the zoom. The line at the bottom shows the direction in degrees (`AZ`), the distance in metres (`LRF`) and the position of the target on the map (`GRID`). The sensor zooms from 4x to 20x.
 
 ![Night sight](images/game-night.jpg)
 

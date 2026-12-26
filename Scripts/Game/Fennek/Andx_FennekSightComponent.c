@@ -10,6 +10,16 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected const string ACTION_RANGE = "WeaponZeroing";
 	protected const string CONTEXT_AIM = "TurretMovementContext";
 
+	// The crew looks at the picture of a camera on a screen: 4:3, with a data line above and below. The game's own layout for sights is a round eyepiece, whose parts are hidden meanwhile
+	protected const string LAYOUT_ROOT = "Optic_DefaultLayout";
+	protected const string LAYOUT_FRONT = "HFrontObjective";
+	protected const string LAYOUT_REAR = "HRearEyePiece";
+	protected static const ref array<string> EYEPIECE = {"ImgPaddingLeft", "ImgPaddingRight", "ImgPaddingTop", "ImgPaddingBottom", "ImgVignette", "ImgScratches", "ImgDust", "BlurObjective"};
+	protected const float SCREEN_HEIGHT = 0.9; // part of the monitor's height
+	protected const float SCREEN_ASPECT = 1.3333;
+	protected const float SCREEN_EDGE = 3;
+	protected const int TEXT_SIZE = 28;
+
 	[Attribute("", UIWidgets.Auto, desc: "Ranges in metres, rising")]
 	protected ref array<float> m_aRanges;
 
@@ -18,6 +28,9 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 
 	[Attribute("3000", UIWidgets.EditBox, desc: "Reach of the laser rangefinder in metres")]
 	protected float m_fLaserReach;
+
+	[Attribute("TAGSICHT", UIWidgets.EditBox, desc: "Name of station and camera, shown above the picture as on the screen of the console")]
+	protected string m_sCamera;
 
 	[Attribute("0", UIWidgets.CheckBox, desc: "Sensor head: shows direction and target grid, and looks from the tripod while the sensor is deployed")]
 	protected bool m_bObserver;
@@ -33,8 +46,13 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	protected Andx_FennekLoaderComponent m_Loader;
 	protected Andx_FennekSensorComponent m_Sensor;
 	protected bool m_bLoadingShown;
+	protected Widget m_wScreen; // frame around the picture, holds the widgets below
+	protected TextWidget m_wCamera;
+	protected TextWidget m_wZoom;
 	protected TextWidget m_wRange;
 	protected Widget m_wDark; // covers the picture without a signal
+	protected float m_fShownZoom;
+	protected static Andx_FennekSightComponent s_ScreenUser; // day and night sight use the same layout
 	protected vector m_aMount[4];
 	protected bool m_bMountStored;
 
@@ -171,6 +189,12 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 				m_wDark.SetVisible(m_bNoSignal);
 		}
 
+		if (m_wZoom && m_SightsFovInfo && m_fShownZoom != m_SightsFovInfo.GetCurrentZoom())
+		{
+			m_fShownZoom = m_SightsFovInfo.GetCurrentZoom();
+			m_wZoom.SetText(Math.Round(m_fShownZoom).ToString() + "x");
+		}
+
 		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
 		if (!m_Loader)
 			m_Loader = Andx_FennekLoaderComponent.Cast(owner.FindComponent(Andx_FennekLoaderComponent));
@@ -280,9 +304,118 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Hides or shows the round eyepiece of the game's layout for sights. The opacity of all these parts is 1 there
+	protected static void ShowEyepiece(Widget root, bool show)
+	{
+		float opacity = 0;
+		if (show)
+			opacity = 1;
+
+		Widget rear = root.FindAnyWidget(LAYOUT_REAR);
+		if (rear)
+			rear.SetOpacity(opacity);
+
+		Widget front = root.FindAnyWidget(LAYOUT_FRONT);
+		if (!front)
+			return;
+
+		foreach (string name : EYEPIECE)
+		{
+			Widget part = front.FindAnyWidget(name);
+			if (part)
+				part.SetOpacity(opacity);
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected Widget Area(float left, float top, float right, float bottom, vector offsetMin, vector offsetMax, Color color, int sort)
+	{
+		Widget area = GetGame().GetWorkspace().CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR | WidgetFlags.STRETCH | WidgetFlags.BLEND, color, sort, m_wScreen);
+		if (!area)
+			return null;
+
+		FrameSlot.SetAnchorMin(area, left, top);
+		FrameSlot.SetAnchorMax(area, right, bottom);
+		FrameSlot.SetOffsets(area, offsetMin[0], offsetMin[1], offsetMax[0], offsetMax[1]);
+		return area;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Covers everything outside a rectangle in the middle, measured from the centre
+	protected void Surround(float x, float y, Color color, int sort)
+	{
+		Area(0, 0, 0.5, 1, "0 0 0", Vector(x, 0, 0), color, sort);
+		Area(0.5, 0, 1, 1, Vector(x, 0, 0), "0 0 0", color, sort);
+		Area(0, 0, 1, 0.5, "0 0 0", Vector(0, y, 0), color, sort);
+		Area(0, 0.5, 1, 1, Vector(0, y, 0), "0 0 0", color, sort);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Text at a distance from the centre. align: 0 begins there, 1 ends there
+	protected TextWidget Line(float x, float y, float align)
+	{
+		TextWidget line = TextWidget.Cast(GetGame().GetWorkspace().CreateWidget(WidgetType.TextWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR, Color.FromRGBA(170, 255, 150, 255), 14, m_wScreen));
+		if (!line)
+			return null;
+
+		FrameSlot.SetAnchor(line, 0.5, 0.5);
+		FrameSlot.SetAlignment(line, align, 0.5);
+		FrameSlot.SetPos(line, x, y);
+		FrameSlot.SetSizeToContent(line, true);
+		line.SetExactFontSize(TEXT_SIZE);
+		return line;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected void OpenScreen()
+	{
+		if (m_wScreen)
+			return;
+
+		WorkspaceWidget workspace = GetGame().GetWorkspace();
+		Widget root = workspace.FindAnyWidget(LAYOUT_ROOT);
+		if (!root)
+			return;
+
+		m_wScreen = workspace.CreateWidget(WidgetType.FrameWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR, Color.White, 10, root);
+		if (!m_wScreen)
+			return;
+
+		FrameSlot.SetAnchorMin(m_wScreen, 0, 0);
+		FrameSlot.SetAnchorMax(m_wScreen, 1, 1);
+		FrameSlot.SetOffsets(m_wScreen, 0, 0, 0, 0);
+
+		ShowEyepiece(root, false);
+		s_ScreenUser = this;
+
+		float height = workspace.DPIUnscale(workspace.GetHeight());
+		float y = height * SCREEN_HEIGHT * 0.5;
+		float x = y * SCREEN_ASPECT;
+		float line = (y + height * 0.5) * 0.5; // middle of the strip above and below the picture
+
+		if (m_bObserver)
+		{
+			m_wDark = Area(0, 0, 1, 1, "0 0 0", "0 0 0", Color.Black, 11);
+			if (m_wDark)
+				m_wDark.SetVisible(false);
+		}
+
+		Surround(x, y, Color.FromRGBA(70, 74, 70, 255), 12);
+		Surround(x + SCREEN_EDGE, y + SCREEN_EDGE, Color.Black, 13);
+
+		m_wCamera = Line(-x, -line, 0);
+		if (m_wCamera)
+			m_wCamera.SetText(m_sCamera);
+
+		m_wZoom = Line(x, -line, 1);
+		m_fShownZoom = 0;
+		m_wRange = Line(0, line, 0.5);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override void OnSightADSActivated()
 	{
-		// The round picture always fills the height of the screen, whatever field of view the player has set
+		// The picture always fills the height of the screen, whatever field of view the player has set
 		SCR_SightsZoomFOVInfo zoom = SCR_SightsZoomFOVInfo.Cast(GetFOVInfo());
 		if (zoom)
 		{
@@ -293,32 +426,7 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		super.OnSightADSActivated();
 		GetGame().GetInputManager().AddActionListener(ACTION_RANGE, EActionTrigger.DOWN, ActionRange);
 
-		if (!m_wRange)
-		{
-			m_wRange = TextWidget.Cast(GetGame().GetWorkspace().CreateWidget(WidgetType.TextWidgetTypeID, WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR, Color.FromRGBA(170, 255, 150, 255), 10));
-			if (m_wRange)
-			{
-				FrameSlot.SetAnchorMin(m_wRange, 0.5, 0.5);
-				FrameSlot.SetAnchorMax(m_wRange, 0.5, 0.5);
-				FrameSlot.SetAlignment(m_wRange, 0.5, 0.5);
-				FrameSlot.SetPos(m_wRange, 0, 360);
-				FrameSlot.SetSizeToContent(m_wRange, true);
-				m_wRange.SetExactFontSize(30);
-				m_wRange.SetShadow(12, ARGB(255, 0, 0, 0), 1);
-			}
-		}
-
-		if (m_bObserver && !m_wDark)
-		{
-			m_wDark = GetGame().GetWorkspace().CreateWidget(WidgetType.ImageWidgetTypeID, WidgetFlags.IGNORE_CURSOR | WidgetFlags.STRETCH | WidgetFlags.BLEND, Color.Black, 9);
-			if (m_wDark)
-			{
-				FrameSlot.SetAnchorMin(m_wDark, 0, 0);
-				FrameSlot.SetAnchorMax(m_wDark, 1, 1);
-				FrameSlot.SetOffsets(m_wDark, 0, 0, 0, 0);
-				m_wDark.SetVisible(false);
-			}
-		}
+		OpenScreen();
 
 		if (m_fRange == 0 && m_aRanges && !m_aRanges.IsEmpty())
 			m_fRange = m_aRanges[Math.Min(2, m_aRanges.Count() - 1)];
@@ -343,13 +451,25 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 		if (GetGame() && GetGame().GetInputManager())
 			GetGame().GetInputManager().RemoveActionListener(ACTION_RANGE, EActionTrigger.DOWN, ActionRange);
 
-		if (m_wRange)
-			m_wRange.RemoveFromHierarchy();
+		if (m_wScreen)
+			m_wScreen.RemoveFromHierarchy();
+		m_wScreen = null;
+		m_wCamera = null;
+		m_wZoom = null;
 		m_wRange = null;
-
-		if (m_wDark)
-			m_wDark.RemoveFromHierarchy();
 		m_wDark = null;
+
+		if (s_ScreenUser != this)
+			return;
+
+		// other sights use the same layout: give the eyepiece back
+		s_ScreenUser = null;
+		if (!GetGame() || !GetGame().GetWorkspace())
+			return;
+
+		Widget root = GetGame().GetWorkspace().FindAnyWidget(LAYOUT_ROOT);
+		if (root)
+			ShowEyepiece(root, true);
 	}
 
 	//------------------------------------------------------------------------------------------------
