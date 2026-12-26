@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "68DC0A1EDBD96C0E"
+ components {
+  MeshObject "{6A42C6863A72FC54}" {
+   Object "{ED2A075B35C580FD}Assets/Vehicles/Wheeled/Fennek/VehParts/Fennek_Sensor_Screen.xob"
+  }
+  Hierarchy "{90A71AB52C63F7E1}" {
+  }
+ }
+}

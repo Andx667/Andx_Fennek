@@ -941,6 +941,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition 0.070 1.535 -2.689
   }
+  Andx_FennekConsoleScreenComponent "{695A520ACFCC4FF5}" {
+   m_sNightMaterial "{3D110FE58DF9B519}Assets/Vehicles/Wheeled/Fennek/Data/Camera_Night_Console.emat"
+   m_sSensorScreen "{68DC0A1EDBD96C0E}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Sensor_Screen.et"
+   m_sWeaponScreen "{73E9FBE263371523}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Weapon_Screen.et"
+   m_sReticle "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
+  }
   Andx_FennekHatchComponent "{3F683B44094DA691}" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
@@ -1448,13 +1454,23 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open hatch"
      m_sTextOff "Close hatch"
     }
-    Andx_FennekMastAction "{70C970F0E4AEE1A8}" {
+    Andx_FennekMastAction "{71C399A2D0DA4270}" {
      ParentContextList {
       "console"
      }
-     m_sSignalName "Fennek_Mast_Lift"
-     m_sTextOn "Raise sensor mast"
-     m_sTextOff "Lower sensor mast"
+     Duration -1
+     PerformPerFrame 1
+     m_bRaise 1
+     m_fTravelTime 6
+    }
+    Andx_FennekMastAction "{204D8722A2073468}" {
+     ParentContextList {
+      "console"
+     }
+     Duration -1
+     PerformPerFrame 1
+     m_bRaise 0
+     m_fTravelTime 6
     }
     Andx_FennekSignalAction "{79DA6D5D55223DCC}" {
      ParentContextList {

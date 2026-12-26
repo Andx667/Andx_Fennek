@@ -293,18 +293,22 @@ def console():
     """Views into the cabin"""
     t("time", "11")
     put("Fennek_1A2", f"{FIELD} 200", "0 1.6 -0.35 -0.42 1.05 0.5 60")
-    for name, camera in {"console-gunner": "0.44 1.44 -0.14 0.42 1.24 0.6 75", "driver": "0 1.47 0.74 0.03 1.13 1.7 74"}.items():
+    for name, camera in {"driver": "0 1.47 0.74 0.03 1.13 1.7 74"}.items():
         t("cam", camera, 3)
         save(shot(name), name, 1199, 658)
 
 
 def commander():
-    """The map screen only shows the map to a player on the seat"""
+    """The screens are only live for a player on the seat"""
     t("time", "11")
-    sit(f"{FIELD} 200", 1)
-    act("BMSPowerUserAction", 5)
+    sit(f"{FIELD} 40", 2)
     t("gm", "Nothing", 3)      # its camera can be moved, the player's cannot
-    for name, camera in {"console": "-0.36 1.5 0.05 -0.33 1.17 0.6 82", "console-map": "-0.12 1.46 0.05 0.02 1.32 0.6 70"}.items():
+    t("cam", "0.25 1.5 0.05 0.42 1.2 0.6 82", 3)
+    save(shot("console-gunner"), "console-gunner", 1199, 658)
+    sit(f"{FIELD} 40", 1)
+    act("BMSPowerUserAction", 5)
+    t("gm", "Nothing", 3)
+    for name, camera in {"console": "-0.36 1.5 0.02 -0.33 1.22 0.6 86", "console-map": "-0.12 1.46 0.05 0.02 1.32 0.6 70"}.items():
         t("cam", camera, 3)
         image = shot(name)
         save(image, name, 1199, 658)

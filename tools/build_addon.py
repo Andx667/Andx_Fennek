@@ -137,6 +137,8 @@ emat("Thermal_WhiteHot", cls="ThermalImagingEffect", TempConversionTex=tex("Fenn
 emat("Thermal_WhiteHot_Soft", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=25,
      DownsizePercent=38, UpsampleMethod="Bicubic")
 emat("Camera_BlackWhite", cls="ColorsEffect", Saturation=0)
+# night sight on the console: the game's material for it overexposes the small picture, so this is the normal exposure in the same green
+emat("Camera_Night_Console", cls='HDREffect : "{9DEECCABE8357209}Common/Postprocess/HDR.emat"', Saturation=0, ColorizationColor="0.242 1 0.094 0")
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Weapon", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
@@ -224,7 +226,7 @@ def model(name, folder="", lamp=None):
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "JFST_Kit": "Kits", "PI_Kit": "Kits", "MG5": "Weapons",
                                              "Wreck": "Dst", "Wreck_A2": "Dst", "Wreck_JFST": "Dst", "Wreck_PI": "Dst", "Wreck_PIA2": "Dst", "Mast": "Sensor", "Sensor_BAA2": "Sensor",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "BMS_Screen": "VehParts", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "BMS_Screen": "VehParts", "Sensor_Screen": "VehParts", "Weapon_Screen": "VehParts", "Wheel": "VehParts/Wheels"}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
@@ -233,7 +235,8 @@ LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicato
 REAR_SEAT = 0.12      # the crew of the two rear seats sits this far forward (m), so that a thick vest stays in front of the backrest
 MOVES = {
     "Hatch_Driver": ("v_hatch_driver", "Rotation", 0, 95, 0.9), "Hatch_Left": ("v_hatch_left", "Rotation", 0, 95, 0.9),
-    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 6), "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
+    "Mast_Lift": ("v_mast_lift", "Translate", 1, 0.88, 0.001),      # no smoothing: Andx_FennekMastAction moves the signal at the speed of the mast
+    "Reel_Flap": ("v_reel_flap", "Rotation", 0, 85, 1.2),
     "Mirror_Left": ("v_mirror_left", "Rotation", 1, 70, 0.6), "Mirror_Right": ("v_mirror_right", "Rotation", 1, -70, 0.6),
     "Door_L": ("v_door_l01", "Rotation", 1, 70, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -70, 0.7),
     "Seat_Left": ("passengerl_idle", "Translate", 2, round(0.35 - REAR_SEAT, 3), 0.9),       # moves the occupant under the hatch while looking out
@@ -550,6 +553,17 @@ BMS_SCREEN = prefab("Fennek_BMS_Screen", "VehParts", f'''GenericEntity {{
   }}
  }}
 }}''')
+# live pictures on the two consoles, only there for the player who sits in front of them: see Andx_FennekConsoleScreenComponent
+CONSOLE_SCREEN = {n: prefab(f"Fennek_{n}_Screen", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("consolescreenmesh")} {{
+   Object {ref(XOB[n + "_Screen"])}
+  }}
+  Hierarchy {I("consolescreenhierarchy")} {{
+  }}
+ }}
+}}''') for n in ("Sensor", "Weapon")}
 BMS = f'''  BWAR_BMSComponent {I("bms")} {{
    m_aUserCompartments {{
     "Observer"
@@ -768,7 +782,16 @@ GAME_ACTIONS = [
     game_action("SCR_ResourceContainerVehicleLoadAction", "supplyload", '"{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf"', ["door_l01", "door_r01"]),
     game_action("SCR_ResourceContainerVehicleUnloadAction", "supplyunload", '"{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf"', ["door_l01", "door_r01"])]
 ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
-           signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "Andx_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
+           *(f'''Andx_FennekMastAction {I(f"actMast{k}")} {{
+ ParentContextList {{
+  "console"
+ }}
+ Duration -1
+ PerformPerFrame 1
+ m_bRaise {r}
+ m_fTravelTime 6
+}}''' for k, r in (("Raise", 1), ("Lower", 0))),
+           signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "Andx_FennekReelFlapAction"),
            *(f'Andx_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
@@ -1329,7 +1352,7 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
  m_ReticleColor {"1 1 1 1" if screen else "0 0 0 1"}
-{"" if screen else " m_bScreen 0" + nl + " m_fVignetteScale 1.6" + nl} m_fRollScale 0
+{"" if screen else " m_bScreen 0" + nl + f' m_sConsoleMaterial {ref(f"{A}/Data/Thermal_WhiteHot.emat")}' + nl + ' m_sConsoleCamera "WAFFENSTATION   WBG"' + nl + " m_fVignetteScale 1.6" + nl} m_fRollScale 0
  m_fReticleAngularSize 4.584
  m_fReticlePortion 1
  m_fReticleBaseZoom 4
@@ -2173,6 +2196,12 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
+  }}
+  Andx_FennekConsoleScreenComponent {I("consolescreen")} {{
+   m_sNightMaterial {ref(f"{A}/Data/Camera_Night_Console.emat")}
+   m_sSensorScreen {ref(CONSOLE_SCREEN["Sensor"])}
+   m_sWeaponScreen {ref(CONSOLE_SCREEN["Weapon"])}
+   m_sReticle {tex("Fennek_Reticle_UI")}
   }}
   Andx_FennekHatchComponent {I("hatchscript")} {{
    m_sSignalName "Fennek_Hatch_Left"

@@ -50,8 +50,8 @@ ProcAnimSignalResClass {
      port 0
     }
    }
-   "Fade In Time" 6000
-   "Fade Out Time" 6000
+   "Fade In Time" 1
+   "Fade Out Time" 1
    "Fade In Type" "S-curve"
    "Fade Out Type" "S-curve"
   }

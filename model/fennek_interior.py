@@ -7,10 +7,12 @@ PANEL=mat('Interior_Panels',(.05,.05,.05),.5); FOAM=mat('Interior_Foam',(.035,.0
 S_REAR=mat('Screen_Rear',(.05,.06,.055),.2); S_THERM=mat('Screen_Thermal',(.05,.05,.05),.2); S_WEAPON=mat('Screen_Weapon',(.2,.2,.18),.2); S_BMS=mat('Screen_BMS',(.10,.14,.16),.2); MARK=mat('Markings',(.8,.8,.76),.7); MIR=mat('Mirror_Glass',(.5,.55,.58),.03,1)
 KEEPUV={'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Weapon','Screen_BMS','Markings'}
 parent_of=lambda o:o.parent==root       # the root never moves: no need to refresh the whole scene for every small part
-def quad(name,M,w,h,m,uv=(0,0,1,1),parent=root,off=0):
-    """textured rectangle in the local XZ plane, visible from -Y"""
-    me=bpy.data.meshes.new(name); me.from_pydata([(x*w/2,-off,z*h/2) for x,z in((-1,-1),(1,-1),(1,1),(-1,1))],[],[(0,1,2,3)]); me.materials.append(m); l=me.uv_layers.new(name='UVMap').data
-    for i,(u,v) in enumerate(((0,0),(1,0),(1,1),(0,1))): l[i].uv=(uv[0]+(uv[2]-uv[0])*u,uv[1]+(uv[3]-uv[1])*v)
+def quad(name,M,w,h,m,uv=(0,0,1,1),parent=root,off=0,rad=0):
+    """textured rectangle in the local XZ plane, visible from -Y; rad rounds the corners"""
+    c=[(0,0),(1,0),(1,1),(0,1)]
+    if rad: c=[(abs(x-rad/w*(1-math.cos(t))) if a in(0,3) else 1-rad/w*(1-math.cos(t)),rad/h*(1-math.sin(t)) if a<2 else 1-rad/h*(1-math.sin(t))) for a,x in((0,0),(1,1),(2,1),(3,0)) for t in((math.pi/2*(k/6 if a%2==0 else 1-k/6)) for k in range(7))]
+    me=bpy.data.meshes.new(name); me.from_pydata([((u-.5)*w,-off,(v-.5)*h) for u,v in c],[],[tuple(range(len(c)))]); me.materials.append(m); l=me.uv_layers.new(name='UVMap').data
+    for i,(u,v) in enumerate(c): l[i].uv=(uv[0]+(uv[2]-uv[0])*u,uv[1]+(uv[3]-uv[1])*v)
     o=O.new(name,me); col.objects.link(o); o.parent=parent; (parent_of(o) or bpy.context.view_layer.update()); o.matrix_world=M; return o
 def region(k,L=_PL):
     x,y,w,h=L[k]; W_,H_=L['size']; return (x/W_,1-(y+h)/H_,(x+w)/W_,1-y/H_)
@@ -94,7 +96,7 @@ box('Console_Carriage',(0,.47,1.612),(.20,.15,.022),IGREEN,.004); box('Console_H
 Ma=frame((-.170,.435,1.395),-6,6); c_=unit('Console_Computer','atm',Ma,.335,.085,IGREEN,.012); x,z=c_(394,293); quad('Screen_Weapon_View',Ma,.268,.201,S_WEAPON,off=.003).location=Ma@Vector((x,0,z))
 for i in range(4): x,z=c_(405+66*i,580); lbox('Console_Key_%d'%i,Ma,(x,-.004,z),(.018,.010,.015),BLACK,.002)
 Mk=frame((-.170,.385,1.165),-48,6); c_=unit('Console_Keypad','keypad',Mk,.300,.055,IGREEN,.01); x,z=c_(380,120); lcyl('Console_Dial',Mk,(x,-.008,z),.024,.018,BLACK,20)
-Mt=frame((.165,.425,1.415),-4,-6); c_=unit('Console_Monitor','crt',Mt,.300,.10,IGREEN,.014); x,z=c_(310,240); quad('Screen_Thermal_View',Mt,.236,.187,S_THERM,off=.003).location=Mt@Vector((x,0,z))
+Mt=frame((.165,.425,1.415),-4,-6); c_=unit('Console_Monitor','crt',Mt,.300,.10,IGREEN,.014); x,z=c_(310,240); quad('Screen_Thermal_View',Mt,.236,.187,S_THERM,off=.003,rad=.0165).location=Mt@Vector((x,0,z))
 Mi=frame((.165,.400,1.185),-14,-6); c_=unit('Console_IR_Panel','ircam',Mi,.300,.09,IGREEN,.01)
 for i,(px,py,r_) in enumerate(((80,60,24),(80,200,24),(80,330,24),(250,160,22),(250,290,22),(390,160,22),(390,300,26),(545,80,32),(545,210,22),(545,330,26))): x,z=c_(px,py); lcyl('Console_Knob_%d'%i,Mi,(x,-.009,z),r_*.00046,.018,BLACK,12)
 box('Console_Stick_Base',(.165,.315,1.045),(.15,.13,.045),BLACK,.012); lathe('Console_Stick_Boot',[(.034,0),(.030,.012),(.033,.018),(.024,.030),(.026,.036),(.016,.048)],'z',(.165,.315,1.067),BLACK,14); tube('Console_Stick',[(.165,.315,1.10),(.165,.305,1.175)],.016,BLACK,10); lcyl('Console_Stick_Button',frame((.165,.303,1.185)),(0,0,0),.008,.014,RED,10,'z'); tube('Console_Arm',fillet([(.165,.36,1.03),(.165,.52,1.03),(.0,.53,1.20),(0,.50,1.55)],.06),.016,IGREEN,8)

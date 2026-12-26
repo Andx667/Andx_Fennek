@@ -3,7 +3,7 @@ The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. It ca
 This mod was made with major contributions from AI. See "Made with AI" below.
 
 SEE WITHOUT BEING SEEN
-- Sensor mast rises 0.88 m above the roof
+- Sensor mast rises up to 0.88 m above the roof and stops at any height
 - Sensor with day camera, thermal camera, four zoom steps up to 20x (JFST 28x) and laser rangefinder. It shows direction, distance and map grid of the target
 - Set the sensor up on a tripod up to 40 m from the vehicle and watch its picture from inside
 - Two ground sensors that watch a road for you and report number, type, speed and direction of passing vehicles (1A1 and 1A2)
@@ -14,7 +14,7 @@ FIGHT IF YOU HAVE TO
 - Six smoke launchers
 
 A VEHICLE TO LIVE IN
-- Detailed interior with instruments, radios and console
+- Detailed interior with instruments, radios and live pictures of sensor and weapon sight on the consoles
 - Live reversing camera for the driver, on the JFST a thermal one with lines for the width of the vehicle
 - Commander and gunner can look out of their roof hatches
 - Working winch: pull yourself out or tow another vehicle

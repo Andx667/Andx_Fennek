@@ -1,4 +1,4 @@
-//! Opens or closes one moving part (hatch, mast, mirror, console) by switching its animation signal between 0 and 1.
+//! Opens or closes one moving part (hatch, flap, mirror) by switching its animation signal between 0 and 1.
 class Andx_FennekSignalAction : ScriptedUserAction
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.EditBox, desc: "Signal of the procedural animation")]

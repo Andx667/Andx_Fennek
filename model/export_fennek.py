@@ -313,6 +313,9 @@ for k,r in enumerate((1,.5,.25,.12)):
     print('LOD',o.name,'tris',len(o.data.polygons),'mats',[m.name for m in o.data.materials])
 save(C,'Fennek_Window_Covers')
 C=coll('Fennek_BMS_Screen'); me=O['Screen_BMS_View'].data.copy(); me.transform(O['Screen_BMS_View'].matrix_world); o=O.new('Fennek_BMS_Screen_LOD0',me); C.objects.link(o); me.name=o.name; uv2(me); save(C,'Fennek_BMS_Screen')
+# live pictures on the consoles, 0.8 mm in front of the printed ones; their material is the render target of the driver's screen, but these are not mirrored
+for n_,q in(('Sensor','Screen_Thermal_View'),('Weapon','Screen_Weapon_View')):
+    C=coll('Fennek_%s_Screen'%n_); q=O[q]; me=q.data.copy(); me.transform(q.matrix_world@Matrix.Translation((0,-.0008,0))); me.materials.clear(); me.materials.append(bpy.data.materials['Screen_Rear']); o=O.new('Fennek_%s_Screen_LOD0'%n_,me); C.objects.link(o); me.name=o.name; uv2(me); save(C,'Fennek_%s_Screen'%n_)
 C=coll('Fennek_Wheel'); inv=W('Wheel_FR').inverted()
 for k in range(4): lod('Fennek_Wheel',by['Wheel'],inv,None,k,C)
 TY='rubber_tire_4mm_min_C2BF4F9689827271'; collider('UCX_VC_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'VehicleComplex',TY); collider('UCX_FG_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'FireGeo',TY); save(C,'Fennek_Wheel')
@@ -343,6 +346,6 @@ for n,src in LIGHTS.items():
     e=O.new('interaction_point',None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(c); C.objects.link(e); save(C,'Lights/Fennek_Light_'+n)
 # keep only the export collections in the working file
 for o in list(O):
-    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Window','Fennek_BMS','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
+    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Window','Fennek_BMS','Fennek_Weapon_Screen','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'fennek_export.blend'))
