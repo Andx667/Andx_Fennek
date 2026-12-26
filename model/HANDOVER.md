@@ -13,7 +13,7 @@ This folder holds the model scripts, the two main Blender files and the test hel
 1. Ground sensors: test with several players on a server, and beyond 10 km. Attaching camouflage and window covers: test on a server too, with players who join later. The same for the sensor on the tripod (late joiners must not see a second one on the mast) and for carrying a tripod, ground sensor or hook over long distances.
 2. Trunk, supplies and switches in the cab: test on a server.
 3. Conflict: left out on request.
-4. Map screen of the commander: test on a server. The Bundeswehr Mod is under APL-ND (no derivatives, seen in its Workshop data 2026-12-26). The addon only refers to it, but ask its team before publishing.
+4. Map screen of the commander: test on a server. The BWmod team agreed on 2026-12-26: set the dependency (done), naming them is optional, the licence of this addon is free to choose.
 5. Publishing the guide, the Workshop item or the repo: only when asked.
 
 ## Lessons
