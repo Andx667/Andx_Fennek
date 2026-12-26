@@ -4,7 +4,7 @@ Plain-colour parts use the sheet for their colour too (both UV sets), painted pa
 Run after export_fennek.py: blender -b export/fennek_export.blend -P bake_surface.py [-- nobake]   -> export/surf_*.png, export/fennek_surface.blend, new .fbx files"""
 import bpy, bmesh, os, sys, re, math, json, time
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 OUT = os.path.dirname(bpy.data.filepath); SIZE = 4096; O = bpy.data.objects; sc = bpy.context.scene; t0 = time.time(); NOBAKE = 'nobake' in sys.argv
 say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
@@ -54,7 +54,15 @@ def seen(name, me):
                 if tree.ray_cast(p, d, 4)[0] is None: ok = True; break
         vis[i] = ok
     return vis
-VIS = {n: seen(n, o.data) for n, o in BASE.items()}; say('visible', {n: round(float(v.mean()), 2) for n, v in VIS.items()})
+def opened(o):
+    """copy of the mesh with the cable reel flap open: closed, its inside and the reel would be baked black"""
+    me = o.data.copy(); g = o.vertex_groups.get('v_reel_flap'); arm = o.find_armature()
+    if not g or not arm: return me
+    h = o.matrix_world.inverted() @ arm.matrix_world @ arm.data.bones['v_reel_flap'].head_local; M = Matrix.Translation(h) @ Matrix.Rotation(math.radians(85), 4, 'X') @ Matrix.Translation(-h); k = 0
+    for v in me.vertices:
+        if any(q.group == g.index and q.weight > .5 for q in v.groups): v.co = M @ v.co; k += 1
+    me.update(); say(o.name, 'flap points', k, 'hinge', [round(x, 2) for x in h]); return me
+VIS = {n: seen(n, opened(o)) for n, o in BASE.items()}; say('visible', {n: round(float(v.mean()), 2) for n, v in VIS.items()})
 def islands(lv, uv, sel):
     """number of the connected UV piece of every selected face"""
     par = {}
@@ -142,7 +150,7 @@ if not NOBAKE:
     for o in list(O):
         if o.type == 'MESH': o.hide_render = o not in BASE.values()
     B = []
-    for i, (n, o) in enumerate(BASE.items()): q = O.new('bake_' + n, o.data.copy()); sc.collection.objects.link(q); q.location.x = 60 * i; q.modifiers.clear(); o.hide_render = True; B.append(q); q.data.uv_layers.active = q.data.uv_layers['UV_Metres']; q.data.uv_layers['UV_Metres'].active_render = True
+    for i, (n, o) in enumerate(BASE.items()): q = O.new('bake_' + n, opened(o)); sc.collection.objects.link(q); q.location.x = 60 * i; q.modifiers.clear(); o.hide_render = True; B.append(q); q.data.uv_layers.active = q.data.uv_layers['UV_Metres']; q.data.uv_layers['UV_Metres'].active_render = True
     img = {}
     for s in SHEET:
         for k in ('A', 'B', 'N'): im = img[s, k] = bpy.data.images.new('surf_%s_%s' % (s, k), SIZE, SIZE, alpha=False, float_buffer=False); im.colorspace_settings.name = 'Non-Color'

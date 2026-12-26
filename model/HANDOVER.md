@@ -35,12 +35,12 @@ Surfaces: `bake_surface.py` runs after the export, gives every part its own plac
 - Enfusion reads normal maps the DirectX way: green points down (-y).
 - The MCR overlay multiplies strongly: stay close to 0.5, or the surface gets white clouds.
 - Levels 2 and 3 have no cabin materials of their own; `bake_surface.py` assigns them from level 0. Without that step the cabin takes camouflage colours at a distance.
-- `fennek_look.py` and `render_hq.py` (guide renderings) still use the older palette textures and do not show these surfaces.
+- The cable reel flap is opened for the bake (`opened()`), or its inside turns black. Parts that only show when something opens need the same.
 Ground sensors: `build_bosa.py` -> `bake_guns.py -- BoSA` -> `make_gun_textures.py export/Textures BoSA` -> `export_bosa.py`.
 Window covers: `Cover_Windows` in `fennek_extras.py`, texture from `make_mesh_texture.py export/Textures`.
 Leaves and conifer: `place_foliage.py` (about 1 minute) writes `TTT_Fennek/tools/foliage.json`, then `tools/build_addon.py`. Run it again when the hull, cover, hatches or roof equipment change. `check_foliage.py` then has to report 0 branches in the cabin (it tests against the inner wall; the distance from the cover alone misses the door edges). The angles are in the engine's order: yaw, then pitch and roll with the opposite sign of the usual matrices.
-Guide pictures: `render_guide.sh`. Close the Workbench first.
-In-game pictures: `session_helpers/game_pictures.py OUT_FOLDER [name ...]` takes them all on Arland; only the Game Master bar is cut out by hand.
+All pictures (guide, `workshop`, Game Master previews `.tif`) come from the game since 2026-12-26. The Blender renderings (`render_guide.sh`, `render_hq.py`) are no longer used and do not show the new surfaces.
+`session_helpers/game_pictures.py OUT_FOLDER [scene ...] [=picture ...]` takes them all on Arland; copy the results by name. Only the Game Master bar and the camouflage menu are cut out of the window pictures by hand. Import new previews before the `master` scene. The world stands still while the Game Master is closed and no soldier is controlled.
 A full import rewrites every `.meta` file (last newline, `MeshParams`). If only the `.xob` and `.edds` files were needed, restore them with `git restore -- '*.meta'`.
 The Workbench crashes when the scripts are reloaded or the world is opened again after playing on Arland: restart it instead.
 

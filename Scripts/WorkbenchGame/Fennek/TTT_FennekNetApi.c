@@ -108,6 +108,8 @@ class TTT_FennekTool : NetApiHandler
 			return Pick(arg);
 		if (cmd == "report")
 			return Report();
+		if (cmd == "road")
+			return NearestRoad(arg);
 		if (cmd == "drive")
 			return Drive(arg);
 		if (cmd == "signal")
@@ -247,12 +249,17 @@ class TTT_FennekTool : NetApiHandler
 		return width.ToString() + " x " + height.ToString();
 	}
 
-	//! Opens the Game Master and lists the vehicles it offers whose path contains the text
+	//! "close" closes the Game Master; other text opens it and lists the vehicles it offers whose path contains the text
 	protected string GameMaster(string part)
 	{
 		SCR_EditorManagerEntity manager = SCR_EditorManagerEntity.GetInstance();
 		if (!manager)
 			return "no editor manager";
+		if (part == "close")
+		{
+			manager.Close();
+			return "opened " + manager.IsOpened() + " camera " + GetGame().GetCameraManager().CurrentCamera();
+		}
 		if (!manager.IsOpened())
 			manager.Open();
 		SCR_PlacingEditorComponentClass data = SCR_PlacingEditorComponentClass.Cast(SCR_PlacingEditorComponentClass.GetInstance(SCR_PlacingEditorComponent, true));
@@ -313,6 +320,8 @@ class TTT_FennekTool : NetApiHandler
 		Resource resource = Resource.Load(words[0]);
 		if (!resource.IsValid())
 			return "prefab not found";
+		if (s_Other)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Other);
 		if (s_Vehicle)
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
 		EntitySpawnParams params = new EntitySpawnParams();
@@ -365,6 +374,27 @@ class TTT_FennekTool : NetApiHandler
 			return "picked " + entity.GetPrefabData().GetPrefabName();
 		}
 		return "none";
+	}
+
+	//! "x z": the closest road with its points
+	protected string NearestRoad(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		SCR_AIWorld aiWorld = SCR_AIWorld.Cast(GetGame().GetAIWorld());
+		if (!aiWorld || !aiWorld.GetRoadNetworkManager())
+			return "no road network";
+		BaseRoad road;
+		float distance;
+		aiWorld.GetRoadNetworkManager().GetClosestRoad(Vector(words[0].ToFloat(), 0, words[1].ToFloat()), road, distance);
+		if (!road)
+			return "none";
+		array<vector> points = {};
+		road.GetPoints(points);
+		string text = "width " + road.GetWidth() + " distance " + distance;
+		foreach (vector point : points)
+			text += " | " + point[0] + " " + point[1] + " " + point[2];
+		return text;
 	}
 
 	protected static bool s_bAuto;
@@ -447,6 +477,10 @@ class TTT_FennekTool : NetApiHandler
 		string text;
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
+			// the doors follow the game's own door state every frame: leave them to this signal
+			TTT_FennekDoorComponent doors = TTT_FennekDoorComponent.Cast(s_Vehicle.FindComponent(TTT_FennekDoorComponent));
+			if (doors && words[i].Contains("_Door_"))
+				doors.ClearEventMask(s_Vehicle, EntityEvent.FRAME);
 			int index = signals.FindSignal(words[i]);
 			if (index >= 0)
 				signals.SetSignalValue(index, words[i + 1].ToFloat());
