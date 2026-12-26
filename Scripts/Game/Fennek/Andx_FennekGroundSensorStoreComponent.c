@@ -182,7 +182,7 @@ class Andx_FennekGroundSensorStoreComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Every player reads the vehicle names in their own language, so they are translated here
+	//! Vehicles are given as categories, see Andx_FennekGroundSensorComponent.GetCategory
 	protected string Format(string line)
 	{
 		array<string> f = {};
@@ -198,10 +198,10 @@ class Andx_FennekGroundSensorStoreComponent : ScriptComponent
 			array<string> pair = {};
 			type.Split("=", pair, true);
 			if (i > 0)
-				names += ", ";
+				names += "<br/>";
 
 			if (pair.Count() == 2)
-				names += pair[1] + " x " + WidgetManager.Translate(pair[0]);
+				names += pair[1] + " x " + pair[0];
 		}
 
 		string moving = "1 vehicle";

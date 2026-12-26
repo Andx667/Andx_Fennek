@@ -50,6 +50,13 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	static const float INTERVAL = 1;
 	static const int MAX_WAITING = 8;
 
+	// limits of the categories in kg. Weights in the game are a little below the real combat weights
+	static const float WHEELED_MEDIUM = 4000;	// above jeeps, Humvee and vans, below the BRDM-2
+	static const float WHEELED_HEAVY = 15000;
+	static const int WHEELS_HEAVY = 8;			// BTR, LAV, Boxer
+	static const float TRACKED_MEDIUM = 20000;	// above M113 and BMP: Bradley, Marder
+	static const float TRACKED_HEAVY = 35000;	// main battle tanks
+
 	//------------------------------------------------------------------------------------------------
 	int GetNumber()
 	{
@@ -248,7 +255,7 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 		m_vGroupDirection.Normalize();
 		m_fGroupTimer = m_fGroupTime;
 
-		string type = GetVehicleName(vehicle);
+		string type = GetCategory(vehicle);
 		int index = m_aGroupTypes.Find(type);
 		if (index < 0)
 		{
@@ -262,13 +269,39 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected string GetVehicleName(IEntity vehicle)
+	//! A ground sensor feels weight, axles and tracks, not the make: only a broad category.
+	//! The game has no tracked vehicles yet, vehicles from other mods can have tracks already
+	static string GetCategory(notnull IEntity vehicle)
 	{
-		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(vehicle.FindComponent(SCR_EditableEntityComponent));
-		if (editable && editable.GetInfo() && !editable.GetInfo().GetName().IsEmpty())
-			return editable.GetInfo().GetName();
+		float mass;
+		Physics physics = vehicle.GetPhysics();
+		if (physics)
+			mass = physics.GetMass();
 
-		return "unknown vehicle";
+		if (vehicle.FindComponent(TrackedControllerComponent))
+		{
+			if (mass >= TRACKED_HEAVY)
+				return "tracked, heavy";
+
+			if (mass >= TRACKED_MEDIUM)
+				return "tracked, medium";
+
+			return "tracked, light";
+		}
+
+		int wheels;
+		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(vehicle.FindComponent(VehicleWheeledSimulation));
+		if (simulation)
+			wheels = simulation.WheelCount();
+
+		// a BTR-70 weighs hardly more than a Fennek, its four axles make the difference
+		if (wheels >= WHEELS_HEAVY || mass >= WHEELED_HEAVY)
+			return "wheeled, heavy";
+
+		if (mass >= WHEELED_MEDIUM)
+			return "wheeled, medium";
+
+		return "wheeled, light";
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -287,7 +320,7 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! One line: time|number of the station|grid|vehicles|km/h|direction|type=count;type=count
+	//! One line: time|number of the station|grid|vehicles|km/h|direction|category=count;category=count
 	protected void Report()
 	{
 		int total;
