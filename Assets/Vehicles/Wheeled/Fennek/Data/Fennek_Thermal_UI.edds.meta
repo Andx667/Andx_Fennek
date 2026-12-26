@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{159E2DA1ED37B117}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Thermal_UI.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_Thermal_UI.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -14,7 +14,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 | --- | --- |
 | Driver standing in the hatch | The game has no movement for a driver who looks out |
 | Finding the Fennek with the search box of the Game Master | Needs a translation table |
-| Real thermal picture | The game's sights can only amplify light |
+| Warm people and engines in the thermal picture | The game does not give them any heat of their own yet, and its thermal effect is unfinished. A game update can change the picture |
 | Loose camouflage net | Maybe later |
 | Jammer, satellite antenna and infrared lights of the 1A2 | Models only, without a function |
 | Antennas, intercom box and cable reel of the JFST; stowage box and tray of the Pionier | Models only, without a function |
