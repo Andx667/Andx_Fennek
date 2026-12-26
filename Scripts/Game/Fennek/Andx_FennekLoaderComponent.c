@@ -1,11 +1,11 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Loads the gun of the weapon station from the spare magazines")]
-class TTT_FennekLoaderComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Loads the gun of the weapon station from the spare magazines")]
+class Andx_FennekLoaderComponentClass : ScriptComponentClass
 {
 }
 
 //! The game's reloading needs a gunner whose hands are at the gun. The weapon station is remote-controlled, so this
 //! component swaps the magazine after the loading time. It starts by itself when the gun is empty.
-class TTT_FennekLoaderComponent : ScriptComponent
+class Andx_FennekLoaderComponent : ScriptComponent
 {
 	[Attribute("10", UIWidgets.EditBox, desc: "Loading time in seconds")]
 	protected float m_fLoadingTime;
@@ -173,14 +173,14 @@ class TTT_FennekLoaderComponent : ScriptComponent
 }
 
 //! At the gun, for the soldier who stands in the hatch behind it: load a full magazine before the current one is empty
-class TTT_FennekLoadAction : ScriptedUserAction
+class Andx_FennekLoadAction : ScriptedUserAction
 {
-	protected TTT_FennekLoaderComponent m_Loader;
+	protected Andx_FennekLoaderComponent m_Loader;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Loader = TTT_FennekLoaderComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekLoaderComponent));
+		m_Loader = Andx_FennekLoaderComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekLoaderComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -222,14 +222,14 @@ class TTT_FennekLoadAction : ScriptedUserAction
 }
 
 //! At an ammunition vehicle: refills the spare magazines, one after the other. The game's support station fills whatever magazine this action names.
-class TTT_FennekResupplySparesAction : SCR_ResupplyTurretBeltSupportStationAction
+class Andx_FennekResupplySparesAction : SCR_ResupplyTurretBeltSupportStationAction
 {
-	protected TTT_FennekLoaderComponent m_Loader;
+	protected Andx_FennekLoaderComponent m_Loader;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Loader = TTT_FennekLoaderComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekLoaderComponent));
+		m_Loader = Andx_FennekLoaderComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekLoaderComponent));
 		super.Init(pOwnerEntity, pManagerComponent);
 	}
 

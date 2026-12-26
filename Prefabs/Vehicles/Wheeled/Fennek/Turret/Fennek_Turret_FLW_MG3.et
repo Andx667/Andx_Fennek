@@ -140,11 +140,11 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     }
    }
   }
-  TTT_FennekHatchComponent "{3F683B44094DA691}" {
+  Andx_FennekHatchComponent "{3F683B44094DA691}" {
    m_sSignalName "Fennek_Hatch_Gunner"
    m_sSeatSignalName "Fennek_Seat_Gunner"
   }
-  TTT_FennekLoaderComponent "{9C273B2AB4BC623D}" {
+  Andx_FennekLoaderComponent "{9C273B2AB4BC623D}" {
    m_fLoadingTime 10
   }
   SCR_UniversalInventoryStorageComponent "{34967AE2208BC03D}" {
@@ -167,14 +167,14 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
    LimitsVert -12 40
    UseVehicleCamera 1
   }
-  TTT_FennekTraverseComponent "{C42175F1D9828C64}" {
+  Andx_FennekTraverseComponent "{C42175F1D9828C64}" {
    m_aZones {
 
    }
   }
   TurretComponent "{F43D37840F66B3A8}" {
    components {
-    TTT_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+    Andx_FennekSightComponent "{37922F0BCC654854}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
       Offset 0.465 0.082 0.310
@@ -209,7 +209,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_fReticleBaseZoom 4
      m_fMagnification 3
     }
-    TTT_FennekSightComponent "{19C33DAE7F591121}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
+    Andx_FennekSightComponent "{19C33DAE7F591121}" : "{73632628E1428A0D}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {
      SightsPosition PointInfo "{64B2EBD96481BD4D}" {
       PivotID "v_turret_gun"
       Offset 0.465 0.082 0.310
@@ -317,7 +317,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
     }
    }
    additionalActions {
-    TTT_FennekLoadAction "{2FA89AB2FC4B8F6B}" {
+    Andx_FennekLoadAction "{2FA89AB2FC4B8F6B}" {
      ParentContextList {
       "gun_outside"
      }
@@ -343,7 +343,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_iWeaponSlotID 0
      m_iAddBulletsAmount 5
     }
-    TTT_FennekResupplySparesAction "{DEF55E9098D4B42F}" {
+    Andx_FennekResupplySparesAction "{DEF55E9098D4B42F}" {
      ParentContextList {
       "door_r01"
      }

@@ -1,11 +1,11 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Keeps the weapon station away from open roof hatches")]
-class TTT_FennekTraverseComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Keeps the weapon station away from open roof hatches")]
+class Andx_FennekTraverseComponentClass : ScriptComponentClass
 {
 }
 
 //! Sector that the gun must not enter while a lid is open
 [BaseContainerProps(), SCR_BaseContainerCustomTitleField("m_sSignalName")]
-class TTT_FennekTraverseZone
+class Andx_FennekTraverseZone
 {
 	protected static const float EDGE = 0.05; // degrees
 
@@ -39,10 +39,10 @@ class TTT_FennekTraverseZone
 
 //! The game only knows one fixed traverse limit. This component stops the gun at the edge of a sector while the lid in it is
 //! open, and turns the gun out of the sector when the lid is opened later.
-class TTT_FennekTraverseComponent : ScriptComponent
+class Andx_FennekTraverseComponent : ScriptComponent
 {
 	[Attribute(desc: "Sectors blocked by open lids")]
-	protected ref array<ref TTT_FennekTraverseZone> m_aZones;
+	protected ref array<ref Andx_FennekTraverseZone> m_aZones;
 
 	protected static const float TURN_SPEED = 45; // degrees per second, while the gun makes way for a lid
 
@@ -102,18 +102,18 @@ class TTT_FennekTraverseComponent : ScriptComponent
 		float way = Math.Repeat(wanted[0] - now + 180, 360) - 180; // shorter way round, right is positive
 		float allowed = way;
 
-		foreach (TTT_FennekTraverseZone zone : m_aZones)
+		foreach (Andx_FennekTraverseZone zone : m_aZones)
 		{
 			if (!IsOpen(owner, zone.m_sSignalName))
 				continue;
 
-			float toFrom = TTT_FennekTraverseZone.Clockwise(now, zone.m_fFrom);
-			float toEnd = TTT_FennekTraverseZone.Clockwise(zone.m_fTo, now);
+			float toFrom = Andx_FennekTraverseZone.Clockwise(now, zone.m_fFrom);
+			float toEnd = Andx_FennekTraverseZone.Clockwise(zone.m_fTo, now);
 			if (zone.Contains(now))
 			{
 				// the lid was opened next to the gun: turn out over the nearer edge
-				float back = TTT_FennekTraverseZone.Clockwise(zone.m_fFrom, now);
-				float ahead = TTT_FennekTraverseZone.Clockwise(now, zone.m_fTo);
+				float back = Andx_FennekTraverseZone.Clockwise(zone.m_fFrom, now);
+				float ahead = Andx_FennekTraverseZone.Clockwise(now, zone.m_fTo);
 				if (back < ahead)
 					allowed = -back - 0.5;
 				else

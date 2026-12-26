@@ -1,4 +1,4 @@
-enum TTT_EFennekCamouflage
+enum Andx_EFennekCamouflage
 {
 	NONE,
 	FABRIC,
@@ -6,19 +6,19 @@ enum TTT_EFennekCamouflage
 	CONIFER
 }
 
-[ComponentEditorProps(category: "TTT/Fennek", description: "Camouflage on the hull and both doors and the mesh covers of the windows, which players can attach and remove")]
-class TTT_FennekCamouflageComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Camouflage on the hull and both doors and the mesh covers of the windows, which players can attach and remove")]
+class Andx_FennekCamouflageComponentClass : ScriptComponentClass
 {
 }
 
 //! The camouflage parts exist separately on every machine, only the kind is replicated.
-class TTT_FennekCamouflageComponent : ScriptComponent
+class Andx_FennekCamouflageComponent : ScriptComponent
 {
 	protected static const int INTERVAL = 1000;
 	protected static const float MAX_SPEED = 0.5; // m/s
 
-	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Camouflage at the start. The slots must hold the matching parts", enums: ParamEnumArray.FromEnum(TTT_EFennekCamouflage))]
-	protected TTT_EFennekCamouflage m_eStart;
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Camouflage at the start. The slots must hold the matching parts", enums: ParamEnumArray.FromEnum(Andx_EFennekCamouflage))]
+	protected Andx_EFennekCamouflage m_eStart;
 
 	[Attribute(uiwidget: UIWidgets.ResourceNamePicker, desc: "Fabric cover: hull. Empty: not offered", params: "et")]
 	protected ResourceName m_sFabric;
@@ -54,24 +54,24 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 	protected bool m_bWindowCoversAtStart;
 
 	[RplProp(onRplName: "Apply")]
-	protected TTT_EFennekCamouflage m_eKind;
+	protected Andx_EFennekCamouflage m_eKind;
 
 	[RplProp(onRplName: "Apply")]
 	protected bool m_bWindowCovers;
 
 	// what the slots hold on this machine
-	protected TTT_EFennekCamouflage m_eApplied;
+	protected Andx_EFennekCamouflage m_eApplied;
 	protected bool m_bWindowCoversApplied;
 
 	//------------------------------------------------------------------------------------------------
-	TTT_EFennekCamouflage GetKind()
+	Andx_EFennekCamouflage GetKind()
 	{
 		return m_eKind;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! \return true if this version of the vehicle has parts of that kind
-	bool HasKind(TTT_EFennekCamouflage kind)
+	bool HasKind(Andx_EFennekCamouflage kind)
 	{
 		ResourceName hull, doorL, doorR;
 		GetParts(kind, hull, doorL, doorR);
@@ -94,9 +94,9 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 
 	//------------------------------------------------------------------------------------------------
 	//! Server: change the camouflage for everybody
-	void SetKind(TTT_EFennekCamouflage kind)
+	void SetKind(Andx_EFennekCamouflage kind)
 	{
-		if (kind == m_eKind || (kind != TTT_EFennekCamouflage.NONE && !HasKind(kind)))
+		if (kind == m_eKind || (kind != Andx_EFennekCamouflage.NONE && !HasKind(kind)))
 			return;
 
 		m_eKind = kind;
@@ -129,23 +129,23 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void GetParts(TTT_EFennekCamouflage kind, out ResourceName hull, out ResourceName doorL, out ResourceName doorR)
+	protected void GetParts(Andx_EFennekCamouflage kind, out ResourceName hull, out ResourceName doorL, out ResourceName doorR)
 	{
 		switch (kind)
 		{
-			case TTT_EFennekCamouflage.FABRIC:
+			case Andx_EFennekCamouflage.FABRIC:
 				hull = m_sFabric;
 				doorL = m_sFabricDoorL;
 				doorR = m_sFabricDoorR;
 				break;
 
-			case TTT_EFennekCamouflage.LEAVES:
+			case Andx_EFennekCamouflage.LEAVES:
 				hull = m_sLeaves;
 				doorL = m_sLeavesDoorL;
 				doorR = m_sLeavesDoorR;
 				break;
 
-			case TTT_EFennekCamouflage.CONIFER:
+			case Andx_EFennekCamouflage.CONIFER:
 				hull = m_sConifer;
 				doorL = m_sConiferDoorL;
 				doorR = m_sConiferDoorR;
@@ -236,20 +236,20 @@ class TTT_FennekCamouflageComponent : ScriptComponent
 }
 
 //! At both rear sides, from outside: attach one kind of camouflage, or remove what is there (kind NONE).
-class TTT_FennekCamouflageAction : ScriptedUserAction
+class Andx_FennekCamouflageAction : ScriptedUserAction
 {
-	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "What to attach. NONE removes", enums: ParamEnumArray.FromEnum(TTT_EFennekCamouflage))]
-	protected TTT_EFennekCamouflage m_eKind;
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "What to attach. NONE removes", enums: ParamEnumArray.FromEnum(Andx_EFennekCamouflage))]
+	protected Andx_EFennekCamouflage m_eKind;
 
 	[Attribute(defvalue: "Remove camouflage", desc: "Text of the action")]
 	protected string m_sText;
 
-	protected TTT_FennekCamouflageComponent m_Camouflage;
+	protected Andx_FennekCamouflageComponent m_Camouflage;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Camouflage = TTT_FennekCamouflageComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekCamouflageComponent));
+		m_Camouflage = Andx_FennekCamouflageComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekCamouflageComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -259,8 +259,8 @@ class TTT_FennekCamouflageAction : ScriptedUserAction
 		if (!m_Camouflage || !character || character.IsInVehicle() || m_Camouflage.IsDestroyed())
 			return false;
 
-		bool bare = m_Camouflage.GetKind() == TTT_EFennekCamouflage.NONE;
-		if (m_eKind == TTT_EFennekCamouflage.NONE)
+		bool bare = m_Camouflage.GetKind() == Andx_EFennekCamouflage.NONE;
+		if (m_eKind == Andx_EFennekCamouflage.NONE)
 			return !bare;
 
 		return bare && m_Camouflage.HasKind(m_eKind);
@@ -293,17 +293,17 @@ class TTT_FennekCamouflageAction : ScriptedUserAction
 }
 
 //! Beside the windscreen on both sides, from outside: attach or remove the mesh covers of all windows.
-class TTT_FennekWindowCoverAction : ScriptedUserAction
+class Andx_FennekWindowCoverAction : ScriptedUserAction
 {
 	[Attribute(defvalue: "1", desc: "True attaches, false removes")]
 	protected bool m_bAttach;
 
-	protected TTT_FennekCamouflageComponent m_Camouflage;
+	protected Andx_FennekCamouflageComponent m_Camouflage;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Camouflage = TTT_FennekCamouflageComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekCamouflageComponent));
+		m_Camouflage = Andx_FennekCamouflageComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekCamouflageComponent));
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-enum TTT_EFennekSymbol
+enum Andx_EFennekSymbol
 {
 	None,
 	Frame,
@@ -16,7 +16,7 @@ enum TTT_EFennekSymbol
 	Headquarters
 }
 
-enum TTT_EFennekEchelon
+enum Andx_EFennekEchelon
 {
 	None,
 	Squad,
@@ -27,22 +27,22 @@ enum TTT_EFennekEchelon
 	Regiment
 }
 
-[ComponentEditorProps(category: "TTT/Fennek", description: "Number plate and tactical sign, editable per vehicle in the World Editor")]
-class TTT_FennekMarkingsComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Number plate and tactical sign, editable per vehicle in the World Editor")]
+class Andx_FennekMarkingsComponentClass : ScriptComponentClass
 {
 }
 
 //! Every character is its own small surface on the vehicle; this component gives each one the matching material.
-class TTT_FennekMarkingsComponent : ScriptComponent
+class Andx_FennekMarkingsComponent : ScriptComponent
 {
 	[Attribute(defvalue: "123456", uiwidget: UIWidgets.EditBox, desc: "Six digits after 'Y-', spaces are ignored", category: "Number plate")]
 	protected string m_sPlateNumber;
 
-	[Attribute(defvalue: "2", uiwidget: UIWidgets.ComboBox, desc: "Symbol in the frame", enumType: TTT_EFennekSymbol, category: "Tactical sign")]
-	protected TTT_EFennekSymbol m_eSymbol;
+	[Attribute(defvalue: "2", uiwidget: UIWidgets.ComboBox, desc: "Symbol in the frame", enumType: Andx_EFennekSymbol, category: "Tactical sign")]
+	protected Andx_EFennekSymbol m_eSymbol;
 
-	[Attribute(defvalue: "4", uiwidget: UIWidgets.ComboBox, desc: "Unit size, shown above the frame", enumType: TTT_EFennekEchelon, category: "Tactical sign")]
-	protected TTT_EFennekEchelon m_eEchelon;
+	[Attribute(defvalue: "4", uiwidget: UIWidgets.ComboBox, desc: "Unit size, shown above the frame", enumType: Andx_EFennekEchelon, category: "Tactical sign")]
+	protected Andx_EFennekEchelon m_eEchelon;
 
 	[Attribute(defvalue: "4", uiwidget: UIWidgets.EditBox, desc: "Left of the frame, for example the company. Up to 2 characters, A-Z and 0-9", category: "Tactical sign")]
 	protected string m_sLeft;
@@ -64,11 +64,11 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 	{
 		ResourceName material;
 		if (m_bDarkSign)
-			material = TTT_FennekSignTable.Get(key + "_Dark");
+			material = Andx_FennekSignTable.Get(key + "_Dark");
 		if (material.IsEmpty())
-			material = TTT_FennekSignTable.Get(key);
+			material = Andx_FennekSignTable.Get(key);
 		if (material.IsEmpty())
-			material = TTT_FennekSignTable.Get("Sign_Blank");
+			material = Andx_FennekSignTable.Get("Sign_Blank");
 
 		return string.Format("$remap '%1' '%2';", slot, material);
 	}
@@ -101,8 +101,8 @@ class TTT_FennekMarkingsComponent : ScriptComponent
 		string left = Clean(m_sLeft);
 		string right = Clean(m_sRight);
 
-		string remap = Remap("Sign_Symbol", "Symbol_" + typename.EnumToString(TTT_EFennekSymbol, m_eSymbol));
-		remap += Remap("Sign_Echelon", "Echelon_" + typename.EnumToString(TTT_EFennekEchelon, m_eEchelon));
+		string remap = Remap("Sign_Symbol", "Symbol_" + typename.EnumToString(Andx_EFennekSymbol, m_eSymbol));
+		remap += Remap("Sign_Echelon", "Echelon_" + typename.EnumToString(Andx_EFennekEchelon, m_eEchelon));
 
 		// right-aligned, so that a single character stands next to the frame
 		remap += Remap("Sign_Left1", Character(left, left.Length() - 2, "Sign_"));

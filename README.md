@@ -1,6 +1,6 @@
-# TTT Fennek
+# Andx' Fennek
 
-Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, by the [Tactical Training Team](https://wiki.tacticalteam.de).
+Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, by the [Andx](https://github.com/Andx667).
 
 ![Fennek](workshop/preview.jpg)
 

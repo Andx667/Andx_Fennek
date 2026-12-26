@@ -1,37 +1,37 @@
 //! Remote functions for tools/workbench.py. Only compiled in Workbench, never part of the game.
-class TTT_FennekToolRequest : JsonApiStruct
+class Andx_FennekToolRequest : JsonApiStruct
 {
 	string Cmd;
 	string Arg;
 
-	void TTT_FennekToolRequest()
+	void Andx_FennekToolRequest()
 	{
 		RegV("Cmd");
 		RegV("Arg");
 	}
 }
 
-class TTT_FennekToolResponse : JsonApiStruct
+class Andx_FennekToolResponse : JsonApiStruct
 {
 	string Result;
 
-	void TTT_FennekToolResponse()
+	void Andx_FennekToolResponse()
 	{
 		RegV("Result");
 	}
 }
 
-class TTT_FennekTool : NetApiHandler
+class Andx_FennekTool : NetApiHandler
 {
 	override JsonApiStruct GetRequest()
 	{
-		return new TTT_FennekToolRequest();
+		return new Andx_FennekToolRequest();
 	}
 
 	override JsonApiStruct GetResponse(JsonApiStruct request)
 	{
-		TTT_FennekToolRequest req = TTT_FennekToolRequest.Cast(request);
-		TTT_FennekToolResponse response = new TTT_FennekToolResponse();
+		Andx_FennekToolRequest req = Andx_FennekToolRequest.Cast(request);
+		Andx_FennekToolResponse response = new Andx_FennekToolResponse();
 		response.Result = Run(req.Cmd, req.Arg);
 		return response;
 	}
@@ -478,7 +478,7 @@ class TTT_FennekTool : NetApiHandler
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
 			// the doors follow the game's own door state every frame: leave them to this signal
-			TTT_FennekDoorComponent doors = TTT_FennekDoorComponent.Cast(s_Vehicle.FindComponent(TTT_FennekDoorComponent));
+			Andx_FennekDoorComponent doors = Andx_FennekDoorComponent.Cast(s_Vehicle.FindComponent(Andx_FennekDoorComponent));
 			if (doors && words[i].Contains("_Door_"))
 				doors.ClearEventMask(s_Vehicle, EntityEvent.FRAME);
 			int index = signals.FindSignal(words[i]);
@@ -787,14 +787,14 @@ class TTT_FennekTool : NetApiHandler
 			turret.GetTurretComponent().SetSights(words[1].ToInt());
 		if (words.Count() > 0 && words[0] == "reload")
 		{
-			TTT_FennekLoaderComponent loader = TTT_FennekLoaderComponent.Cast(turret.GetOwner().FindComponent(TTT_FennekLoaderComponent));
+			Andx_FennekLoaderComponent loader = Andx_FennekLoaderComponent.Cast(turret.GetOwner().FindComponent(Andx_FennekLoaderComponent));
 			if (loader)
 				loader.Load();
 		}
 		SCR_2DSightsComponent sights = SCR_2DSightsComponent.Cast(turret.GetTurretComponent().GetSights());
 		if (words.Count() > 1 && words[0] == "zoom" && sights && sights.GetSightsFovInfo())
 			sights.GetSightsFovInfo().SetIndex(words[1].ToInt());
-		TTT_FennekSightComponent own = TTT_FennekSightComponent.Cast(sights);
+		Andx_FennekSightComponent own = Andx_FennekSightComponent.Cast(sights);
 		if (words.Count() > 1 && words[0] == "range" && own)
 			own.SetRange(words[1].ToFloat());
 		if (words.Count() > 0 && words[0] == "laser" && own)
@@ -807,7 +807,7 @@ class TTT_FennekTool : NetApiHandler
 			vector view[4];
 			GetGame().GetWorld().GetCurrentCamera(view);
 			done += " camera " + view[3] + " looks " + view[2] + " up " + view[1];
-			TTT_FennekSensorComponent sensor = TTT_FennekSensorComponent.Cast(turret.GetOwner().GetRootParent().FindComponent(TTT_FennekSensorComponent));
+			Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(turret.GetOwner().GetRootParent().FindComponent(Andx_FennekSensorComponent));
 			if (sensor && sensor.GetTripodSensor())
 			{
 				sensor.GetTripodSensor().GetWorldTransform(view);
@@ -988,7 +988,7 @@ class TTT_FennekTool : NetApiHandler
 	{
 		if (!s_Vehicle)
 			return "no vehicle";
-		TTT_FennekGroundSensorStoreComponent store = TTT_FennekGroundSensorStoreComponent.Cast(s_Vehicle.FindComponent(TTT_FennekGroundSensorStoreComponent));
+		Andx_FennekGroundSensorStoreComponent store = Andx_FennekGroundSensorStoreComponent.Cast(s_Vehicle.FindComponent(Andx_FennekGroundSensorStoreComponent));
 		if (!store)
 			return "no store";
 		string text = "on board " + store.GetStationsOnBoard() + " of " + store.GetStationCount() + "\n" + store.GetReportText();

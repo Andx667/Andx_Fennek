@@ -13,9 +13,9 @@ The models are our own, because the game's weapons are built for hand operation.
 | GMW | M203 and its M433 grenade, with 40x53 mm ballistics |
 | Smoke | Launcher of the LAV-25 |
 
-- `TTT_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
+- `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
-- `TTT_FennekSightComponent` adds range setting and laser. `build_addon.py` calculates the angles from the ballistics.
+- `Andx_FennekSightComponent` adds range setting and laser. `build_addon.py` calculates the angles from the ballistics.
 
 ## Model
 
@@ -26,14 +26,14 @@ The models are our own, because the game's weapons are built for hand operation.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
 - The mast travels 0.88 m. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
 - The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
-- The reversing camera looks out from `socket_camera_rear`. `TTT_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays, both with a fixed picture.
+- The reversing camera looks out from `socket_camera_rear`. `Andx_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays, both with a fixed picture.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
 - Each rear seat has a fixed console. `v_console` marks the commander's (left), `socket_console_commander` the gunner's (right). In the code the left seat is called `Observer`: the name is stored in saved games and stays.
 - **Map screen of the commander:** `BWAR_BMSComponent` of the Bundeswehr Mod sits on the vehicle, its screen component on `VehParts/Fennek_BMS_Screen.et`, its four actions on the contexts `bms` and `bms_power`. Seat: `Observer`. The glass is a model of its own, because the component hides the whole entity while the screen is dark. All of it is in `BMS` and `BMS_ACTIONS` in `build_addon.py`. An update of the Bundeswehr Mod that renames these classes breaks the vehicle prefabs.
-- Camouflage sits in three slots: `Camouflage` at the vehicle origin, `Camouflage_Door_L` and `Camouflage_Door_R` on the door bones. `TTT_FennekCamouflageComponent` fills them. Only the kind is sent over the network, each machine creates the parts itself. The mesh covers of the windows work the same way in the slot `Window_Covers`. Their mesh is two sheets with different materials: `Window_Mesh` seen from outside, `Window_Mesh_In` seen from the seats.
+- Camouflage sits in three slots: `Camouflage` at the vehicle origin, `Camouflage_Door_L` and `Camouflage_Door_R` on the door bones. `Andx_FennekCamouflageComponent` fills them. Only the kind is sent over the network, each machine creates the parts itself. The mesh covers of the windows work the same way in the slot `Window_Covers`. Their mesh is two sheets with different materials: `Window_Mesh` seen from outside, `Window_Mesh_In` seen from the seats.
 - Leaves and conifer: prefabs in `VehParts/Foliage` with 230 branches on the hull and 35 to 45 on each door. They only link to plant models of the game. The positions are in `tools/foliage.json`, which a Blender script calculates for each version.
-- `TTT_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
+- `Andx_FennekTraverseComponent` keeps the gun out of the sectors where it would hit an open lid. If a lid opens there, the station swings out. The sectors come from collision sweeps of the model in Blender. With closed lids nothing touches.
 - The paint sheet holds one area per vehicle side plus plain areas for wheels, weapon station, sensor and hatch lids. The NATO scheme is traced from photos of real vehicles, which all carry the same pattern.
 
 ## Systems of the game
@@ -48,11 +48,11 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Ground and grass:** `Fennek_shadow.et` is the soft shadow under the hull that all vehicles of the game have. `BaseFlattenGrassComponent` presses the grass down while the vehicle moves. A vehicle placed in tall grass has stalks in the cabin until it drives. Bushes and trees are objects of their own and are not affected.
 - **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
-- **Saved games:** `TTT_FennekSerializers.c` stores camouflage, window covers, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these two entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
+- **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these two entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
 
 ## Estimates
 
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour thickness, centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
-- Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `TTT_FennekGroundSensorComponent` and `m_iStations` in `TTT_FennekGroundSensorStoreComponent`.
-- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `TTT_FennekWinchComponent`.
+- Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
+- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.

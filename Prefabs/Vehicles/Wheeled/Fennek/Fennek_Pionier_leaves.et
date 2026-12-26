@@ -1,7 +1,7 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
  ID "7A005ECF944DEA8F"
  components {
-  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_eSymbol 8
    m_sSensorScreen "{63C10078B294912C}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Off.emat"
   }
@@ -20,10 +20,10 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     }
    }
   }
-  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+  Andx_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
    m_iStations 0
   }
-  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
    m_eStart 2
    m_sLeaves "{4C05479C2B376203}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_PI_leaves.et"
    m_sConifer "{7B1FC6102334D692}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_PI_conifer.et"

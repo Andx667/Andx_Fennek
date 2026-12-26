@@ -1,4 +1,4 @@
-S=${FENNEK_TMP}; cd ${FENNEK_WS}/TTT_Fennek
+S=${FENNEK_TMP}; cd ${FENNEK_WS}/Andx_Fennek
 bash $S/player.sh "{6FAE368B36BDDC00}Prefabs/Vehicles/Wheeled/Fennek/Fennek_1A2.et" 2 "0 30"; source $S/fn.sh
 $W tool time 12; $W tool gun "aim 0 0" >/dev/null; $W tool gun "ads 1" >/dev/null; sleep 2; pic a2s0; $W tool gun | cut -c1-330 | head -2
 $W tool gun "select 1" >/dev/null; $W tool gun "fire 1" >/dev/null; sleep 1; $W tool gun "fire 0" >/dev/null; $W tool gun | grep rounds

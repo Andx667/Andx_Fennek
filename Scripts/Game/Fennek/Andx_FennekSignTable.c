@@ -1,6 +1,6 @@
 // Written by tools/build_addon.py
 //! Material of every character and symbol on the vehicle's signs
-class TTT_FennekSignTable
+class Andx_FennekSignTable
 {
 	protected static ref map<string, ResourceName> s_mMaterials;
 

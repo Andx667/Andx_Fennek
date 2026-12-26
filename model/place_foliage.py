@@ -1,4 +1,4 @@
-"""Places the game's cut branches on the hull: writes TTT_Fennek/tools/foliage.json, which build_addon.py turns into prefabs.
+"""Places the game's cut branches on the hull: writes Andx_Fennek/tools/foliage.json, which build_addon.py turns into prefabs.
 Run: blender -b fennek_functional.blend -P place_foliage.py [-- A1 A2 ...]      (without versions: all)
 Positions follow the fitted cover, which already leaves windows, lamps and hatches free. Same result on every run."""
 import bpy, json, math, os, random, sys
@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import fennek_modes, check_foliage
-OUT = os.environ.get('FOLIAGE_OUT') or os.path.join(H, '..', 'TTT_Fennek', 'tools', 'foliage.json')
+OUT = os.environ.get('FOLIAGE_OUT') or os.path.join(H, '..', 'Andx_Fennek', 'tools', 'foliage.json')
 C, G = 'Assets/Vegetation/Cuttings/', 'Assets/Clutter/Vegetation/Plant/'
 # model of the game: bounds (its x, y = along the stem, z), measured in the Workbench
 PLANT = {'{23019D56BAE0F496}' + C + 'Corylus_avellana_small_01.xob': ((-.69, -.55, -.27), (.66, 1.31, .77)), '{D748834B49391924}' + C + 'Carpinus_betulus_large_01.xob': ((-1.39, -.43, -.39), (1.51, 2.77, 1.62)),

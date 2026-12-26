@@ -1,5 +1,5 @@
 # outside pictures on Arland (Workbench + Arland running, window enlarged): ws_out.sh
-S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/TTT_Fennek; D=Prefabs/Vehicles/Wheeled/Fennek
+S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/Andx_Fennek; D=Prefabs/Vehicles/Wheeled/Fennek
 sp(){ G=$(grep -oE '\{[0-9A-F]{16}\}' $D/$1.et.meta | head -1); $W tool spawn "$G$D/$1.et $2" >/dev/null; sleep 3; }
 sh(){ $W tool cam "$2" >/dev/null; sleep 3; pic $1; mv $S/$1.png $S/shots/; }
 $W tool time 12 >/dev/null

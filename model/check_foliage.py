@@ -21,7 +21,7 @@ def inside(W, box, margin=0):
 if __name__ == '__main__':
     sc = bpy.context.scene; sc.frame_set(1)
     src = open(os.path.join(H, 'place_foliage.py'), encoding='utf-8').read(); exec(src[src.index('C, G ='):src.index('P = list(PLANT)')])
-    path = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.join(H, '..', 'TTT_Fennek', 'tools', 'foliage.json')
+    path = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else os.path.join(H, '..', 'Andx_Fennek', 'tools', 'foliage.json')
     W = wall(); S = np.array([[1, 0, 0], [0, 0, 1], [0, 1, 0]], float); bad = 0
     BOX = np.array([(x, y, z) for x in np.linspace(-1, 1, 7) for y in np.linspace(-1, 1, 13) for z in np.linspace(-1, 1, 7)])
     for key, sprigs in json.load(open(path)).items():

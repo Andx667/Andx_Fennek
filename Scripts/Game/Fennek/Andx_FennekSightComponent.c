@@ -1,11 +1,11 @@
-[EntityEditorProps(category: "TTT/Fennek", description: "Sight of the weapon station with range setting and laser rangefinder")]
-class TTT_FennekSightComponentClass : SCR_NV2DSightsComponentClass
+[EntityEditorProps(category: "Andx/Fennek", description: "Sight of the weapon station with range setting and laser rangefinder")]
+class Andx_FennekSightComponentClass : SCR_NV2DSightsComponentClass
 {
 }
 
 //! Sight of the weapon station and of the sensor head, by day or (with the night materials set) by night. The game has no range setting for turrets, so this one tilts the picture against the
 //! barrel by the angle the selected weapon needs. Range keys: steps; illumination key: laser rangefinder.
-class TTT_FennekSightComponent : SCR_NV2DSightsComponent
+class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 {
 	protected const string ACTION_RANGE = "WeaponZeroing";
 	protected const string CONTEXT_AIM = "TurretMovementContext";
@@ -30,8 +30,8 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 	protected static float s_fLastRange;
 	protected bool m_bMeasured;
 	protected float m_fTilt;
-	protected TTT_FennekLoaderComponent m_Loader;
-	protected TTT_FennekSensorComponent m_Sensor;
+	protected Andx_FennekLoaderComponent m_Loader;
+	protected Andx_FennekSensorComponent m_Sensor;
 	protected bool m_bLoadingShown;
 	protected TextWidget m_wRange;
 	protected Widget m_wDark; // covers the picture without a signal
@@ -106,7 +106,7 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 			return owner;
 
 		if (!m_Sensor && owner.GetRootParent())
-			m_Sensor = TTT_FennekSensorComponent.Cast(owner.GetRootParent().FindComponent(TTT_FennekSensorComponent));
+			m_Sensor = Andx_FennekSensorComponent.Cast(owner.GetRootParent().FindComponent(Andx_FennekSensorComponent));
 		if (!m_Sensor || !m_Sensor.IsDeployed())
 			return owner;
 
@@ -173,7 +173,7 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 
 		m_fTilt = Math.Lerp(m_fTilt, AngleForRange(m_fRange), Math.Min(1, timeSlice * 8));
 		if (!m_Loader)
-			m_Loader = TTT_FennekLoaderComponent.Cast(owner.FindComponent(TTT_FennekLoaderComponent));
+			m_Loader = Andx_FennekLoaderComponent.Cast(owner.FindComponent(Andx_FennekLoaderComponent));
 		if (m_Loader && m_Loader.IsLoading() != m_bLoadingShown)
 		{
 			m_bLoadingShown = m_Loader.IsLoading();

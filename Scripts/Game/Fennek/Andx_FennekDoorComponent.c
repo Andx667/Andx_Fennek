@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Moves the door bones with the state of the crew doors")]
-class TTT_FennekDoorComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Moves the door bones with the state of the crew doors")]
+class Andx_FennekDoorComponentClass : ScriptComponentClass
 {
 }
 
 //! The game opens and closes the doors for getting in and out. This passes their state on to the door animations.
-class TTT_FennekDoorComponent : ScriptComponent
+class Andx_FennekDoorComponent : ScriptComponent
 {
 	[Attribute("", UIWidgets.Auto, "One animation signal per crew door, in the order of the door list")]
 	protected ref array<string> m_aSignals;

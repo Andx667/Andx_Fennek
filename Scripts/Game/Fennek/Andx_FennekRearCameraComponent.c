@@ -1,11 +1,11 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Live picture of the reversing camera on the driver's screen")]
-class TTT_FennekRearCameraComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Live picture of the reversing camera on the driver's screen")]
+class Andx_FennekRearCameraComponentClass : ScriptComponentClass
 {
 }
 
 //! Shows what is behind the vehicle on every surface with the material "$rendertarget".
 //! Drawing the world twice costs frames, so the camera only runs for the driver and only while reversing.
-class TTT_FennekRearCameraComponent : ScriptComponent
+class Andx_FennekRearCameraComponent : ScriptComponent
 {
 	[Attribute(defvalue: "{EF091399D840192D}UI/layouts/Sights/PictureInPictureSightsLayout.layout", uiwidget: UIWidgets.ResourceNamePicker, desc: "Layout with the widgets RTTexture0 and RenderTarget0", params: "layout")]
 	protected ResourceName m_sLayout;

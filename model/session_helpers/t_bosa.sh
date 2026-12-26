@@ -1,5 +1,5 @@
 # in a running world with terrain: take a station out, carry, set up, convoy, reports
-S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/TTT_Fennek
+S=${FENNEK_TMP}; source $S/fn.sh; cd ${FENNEK_WS}/Andx_Fennek
 V="${1:-{6FAE368B36BDDC00\}Prefabs/Vehicles/Wheeled/Fennek/Fennek_1A2.et} ${2:-3000 1600 200}"; U="{4597626AF36C0858}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320.et"; H="{33AB44A084BAA0CD}Prefabs/Vehicles/Wheeled/M998/M1025_base.et"
 $W tool spawn "$V"; sleep 2; $W tool time 12 >/dev/null; $W tool user "1.0 0 -3.6"; sleep 1; echo "== start"; ac GroundSensor
 doit "GroundSensorStoreAction" 1; echo "== carried"; ac GroundSensor; $W tool cam "-1.4 1.5 -5.4 1.0 0.7 -3.3 45" >/dev/null; sleep 1; pic bo_c

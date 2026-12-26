@@ -28,10 +28,10 @@ VARIANTEN
 - Alle auch mit Zweigen getarnt: Laub oder Nadelholz
 
 SO KOMMT IHR AN DEN FENNEK
-Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der US-Fraktion.
+Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der Bundeswehr-Fraktion der Bundeswehr Mod.
 
 FÜR MISSIONSBAUER
-Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich im World Editor für jedes Fahrzeug einstellen: Komponente TTT_FennekMarkingsComponent. Dort lässt sich auch der Anstrich austauschen.
+Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich im World Editor für jedes Fahrzeug einstellen: Komponente Andx_FennekMarkingsComponent. Dort lässt sich auch der Anstrich austauschen.
 
 TASTEN (STANDARD)
 - Bild auf / Bild ab: Entfernung
@@ -46,9 +46,10 @@ BEKANNTE GRENZEN
 - Der Fahrer kann nicht aus der Luke schauen
 - Die Nachtsicht verstärkt Restlicht, sie ist kein Wärmebild
 
-Keine weiteren Mods nötig.
+BENÖTIGTE MOD
+Bundeswehr Mod (etwa 4 GB). Der Kartenbildschirm des Kommandanten nutzt deren Führungssystem.
 
 DANK
-Erstellt vom Tactical Training Team (TTT). Das Modell ist selbst gebaut. Der Fahrzeugaufbau basiert auf der Beispielmod SampleMod_NewCar von Bohemia Interactive. Waffenfunktionen, Geräusche und Effekte stammen aus Arma Reforger. Landschaft in den gerenderten Bildern: Poly Haven (CC0).
+Erstellt von Andx. Das Modell ist selbst gebaut. Der Fahrzeugaufbau basiert auf der Beispielmod SampleMod_NewCar von Bohemia Interactive. Waffenfunktionen, Geräusche und Effekte stammen aus Arma Reforger.
 
 Fanprojekt, nicht verbunden mit oder unterstützt von Bohemia Interactive, KNDS oder der Bundeswehr.

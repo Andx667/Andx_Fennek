@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Hides an attached part once its vehicle is destroyed")]
-class TTT_FennekPartComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Hides an attached part once its vehicle is destroyed")]
+class Andx_FennekPartComponentClass : ScriptComponentClass
 {
 }
 
 //! The game replaces only the hull by the wreck. The wreck model has its own burnt parts, so the attached ones must vanish.
-class TTT_FennekPartComponent : ScriptComponent
+class Andx_FennekPartComponent : ScriptComponent
 {
 	protected static const int INTERVAL = 250;
 

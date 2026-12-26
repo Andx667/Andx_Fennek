@@ -1,4 +1,4 @@
-S=${FENNEK_TMP}; P=$S/pv/Scripts/python.exe; W="timeout 60 $P ${FENNEK_WS}/TTT_Fennek/tools/workbench.py"
+S=${FENNEK_TMP}; P=$S/pv/Scripts/python.exe; W="timeout 60 $P ${FENNEK_WS}/Andx_Fennek/tools/workbench.py"
 ac(){ $W tool actions | grep "$1"; }; doit(){ i=$($W tool actions | grep "$1" | head -1 | cut -d' ' -f1); echo "-> $1: $($W tool act $i)"; sleep ${2:-1}; }
 pic(){ $W tool shot "$1" >/dev/null; sleep 1; cp "$HOME/Documents/My Games/ArmaReforgerWorkbench/profile/$1.png" $S/; }
 sheet(){ o=$1; shift; $P - $S $o "$@" <<'PY'

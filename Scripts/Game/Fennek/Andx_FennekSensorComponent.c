@@ -1,10 +1,10 @@
-[ComponentEditorProps(category: "TTT/Fennek", description: "Lets the crew take the sensor off the mast and set it up on a tripod")]
-class TTT_FennekSensorComponentClass : ScriptComponentClass
+[ComponentEditorProps(category: "Andx/Fennek", description: "Lets the crew take the sensor off the mast and set it up on a tripod")]
+class Andx_FennekSensorComponentClass : ScriptComponentClass
 {
 }
 
 //! Vehicle side of the detachable sensor: hides the sensor on the mast and owns the tripod.
-class TTT_FennekSensorComponent : ScriptComponent
+class Andx_FennekSensorComponent : ScriptComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Tripod with sensor", params: "et")]
 	protected ResourceName m_sTripodPrefab;
@@ -118,7 +118,7 @@ class TTT_FennekSensorComponent : ScriptComponent
 		if (!m_Tripod)
 			return;
 
-		TTT_FennekTripodComponent tripod = TTT_FennekTripodComponent.Cast(m_Tripod.FindComponent(TTT_FennekTripodComponent));
+		Andx_FennekTripodComponent tripod = Andx_FennekTripodComponent.Cast(m_Tripod.FindComponent(Andx_FennekTripodComponent));
 		if (tripod)
 			tripod.Setup(rpl.Id(), position, GetOwner().GetYawPitchRoll()[0]);
 
@@ -203,12 +203,12 @@ class TTT_FennekSensorComponent : ScriptComponent
 }
 
 //! Opens and closes the rear flap with the drum. It stays open while the cable to the tripod runs over it.
-class TTT_FennekReelFlapAction : TTT_FennekSignalAction
+class Andx_FennekReelFlapAction : Andx_FennekSignalAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		TTT_FennekSensorComponent sensor = TTT_FennekSensorComponent.Cast(GetOwner().FindComponent(TTT_FennekSensorComponent));
+		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(GetOwner().FindComponent(Andx_FennekSensorComponent));
 		if (sensor && sensor.IsDeployed() && sensor.GetTripodSensor() && IsOpen())
 		{
 			SetCannotPerformReason("Put the sensor back on the mast first");
@@ -220,26 +220,26 @@ class TTT_FennekReelFlapAction : TTT_FennekSignalAction
 }
 
 //! Raises and lowers the mast. Vehicles without a sensor (Pionier) do not offer it.
-class TTT_FennekMastAction : TTT_FennekSignalAction
+class Andx_FennekMastAction : Andx_FennekSignalAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		TTT_FennekSensorComponent sensor = TTT_FennekSensorComponent.Cast(GetOwner().FindComponent(TTT_FennekSensorComponent));
+		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(GetOwner().FindComponent(Andx_FennekSensorComponent));
 		return sensor && sensor.GetMastSensor();
 	}
 }
 
 //! Action at the open rear flap: take the sensor off the mast or put it back.
-class TTT_FennekSensorAction : ScriptedUserAction
+class Andx_FennekSensorAction : ScriptedUserAction
 {
-	protected TTT_FennekSensorComponent m_Sensor;
+	protected Andx_FennekSensorComponent m_Sensor;
 	protected SignalsManagerComponent m_Signals;
 
 	//------------------------------------------------------------------------------------------------
 	override void Init(IEntity pOwnerEntity, GenericComponent pManagerComponent)
 	{
-		m_Sensor = TTT_FennekSensorComponent.Cast(pOwnerEntity.FindComponent(TTT_FennekSensorComponent));
+		m_Sensor = Andx_FennekSensorComponent.Cast(pOwnerEntity.FindComponent(Andx_FennekSensorComponent));
 		m_Signals = SignalsManagerComponent.Cast(pOwnerEntity.FindComponent(SignalsManagerComponent));
 	}
 

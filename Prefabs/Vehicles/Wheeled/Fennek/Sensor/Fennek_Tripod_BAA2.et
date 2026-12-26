@@ -33,14 +33,14 @@ GenericEntity {
     }
    }
    additionalActions {
-    TTT_FennekTripodAction "{70C245E33E26ABB1}" {
+    Andx_FennekTripodAction "{70C245E33E26ABB1}" {
      ParentContextList {
       "tripod"
      }
     }
    }
   }
-  TTT_FennekTripodComponent "{A65BF7E4F6DFEEE3}" {
+  Andx_FennekTripodComponent "{A65BF7E4F6DFEEE3}" {
    m_sCablePrefab "{1096D671B7A91D8A}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Cable.et"
   }
  }

@@ -31,7 +31,7 @@ HOW TO GET ONE
 Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the Bundeswehr faction of the Bundeswehr Mod.
 
 FOR MISSION MAKERS
-Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component TTT_FennekMarkingsComponent. The paint can be replaced there too.
+Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component Andx_FennekMarkingsComponent. The paint can be replaced there too.
 
 KEYS (DEFAULT)
 - Page Up / Page Down: range
@@ -50,6 +50,6 @@ REQUIRED MOD
 Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
 
 CREDITS
-Made by the Tactical Training Team (TTT). The model is our own. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger. Landscape in the rendered pictures: Poly Haven (CC0).
+Made by Andx. The model is original work. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger.
 
 Fan project, not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.

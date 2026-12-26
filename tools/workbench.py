@@ -5,7 +5,7 @@
   python tools/workbench.py validate         list script errors and warnings
   python tools/workbench.py import           register and build textures, materials, models, animations, prefabs; or only: import .xob .et
   python tools/workbench.py reload           compile the scripts again after a change
-  python tools/workbench.py tool <cmd> [arg] call a function of TTT_FennekNetApi.c
+  python tools/workbench.py tool <cmd> [arg] call a function of Andx_FennekNetApi.c
   python tools/workbench.py log              errors and warnings of the newest Workbench log
 """
 import json
@@ -39,7 +39,7 @@ def call(func, timeout=600, **params):
         raise ConnectionError("Workbench is not running or its Net API is off (tools/workbench.py start)") from None
     with connection as s:
         s.settimeout(timeout)
-        s.sendall(struct.pack("<I", 1) + pack("TTT_Fennek_tools") + pack("JsonRPC") + pack(json.dumps({"APIFunc": func, **params})))
+        s.sendall(struct.pack("<I", 1) + pack("Andx_Fennek_tools") + pack("JsonRPC") + pack(json.dumps({"APIFunc": func, **params})))
 
         def read(n):
             data = b""
@@ -56,8 +56,8 @@ def call(func, timeout=600, **params):
 
 
 def tool(cmd, arg="", timeout=600):
-    """Call a function of Scripts/WorkbenchGame/Fennek/TTT_FennekNetApi.c inside Workbench."""
-    code, r = call("TTT_FennekTool", timeout, Cmd=cmd, Arg=arg)
+    """Call a function of Scripts/WorkbenchGame/Fennek/Andx_FennekNetApi.c inside Workbench."""
+    code, r = call("Andx_FennekTool", timeout, Cmd=cmd, Arg=arg)
     return r.get("Result", code) if code == "Ok" else f"{code}: {r}"
 
 
@@ -71,7 +71,7 @@ def status():
 def start(wait=900):
     if status()[0] != "Ok":
         PROFILE.mkdir(parents=True, exist_ok=True)      # Workbench stores its window layout in the settings file: give it a copy
-        settings = Path(shutil.copy(ROOT / "tools" / "workbench.ini", PROFILE / "TTT_Fennek_workbench.ini"))
+        settings = Path(shutil.copy(ROOT / "tools" / "workbench.ini", PROFILE / "Andx_Fennek_workbench.ini"))
         subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{MODS},{ROOT.parent}", "-noThrow",
                           "-forcesettings", str(settings)],      # own settings file: only switches the NET API on
                          cwd=EXE.parent, creationflags=0x01000208, close_fds=True)      # detached, survives this script
@@ -145,7 +145,7 @@ if __name__ == "__main__":
         code, r = call("ValidateScripts", Configuration=sys.argv[2] if len(sys.argv) > 2 else "PC")
         for kind in ("Errors", "Warnings"):
             for e in r.get(kind, []):
-                if kind == "Errors" or e.get("addon") == "TTT_Fennek":
+                if kind == "Errors" or e.get("addon") == "Andx_Fennek":
                     print(kind[:-1], e.get("file"), e.get("line"), e.get("error"))
         print(code, "success" if r.get("Success") else "failed")
         sys.exit(not r.get("Success"))

@@ -1,7 +1,7 @@
 Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
  ID "430E9EE2D8058E5E"
  components {
-  TTT_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+  Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_eSymbol 7
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
@@ -19,16 +19,16 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     }
    }
   }
-  TTT_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
+  Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition -0.030 1.610 -2.635
   }
-  TTT_FennekSensorComponent "{066EAF27697C4777}" {
+  Andx_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{B5302CFA2088E541}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod_BAA2.et"
   }
-  TTT_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
+  Andx_FennekGroundSensorStoreComponent "{529D525E452E4733}" {
    m_iStations 0
   }
-  TTT_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
    m_eStart 2
    m_sLeaves "{B58B74C439A97676}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_JFST_leaves.et"
    m_sConifer "{AFED6301F9AC9AE8}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Foliage/Fennek_Foliage_JFST_conifer.et"

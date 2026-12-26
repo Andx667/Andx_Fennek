@@ -129,7 +129,7 @@ emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
 emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
-emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see TTT_FennekRearCameraComponent
+emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Weapon", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
@@ -149,9 +149,9 @@ SIGN.update({t + "_Dark": emat(t + "_Dark", folder="Data/Signs", BCRMap=tex(f"Si
              for t in list(SIGN) if not t.startswith("Plate_") and t not in ("Sign_Blank", "Symbol_None", "Echelon_None")})
 if len(SIGN) < 60:
     sys.exit("Sign textures missing: run make_sign_textures.py and tools/sync_assets.py first")
-write("Scripts/Game/Fennek/TTT_FennekSignTable.c", """// Written by tools/build_addon.py
+write("Scripts/Game/Fennek/Andx_FennekSignTable.c", """// Written by tools/build_addon.py
 //! Material of every character and symbol on the vehicle's signs
-class TTT_FennekSignTable
+class Andx_FennekSignTable
 {
 	protected static ref map<string, ResourceName> s_mMaterials;
 
@@ -503,7 +503,7 @@ def part(name, folder, xob, extra=""):
 }}''')
 
 
-HIDE = lambda n: f"  TTT_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
+HIDE = lambda n: f"  Andx_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
 WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
 # second screen of the commander: map of the battle management system ("LOST") of the Bundeswehr Mod (dependency). Only its components, layout and material are linked, no files copied.
@@ -582,7 +582,7 @@ for key, sprigs in json.loads((ROOT / "tools" / "foliage.json").read_text()).ite
  {{
 {body} }}
 }}''')
-CAMO = {"Fabric": lambda role: (COVER["Cover"], COVER["Cover_Door_L"], COVER["Cover_Door_R"]),      # TTT_EFennekCamouflage 1, 2, 3
+CAMO = {"Fabric": lambda role: (COVER["Cover"], COVER["Cover_Door_L"], COVER["Cover_Door_R"]),      # Andx_EFennekCamouflage 1, 2, 3
         "Leaves": lambda role: tuple(FOLIAGE[f"{k}_leaves"] for k in (role, "Door_L", "Door_R")), "Conifer": lambda role: tuple(FOLIAGE[f"{k}_conifer"] for k in (role, "Door_L", "Door_R"))}
 CAMO_SLOTS = (("Camouflage", "v_root"), ("Camouflage_Door_L", "v_door_l01"), ("Camouflage_Door_R", "v_door_r01"))
 # what only one version carries: smoke launchers at the rear and barrel rest (1A1); bow guard, jammer, rear camera, satellite dome (1A2)
@@ -691,7 +691,7 @@ def context(name, pivot, offset="0 0 0", radius=0.4, angles=None):
 }}'''
 
 
-def signal_action(name, contexts, on, off, cls="TTT_FennekSignalAction"):
+def signal_action(name, contexts, on, off, cls="Andx_FennekSignalAction"):
     return f'''{cls} {I("act" + name)} {{
  ParentContextList {{
   {" ".join(f'"{c}"' for c in contexts)}
@@ -742,9 +742,9 @@ def game_action(cls, key, conf, contexts=(), more=""):
 
 CORE = "Prefabs/Vehicles/Core/"
 LIGHT_ACTIONS = [      # work only inside the light component; own classes, because the game offers them to the whole crew
-    game_action("TTT_FennekLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]),
-    game_action("TTT_FennekHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
-    game_action("TTT_FennekHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard")]
+    game_action("Andx_FennekLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]),
+    game_action("Andx_FennekHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
+    game_action("Andx_FennekHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard")]
 GAME_ACTIONS = [
     game_action("SCR_EngineAction", "engineon", f'"{{FEEF05EC7DFE19F2}}{CORE}Configs/Actions/EngineOnAction.conf"'),
     game_action("SCR_EngineAction", "engineoff", f'"{{B67160046438840C}}{CORE}Configs/Actions/EngineOffAction.conf"'),
@@ -752,31 +752,31 @@ GAME_ACTIONS = [
     game_action("SCR_ResourceContainerVehicleLoadAction", "supplyload", '"{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf"', ["door_l01", "door_r01"]),
     game_action("SCR_ResourceContainerVehicleUnloadAction", "supplyunload", '"{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf"', ["door_l01", "door_r01"])]
 ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_driver"], "Open hatch", "Close hatch"),
-           signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "TTT_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
+           signal_action("Mast_Lift", ["console"], "Raise sensor mast", "Lower sensor mast", "Andx_FennekMastAction"), signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
-           signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "TTT_FennekReelFlapAction"),
-           *(f'TTT_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
-           f'''TTT_FennekSensorAction {I("actSensor")} {{
+           signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "Andx_FennekReelFlapAction"),
+           *(f'Andx_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
+           f'''Andx_FennekSensorAction {I("actSensor")} {{
  ParentContextList {{
   "reel_flap"
  }}
 }}''',
-           f'''TTT_FennekConvoyLightAction {I("actConvoyLight")} {{
+           f'''Andx_FennekConvoyLightAction {I("actConvoyLight")} {{
  ParentContextList {{
   "convoy_switch"
  }}
 }}''',
-           f'''TTT_FennekGroundSensorStoreAction {I("actBosaStore")} {{
+           f'''Andx_FennekGroundSensorStoreAction {I("actBosaStore")} {{
  ParentContextList {{
   "ground_sensor"
  }}
 }}''',
-           f'''TTT_FennekGroundSensorReadAction {I("actBosaRead")} {{
+           f'''Andx_FennekGroundSensorReadAction {I("actBosaRead")} {{
  ParentContextList {{
   "console" "console_r" "driver_screen" "ground_sensor"
  }}
 }}''',
-           *(f'''TTT_FennekCamouflageAction {I(f"actCamouflage{k}")} {{
+           *(f'''Andx_FennekCamouflageAction {I(f"actCamouflage{k}")} {{
  ParentContextList {{
   "camouflage_l" "camouflage_r"
  }}
@@ -784,7 +784,7 @@ ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_dr
  m_eKind {k}
  m_sText "{text}"
 }}''' for k, text in enumerate(("Remove camouflage", "Attach fabric cover", "Attach leaves", "Attach conifer branches"))),
-           *(f'''TTT_FennekWindowCoverAction {I(f"actWindowCovers{k}")} {{
+           *(f'''Andx_FennekWindowCoverAction {I(f"actWindowCovers{k}")} {{
  ParentContextList {{
   "window_covers_l" "window_covers_r"
  }}
@@ -1284,7 +1284,7 @@ m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmG
 
 def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 12, 3)):
     at = lambda back=0.0: f'PivotID "{bone}"\n  Offset {lens[0]} {lens[1]} {lens[2] - back:.3f}'
-    return f'''TTT_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
+    return f'''Andx_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
  SightsPosition PointInfo "{{64B2EBD96481BD4D}}" {{
   {at()}
  }}
@@ -1429,7 +1429,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
     ranges = sight_ranges(*ballistics, above=above)
     # sectors where the station would hit an open lid, degrees clockwise from the front (fennek/check_traverse.py)
     blocked = LID_ZONES["FLW_" + name.rsplit("_", 1)[1] if flw else "1530"]
-    zones = nl.join(f'TTT_FennekTraverseZone {I("zone" + lid)} {{\n m_sSignalName "Fennek_Hatch_{lid}"\n m_fFrom {a}\n m_fTo {b}\n}}' for lid, a, b in blocked)
+    zones = nl.join(f'Andx_FennekTraverseZone {I("zone" + lid)} {{\n m_sSignalName "Fennek_Hatch_{lid}"\n m_fFrom {a}\n m_fTo {b}\n}}' for lid, a, b in blocked)
     return prefab(name, "Turret", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
  ID "@ID@"
  components {{
@@ -1497,11 +1497,11 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
     }}
    }}
   }}
-  TTT_FennekHatchComponent {I("hatchscript")} {{
+  Andx_FennekHatchComponent {I("hatchscript")} {{
    m_sSignalName "Fennek_Hatch_Gunner"
    m_sSeatSignalName "Fennek_Seat_Gunner"
   }}
-  TTT_FennekLoaderComponent {I("loader")} {{
+  Andx_FennekLoaderComponent {I("loader")} {{
    m_fLoadingTime 10
   }}
   SCR_UniversalInventoryStorageComponent {I("turretstore")} {{
@@ -1524,7 +1524,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
    LimitsVert -12 {40 if flw else 55}
    UseVehicleCamera 1
   }}
-  TTT_FennekTraverseComponent {I("traverse")} {{
+  Andx_FennekTraverseComponent {I("traverse")} {{
    m_aZones {{
 {indent(zones, 4)}
    }}
@@ -1558,13 +1558,13 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
 {indent(context("gun_outside", "v_weapon_slot", "-0.06 0.08 0.25", 0.2), 4)}
    }}
    additionalActions {{
-    TTT_FennekLoadAction {I("loadaction")} {{
+    Andx_FennekLoadAction {I("loadaction")} {{
      ParentContextList {{
       "gun_outside"
      }}
     }}
 {indent(resupply("gun", stock, 0, count, text="Refill weapon station"), 4)}
-{indent(resupply("spares", stock, 0, count, "TTT_FennekResupplySparesAction", "Refill spare magazines"), 4)}
+{indent(resupply("spares", stock, 0, count, "Andx_FennekResupplySparesAction", "Refill spare magazines"), 4)}
 {indent(resupply("smoke", SMOKE_BOX, 1, 1), 4)}
    }}
    AllowCrossHierarchy 1
@@ -1674,7 +1674,7 @@ def sensor_turret(name, xob, lens):
  }}
 }}''')
 SENSOR_TURRETS = {n: sensor_turret(f"Fennek_Sensor{n}_Turret", XOB["Sensor" + n], lens) for n, lens in (("", (0.115, 0.025, 0.27)), ("_BAA2", (0.10, 0.091, 0.22)))}
-SENSORS = {n: part("Fennek_Sensor" + n, "Sensor", XOB["Sensor" + n]) for n in SENSOR_TURRETS}        # on the tripod, turned by TTT_FennekTripodComponent
+SENSORS = {n: part("Fennek_Sensor" + n, "Sensor", XOB["Sensor" + n]) for n in SENSOR_TURRETS}        # on the tripod, turned by Andx_FennekTripodComponent
 part("Fennek_Cable", "Sensor", XOB["Cable"])
 HOOK_CONTEXT = f'''UserActionContext {I("ctxhook")} {{
  ContextName "hook"
@@ -1691,14 +1691,14 @@ HOOK = part("Fennek_Hook", "Winch", XOB["Hook"], f'''  RplComponent {I("hookrpl"
 {indent(HOOK_CONTEXT, 4)}
    }}
    additionalActions {{
-    TTT_FennekHookAction {I("hookaction")} {{
+    Andx_FennekHookAction {I("hookaction")} {{
      ParentContextList {{
       "hook"
      }}
     }}
    }}
   }}
-  TTT_FennekHookComponent {I("hookscript")} {{
+  Andx_FennekHookComponent {I("hookscript")} {{
    m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
   }}
 ''')
@@ -1721,14 +1721,14 @@ TRIPODS = {n: part("Fennek_Tripod" + n, "Sensor", XOB["Tripod"], f'''  RplCompon
 {indent(context("tripod", "v_sensor_slot", "0 -0.1 0", 0.5), 4)}
    }}
    additionalActions {{
-    TTT_FennekTripodAction {I("tripodaction")} {{
+    Andx_FennekTripodAction {I("tripodaction")} {{
      ParentContextList {{
       "tripod"
      }}
     }}
    }}
   }}
-  TTT_FennekTripodComponent {I("tripodscript")} {{
+  Andx_FennekTripodComponent {I("tripodscript")} {{
    m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
   }}
 ''') for n, sensor in SENSORS.items()}
@@ -1750,19 +1750,19 @@ BOSA = part("Fennek_BoSA", "Sensor", XOB["BoSA"], f'''  RplComponent {I("bosarpl
     }}
    }}
    additionalActions {{
-    TTT_FennekGroundSensorAction {I("bosaaction")} {{
+    Andx_FennekGroundSensorAction {I("bosaaction")} {{
      ParentContextList {{
       "station"
      }}
     }}
-    TTT_FennekGroundSensorStowAction {I("bosastow")} {{
+    Andx_FennekGroundSensorStowAction {I("bosastow")} {{
      ParentContextList {{
       "station"
      }}
     }}
    }}
   }}
-  TTT_FennekGroundSensorComponent {I("bosascript")} {{
+  Andx_FennekGroundSensorComponent {I("bosascript")} {{
    m_sModel {ref(XOB["BoSA"])}
    m_sPackedModel {ref(XOB["BoSA_Packed"])}
   }}
@@ -2133,32 +2133,32 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 {indent(nl.join(PROCS), 4)}
    }}
   }}
-  TTT_FennekMarkingsComponent {I("markings")} {{
+  Andx_FennekMarkingsComponent {I("markings")} {{
   }}
-  TTT_FennekRearCameraComponent {I("rearcamera")} {{
+  Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
   }}
-  TTT_FennekHatchComponent {I("hatchscript")} {{
+  Andx_FennekHatchComponent {I("hatchscript")} {{
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
   }}
-  TTT_FennekDoorComponent {I("doors")} {{
+  Andx_FennekDoorComponent {I("doors")} {{
    m_aSignals {{
     "Fennek_Door_L" "Fennek_Door_R"
    }}
   }}
-{BMS}  TTT_FennekWinchComponent {I("winch")} {{
+{BMS}  Andx_FennekWinchComponent {I("winch")} {{
    m_sHookPrefab {ref(HOOK)}
   }}
-  TTT_FennekSensorComponent {I("sensor")} {{
+  Andx_FennekSensorComponent {I("sensor")} {{
    m_sTripodPrefab {ref(TRIPODS[""])}
   }}
-  TTT_FennekGroundSensorStoreComponent {I("bosastore")} {{
+  Andx_FennekGroundSensorStoreComponent {I("bosastore")} {{
    m_sStationPrefab {ref(BOSA)}
    m_iStations 2
    m_vStowage 0.75 1.05 -3
   }}
-  TTT_FennekCamouflageComponent {I("camouflage")} {{
+  Andx_FennekCamouflageComponent {I("camouflage")} {{
 {nl.join(f"   m_s{k}{door} {ref(p)}" for k in CAMO for door, p in zip(("", "DoorL", "DoorR"), CAMO[k]("A1")))}
    m_sWindowCovers {ref(WINDOW_COVERS)}
   }}
@@ -2233,7 +2233,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 }}''')
 
 
-SYMBOLS = {"JFST": 7, "PI": 8, "PIA2": 8}      # TTT_EFennekSymbol: artillery, engineers
+SYMBOLS = {"JFST": 7, "PI": 8, "PIA2": 8}      # Andx_EFennekSymbol: artillery, engineers
 
 
 def variant(name, title, paint=None, gun=None, role=None, camo=None):
@@ -2250,17 +2250,17 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
   }}
 ''' if role else ""
     if role in ("A2", "PIA2", "JFST"):
-        role_block += f'''  TTT_FennekRearCameraComponent {I("rearcamera")} {{
+        role_block += f'''  Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {p[0]:.3f} {p[2]:.3f} {p[1]:.3f}
   }}
 '''
     if role == "JFST":
-        role_block += f'''  TTT_FennekSensorComponent {I("sensor")} {{
+        role_block += f'''  Andx_FennekSensorComponent {I("sensor")} {{
    m_sTripodPrefab {ref(TRIPODS["_BAA2"])}
   }}
 '''
     if role in ("JFST", "PI", "PIA2"):      # the ground sensors belong to the reconnaissance vehicles
-        role_block += f'''  TTT_FennekGroundSensorStoreComponent {I("bosastore")} {{
+        role_block += f'''  Andx_FennekGroundSensorStoreComponent {I("bosastore")} {{
    m_iStations 0
   }}
 '''
@@ -2277,7 +2277,7 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
         [f"m_eSymbol {SYMBOLS[role]}"] if role in SYMBOLS else []) + (
         [f'm_sSensorScreen {ref(f"{A}/Data/Screen_Off.emat")}'] if role in ("PI", "PIA2") else [])      # no sensor, no thermal picture
     if marks:
-        paint_block += f'''  TTT_FennekMarkingsComponent {I("markings")} {{
+        paint_block += f'''  Andx_FennekMarkingsComponent {I("markings")} {{
 {indent(nl.join(marks), 3)}
   }}
 '''
@@ -2289,7 +2289,7 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
     slots_ = "".join(slot(n, p) for (n, _), p in zip(CAMO_SLOTS, CAMO[camo](role or "A1"))) if camo else ""
     lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else [])
     if lines:
-        role_block += f'''  TTT_FennekCamouflageComponent {I("camouflage")} {{
+        role_block += f'''  Andx_FennekCamouflageComponent {I("camouflage")} {{
 {indent(nl.join(lines), 3)}
   }}
 '''
@@ -2330,7 +2330,7 @@ VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fenn
                 ("Fennek_Pionier", "Fennek Pionier", "MG3", "PI"), ("Fennek_Pionier_1A2", "Fennek Pionier 1A2", "FLW_M2", "PIA2")) for f, paint in (("leaves", None), ("conifer", "Green")))]
 REG = "Configs/Editor/PlaceableEntities/Fennek_Vehicles.conf"
 write(REG, f'''SCR_PlaceableEntitiesRegistry {{
- m_sAddon "TTT_Fennek"
+ m_sAddon "Andx_Fennek"
  m_sSourceDirectory "{{F9291FCE0C1F7605}}Prefabs/Vehicles"
  m_bExposed 1
  m_Prefabs {{
@@ -2358,9 +2358,9 @@ meta(MODE, "EntityTemplateResourceClass")
 SAVE = "Configs/Systems/Persistence/Configuration/Vehicle/Car.conf"
 write(SAVE, f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/Persistence/Configuration/Vehicle/Vehicle.conf" {{
  ComponentSerializers {{
-  TTT_FennekCamouflageComponentSerializer {I("savecamouflage")} {{
+  Andx_FennekCamouflageComponentSerializer {I("savecamouflage")} {{
   }}
-  TTT_FennekGroundSensorStoreComponentSerializer {I("savesensors")} {{
+  Andx_FennekGroundSensorStoreComponentSerializer {I("savesensors")} {{
   }}
  }}
 }}''')
