@@ -42,3 +42,12 @@ Reference only, not used in textures.
 | 35_Sp_hwagen_Fennek_der_Bundeswehr.jpg | High Contrast | CC BY 3.0 de | https://commons.wikimedia.org/wiki/File:Sp%C3%A4hwagen_Fennek_der_Bundeswehr.JPG |
 | 36_Stralsund_2025_06_28_Tag_der_Bundeswehr_2025_.jpg | Nikolai Maria Jakobi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Stralsund_(2025-06-28),_Tag_der_Bundeswehr_2025_41.jpg |
 | 37_BoSA_station_from_user.jpg | provided by the user on 2026-12-25 | author not stated, ask before publishing | - |
+
+Desert and winter paint, looked at online (not stored):
+
+| Photo | Author | Licence | Source |
+|---|---|---|---|
+| German Fennek in Feyzabad, left side (desert pattern) | see source | see source | https://commons.wikimedia.org/wiki/File:German_Fennek_vehicle_in_Afghanistan.jpg |
+| Desert pattern, front | see source | see source | https://commons.wikimedia.org/wiki/File:Fennek-vorn_(hell).jpg |
+| Desert pattern, rear | see source | see source | https://commons.wikimedia.org/wiki/File:Fennek-hinten_(hell).jpg |
+| Fennek with white cover in Lithuania | Bundeswehr | copyrighted, view only | https://www.bundeswehr.de/de/auftrag/verteidigung/einsatz-litauen-efp-eisigetemperaturen-5591030 |

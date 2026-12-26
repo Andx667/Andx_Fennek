@@ -56,6 +56,9 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of this vehicle, empty = standard", params: "emat", category: "Paint")]
 	protected ResourceName m_sPaint;
 
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of the wheel rims, empty = like the vehicle. Only used together with Paint", params: "emat", category: "Paint")]
+	protected ResourceName m_sWheelPaint;
+
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Picture on the sensor screen, empty = standard. For versions without a sensor", params: "emat", category: "Paint")]
 	protected ResourceName m_sSensorScreen;
 
@@ -142,7 +145,13 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 			if (mesh && mesh.GetResourceName().Contains("/Fennek/"))
 			{
 				if (IsPainted(mesh))
-					child.SetObject(mesh, string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint));
+				{
+					ResourceName paint = m_sPaint;
+					if (!m_sWheelPaint.IsEmpty() && mesh.GetResourceName().Contains("/Fennek_Wheel"))
+						paint = m_sWheelPaint;
+
+					child.SetObject(mesh, string.Format("$remap 'Paint_Exterior' '%1';", paint));
+				}
 
 				PaintParts(child);
 			}

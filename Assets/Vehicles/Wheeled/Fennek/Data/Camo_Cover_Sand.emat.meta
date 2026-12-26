@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D026B565B41D35E2}Assets/Vehicles/Wheeled/Fennek/Data/Camo_Cover_Sand.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

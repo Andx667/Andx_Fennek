@@ -22,5 +22,10 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
     }
    }
   }
+  Andx_FennekCamouflageComponent "{BA7E63AC18D4892D}" {
+   m_sFabric "{28E66C6B83993D2D}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Sand.et"
+   m_sFabricDoorL "{9EA20D2E7F2F1EC1}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Sand.et"
+   m_sFabricDoorR "{F6584B87F763BF2A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_R_Sand.et"
+  }
  }
 }

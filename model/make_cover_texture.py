@@ -20,8 +20,11 @@ for i in range(n):
 B = lambda im, s: np.asarray(im.filter(ImageFilter.GaussianBlur(s)), float) / 255
 ho, li, sh = B(hole, 1.2), B(lip, 2), B(shade, 7); step = lambda x, w: np.clip(x / w + .5, 0, 1)
 a = nz(3, 1, 4) + .04 * nz(4, 10, 60, 1); b = nz(9, 1, 4) + .04 * nz(5, 10, 60, 1); br = step(a - np.quantile(a, .72), .02)[..., None]; bl = step(b - np.quantile(b, .83), .02)[..., None]
-C = lambda *c: np.array(c, float)[None, None]; col = C(70, 84, 60) * (1 + .05 * nz(6, 2, 30, 1))[..., None]; col += (C(112, 88, 70) - col) * br; col += (C(44, 46, 46) - col) * bl
-weave = nz(8, 300, 900); col *= (1 - .30 * sh + .30 * li + .05 * weave)[..., None]; col *= (1 - .75 * ho)[..., None]
-alpha = 255 * (1 - np.clip(ho * 1.6 - .55, 0, 1) * (nz(7, 2, 12) > .2)); Image.fromarray(np.dstack([col.clip(0, 255), alpha]).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_BCA.tif', compression='tiff_lzw')
+C = lambda *c: np.array(c, float)[None, None]; weave = nz(8, 300, 900); alpha = 255 * (1 - np.clip(ho * 1.6 - .55, 0, 1) * (nz(7, 2, 12) > .2))
+# woodland; desert; snow (white with grey, after the photo of a Fennek in Lithuania): base, two patch colours, how dark the cuts are
+for name, base, c1, c2, cut in (('', (70, 84, 60), (112, 88, 70), (44, 46, 46), .75), ('Sand_', (152, 133, 103), (118, 98, 75), (112, 108, 82), .70), ('Winter_', (170, 173, 171), (159, 162, 158), (147, 150, 149), .82)):
+    col = C(*base) * (1 + .05 * nz(6, 2, 30, 1))[..., None]; col += (C(*c1) - col) * br; col += (C(*c2) - col) * bl
+    col *= (1 - .30 * sh + .30 * li * (.3 if name == 'Winter_' else 1) + .05 * weave)[..., None]; col *= (1 - cut * ho)[..., None]
+    Image.fromarray(np.dstack([col.clip(0, 255), alpha]).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_{name}BCA.tif', compression='tiff_lzw')
 h = 1.0 * li - 1.4 * ho - .3 * sh + .03 * weave; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 1.6; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 1.6; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
 Image.fromarray((np.dstack([-dx * z * .5 + .5, -dy * z * .5 + .5, np.zeros((N, N)), 1 - .5 * sh]) * 255).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_NMO.tif', compression='tiff_lzw')

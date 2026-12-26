@@ -11,7 +11,7 @@ say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
 SHEET = {'Ext': ('Paint_Exterior', 'Vehicle_Parts', 'Vehicle_Parts_Clean'), 'Int': ('Vehicle_Parts_Int', 'Vehicle_Parts_Floor', 'Paint_Exterior_Int')}
 PAINT = {'Paint_Exterior', 'Paint_Exterior_Int'}; MAT2SHEET = {m: s for s, ms in SHEET.items() for m in ms}
 P = json.load(open(os.path.join(OUT, '..', 'palette.json'))); NC, NR = P['grid']; NAMES = list(P['swatches'])
-SKIP = ('Fennek_Wreck', 'Fennek_Light', 'Fennek_Cover', 'Fennek_BMS'); RX = re.compile(r'^(Fennek_\w+?)_LOD(\d)$')
+DECAL = ('Sign_', 'Plate_Digit', 'Markings'); SKIP = ('Fennek_Wreck', 'Fennek_Light', 'Fennek_Cover', 'Fennek_BMS'); RX = re.compile(r'^(Fennek_\w+?)_LOD(\d)$')
 LODS = {}
 for o in O:
     m = RX.match(o.name)
@@ -37,7 +37,7 @@ rng = np.random.default_rng(1); D = rng.normal(size=(28, 3)); D /= np.linalg.nor
 EYES = [Vector((x, y, z)) for x in (-.95, -.46, 0, .46, .95) for y in (-.7, -.2, .3, .9, 1.4) for z in (.62, 1.0, 1.42)]
 def seen(name, me):
     v, lv, no, sh, mn = geometry(me); c = v[lv].mean(1); vis = np.ones(len(lv), bool)
-    solid = [i for i in range(len(lv)) if mn[i] != 'Glass']; tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in lv[i]) for i in solid])
+    solid = [i for i in range(len(lv)) if mn[i] != 'Glass' and not mn[i].startswith(DECAL)]; tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in lv[i]) for i in solid])
     for i in range(len(lv)):
         if not sh[i]: continue
         n = Vector(no[i]); p = Vector(c[i]) + n * .003
@@ -62,6 +62,9 @@ def opened(o):
     for v in me.vertices:
         if any(q.group == g.index and q.weight > .5 for q in v.groups): v.co = M @ v.co; k += 1
     me.update(); say(o.name, 'flap points', k, 'hinge', [round(x, 2) for x in h]); return me
+def bare(me):
+    """without the see-through signs: they lie just above the paint and would leave a black box on it"""
+    ix = {i for i, m in enumerate(me.materials) if m and m.name.startswith(DECAL)}; b = bmesh.new(); b.from_mesh(me); bmesh.ops.delete(b, geom=[f for f in b.faces if f.material_index in ix], context='FACES'); b.to_mesh(me); b.free(); return me
 VIS = {n: seen(n, opened(o)) for n, o in BASE.items()}; say('visible', {n: round(float(v.mean()), 2) for n, v in VIS.items()})
 def islands(lv, uv, sel):
     """number of the connected UV piece of every selected face"""
@@ -150,7 +153,7 @@ if not NOBAKE:
     for o in list(O):
         if o.type == 'MESH': o.hide_render = o not in BASE.values()
     B = []
-    for i, (n, o) in enumerate(BASE.items()): q = O.new('bake_' + n, opened(o)); sc.collection.objects.link(q); q.location.x = 60 * i; q.modifiers.clear(); o.hide_render = True; B.append(q); q.data.uv_layers.active = q.data.uv_layers['UV_Metres']; q.data.uv_layers['UV_Metres'].active_render = True
+    for i, (n, o) in enumerate(BASE.items()): q = O.new('bake_' + n, bare(opened(o))); sc.collection.objects.link(q); q.location.x = 60 * i; q.modifiers.clear(); o.hide_render = True; B.append(q); q.data.uv_layers.active = q.data.uv_layers['UV_Metres']; q.data.uv_layers['UV_Metres'].active_render = True
     img = {}
     for s in SHEET:
         for k in ('A', 'B', 'N'): im = img[s, k] = bpy.data.images.new('surf_%s_%s' % (s, k), SIZE, SIZE, alpha=False, float_buffer=False); im.colorspace_settings.name = 'Non-Color'

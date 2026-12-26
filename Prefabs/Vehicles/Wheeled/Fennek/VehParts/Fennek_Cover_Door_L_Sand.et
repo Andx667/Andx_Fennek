@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "9EA20D2E7F2F1EC1"
+ components {
+  MeshObject "{8225BB2C86C446AE}" {
+   Object "{4650601366222D1E}Assets/Vehicles/Wheeled/Fennek/Cover/Fennek_Cover_Door_L.xob"
+   Materials {
+    MaterialAssignClass "{5726E3FF5883FD87}" {
+     SourceMaterial "Camo_Cover"
+     AssignedMaterial "{D026B565B41D35E2}Assets/Vehicles/Wheeled/Fennek/Data/Camo_Cover_Sand.emat"
+    }
+   }
+  }
+  Hierarchy "{ACA47D256B2F24B6}" {
+  }
+  Andx_FennekPartComponent "{0588F21FAA5587CB}" {
+  }
+ }
+}
