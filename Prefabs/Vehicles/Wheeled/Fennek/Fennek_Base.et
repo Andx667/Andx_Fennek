@@ -935,6 +935,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    }
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
+   m_sTape "{85DF27FE4D627B8F}Assets/Vehicles/Wheeled/Fennek/Data/Number_Plate_Taped.emat"
   }
   Andx_FennekOptionsComponent "{620D9C21F07645CC}" {
   }
@@ -1331,6 +1332,16 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Radius 0.6
      Omnidirectional 1
     }
+    UserActionContext "{561BD0689826FD7D}" {
+     ContextName "plate_front"
+     Position PointInfo "{F6D0C29C8E1AEF49}" {
+      PivotID "v_body"
+      Offset 0 0.53 2.8
+      Angles 0 0 0
+     }
+     Radius 0.25
+     Omnidirectional 0
+    }
     UserActionContext "{184B13179AE402F1}" {
      ContextName "ground_sensor"
      Position PointInfo "{C63C23D208180F11}" {
@@ -1571,6 +1582,22 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      }
      Duration 4
      m_bAttach 1
+    }
+    Andx_FennekPlateTapeAction "{A4A1E85D12CF66FD}" {
+     ParentContextList {
+      "plate_front" "reel_flap"
+     }
+     "Sort Priority" 20
+     Duration 5
+     m_bTape 0
+    }
+    Andx_FennekPlateTapeAction "{5C0E7C3A070A9866}" {
+     ParentContextList {
+      "plate_front" "reel_flap"
+     }
+     "Sort Priority" 20
+     Duration 5
+     m_bTape 1
     }
    }
   }

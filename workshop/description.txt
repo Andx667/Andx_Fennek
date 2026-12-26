@@ -21,6 +21,7 @@ A VEHICLE TO LIVE IN
 - Convoy marker at the rear with its own light for night drives
 - Attach or remove camouflage during the game: fabric cover, leaves or conifer branches
 - Mesh covers against reflections on the windows, also to attach and remove
+- Olive tape to cover the white number plates
 
 VARIANTS
 - Fennek 1A1: KMW 1530 weapon station with GMW or MG3. NATO, green, sand and winter paint, fitted camouflage cover

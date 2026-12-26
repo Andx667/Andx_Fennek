@@ -178,6 +178,37 @@ class Andx_FennekTool : NetApiHandler
 			return Me();
 		if (cmd == "gun")
 			return Gun(arg);
+		if (cmd == "ctx")
+			return Aim(arg);
+		if (cmd == "tape")
+		{
+			// 0 or 1: tape on the number plates
+			Andx_FennekMarkingsComponent markings = Andx_FennekMarkingsComponent.Cast(s_Vehicle.FindComponent(Andx_FennekMarkingsComponent));
+			markings.SetPlateTaped(arg == "1");
+			return "taped " + markings.IsPlateTaped();
+		}
+		if (cmd == "save")
+		{
+			// writes the vehicle as a saved game does and removes it. Needs a world with SCR_PersistenceSystem
+			PersistenceSystem persistence = PersistenceSystem.GetInstance();
+			if (!persistence || !s_Vehicle)
+				return "no saved games in this world, or no vehicle";
+			bool saved = persistence.Save(s_Vehicle);
+			s_SavedId = persistence.GetId(s_Vehicle);
+			persistence.StopTracking(s_Vehicle, false);
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
+			return "saved " + saved;
+		}
+		if (cmd == "load")
+		{
+			// brings the vehicle of "save" back
+			PersistenceSpawnRequest request = new PersistenceSpawnRequest();
+			request.Include = {s_SavedId};
+			request.Collection = PersistenceSystem.GetInstance().FindCollection("Vehicle");
+			s_Loaded = new PersistenceResultCallback(OnLoaded);
+			PersistenceSystem.GetInstance().RequestSpawn(request, s_Loaded);
+			return "ok";
+		}
 		if (cmd == "options")
 		{
 			// "night rangefinder", each 0 or 1
@@ -1157,7 +1188,47 @@ class Andx_FennekTool : NetApiHandler
 		return text;
 	}
 
+	//! What the player is aiming at, and for every action point with this name: angle right, angle up, distance
+	protected string Aim(string name)
+	{
+		SCR_InteractionHandlerComponent handler = SCR_InteractionHandlerComponent.Cast(GetGame().GetPlayerController().FindComponent(SCR_InteractionHandlerComponent));
+		UserActionContext current = handler.GetCurrentContext();
+		string text = "current";
+		if (current)
+		{
+			text += " " + current.GetContextName() + ":";
+			array<BaseUserAction> actions = {};
+			current.GetActionsList(actions);
+			foreach (BaseUserAction action : actions)
+			{
+				action.SetActiveContext(current);
+				if (action.CanBeShown(s_User))
+					text += " [" + action.GetActionName() + " " + action.CanBePerformed(s_User) + "]";
+			}
+		}
+		vector camera[4];
+		GetGame().GetCameraManager().CurrentCamera().GetWorldCameraTransform(camera);
+		array<UserActionContext> contexts = {};
+		ActionsManagerComponent.Cast(s_Vehicle.FindComponent(ActionsManagerComponent)).GetContextList(contexts);
+		foreach (UserActionContext context : contexts)
+		{
+			if (context.GetContextName() != name)
+				continue;
+			vector to = (context.GetOrigin() - camera[3]).InvMultiply3(camera);
+			text += " | " + Math.Atan2(to[0], to[2]) * Math.RAD2DEG + " " + Math.Atan2(to[1], to[2]) * Math.RAD2DEG + " " + to.Length();
+		}
+		return text;
+	}
+
 	protected static ref array<float> s_aCamera;
+	protected static UUID s_SavedId;
+	protected static ref PersistenceResultCallback s_Loaded;
+
+	protected static void OnLoaded(EPersistenceStatusCode code, Managed result, bool isLast, Managed context)
+	{
+		if (IEntity.Cast(result))
+			s_Vehicle = IEntity.Cast(result);
+	}
 
 	//! "x y z  tx ty tz [fov]": holds the camera at a point of the vehicle, looking at another one
 	protected string Camera(string arg)

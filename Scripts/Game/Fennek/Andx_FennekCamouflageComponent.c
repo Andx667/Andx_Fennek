@@ -15,7 +15,6 @@ class Andx_FennekCamouflageComponentClass : ScriptComponentClass
 class Andx_FennekCamouflageComponent : ScriptComponent
 {
 	protected static const int INTERVAL = 1000;
-	protected static const float MAX_SPEED = 0.5; // m/s
 
 	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Camouflage at the start. The slots must hold the matching parts", enums: ParamEnumArray.FromEnum(Andx_EFennekCamouflage))]
 	protected Andx_EFennekCamouflage m_eStart;
@@ -81,8 +80,7 @@ class Andx_FennekCamouflageComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	bool IsStanding()
 	{
-		Physics physics = GetOwner().GetPhysics();
-		return !physics || physics.GetVelocity().Length() < MAX_SPEED;
+		return Andx_FennekPartComponent.IsStanding(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -4,7 +4,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 ## Not tested
 
-- Several players on a server, especially the sensor mast, the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
+- Several players on a server, especially the sensor mast, the winch, the tripod, the ground sensors, the hatches and attaching camouflage, window covers or tape on the number plates
 - Consoles (Xbox, PlayStation)
 - The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage
@@ -27,7 +27,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 - The commander's map screen shows map markers and drawings, but does not track friendly units. The Bundeswehr Mod does not offer that yet.
 - Bushes that the vehicle stands in can reach into the cabin. Tall grass does so only where the vehicle was placed, until it drives off: moving flattens the grass.
 - The sensor on the tripod works up to 40 m from the vehicle.
-- A saved game keeps camouflage, window covers and ground sensors. A sensor on the tripod is back on the mast after loading.
+- A saved game keeps camouflage, window covers, tape on the number plates and ground sensors. A sensor on the tripod is back on the mast after loading.
 - The Fennek is not offered in Conflict.
 - The ground sensors do not tell friend from foe and cannot be destroyed.
 - Each rear seat has a fixed console of its own. The real vehicle has one that slides between the seats.

@@ -51,7 +51,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Ground and grass:** `Fennek_shadow.et` is the soft shadow under the hull that all vehicles of the game have. `BaseFlattenGrassComponent` presses the grass down while the vehicle moves. A vehicle placed in tall grass has stalks in the cabin until it drives. Bushes and trees are objects of their own and are not affected.
 - **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
-- **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these two entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
+- **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, tape on the number plates, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these three entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
 
 ## Estimates
 
