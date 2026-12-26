@@ -149,7 +149,7 @@ def lod(name,objs,inv,arm,k,col):
     dg=bpy.context.evaluated_depsgraph_get(); dg.update(); new=[]
     for o in objs:
         if k and o.name in INSIDE and (diag[o.name]<.16 or o.name.startswith(FINE)): continue      # small interior parts are only seen from the seats
-        if k and (diag[o.name]<drop or (k>1 and o.name.startswith(('Nuts','Bolt'))) or (k==3 and o.name.startswith('Tread'))): continue
+        if k and (diag[o.name]<drop or (k>1 and o.name.startswith(('Nuts','Bolt'))) or (k==3 and o.name.startswith('Tread')) or o.name.startswith('Tyre_Text')): continue
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg),preserve_all_data_layers=False,depsgraph=dg); me.transform(inv@o.matrix_world)
         if (inv@o.matrix_world).determinant()<0: me.flip_normals()
         scheme(o,me); g_=o.name.split('_')[0]

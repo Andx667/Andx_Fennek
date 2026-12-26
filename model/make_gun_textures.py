@@ -30,6 +30,6 @@ for g in sys.argv[2:] or ('M2', 'MG3', 'MG5', 'GMW'):
     tone = (.80 + .40 * cloud + .22 * (grain - .5))[..., None]; col = c * tone * (1 - worn[..., None]) + c2 * worn[..., None]; rough = ro * (1 - worn) + ro2 * worn + .16 * (cloud - .5) + .10 * (grain - .5); metal = me * (1 - worn) + me2 * worn
     dirt = np.clip(smooth(dent, .30, .85) * (.35 + .6 * patch), 0, .6); col = col * (1 - dirt[..., None]) + np.array([.040, .034, .025]) * dirt[..., None]; rough = rough * (1 - dirt) + .88 * dirt; metal = metal * (1 - dirt * .8)
     srgb = np.where(col <= .0031308, col * 12.92, 1.055 * np.clip(col, 1e-6, 1) ** (1 / 2.4) - .055); bcr = np.dstack([srgb, np.clip(rough, .12, 1)])
-    hgt = fine * .9 - worn * .25; dy, dx = np.gradient(hgt); k = np.where(idx == 4, .25, np.where(idx == 5, .25, 1.0)) * .55; nx, ny = -dx * k, dy * k; ln = np.sqrt(nx * nx + ny * ny + 1); nmo = np.dstack([.5 + .5 * nx / ln, .5 + .5 * ny / ln, np.clip(metal, 0, 1), 1 - .75 * dent])
+    hgt = fine * .9 - worn * .25; dy, dx = np.gradient(hgt); k = np.where(idx == 4, .25, np.where(idx == 5, .25, 1.0)) * .55; nx, ny = -dx * k, -dy * k; ln = np.sqrt(nx * nx + ny * ny + 1); nmo = np.dstack([.5 + .5 * nx / ln, .5 + .5 * ny / ln, np.clip(metal, 0, 1), 1 - .75 * dent])
     for d, f in ((bcr, 'BCR'), (nmo, 'NMO')): Image.fromarray((d * 255).round().clip(0, 255).astype('uint8'), 'RGBA').save(os.path.join(OUT, f'Fennek_Gun_{g}_{f}.tif'), compression='tiff_lzw')
     print('GUN TEXTURE', g, 'worn %.3f dirt %.3f' % (worn.mean(), dirt.mean()))

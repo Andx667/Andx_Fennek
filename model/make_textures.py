@@ -1,6 +1,6 @@
 """Tiling paint schemes, a shared normal map and number plates (.tif). Needs numpy and Pillow.
 Usage: python make_textures.py <output folder> [plate text]   (the six digits are separate surfaces, see make_sign_textures.py)
-_BCR = base colour + roughness in alpha, _NMO = normal X/Y, metalness, ambient occlusion. The paint sheet covers 7.75 m."""
+_BCR = base colour + roughness in alpha, _NMO = normal X/Y (DirectX: green points down), metalness, ambient occlusion. The paint sheet covers 7.75 m."""
 import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -68,12 +68,12 @@ def paint(name, base, *layers, wear=1., size=2048):
     im = Image.fromarray(np.dstack([np.clip(a, 0, 255), rough * 255]).round().astype('uint8'), 'RGBA')
     if size != SZ: im = im.resize((size, size), Image.BOX)
     im.save(os.path.join(OUT, 'Fennek_Paint_%s_BCR.tif' % name), compression='tiff_lzw')
-paint('NATO', (61, 69, 50), (brown4, (80, 62, 50)), (black4, (36, 37, 37)), size=SZ)
-paint('Green', (61, 69, 50))
+paint('NATO', (66, 72, 56), (brown4, (86, 69, 58)), (black4, (43, 43, 42)), size=SZ)
+paint('Green', (66, 72, 56))
 paint('Sand', (156, 137, 104), wear=.7)
-paint('Winter', (61, 69, 50), (tiled(patch(8, .66)), (196, 198, 192)), wear=.8)
+paint('Winter', (66, 72, 56), (tiled(patch(8, .66)), (196, 198, 192)), wear=.8)
 h = noise(31, 160, 900, .4) * .4; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .03; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .03; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
-nmo = np.dstack([(-dx * z * .5 + .5), (dy * z * .5 + .5), np.zeros((N, N)), np.ones((N, N))])
+nmo = np.dstack([(-dx * z * .5 + .5), (-dy * z * .5 + .5), np.zeros((N, N)), np.ones((N, N))])
 Image.fromarray((nmo * 255).round().astype('uint8'), 'RGBA').save(os.path.join(OUT, 'Fennek_Paint_NMO.tif'), compression='tiff_lzw')
 # burnt metal for the wreck: soot, bare grey steel and rust
 soot = step(noise(41, 1, 40, 1.1) - .1, 1.6)[..., None]; rust = step(noise(42, 2, 90, 1.) - .9, 1.0)[..., None]; a = C(72, 70, 68) * (1 + .05 * fine)[..., None]; a += (C(112, 66, 40) - a) * rust; a += (C(20, 19, 19) - a) * soot * .9

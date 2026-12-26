@@ -80,31 +80,50 @@ def emat(name, cls="MatPBRBasic", folder="Data", **props):
     return path
 
 
-def layers(bcr, nmo, dirt, mud, rough, seed, shade=0.75, **more):
-    """Base texture with two layers of the game's own dirt on top. They use the second UV set, which is in metres"""
-    uv = lambda key, scale: f'MatUVTransform "{{{guid(seed + key)}}}" {{\n  TilingU {scale}\n  TilingV {scale}\n }}'
-    return dict(Color_1=f"{shade} {shade} {shade} 1", BCR_1=tex(bcr), NMO_1=tex(nmo), Roughness_1=rough, VFXMap=tex("Fennek_VFX"), **more,
-                UVSrcDirt='"UV set 2"', DirtOpacity=dirt, DirtLayerSharpness=0.8, DirtColor="0.13 0.112 0.085 1", DirtRoughness=1.6,
-                DirtBCRMap='"{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"', DirtMaskMap='"{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"', DirtUVTransform=uv("dirt", 0.7),
-                UVSrcMud='"UV set 2"', MudOpacity=mud, MudColor="0.11 0.098 0.08 1", MudRoughness=2, MudMetalness=0,
-                MudBCRMap='"{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"', MudNMOMap='"{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"', MudMaskMap='"{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"', MudUVTransform=uv("mud", 0.8))
+# Every part has its own place on one of two sheets, the second UV set (see model/bake_surface.py): Ext outside, Int in the cabin.
+SHEET_METRES = {"Ext": 14.7, "Int": 9.2}
+SHARED = {"steel": ("{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds", "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds"),
+          "leather": ("{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds", "{D6F07D5F999E24BB}Assets/_SharedData/Fabric/ST_Leather_01_N.edds"),
+          "cloth": ("{83D6368ED58C1925}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_BCR.edds", "{BB0E8D1C0CFB4BBB}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_NMO.edds"),
+          "rubber": ("{B141E00CC94C086A}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_BCR.edds", "{89995B9E103B5AF4}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_NMO.edds")}      # textures of the game
+
+
+def surface(sheet, seed, base, dirt, mud, rough, over=None, shade=1.0, tint=True, **more):
+    """Material with baked edges, recesses, wear and dirt. base = colour and normal/metal texture of layer 1; over = {layer: (kind, colour, tiles over the sheet, roughness, metalness, strength of its grain)},
+    layer 2 where paint is chipped, 3 leather, 4 cloth or rubber"""
+    size = SHEET_METRES[sheet]
+    uv = lambda key, scale: f'MatUVTransform "{{{guid(seed + key)}}}" {{\n  TilingU {scale:g}\n  TilingV {scale:g}\n }}'
+    out = dict(Color_1=f"{shade} {shade} {shade} 1", BCR_1=tex(base[0]), NMO_1=tex(base[1]), Roughness_1=rough, UVSrcGlobalMaps='"UV set 2"', UVSrcGlobNormal='"UV set 2"', GlobalNMOMap=tex(f"Fennek_{sheet}_NMO"), VFXMap=tex(f"Fennek_{sheet}_VFX"), **more)
+    if tint:
+        out["GlobalMCRMap"] = tex(f"Fennek_{sheet}_MCR")
+    if over:
+        out["MaskMap"] = tex(f"Fennek_{sheet}_MASK")
+        for i, (kind, colour, scale, ro, metal, grain) in over.items():
+            out.update({f"Enabled_{i}": 1, f"Color_{i}": colour + " 1", f"BCR_{i}": f'"{SHARED[kind][0]}"', f"NMO_{i}": f'"{SHARED[kind][1]}"', f"UVTransform_{i}": uv(f"layer{i}", scale), f"Roughness_{i}": ro, f"Metalness_{i}": metal, f"DetNormal_{i}": grain})
+    out.update(UVSrcDirt='"UV set 2"', DirtOpacity=dirt, DirtLayerSharpness=0.8, DirtColor="0.16 0.135 0.1 1", DirtRoughness=1.6,
+               DirtBCRMap='"{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"', DirtMaskMap='"{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"', DirtUVTransform=uv("dirt", round(0.7 * size, 2)),
+               UVSrcMud='"UV set 2"', MudOpacity=mud, MudColor="0.11 0.098 0.08 1", MudRoughness=2, MudMetalness=0,
+               MudBCRMap='"{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"', MudNMOMap='"{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"', MudMaskMap='"{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"', MudUVTransform=uv("mud", round(0.8 * size, 2)))
+    return out
 
 
 PAINTS = ("NATO", "Green", "Sand", "Winter")
 for p in PAINTS:
-    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **layers(f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO", 0.12, 0, 1.3, "paint" + p))
-emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.24, 0.05, 1.2, "parts"))
+    emat("Paint_Exterior" if p == "NATO" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "paint" + p, (f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO"), 0.11, 0.2, 1.3, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
+RUBBER = {4: ("rubber", "0.045 0.045 0.045", 2 * SHEET_METRES["Ext"], 1.2, 0, 0.25)}
+emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "parts", ("Fennek_Ext_BCR", "Fennek_Ext_Metal_NMO"), 0.2, 0.25, 1.1, RUBBER, tint=False))
 # no dust on glass, mirrors, guns and the plain-colour parts of weapon stations and sensors: the layer turns black parts brown
-emat("Vehicle_Parts_Clean", DisablePriorityProbes=1, Color="0.6 0.6 0.6 1", BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"), RoughnessScale=1.1)
+emat("Vehicle_Parts_Clean", DisablePriorityProbes=1, Color="0.8 0.8 0.8 1", BCRMap=tex("Fennek_Ext_BCR"), NMOMap=tex("Fennek_Ext_NMO"), RoughnessScale=1.1)
 emat("Vehicle_Lens", DisablePriorityProbes=1, BCRMap=tex("Fennek_Parts_BCR"), NMOMap=tex("Fennek_Parts_NMO"))
 GUNS = ("M2", "MG3", "MG5", "GMW", "BoSA")      # parts with a baked texture of their own; BoSA is the ground sensor
 for g in GUNS:
     emat(f"Gun_{g}", DisablePriorityProbes=1, BCRMap=tex(f"Fennek_Gun_{g}_BCR"), NMOMap=tex(f"Fennek_Gun_{g}_NMO"))
 # seen from the seats: lit by the probe of the cabin (needs the volume BOXVOL_Cabin in the model)
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)
-emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Paint_NATO_BCR", "Fennek_Paint_NMO", 0.16, 0.02, 1.4, "paintint", shade=1))
-emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.3, 0.06, 1.2, "partsint", shade=1))
-emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**layers("Fennek_Parts_BCR", "Fennek_Parts_NMO", 0.5, 0.45, 1.2, "partsfloor", shade=1), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
+SEATS = {3: ("leather", "0.03 0.03 0.032", 5 * SHEET_METRES["Int"], 1.1, 0, 1.0), 4: ("cloth", "0.16 0.155 0.1", 2 * SHEET_METRES["Int"], 1.2, 0, 0.8)}
+emat("Paint_Exterior_Int", "MatPBRMulti", **CABIN, **surface("Int", "paintint", ("Fennek_Paint_NATO_BCR", "Fennek_Paint_NMO"), 0.12, 0.02, 1.4, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
+emat("Vehicle_Parts_Int", "MatPBRMulti", **CABIN, **surface("Int", "partsint", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.07, 0.03, 1.1, SEATS, tint=False))
+emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**surface("Int", "partsfloor", ("Fennek_Int_BCR", "Fennek_Int_Metal_NMO"), 0.4, 0.45, 1.1, tint=False), "DirtColor": "0.2 0.17 0.13 1", "MudColor": "0.17 0.14 0.1 1"})      # what boots stand on
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
