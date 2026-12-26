@@ -209,10 +209,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       0.303 0.942 1.546 2.180 2.853 3.568 4.338 5.166 6.056 7.022 8.070 9.215 10.469 11.846 13.380
      }
      m_sMountBone "v_turret_gun"
+     m_sCamera "WAFFENSTATION   TAGSICHT"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
      m_sReticleGlowTexture ""
      m_bHasIllumination 0
-     m_fVignetteScale 1.6
+     m_ReticleColor 1 1 1 1
+     m_fRollScale 0
      m_fReticleAngularSize 4.584
      m_fReticlePortion 1
      m_fReticleBaseZoom 4
@@ -246,10 +248,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
      m_sMountBone "v_turret_gun"
+     m_sCamera "WAFFENSTATION   NACHTSICHT"
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
      m_sReticleGlowTexture ""
      m_bHasIllumination 0
-     m_fVignetteScale 1.6
+     m_ReticleColor 1 1 1 1
+     m_fRollScale 0
      m_fReticleAngularSize 4.584
      m_fReticlePortion 1
      m_fReticleBaseZoom 4

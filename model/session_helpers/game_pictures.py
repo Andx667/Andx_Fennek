@@ -69,6 +69,16 @@ def window():
     return max((Image.open(f).convert("RGB") for f in RAW.glob("win*.png")), key=lambda i: i.width)
 
 
+def display(name):
+    """The screen of a sight, for a window of 3376 x 2580"""
+    image = window()
+    image.save(RAW / f"{name}.png")
+    screen = image.crop((352, 116, 2991, 2235))      # the whole game picture
+    for strip in ((0, 0, 2639, 34), (0, 0, 6, 2119)):      # frame rate and version of the test build, edge of the window
+        screen.paste((0, 0, 0), strip)
+    return screen
+
+
 def save(image, name, w=1920, h=1080, y=0.5):
     k = min(image.width / w, image.height / h)
     a, b = int(w * k), int(h * k)
@@ -327,25 +337,28 @@ def camouflage():
     window().save(OUT / "game-camouflage_window.png")      # cut out by hand
 
 
+def elevation():
+    """Angle from the vehicle to the middle of the target vehicle"""
+    first, second = [[float(x) for x in v.split(",")] for v in re.findall(r"<([^>]*)>", t("other"))[:2]]
+    slope = float(re.search(r"angles <([^>]*)>", t("report")).group(1).split(",")[1])
+    return math.degrees(math.atan2(second[1] - first[1] - 1.3, math.dist(first[::2], second[::2]))) - slope
+
+
 def sensor():
     sit(f"{FIELD} 40", 1)
     t("other", f"{TARGET} 0 72", 1.5)
-    first, second = [[float(x) for x in v.split(",")] for v in re.findall(r"<([^>]*)>", t("other"))[:2]]
-    slope = float(re.search(r"angles <([^>]*)>", t("report")).group(1).split(",")[1])
-    up = math.degrees(math.atan2(second[1] - first[1] - 1.3, math.dist(first[::2], second[::2]))) - slope
+    up = elevation()
     t("press", "TurretADSHold 1", 1)
     t("gun", f"aim 0 {up:.2f}", 2.5)
     for name, hour, sight in (("sensor", 14, 0), ("night", 20.4, 1)):      # later it is too dark for the night sight, earlier too bright
         t("time", str(hour))
         t("gun", f"sight {sight}", 2.5)
         t("gun", "laser", 0.8)
-        image = window()
-        image.save(RAW / f"{name}.png")
-        scope = image.crop((781, 285, 2561, 2065))      # for a window of 3376 x 2580
-        save(scope, f"game-{name}", 640, 640)
+        screen = display(name)
+        save(screen, f"game-{name}", 1040, 835)
         if name == "sensor":
             wide = Image.new("RGB", (1920, 1080))
-            wide.paste(scope.resize((1060, 1060), Image.LANCZOS), (430, 10))
+            wide.paste(screen.resize((1345, 1080), Image.LANCZOS), (287, 0))
             save(wide, "04_sensor_view")
     t("time", "14")
     t("gun", "sight 0")
@@ -354,7 +367,18 @@ def sensor():
     save(shot("hatch"), "game-hatch", 1040, 656, 0.9)
 
 
-PICTURES = (guide, variants, extras, winch, mast, cover, sand, terrain, console, commander, driver, sensor, camouflage, smoke, master)
+def gunsight():
+    sit(f"{FIELD} 40", 2)
+    t("other", f"{TARGET} 0 110", 1.5)
+    t("press", "TurretADSHold 1", 1)
+    t("gun", f"aim 0 {elevation():.2f}", 2.5)
+    t("gun", "zoom 1", 1)
+    t("gun", "laser", 2)      # the picture moves with the range, so aim again
+    t("gun", f"aim 0 {elevation() + 0.35:.2f}", 2)
+    save(display("gunsight"), "game-gunsight", 1040, 835)
+
+
+PICTURES = (guide, variants, extras, winch, mast, cover, sand, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)

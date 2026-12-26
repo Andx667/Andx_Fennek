@@ -53,7 +53,9 @@ To refill, park next to an ammunition vehicle of the game, for example the M923A
 | Middle mouse button | Switch between day and night sight |
 | Hold ++v++ | Switch between weapon and smoke launchers |
 
-The sight zooms from 3x to 12x.
+![Screen of the weapon sight with range and zoom](images/game-gunsight.jpg)
+
+The sight zooms from 3x to 12x. The current zoom is at the top right of the screen, the range at the bottom.
 
 1. Point the cross at the target and measure with the laser.
 2. The picture moves, because the barrel needs more elevation. **Point the cross at the target again.**

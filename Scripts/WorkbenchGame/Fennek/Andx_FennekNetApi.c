@@ -167,6 +167,8 @@ class Andx_FennekTool : NetApiHandler
 			return Me();
 		if (cmd == "gun")
 			return Gun(arg);
+		if (cmd == "widgets")
+			return Widgets(GetGame().GetWorkspace().FindAnyWidget(arg), "");
 		if (cmd == "dampening")
 		{
 			// how much the seat of the player muffles sounds from outside
@@ -749,6 +751,24 @@ class Andx_FennekTool : NetApiHandler
 			child = child.GetSibling();
 		}
 		return null;
+	}
+
+	//! A widget and everything below it: opacity, visible or not, position and size
+	protected string Widgets(Widget widget, string indent)
+	{
+		if (!widget)
+			return "no such widget";
+		float x, y, w, h;
+		widget.GetScreenPos(x, y);
+		widget.GetScreenSize(w, h);
+		string text = indent + widget.GetName() + " opacity " + widget.GetOpacity() + " visible " + widget.IsVisible() + " at " + x + " " + y + " size " + w + " " + h + "\n";
+		Widget child = widget.GetChildren();
+		while (child)
+		{
+			text += Widgets(child, indent + " ");
+			child = child.GetSibling();
+		}
+		return text;
 	}
 
 	//! "aim yaw pitch | select N | fire 0/1 | ads 0/1 | zoom N | range metres | laser | reload", or nothing: weapon station with its weapons and ammunition
