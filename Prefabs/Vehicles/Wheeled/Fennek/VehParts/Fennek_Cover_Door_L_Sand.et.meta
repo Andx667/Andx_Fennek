@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9EA20D2E7F2F1EC1}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Cover_Door_L_Sand.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

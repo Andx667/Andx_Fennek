@@ -127,7 +127,8 @@ emat("Vehicle_Parts_Floor", "MatPBRMulti", **CABIN, **{**surface("Int", "partsfl
 emat("Number_Plate", BCRMap=tex("Fennek_Plate_BCR"))
 emat("Wreck_Burnt", BCRMap=tex("Fennek_Wreck_BCR"), NMOMap=tex("Fennek_Paint_NMO"))
 emat("Markings", BCRMap=tex("Fennek_Markings_BCA"), OpacityMap=tex("Fennek_Markings_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.7)
-emat("Camo_Cover", BCRMap=tex("Fennek_Cover_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
+for p in ("", "_Sand", "_Winter"):      # the cuts are the same in all three
+    emat(f"Camo_Cover{p}", BCRMap=tex(f"Fennek_Cover{p}_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
@@ -490,12 +491,20 @@ SURFACE = {n: prefab(f"Fennek_ES_{n}", "Lights", f'''GameEntity : "{{A50B7F75B24
 }}''') for n, x in LIGHTS.items()}
 
 
-def part(name, folder, xob, extra=""):
+def part(name, folder, xob, extra="", remap=None):
+    """remap: (material of the model, material to use instead)"""
+    materials = f'''
+   Materials {{
+    MaterialAssignClass {I(name + "material")} {{
+     SourceMaterial "{remap[0]}"
+     AssignedMaterial {ref(remap[1])}
+    }}
+   }}''' if remap else ""
     return prefab(name, folder, f'''GenericEntity {{
  ID "@ID@"
  components {{
   MeshObject {I(name + "mesh")} {{
-   Object {ref(xob)}
+   Object {ref(xob)}{materials}
   }}
   Hierarchy {I(name + "hierarchy")} {{
   }}
@@ -505,6 +514,7 @@ def part(name, folder, xob, extra=""):
 
 HIDE = lambda n: f"  Andx_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
+COVER_PAINT = {p: tuple(part(f"Fennek_{n}_{p}", "VehParts", XOB[n], HIDE(n), ("Camo_Cover", f"{A}/Data/Camo_Cover_{p}.emat")) for n in COVER) for p in ("Sand", "Winter")}      # cover in the colours of the paint
 WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
 # second screen of the commander: map of the battle management system ("LOST") of the Bundeswehr Mod (dependency). Only its components, layout and material are linked, no files copied.
 # Its component hides the whole entity while the screen is dark, so the glass is an own model; the dark glass behind it belongs to the body
@@ -1797,9 +1807,11 @@ medicine = nl.join(f'''MultiSlotConfiguration {I("trunkslot%d" % i)} {{
  NumSlots 4
 }}''' for i, (g, p) in enumerate(MEDICINE))
 # the path of an AI driver begins at the seat, here on the centre line: with the game's 2 to 4 m ahead the driver kept going back and forth over that first point
+# Engine sound of the Humvee: its recordings span 650 to 2765 rpm like this engine, and it plays at the sound point "Engine". That of the LAV-25 (two-stroke) is twice as high,
+# distorts under load and has fixed positions for an engine in front
 SYSTEMS = f'''SCR_VehicleSoundComponent "{{55C2E66AD4EF2CA6}}" {{
  Filenames + {{
-  "{{295ECF25C4C37A02}}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Engine.acp" "{{B992B5065A62F9CA}}Sounds/Vehicles/_SharedData/Crashes/APC/Vehicles_Crashes_APC.acp" "{{8E7050E89B0183BC}}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Horn.acp" "{{EB2A9FCC4A07E073}}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Rain.acp"
+  "{{2E85F3093AF07F42}}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Engine.acp" "{{B992B5065A62F9CA}}Sounds/Vehicles/_SharedData/Crashes/APC/Vehicles_Crashes_APC.acp" "{{8E7050E89B0183BC}}Sounds/Vehicles/Wheeled/M998/Vehicles_M998_Horn.acp" "{{EB2A9FCC4A07E073}}Sounds/Vehicles/Wheeled/LAV25/Vehicles_LAV25_Rain.acp"
  }}
  SoundPoints {{
   SoundPointInfo Engine {{
@@ -2273,7 +2285,8 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
    }}
   }}
 ''' if paint else ""
-    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_bDarkSign {int(paint == "Sand")}'] if paint else []) + (
+    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_bDarkSign {int(paint in ("Sand", "Winter"))}'] if paint else []) + (
+        [f'm_sWheelPaint {ref(f"{A}/Data/Paint_Green.emat")}'] if paint == "Winter" else []) + (      # nobody paints rims white
         [f"m_eSymbol {SYMBOLS[role]}"] if role in SYMBOLS else []) + (
         [f'm_sSensorScreen {ref(f"{A}/Data/Screen_Off.emat")}'] if role in ("PI", "PIA2") else [])      # no sensor, no thermal picture
     if marks:
@@ -2287,7 +2300,8 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
 """ if paint == "Sand" else ""      # filter "camouflage" of the Bundeswehr Mod
     slot = lambda n, prefab_, pivot=None, kind="EntitySlotInfo": f"    {kind} {n} {{\n" + (f"     PivotID \"{pivot}\"\n" if pivot else "") + f"     Prefab {ref(prefab_) if prefab_ else chr(34) * 2}\n    }}\n"
     slots_ = "".join(slot(n, p) for (n, _), p in zip(CAMO_SLOTS, CAMO[camo](role or "A1"))) if camo else ""
-    lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else [])
+    lines = ([f"m_eStart {list(CAMO).index(camo) + 1}"] if camo else []) + ([f"m_s{k} {ref(CAMO[k](role)[0])}" for k in ("Leaves", "Conifer")] if role else []) + (
+        [f"m_sFabric{k} {ref(c)}" for k, c in zip(("", "DoorL", "DoorR"), COVER_PAINT[paint])] if paint in COVER_PAINT else [])
     if lines:
         role_block += f'''  Andx_FennekCamouflageComponent {I("camouflage")} {{
 {indent(nl.join(lines), 3)}

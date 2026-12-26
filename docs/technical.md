@@ -40,7 +40,7 @@ The models are our own, because the game's weapons are built for hand operation.
 
 `build_addon.py` connects the Fennek to them in `SYSTEMS` and `GAME_ACTIONS`:
 
-- **Sounds:** engine, rain and wheels of the LAV-25 and other wheeled armour, horn of the Humvee.
+- **Sounds:** engine and horn of the Humvee, rain and wheels of the LAV-25 and other wheeled armour.
 - **Exhaust smoke:** effect of the LAV-25 at `v_fx_exhaust`. It only starts when a driver starts the engine.
 - **AI:** counts as a medium vehicle, so AI soldiers choose their weapons accordingly. The AI driver looks 4 to 6 m ahead instead of 2 to 4 m. With less it moves back and forth on the spot, because its path begins at the seat, which lies on the centre line.
 - **Dampening:** `BaseCoverage` of each seat sets how much the cabin muffles sounds from outside. 0.4 as in the BTR-70 and BRDM-2; a seat without it hears the engine as if standing outside.

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2575384A447E5A48}Assets/Vehicles/Wheeled/Fennek/Data/Camo_Cover_Winter.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

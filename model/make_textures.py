@@ -24,15 +24,15 @@ from PIL import ImageFilter
 SZ = 4096; PM = SZ / CP.SHEET
 def tiled(n, k=1): t = np.tile(n, (2 * k, 2 * k))[::k, ::k] if k > 1 else np.tile(n, (2, 2)); return t[:SZ, :SZ]
 dirt4, fine4, wob4 = tiled(dirt), tiled(fine), tiled(noise(5, 12, 70, 1.))
-def shapes(colour):
+def shapes(colour, view=CP.VIEW, soft=.045, lid=True):
     """soft mask of one colour over the whole sheet"""
     im = Image.new('L', (SZ, SZ)); d = ImageDraw.Draw(im)
-    for v, polys in CP.VIEW.items():
+    for v, polys in view.items():
         ox, oy, w, h = CP.AREA[v]; a0, b0 = {'L': (CP.Y0, CP.Z0), 'R': (CP.Y0, CP.Z0), 'T': (CP.Y0, CP.X0)}.get(v, (CP.X0, CP.Z0)); t = Image.new('L', (int(w * PM) + 1, int(h * PM) + 1)); q = ImageDraw.Draw(t)
         for c, p in polys: q.polygon([((x - a0) * PM, t.height - (y - b0) * PM) for x, y in p], fill=255 if c == colour else 0)
         im.paste(t, (int(ox * PM), SZ - int(oy * PM) - t.height))
-    if colour == 'B': ox, oy, w, h = CP.AREA['K']; d.rectangle((ox * PM, SZ - (oy + h) * PM, (ox + w) * PM, SZ - oy * PM), fill=255)
-    m = np.asarray(im.filter(ImageFilter.GaussianBlur(.045 * PM)), 'float32') / 255
+    if colour == 'B' and lid: ox, oy, w, h = CP.AREA['K']; d.rectangle((ox * PM, SZ - (oy + h) * PM, (ox + w) * PM, SZ - oy * PM), fill=255)
+    m = np.asarray(im.filter(ImageFilter.GaussianBlur(soft * PM)), 'float32') / 255
     return np.clip((m - .5 + wob4 * .035) / .16 + .5, 0, 1)
 black4 = shapes('B'); brown4 = shapes('N') * (1 - black4)
 dust = np.zeros((SZ, SZ), 'float32')
@@ -70,8 +70,21 @@ def paint(name, base, *layers, wear=1., size=2048):
     im.save(os.path.join(OUT, 'Fennek_Paint_%s_BCR.tif' % name), compression='tiff_lzw')
 paint('NATO', (66, 72, 56), (brown4, (86, 69, 58)), (black4, (43, 43, 42)), size=SZ)
 paint('Green', (66, 72, 56))
-paint('Sand', (156, 137, 104), wear=.7)
-paint('Winter', (66, 72, 56), (tiled(patch(8, .66)), (196, 198, 192)), wear=.8)
+brown_s = shapes('N', CP.VIEW_SAND); olive_s = shapes('O', CP.VIEW_SAND) * (1 - brown_s)
+paint('Sand', (158, 139, 107), (olive_s, (101, 100, 74)), (brown_s, (109, 91, 69)), wear=.7, size=SZ)      # RAL 1039, 6040 and 8031 with a film of dust: the photos show little contrast
+# winter: washable white, brushed by hand over the three colours. Parts of the dark patches stay bare, the pattern shines through thin spots, edges are rubbed off, rain washes it down
+def soft(m, r): return np.asarray(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(r * PM)), 'float32') / 255
+brush4 = smear(tiled(noise(74, 40, 260, .5)), 60); body4 = shapes('B', lid=False); near = soft(body4, .13)
+# bare strips along the borders of the black patches, broken up by noise: black on one side, green or brown on the other
+bare = step(.27 - np.abs(near - .42) + .17 * tiled(noise(8, 2, 7)) - .10 + .05 * blot4 + .012 * grit4 + .018 * brush4, .13)
+thin = np.clip(.05 + .13 * step(blot4 - .3, 2.) + .10 * step(streak4 - 1.2, 1.6) * side * step(blot4 + .2, 2.), .02, .4)
+rub = step(edge * .7 + .16 * grit4 + .14 * blot4 - .42, .22) * step(edge - .10, .12)
+white = (1 - bare) * (1 - thin) * (1 - .85 * rub)
+ox, oy, w, h = CP.AREA['P']; q = np.arange(SZ) / PM; u, v = np.abs(q - ox - w / 2)[None], np.abs(CP.SHEET - q - oy - h / 2)[:, None]
+gear = ((u < .70) & (v < .92)).astype('float32')                                                 # weapon station, sensor: all white, as in the photo
+arch = ((q > ox - .05)[None] & (CP.SHEET - q > oy - .05)[:, None]).astype('float32') * (1 - gear)   # inside of the wheel arches: nobody paints there
+white = np.maximum(white * (1 - arch), gear * (1 - thin) * (1 - .5 * rub)); black_w = body4 * (1 - arch)
+paint('Winter', (66, 72, 56), (brown4, (86, 69, 58)), (black_w, (43, 43, 42)), (white, (182, 185, 182)), wear=.6, size=SZ)
 h = noise(31, 160, 900, .4) * .4; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .03; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .03; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
 nmo = np.dstack([(-dx * z * .5 + .5), (-dy * z * .5 + .5), np.zeros((N, N)), np.ones((N, N))])
 Image.fromarray((nmo * 255).round().astype('uint8'), 'RGBA').save(os.path.join(OUT, 'Fennek_Paint_NMO.tif'), compression='tiff_lzw')

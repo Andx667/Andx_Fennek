@@ -17,7 +17,7 @@ This page is for mission makers who work in the Arma Reforger Workbench. Players
 | **Echelon** | Unit size above the frame | `Company` |
 | **Left** | Up to 2 characters left of the frame | `4` |
 | **Right** | Up to 3 characters right of the frame | `L3` |
-| **Dark Sign** | Black instead of white, for light paint | on for sand |
+| **Dark Sign** | Black instead of white, for light paint | on for sand and winter |
 
 Letters A-Z and digits work. Any other character leaves an empty space.
 
@@ -37,7 +37,7 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 
 ## Paint
 
-The variants cover NATO camouflage, green, sand and winter. To use your own paint, set **Paint** in the same component to your material (`.emat`).
+The variants cover NATO camouflage, green, sand (the three-colour desert scheme of the Bundeswehr in Afghanistan) and winter (white brushed over the NATO camouflage). The fabric cover of the sand and winter variants has matching colours. To use your own paint, set **Paint** in the same component to your material (`.emat`). **Wheel Paint** gives the rims a paint of their own.
 
 The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_NATO_BCR.tif` in the addon as a template.
 
