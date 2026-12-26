@@ -326,6 +326,15 @@ def driver():
     t("speed", "-9", 0.5)
     save(shot("reverse"), "game-driver", 1040, 656, 0.8)
     t("drive", "1 0 0 1")
+    put("Fennek_JFST", f"{FIELD} 60")      # thermal camera with the width of the vehicle
+    t("other", f"{TARGET} 0 -9", 0.5)
+    t("crew", "0", 3)
+    control()
+    t("drive", "1 0 0 0")
+    t("speed", "-4", 0.9)
+    t("speed", "-4", 0.4)
+    shot("reverse-jfst").crop((1830, 1230, 2590, 1710)).resize((1040, 657), Image.LANCZOS).save(OUT / "game-reverse-jfst.jpg", quality=88)
+    t("drive", "1 0 0 1")
 
 
 def camouflage():
@@ -350,7 +359,7 @@ def sensor():
     up = elevation()
     t("press", "TurretADSHold 1", 1)
     t("gun", f"aim 0 {up:.2f}", 2.5)
-    for name, hour, sight in (("sensor", 14, 0), ("night", 20.4, 1), ("thermal", 2, 2)):      # later it is too dark for the night sight, earlier too bright
+    for name, hour, sight in (("sensor", 14, 0), ("night", 20.4, 1), ("thermal", 2, 2)):      # the night sight is optional for players, but can always be set here; later it is too dark for the night sight, earlier too bright
         t("time", str(hour))
         t("gun", f"sight {sight}", 2.5)
         t("gun", "laser", 0.8)
@@ -376,6 +385,16 @@ def gunsight():
     t("gun", "laser", 2)      # the picture moves with the range, so aim again
     t("gun", f"aim 0 {elevation() + 0.35:.2f}", 2)
     save(display("gunsight"), "game-gunsight", 1040, 835)
+    t("press", wait=1)
+    put("Fennek_1A1", f"{FIELD} 40")      # periscope of the KMW 1530
+    t("crew", "2", 3)
+    control()
+    t("other", f"{TARGET} 0 110", 1.5)
+    t("press", "TurretADSHold 1", 1)
+    t("gun", "range 100", 1)
+    t("gun", f"aim 0 {elevation() + 0.35:.2f}", 2.5)
+    save(display("periscope"), "game-periscope", 1040, 835)
+    t("press", wait=1)
 
 
 PICTURES = (guide, variants, extras, winch, mast, cover, sand, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)

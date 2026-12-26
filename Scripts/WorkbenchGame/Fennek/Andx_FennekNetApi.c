@@ -167,6 +167,16 @@ class Andx_FennekTool : NetApiHandler
 			return Me();
 		if (cmd == "gun")
 			return Gun(arg);
+		if (cmd == "options")
+		{
+			// "night rangefinder", each 0 or 1
+			Andx_FennekOptionsComponent options = Andx_FennekOptionsComponent.Cast(s_Vehicle.FindComponent(Andx_FennekOptionsComponent));
+			array<string> values = {};
+			arg.Split(" ", values, true);
+			if (values.Count() > 1)
+				options.SetOptions(values[0] == "1", values[1] == "1");
+			return "night " + options.HasNightVision() + " rangefinder " + options.HasRangefinder1530();
+		}
 		if (cmd == "thermal")
 		{
 			// material of the thermal effect for the current camera, or nothing to switch it off
@@ -821,8 +831,13 @@ class Andx_FennekTool : NetApiHandler
 				loader.Load();
 		}
 		SCR_2DSightsComponent sights = SCR_2DSightsComponent.Cast(turret.GetTurretComponent().GetSights());
-		if (words.Count() > 1 && words[0] == "zoom" && sights && sights.GetSightsFovInfo())
-			sights.GetSightsFovInfo().SetIndex(words[1].ToInt());
+		if (words.Count() > 1 && words[0] == "zoom" && Andx_FennekSightComponent.Cast(sights))
+		{
+			// steps up or down, as the mouse wheel does
+			int steps = words[1].ToInt();
+			for (int z = 0; z < Math.AbsInt(steps); z++)
+				Andx_FennekSightComponent.Cast(sights).StepZoom(Math.Clamp(steps, -1, 1));
+		}
 		Andx_FennekSightComponent own = Andx_FennekSightComponent.Cast(sights);
 		if (words.Count() > 1 && words[0] == "range" && own)
 			own.SetRange(words[1].ToFloat());

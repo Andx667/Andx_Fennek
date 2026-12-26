@@ -24,6 +24,10 @@
 
 ![Reversing camera picture on the right screen](images/game-driver.jpg)
 
+The JFST has a **thermal reversing camera** that also works in the dark. Two lines show the width of the vehicle, with marks 3, 5 and 10 m behind the camera. They are exact on level ground.
+
+![Thermal picture of the JFST's reversing camera with the two lines](images/game-reverse-jfst.jpg)
+
 ## Consoles
 
 ![The commander's console with sensor screen, camera panel and joystick](images/console.jpg)

@@ -36,3 +36,26 @@ for x in range(256):
     v = round(10 + 240 * x / 255)
     ramp.paste((v, v, v), (x, 0, x + 1, 16))
 ramp.save(out.with_name("Fennek_Thermal_UI.tif"), compression="tiff_lzw")
+
+# Lines over the picture of the JFST's reversing camera: the width of the vehicle on flat ground, marks 3, 5 and 10 m behind the lens.
+# Camera as in tools/build_addon.py: 1.61 m high, 20 degrees down, field of view 48 degrees, square picture.
+import math
+H, OFF, DOWN, HALF, WIDE = 1.61, 0.03, math.radians(20), math.tan(math.radians(24)), 1.275
+W, SW = 512, 2048
+
+
+def ground(side, dist):
+    depth = dist * math.cos(DOWN) + H * math.sin(DOWN)
+    return tuple(SW / 2 * (1 + v / depth / HALF) for v in (side - OFF, H * math.cos(DOWN) - dist * math.sin(DOWN)))
+
+
+marks = [(ground(s * WIDE, 1.2), ground(s * WIDE, 10)) for s in (-1, 1)] + [(ground(s * WIDE, d), ground(s * WIDE * 0.72, d)) for s in (-1, 1) for d in (3, 5, 10)]
+layers = []
+for w in (30, 14):
+    m = Image.new("L", (SW, SW), 0)
+    for a, b in marks:
+        ImageDraw.Draw(m).line((a, b), fill=255, width=w)
+    layers.append(m.resize((W, W), Image.LANCZOS))
+over = Image.composite(Image.new("RGB", (W, W), (150, 255, 130)), Image.new("RGB", (W, W), (8, 14, 8)), layers[1])
+over.putalpha(layers[0])
+over.save(out.with_name("Fennek_Width_UI.tif"), compression="tiff_lzw")

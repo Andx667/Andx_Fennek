@@ -133,6 +133,10 @@ emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), Emiss
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
 # Thermal camera of sensor and weapon sight. Without SimOverrideValues the engine has no temperatures at all and the picture stays one grey
 emat("Thermal_WhiteHot", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=30)
+# older cameras: first sensor head (OPHELIOS) and reversing camera of the JFST
+emat("Thermal_WhiteHot_Soft", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=25,
+     DownsizePercent=38, UpsampleMethod="Bicubic")
+emat("Camera_BlackWhite", cls="ColorsEffect", Saturation=0)
 emat("Screen_Off", Color="0.01 0.01 0.01 1", RoughnessScale=0.3)     # switched off: Pionier has no sensor
 for s in ("Weapon", "Thermal"):
     emat(f"Screen_{s}", Color="0.01 0.01 0.01 1", RoughnessScale=0.3, EmissiveMap=tex(f"Fennek_Screen_{s}_EM"), Emissive="0.4 0.4 0.4 1", EmissiveLV=0, EmissiveAbsoluteLV=0)
@@ -1290,14 +1294,15 @@ def sight_ranges(speed, drag, mass, distances, above=0.36):
     return f"m_aRanges {{\n {' '.join(map(str, distances))}\n}}\nm_aAngles {{\n {' '.join(out)}\n}}"
 
 
-NIGHT = '''m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
+NIGHT = '''m_bOptionalSight 1
+m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
 m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"'''
 
 
 THERMAL = f'm_sThermalMaterial {ref(f"{A}/Data/Thermal_WhiteHot.emat")}\nm_rScopeGrainMaterial "{{84CB4AF59D629394}}Common/Postprocess/NightVision/NV_FilmGrain.emat"'
 
 
-def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 12, 3)):
+def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 6, 9, 12), screen=True):
     at = lambda back=0.0: f'PivotID "{bone}"\n  Offset {lens[0]} {lens[1]} {lens[2] - back:.3f}'
     return f'''Andx_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
  SightsPosition PointInfo "{{64B2EBD96481BD4D}}" {{
@@ -1310,10 +1315,12 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
   {at(0.1)}
  }}
  SightsPriority {prio}
- SightsFOVInfo SCR_SightsZoomFOVInfo "{{64B2EBD96481BC82}}" {{
+ SightsFOVInfo Andx_FennekZoomFOVInfo {I("fov" + key)} {{
   m_fBaseZoom {zoom[0]}
-  m_fZoomMax {zoom[1]}
-  m_fStepZoomSize {zoom[2]}
+  m_fZoomMax {zoom[-1]}
+  m_aZooms {{
+   {" ".join(map(str, zoom))}
+  }}
  }}
 {indent(extra, 1)}
  m_sMountBone "{bone}"
@@ -1321,8 +1328,8 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
  m_sReticleTexture {tex("Fennek_Reticle_UI")}
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
- m_ReticleColor 1 1 1 1
- m_fRollScale 0
+ m_ReticleColor {"1 1 1 1" if screen else "0 0 0 1"}
+{"" if screen else " m_bScreen 0" + nl + " m_fVignetteScale 1.6" + nl} m_fRollScale 0
  m_fReticleAngularSize 4.584
  m_fReticlePortion 1
  m_fReticleBaseZoom 4
@@ -1443,7 +1450,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
         g = b["v_turret_gun"]["pos"]
         lens, above = (p[0] - g[0], p[2] - g[2], p[1] - g[1]), b["v_weapon_slot"]["pos"][2] + 0.085 - p[2]
         lens = tuple(round(v, 3) for v in lens)
-    ranges = sight_ranges(*ballistics, above=above)
+    ranges = sight_ranges(*ballistics, above=above) + ("" if flw else nl + "m_bOptionalLaser 1")      # no source gives the 1530 a rangefinder
     # sectors where the station would hit an open lid, degrees clockwise from the front (fennek/check_traverse.py)
     blocked = LID_ZONES["FLW_" + name.rsplit("_", 1)[1] if flw else "1530"]
     zones = nl.join(f'Andx_FennekTraverseZone {I("zone" + lid)} {{\n m_sSignalName "Fennek_Hatch_{lid}"\n m_fFrom {a}\n m_fTo {b}\n}}' for lid, a, b in blocked)
@@ -1548,7 +1555,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
   }}
   TurretComponent {I("turretcomp")} {{
    components {{
-{indent(sight("day", 1, ranges, lens=lens), 4)}
+{indent(sight("day", 1, ranges, lens=lens, screen=flw), 4)}
 {indent(sight("night", 0, ranges + nl + NIGHT, lens=lens), 4)}
 {indent(sight("thermal", 0, ranges + nl + THERMAL, lens=lens), 4)}
    }}
@@ -1617,11 +1624,17 @@ AIM_SENSOR = f'''ProcAnimParams {I("sensoraim")} {{
  SimulationDistance 1000
  AlwaysSimulateOwner 1
 }}'''
-OBSERVER = "m_bObserver 1\nm_fLaserReach 5000"
+OBSERVER = "m_bObserver 1\nm_fLaserReach {}"
+# Sensor heads: first one (BAA I, OPHELIOS) with a black and white camera, second one (BAA II, ATTICA) sharper and with more reach. Both have four fields of view, the same for all cameras.
+# The magnifications are estimates, no source gives them.
+HEADS = {"": ((4, 8, 12, 20), 5000, f'm_sColorMaterial {ref(f"{A}/Data/Camera_BlackWhite.emat")}', THERMAL.replace(ref(f"{A}/Data/Thermal_WhiteHot.emat"), ref(f"{A}/Data/Thermal_WhiteHot_Soft.emat"))),
+         "_BAA2": ((4, 8, 16, 28), 10000, "", THERMAL)}
 
 
-def sensor_turret(name, xob, lens):
-    LENS = dict(bone="v_sensor_tilt", lens=lens, zoom=(4, 20, 4))
+def sensor_turret(name, xob, lens, head):
+    zoom, reach, day, thermal = HEADS[head]
+    observer = OBSERVER.format(reach)
+    LENS = dict(bone="v_sensor_tilt", lens=lens, zoom=zoom)
     return prefab(name, "Sensor", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
  ID "@ID@"
  components {{
@@ -1658,9 +1671,9 @@ def sensor_turret(name, xob, lens):
   }}
   TurretComponent {I("sensorturret")} {{
    components {{
-{indent(sight("sensorday", 1, OBSERVER, **LENS), 4)}
-{indent(sight("sensornight", 0, OBSERVER + nl + NIGHT, **LENS), 4)}
-{indent(sight("sensorthermal", 0, OBSERVER + nl + THERMAL, **LENS), 4)}
+{indent(sight("sensorday", 1, observer + nl + day, **LENS), 4)}
+{indent(sight("sensornight", 0, observer + nl + NIGHT, **LENS), 4)}
+{indent(sight("sensorthermal", 0, observer + nl + thermal, **LENS), 4)}
    }}
    SignalsSourceAccess SignalsSourceAccessClass {I("sensorsig")} {{
     signalsSuffix "Turret"
@@ -1692,7 +1705,7 @@ def sensor_turret(name, xob, lens):
   }}
  }}
 }}''')
-SENSOR_TURRETS = {n: sensor_turret(f"Fennek_Sensor{n}_Turret", XOB["Sensor" + n], lens) for n, lens in (("", (0.115, 0.025, 0.27)), ("_BAA2", (0.10, 0.091, 0.22)))}
+SENSOR_TURRETS = {n: sensor_turret(f"Fennek_Sensor{n}_Turret", XOB["Sensor" + n], lens, n) for n, lens in (("", (0.115, 0.025, 0.27)), ("_BAA2", (0.10, 0.091, 0.22)))}
 SENSORS = {n: part("Fennek_Sensor" + n, "Sensor", XOB["Sensor" + n]) for n in SENSOR_TURRETS}        # on the tripod, turned by Andx_FennekTripodComponent
 part("Fennek_Cable", "Sensor", XOB["Cable"])
 HOOK_CONTEXT = f'''UserActionContext {I("ctxhook")} {{
@@ -2156,6 +2169,8 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   Andx_FennekMarkingsComponent {I("markings")} {{
   }}
+  Andx_FennekOptionsComponent {I("options")} {{
+  }}
   Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
   }}
@@ -2257,6 +2272,14 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
 SYMBOLS = {"JFST": 7, "PI": 8, "PIA2": 8}      # Andx_EFennekSymbol: artillery, engineers
 
 
+# reversing camera RFK II: thermal picture with the width of the vehicle, field of view and angle as in model/make_reticle.py
+JFST_CAMERA = f'''   m_fFov 48
+   m_fDim 0.82
+   m_sThermalMaterial {ref(f"{A}/Data/Thermal_WhiteHot_Soft.emat")}
+   m_sOverlay {tex("Fennek_Width_UI")}
+'''
+
+
 def variant(name, title, paint=None, gun=None, role=None, camo=None):
     """role: None (1A1), A2, JFST, PI (Pionier 1A1), PIA2 (Pionier 1A2)"""
     p = MAN["Fennek_A2_Kit"]["points"]["socket_a2_camera_rear"]
@@ -2273,7 +2296,7 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
     if role in ("A2", "PIA2", "JFST"):
         role_block += f'''  Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {p[0]:.3f} {p[2]:.3f} {p[1]:.3f}
-  }}
+{JFST_CAMERA if role == "JFST" else ""}  }}
 '''
     if role == "JFST":
         role_block += f'''  Andx_FennekSensorComponent {I("sensor")} {{

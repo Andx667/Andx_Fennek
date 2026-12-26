@@ -188,10 +188,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.465 0.082 0.210
      }
      SightsPriority 1
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{01986910DAFF317E}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200
@@ -225,10 +227,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.465 0.082 0.210
      }
      SightsPriority 0
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{50C27DE855A4CC22}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200
@@ -236,6 +240,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_aAngles {
       0.099 0.148 0.205 0.270 0.344 0.429 0.524 0.635 0.760 0.902 1.064
      }
+     m_bOptionalSight 1
      m_rScopeHDRMaterial "{774A77F36BCB5D41}Common/Postprocess/NightVision/NV_HDR_GreenPhosphor.emat"
      m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmGrain.emat"
      m_sMountBone "v_turret_gun"
@@ -264,10 +269,12 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
       Offset 0.465 0.082 0.210
      }
      SightsPriority 0
-     SightsFOVInfo SCR_SightsZoomFOVInfo "{64B2EBD96481BC82}" {
+     SightsFOVInfo Andx_FennekZoomFOVInfo "{5CB61055D16CFC7F}" {
       m_fBaseZoom 3
       m_fZoomMax 12
-      m_fStepZoomSize 3
+      m_aZooms {
+       3 6 9 12
+      }
      }
      m_aRanges {
       200 300 400 500 600 700 800 900 1000 1100 1200

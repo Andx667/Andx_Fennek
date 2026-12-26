@@ -15,8 +15,10 @@ The models are our own, because the game's weapons are built for hand operation.
 
 - `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
-- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards.
-- **Thermal camera:** `Thermal_WhiteHot.emat` is a `ThermalImagingEffect`, which the sight sets as effect of the current camera. Without `SimOverrideValues 1` the picture is one even grey. The palette is `Fennek_Thermal_UI`, made by `make_reticle.py`. Bohemia has not finished this effect. `build_addon.py` calculates the angles from the ballistics.
+- `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards. With `m_bScreen 0` (day sight of the KMW 1530) the round eyepiece stays.
+- `HEADS` in `build_addon.py` holds zoom steps, laser range and cameras of both sensor heads. `Andx_FennekZoomFOVInfo` allows steps of any size.
+- `Andx_FennekOptionsComponent` holds the two optional functions. Only the server reads the mission header, the vehicle passes the values on to the players. `Andx_FennekSightSwitch` steps over the night sight if it is switched off.
+- **Thermal camera:** `Thermal_WhiteHot.emat` (and `Thermal_WhiteHot_Soft.emat` for the older sensor and the reversing camera of the JFST) is a `ThermalImagingEffect`, which the sight sets as effect of the current camera. Without `SimOverrideValues 1` the picture is one even grey. The palette is `Fennek_Thermal_UI`, made by `make_reticle.py`. Bohemia has not finished this effect. `build_addon.py` calculates the angles from the ballistics.
 
 ## Model
 
@@ -27,7 +29,7 @@ The models are our own, because the game's weapons are built for hand operation.
 - Other moving parts: `v_hatch_driver`, `v_hatch_left`, `v_hatch_gunner`, `v_mast_lift`, `v_reel_flap`, `v_sensor_yaw` and `v_sensor_tilt` (in the separate sensor model), `v_mirror_left`, `v_mirror_right`, `v_turret_base`, `v_turret_gun`.
 - The mast travels 0.88 m. The gun elevates from -12 to +55 degrees (KMW 1530) or +40 degrees (FLW 200).
 - The four weapons share one mounting point (`v_weapon_slot`), so they are interchangeable.
-- The reversing camera looks out from `socket_camera_rear`. `Andx_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays, both with a fixed picture.
+- The reversing camera looks out from `socket_camera_rear`. `Andx_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. The lines of the JFST are `Fennek_Width_UI`, calculated by `make_reticle.py` from position and angle of the camera. Change both together. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays, both with a fixed picture.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
 - Each rear seat has a fixed console. `v_console` marks the commander's (left), `socket_console_commander` the gunner's (right). In the code the left seat is called `Observer`: the name is stored in saved games and stays.

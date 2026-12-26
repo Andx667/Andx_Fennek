@@ -1,4 +1,4 @@
-# Paint, cover and signs
+# Paint, cover, signs and options
 
 This page is for mission makers who work in the Arma Reforger Workbench. Players need nothing from here.
 
@@ -40,6 +40,35 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 The variants cover NATO camouflage, green, sand (the three-colour desert scheme of the Bundeswehr in Afghanistan) and winter (white brushed over the NATO camouflage). The fabric cover of the sand and winter variants has matching colours. To use your own paint, set **Paint** in the same component to your material (`.emat`). **Wheel Paint** gives the rims a paint of their own.
 
 The paint texture has one area for each side of the vehicle. Use `Fennek_Paint_NATO_BCR.tif` in the addon as a template.
+
+## Night sight and laser of the 1530
+
+Two functions are off by default, because no source mentions them for the real vehicle:
+
+| Setting | Effect |
+| --- | --- |
+| **Night Vision** | Sensor and weapon sights get a green night sight as a third camera |
+| **Rangefinder 1530** | The KMW 1530 weapon station gets a laser rangefinder |
+
+![Night sight](images/game-night.jpg)
+
+Use the night sight from dusk on. By day it only shows a bright green.
+
+**For one vehicle:** tick the setting in the component **Andx_FennekOptionsComponent** in the World Editor.
+
+**For all vehicles of a mission:** tick **Fennek Night Vision** or **Fennek Rangefinder 1530** in the mission header, group **Fennek**.
+
+**For a server:** add the values to the mission header in the server configuration:
+
+```json
+"missionHeader": {
+    "m_bFennekNightVision": true,
+    "m_bFennekRangefinder1530": true
+}
+```
+
+!!! note
+    The setting for one vehicle is tested. Mission header and server configuration are not tested yet.
 
 ## Attach camouflage in the game
 

@@ -936,6 +936,8 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
   }
+  Andx_FennekOptionsComponent "{620D9C21F07645CC}" {
+  }
   Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition 0.070 1.535 -2.689
   }

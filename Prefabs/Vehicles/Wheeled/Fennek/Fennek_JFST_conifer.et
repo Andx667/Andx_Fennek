@@ -31,6 +31,10 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   }
   Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition -0.030 1.610 -2.635
+   m_fFov 48
+   m_fDim 0.82
+   m_sThermalMaterial "{CDCC4DFA19583FD7}Assets/Vehicles/Wheeled/Fennek/Data/Thermal_WhiteHot_Soft.emat"
+   m_sOverlay "{FAC0801C6D5D0608}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Width_UI.edds"
   }
   Andx_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{B5302CFA2088E541}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod_BAA2.et"

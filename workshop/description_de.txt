@@ -2,18 +2,18 @@ Der Fennek ist der leichte, gepanzerte Spähwagen der Bundeswehr. Er hat drei Ma
 
 SEHEN, OHNE GESEHEN ZU WERDEN
 - Der Sensormast fährt 0,88 m über das Dach aus
-- Sensor mit 4- bis 20-fachem Zoom, Nachtsicht, Wärmebild und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
+- Sensor mit Tagkamera, Wärmebild, vier Zoomstufen bis 20-fach (JFST 28-fach) und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
 - Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
 - Zwei Bodensensoren überwachen für euch eine Straße und melden Anzahl, Typ, Geschwindigkeit und Richtung vorbeifahrender Fahrzeuge (1A1 und 1A2)
 
 KÄMPFEN, WENN ES SEIN MUSS
 - Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3, MG5 oder M2
-- Visier mit Entfernungseinstellung, Laser-Entfernungsmesser, Nachtsicht und Wärmebild
+- Visier mit Entfernungseinstellung und Wärmebild. Laser-Entfernungsmesser an der FLW 200, Periskop an der KMW 1530
 - Sechs Nebelwerfer
 
 INNENRAUM UND TECHNIK
 - Detaillierter Innenraum mit Instrumenten, Funkgeräten und Konsole
-- Rückfahrkamera mit Livebild für den Fahrer
+- Rückfahrkamera mit Livebild für den Fahrer, beim JFST als Wärmebild mit Linien für die Fahrzeugbreite
 - Beobachter und Kommandant können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten
@@ -31,12 +31,12 @@ SO KOMMT IHR AN DEN FENNEK
 Game Master: Objektbrowser öffnen und nach Fahrzeugen und Mod-Inhalten filtern. Die Textsuche findet den Fennek nicht. Er steht bei der Bundeswehr-Fraktion der Bundeswehr Mod.
 
 FÜR MISSIONSBAUER
-Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich im World Editor für jedes Fahrzeug einstellen: Komponente Andx_FennekMarkingsComponent. Dort lässt sich auch der Anstrich austauschen.
+Kennzeichen und taktisches Zeichen (Symbol, Größenordnung, Text) lassen sich im World Editor für jedes Fahrzeug einstellen: Komponente Andx_FennekMarkingsComponent. Dort lässt sich auch der Anstrich austauschen. Eine grüne Nachtsicht und ein Laser-Entfernungsmesser für die KMW 1530 lassen sich einschalten: Komponente Andx_FennekOptionsComponent.
 
 TASTEN (STANDARD)
 - Bild auf / Bild ab: Entfernung
 - Mittlere Maustaste halten: Laser-Entfernungsmesser
-- Mittlere Maustaste: Tagsicht, Nachtsicht oder Wärmebild
+- Mittlere Maustaste: Tagsicht oder Wärmebild
 - V halten: zwischen Waffe und Nebel wechseln
 - Z halten: aus der Luke schauen, wieder hinsetzen
 Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
