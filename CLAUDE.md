@@ -67,7 +67,9 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - The steering wheel does not turn by itself: drive its bone with the signal `steering0` (degrees).
 - Crew clips can be mixed from several vehicles with an own `.asi` (class `AnimSetInstanceResourceClass`). The entry point must fit the clip's way: check with picture sequences and a new soldier each time, because one whose vehicle was deleted keeps sitting.
 - A render target camera needs the HDR exposure effect, or its picture is far too dark.
-- An own sight must activate `TurretWeaponMagnificationContext` itself, or the zoom keys do nothing. Test functions through the input action, not only by calling the script. Simulated key presses do not reach the game in the Workbench.
+- An own sight must activate `TurretWeaponMagnificationContext` itself, or the zoom keys do nothing. Test functions through the input action, not only by calling the script. Simulated key presses and mouse movements do not reach the game in the Workbench, and setting an action by hand skips the priority of the contexts. So also look at which contexts are active (`connect`).
+- Free look (Alt, or `ForcedFreeLook` of a seat) takes the mouse from a turret and closes its sight. A passenger with a connected turret needs free look switched off in the sight by script.
+- An action inherited from the game keeps its GUID (`"{60DA85DB5FFC6E4F}"` for pushing). With a new GUID it becomes a second action without a name. Search the output of `look` for `''`.
 - An AI driver's path begins at the seat. With the game's look-ahead of 2 to 4 m it rocked back and forth; 4 to 6 m works.
 - Take the engine sound from a vehicle with a similar rev range and engine position.
 - When the vehicle is destroyed only the hull is swapped. Attached parts must hide themselves (`Andx_FennekPartComponent`), and actions must check for a wreck.

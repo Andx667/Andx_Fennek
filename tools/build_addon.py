@@ -889,7 +889,7 @@ def cargo(key, bone, idle, ctx, door_i, seat, label, extra=""):
   PivotID "{idle}"
   Offset 0 0 {REAR_SEAT}
  }}
- ForcedFreeLook 1
+ ForcedFreeLook {int(extra != OBSERVER_SEAT)}
  SeatType {seat}
  DoorInfoList {{
   {door_i}
@@ -1355,7 +1355,7 @@ m_rScopeGrainMaterial "{84CB4AF59D629394}Common/Postprocess/NightVision/NV_FilmG
 THERMAL = f'm_sThermalMaterial {ref(f"{A}/Data/Thermal_WhiteHot.emat")}\nm_rScopeGrainMaterial "{{84CB4AF59D629394}}Common/Postprocess/NightVision/NV_FilmGrain.emat"'
 
 
-def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 6, 9, 12), screen=True):
+def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=(3, 6, 9, 12)):
     at = lambda back=0.0: f'PivotID "{bone}"\n  Offset {lens[0]} {lens[1]} {lens[2] - back:.3f}'
     return f'''Andx_FennekSightComponent {I("sight" + key)} : "{{73632628E1428A0D}}Prefabs/Vehicles/Wheeled/LAV25/Configs/Optics/MainOptic_LAV25.ct" {{
  SightsPosition PointInfo "{{64B2EBD96481BD4D}}" {{
@@ -1381,8 +1381,8 @@ def sight(key, prio, extra, bone="v_turret_gun", lens=(0.365, 0.005, 0.2), zoom=
  m_sReticleTexture {tex("Fennek_Reticle_UI")}
  m_sReticleGlowTexture ""
  m_bHasIllumination 0
- m_ReticleColor {"1 1 1 1" if screen else "0 0 0 1"}
-{"" if screen else " m_bScreen 0" + nl + f' m_sConsoleMaterial {ref(f"{A}/Data/Thermal_WhiteHot.emat")}' + nl + ' m_sConsoleCamera "WAFFENSTATION   WBG"' + nl + " m_fVignetteScale 1.6" + nl} m_fRollScale 0
+ m_ReticleColor 1 1 1 1
+ m_fRollScale 0
  m_fReticleAngularSize 4.584
  m_fReticlePortion 1
  m_fReticleBaseZoom 4
@@ -1611,7 +1611,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
   }}
   TurretComponent {I("turretcomp")} {{
    components {{
-{indent(sight("day", 1, ranges, lens=lens, screen=flw), 4)}
+{indent(sight("day", 1, ranges, lens=lens), 4)}
 {indent(sight("night", 0, ranges + nl + NIGHT, lens=lens), 4)}
 {indent(sight("thermal", 0, ranges + nl + THERMAL, lens=lens), 4)}
    }}
@@ -2316,7 +2316,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     SCR_ToggleHandbrakeAction "{{60DE778F7045386D}}" : "{{42CDFCACBE35291A}}Prefabs/Vehicles/Core/Configs/ToggleHandBrakeFromInsideAction.conf" {{
      m_eShownInVehicleState IN_VEHICLE_PILOT
     }}
-    SCR_PushVehicleAction {I("push")} {{
+    SCR_PushVehicleAction "{{60DA85DB5FFC6E4F}}" : "{{CC50486DDD691603}}Prefabs/Vehicles/Core/Configs/PushVehicleAction.conf" {{
      ParentContextList {{
       "push" "engine_repair"
      }}

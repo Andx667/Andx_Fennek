@@ -1,8 +1,13 @@
 1.0.1
-Fixes from the first playtest.
+Fixes from the first playtests.
+- The commander can turn the sensor with the mouse
 - Armour: hull, doors, hatches and windows now stop rifle and 7.62 mm machine gun fire. Bullets used to go through both sides, and the windows had no collision at all
 - The vehicle starts with a full tank
 - The zoom keys work in the sensor and in the weapon sights (Alt + mouse wheel, or + and - on the number pad)
+- Holding Alt no longer closes the sight
+- Key hints for zoom, range, laser and camera in the sights
+- The day sight of the KMW 1530 shows its picture on a screen like the other sights, without the round black mask
+- The action for pushing the vehicle has a name
 - Shots on targets closer than 150 m land on the crosshair
 - The reversing camera is no longer too dark
 - Sharper textures in the cabin and on the instruments
@@ -10,10 +15,15 @@ Fixes from the first playtest.
 - New animations for getting in and out through the side doors
 
 1.0.1 (Deutsch)
-Korrekturen aus dem ersten Praxistest.
+Korrekturen aus den ersten Praxistests.
+- Der Kommandant kann den Sensor mit der Maus drehen
 - Panzerung: Wanne, Türen, Luken und Fenster halten jetzt Gewehre und Maschinengewehre im Kaliber 7,62 mm ab. Bisher gingen Geschosse durch beide Seiten, und die Fenster hatten gar keine Kollision
 - Das Fahrzeug startet mit vollem Tank
 - Die Zoomtasten funktionieren im Sensor und in den Waffenoptiken (Alt + Mausrad oder + und - auf dem Ziffernblock)
+- Gedrücktes Alt schließt die Optik nicht mehr
+- Tastenhinweise für Zoom, Entfernung, Laser und Kamera in den Optiken
+- Die Tagsicht der KMW 1530 zeigt ihr Bild wie die anderen Optiken auf einem Bildschirm, ohne die runde schwarze Maske
+- Die Aktion zum Anschieben des Fahrzeugs hat einen Namen
 - Auf Ziele unter 150 m treffen die Schüsse das Fadenkreuz
 - Die Rückfahrkamera ist nicht mehr zu dunkel
 - Schärfere Texturen im Innenraum und an den Instrumenten

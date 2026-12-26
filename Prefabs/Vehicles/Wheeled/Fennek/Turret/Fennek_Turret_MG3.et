@@ -219,11 +219,7 @@ Turret : "{4AD877DEA242E512}Prefabs/Weapons/Core/Turret_Base.et" {
      m_sReticleTexture "{52C4554ED164903A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Reticle_UI.edds"
      m_sReticleGlowTexture ""
      m_bHasIllumination 0
-     m_ReticleColor 0 0 0 1
-     m_bScreen 0
-     m_sConsoleMaterial "{19BD9E1A9820A381}Assets/Vehicles/Wheeled/Fennek/Data/Thermal_WhiteHot.emat"
-     m_sConsoleCamera "WAFFENSTATION   WBG"
-     m_fVignetteScale 1.6
+     m_ReticleColor 1 1 1 1
      m_fRollScale 0
      m_fReticleAngularSize 4.584
      m_fReticlePortion 1

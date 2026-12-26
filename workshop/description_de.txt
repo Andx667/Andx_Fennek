@@ -10,7 +10,7 @@ SEHEN, OHNE GESEHEN ZU WERDEN
 
 KÄMPFEN, WENN ES SEIN MUSS
 - Fernbedienbare Waffenstation mit 40-mm-Granatmaschinenwaffe (GMW), MG3, MG5 oder M2
-- Visier mit Entfernungseinstellung und Wärmebild. Laser-Entfernungsmesser an der FLW 200, Periskop an der KMW 1530
+- Visier mit Entfernungseinstellung und Wärmebild. Laser-Entfernungsmesser an der FLW 200
 - Sechs Nebelwerfer
 
 INNENRAUM UND TECHNIK

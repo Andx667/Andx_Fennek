@@ -58,9 +58,7 @@ To refill, park next to an ammunition vehicle of the game, for example the M923A
 
 The sight zooms in four steps: 3x, 6x, 9x and 12x. The current zoom is at the top right of the screen, the range at the bottom.
 
-![Round picture of the periscope with range](images/game-periscope.jpg)
-
-With the KMW 1530 you look through a **periscope** by day, so the picture is round. Its thermal camera shows on a screen like the FLW 200.
+The keys are listed at the bottom left while you look through the sight. The sight stays open while you hold ++alt++.
 
 With the FLW 200:
 

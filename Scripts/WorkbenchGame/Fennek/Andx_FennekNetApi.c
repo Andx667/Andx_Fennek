@@ -240,6 +240,8 @@ class Andx_FennekTool : NetApiHandler
 			return Connect(arg);
 		if (cmd == "bones")
 			return Bones(arg);
+		if (cmd == "freelook")
+			return FreeLook(arg);
 		if (cmd == "actions")
 			return Actions(-1);
 		if (cmd == "act")
@@ -987,10 +989,25 @@ class Andx_FennekTool : NetApiHandler
 			}
 			text = "mask " + turret.GetContextIDs() + " optics " + ETurretContextID.TURRET_OPSCONTEXT + " ";
 		}
-		array<string> names = {"TurretContext", "TurretMovementContext", "TurretOpticsContext", "TurretWeaponContext", "TurretWeaponAimContext", "TurretWeaponMagnificationContext", "VehicleContext", "CharacterMovementContext"};
+		array<string> names = {"TurretContext", "TurretMovementContext", "TurretOpticsContext", "TurretWeaponContext", "TurretWeaponAimContext", "TurretWeaponMagnificationContext", "VehicleContext", "CharacterMovementContext", "CharacterFreelookMouseContext", "CharacterFreelookGamepadContext", "PlayerCameraContext", "ActionMenuContext"};
 		foreach (string name : names)
 			text += name + "=" + GetGame().GetInputManager().IsContextActive(name) + " ";
+		CharacterControllerComponent controller = CharacterControllerComponent.Cast(s_User.FindComponent(CharacterControllerComponent));
+		text += "free look " + controller.IsFreeLookEnabled() + " input " + controller.GetFreeLookInput() + " forced " + (seat && seat.GetForceFreeLook());
 		return text;
+	}
+
+	//! State of free look. "0/1": forced off or on; "-1 0/1 0/1 0/1": input, mouse and controller, leaves forced alone
+	protected string FreeLook(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		CharacterControllerComponent controller = CharacterControllerComponent.Cast(s_User.FindComponent(CharacterControllerComponent));
+		if (words.Count() > 0 && words[0] != "-1")
+			controller.SetForcedFreeLook(words[0] == "1");
+		if (words.Count() > 3)
+			controller.SetFreeLook(words[1] == "1", words[2] == "1", words[3] == "1");
+		return "forced " + controller.IsFreeLookForced() + " enforced " + controller.IsFreeLookEnforced() + " enabled " + controller.IsFreeLookEnabled() + " input " + controller.GetFreeLookInput() + " mouse " + controller.GetFreeLookMouse() + " controller " + controller.GetFreeLookController();
 	}
 
 	protected static ref array<string> s_aWatched = {};
