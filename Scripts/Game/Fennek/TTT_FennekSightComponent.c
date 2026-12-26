@@ -8,6 +8,7 @@ class TTT_FennekSightComponentClass : SCR_NV2DSightsComponentClass
 class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 {
 	protected const string ACTION_RANGE = "WeaponZeroing";
+	protected const string CONTEXT_AIM = "TurretMovementContext";
 
 	[Attribute("", UIWidgets.Auto, desc: "Ranges in metres, rising")]
 	protected ref array<float> m_aRanges;
@@ -163,6 +164,8 @@ class TTT_FennekSightComponent : SCR_NV2DSightsComponent
 
 		if (m_bObserver)
 		{
+			// the observer's seat is only connected to the optics of the sensor: the game shows the sight to no other connection. Aiming has to be switched on here
+			GetGame().GetInputManager().ActivateContext(CONTEXT_AIM);
 			ShowObserver();
 			if (m_wDark)
 				m_wDark.SetVisible(m_bNoSignal);

@@ -4,8 +4,8 @@ import json
 from mathutils import Matrix, Euler
 _PL=json.load(open(os.path.join(_h,'panel_layout.json'))); _ML=json.load(open(os.path.join(_h,'marking_layout.json')))
 PANEL=mat('Interior_Panels',(.05,.05,.05),.5); FOAM=mat('Interior_Foam',(.035,.035,.032),.95); LINER=mat('Interior_Liner',(.36,.37,.36),.9); DASH=mat('Interior_Dash',(.045,.055,.068),.65); LEATHER=mat('Seat_Leather',(.012,.013,.017),.45); CLOTH=mat('Canvas',(.115,.115,.07),.95); IGREEN=mat('Interior_Green',(.055,.085,.035),.55)
-S_REAR=mat('Screen_Rear',(.05,.06,.055),.2); S_THERM=mat('Screen_Thermal',(.05,.05,.05),.2); S_MAP=mat('Screen_Map',(.2,.2,.18),.2); MARK=mat('Markings',(.8,.8,.76),.7); MIR=mat('Mirror_Glass',(.5,.55,.58),.03,1)
-KEEPUV={'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Map','Markings'}
+S_REAR=mat('Screen_Rear',(.05,.06,.055),.2); S_THERM=mat('Screen_Thermal',(.05,.05,.05),.2); S_WEAPON=mat('Screen_Weapon',(.2,.2,.18),.2); S_BMS=mat('Screen_BMS',(.10,.14,.16),.2); MARK=mat('Markings',(.8,.8,.76),.7); MIR=mat('Mirror_Glass',(.5,.55,.58),.03,1)
+KEEPUV={'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Weapon','Screen_BMS','Markings'}
 parent_of=lambda o:o.parent==root       # the root never moves: no need to refresh the whole scene for every small part
 def quad(name,M,w,h,m,uv=(0,0,1,1),parent=root,off=0):
     """textured rectangle in the local XZ plane, visible from -Y"""
@@ -53,7 +53,11 @@ for i in range(5): x,z=c_(62+54*i,361); lbox('Dash_Switch_%d'%i,Ml,(x,-.004,z),(
 Mm=frame((.366,1.503,1.170),-9,-20); c_=unit('Dash_Monitor','monitor',Mm,.245,.07,DASH); x,z=c_(204,168)
 quad('Screen_Rear_View',Mm,.1664,.1331,S_REAR,off=.0035).location=Mm@Vector((x,0,z)); lbox('Dash_Monitor_Hood',Mm,(0,-.022,.139),(.25,.06,.008),DASH,.003)
 for i in range(5): x,z=c_(81+60*i,357); lbox('Dash_Monitor_Key_%d'%i,Mm,(x,-.003,z),(.024,.008,.0166),(RED,RED,RED,BLACK,BLACK)[i],.002)
-for i in(-1,1): lcyl('Dash_Vent_%d'%(i+1),frame((i*.56,1.62,1.345),60),(0,0,0),.035,.03,BLACK,20)
+# defroster slots along the windscreen (photo 33): three long ones and a short one at each end for the side windows
+for i,(x_,w_) in enumerate(((-.585,.110),(-.335,.300),(0,.300),(.335,.300),(.585,.110))):
+    Mv=M@Matrix.Translation((x_,.150,.1945))@Matrix.Rotation(math.radians(7),4,'X'); lbox('Dash_Defrost_%d'%i,Mv,(0,0,-.001),(w_-.010,.040,.004),BLACK,0)
+    for s_ in(-1,1): lbox('Dash_Defrost_Rim_%d%d'%(i,s_+1),Mv,(0,s_*.0235,.002),(w_,.005,.010),DASH,.0015); lbox('Dash_Defrost_End_%d%d'%(i,s_+1),Mv,(s_*(w_/2-.0025),0,.002),(.005,.046,.010),DASH,.0015)
+    n_=round(w_/.0125); [lbox('Dash_Defrost_Fin_%d_%d'%(i,q),Mv,((q+.5-n_/2)*(w_-.012)/n_,0,.0035),(.0026,.043,.006),DARK,0) for q in range(n_)]; lbox('Dash_Defrost_Bar_%d'%i,Mv,(0,0,.0045),(w_-.010,.0030,.0045),DARK,0)
 # steering wheel, stalks, pedals, selector
 st=pivot('Pivot_Steering_Wheel',(0,1.290,1.137)); st.rotation_euler=(math.radians(38),0,0); bpy.context.view_layer.update()
 tube('Steering_Rim',[(.215*math.cos(a*math.pi/18),.215*math.sin(a*math.pi/18),0) for a in range(36)],.0155,LEATHER,8,parent=st,closed=True)
@@ -87,7 +91,7 @@ con=pivot('Pivot_Console',(0,.47,1.62),axis='X',slide=.24); _c0=set(O)
 for i in(-1,1): tube('Console_Rail_%d'%(i+1),[(-.60,.42+i*.05,1.628),(.60,.42+i*.05,1.628)],.011,STEEL,8)
 _rail={o for o in set(O)-_c0}
 box('Console_Carriage',(0,.47,1.612),(.20,.15,.022),IGREEN,.004); box('Console_Hanger',(0,.485,1.565),(.07,.05,.09),IGREEN,.006)
-Ma=frame((-.170,.435,1.395),-6,6); c_=unit('Console_Computer','atm',Ma,.335,.085,IGREEN,.012); x,z=c_(394,293); quad('Screen_Map_View',Ma,.268,.201,S_MAP,off=.003).location=Ma@Vector((x,0,z))
+Ma=frame((-.170,.435,1.395),-6,6); c_=unit('Console_Computer','atm',Ma,.335,.085,IGREEN,.012); x,z=c_(394,293); quad('Screen_Weapon_View',Ma,.268,.201,S_WEAPON,off=.003).location=Ma@Vector((x,0,z))
 for i in range(4): x,z=c_(405+66*i,580); lbox('Console_Key_%d'%i,Ma,(x,-.004,z),(.018,.010,.015),BLACK,.002)
 Mk=frame((-.170,.385,1.165),-48,6); c_=unit('Console_Keypad','keypad',Mk,.300,.055,IGREEN,.01); x,z=c_(380,120); lcyl('Console_Dial',Mk,(x,-.008,z),.024,.018,BLACK,20)
 Mt=frame((.165,.425,1.415),-4,-6); c_=unit('Console_Monitor','crt',Mt,.300,.10,IGREEN,.014); x,z=c_(310,240); quad('Screen_Thermal_View',Mt,.236,.187,S_THERM,off=.003).location=Mt@Vector((x,0,z))

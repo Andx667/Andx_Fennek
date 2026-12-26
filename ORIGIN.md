@@ -11,9 +11,10 @@ The Blender scripts are in [`model`](model/HANDOVER.md). The reference images ar
 | Material | Source | License |
 | --- | --- | --- |
 | Vehicle layout, prefabs and animation files, modified | Bohemia Interactive, [SampleMod_NewCar](https://github.com/BohemiaInteractive/Arma-Reforger-Samples/tree/main/SampleMod_NewCar) | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
-| Landscape in the renderings | Poly Haven, [Ehingen Hillside](https://polyhaven.com/a/ehingen_hillside) and [Grass Path 2](https://polyhaven.com/a/grass_path_2) | CC0 |
 
 Weapon functions, ammunition, sounds and effects belong to Arma Reforger. The addon refers to them and contains no files from the game.
+
+The map system on the commander's second screen (scripts, layout and screen material) belongs to the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C). The addon depends on that mod, refers to these parts and contains none of its files.
 
 ## References
 

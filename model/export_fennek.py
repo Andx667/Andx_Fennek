@@ -37,6 +37,7 @@ def bone(o):
 tset={b for b,_,_ in TUR}
 def asset(o):
     if o.name.startswith(('MG3_','M2_','MG5_','Cover_')): return o.name.split('_')[0]
+    if o.name=='Screen_BMS_View': return 'BMS'      # own model: the Bundeswehr Mod draws its map on the whole entity
     if o.name.startswith('FLW_'): return 'FLW'
     if o.name.startswith('A2_'): return 'A2_Kit'
     if o.name.startswith('JF_'): return 'JFST_Kit'
@@ -51,7 +52,7 @@ def coll(n): c=bpy.data.collections.new(n); sc.collection.children.link(c); retu
 import json
 PALETTE=[n for n in ('Rubber_Black','Dark_Steel','Steel','Screen','Interior_Paint','Seat_Fabric','Lamp','Lens_Glass','Light_Orange','Light_Red','Plate_White','Interior_Foam','Interior_Liner','Interior_Dash','Seat_Leather','Canvas','Interior_Green','Hose_Blue','Mirror_Glass','Brass','Dome_Sand','Lens_Violet','Strap_Web','Gun_Steel','Lens_Coated','Cover_Vinyl') if n in bpy.data.materials]
 GUNS_=('M2','MG3','MG5','GMW'); GUNM={g:bpy.data.materials.new('Gun_'+g) for g in GUNS_}
-KEEPUV={'Gun_'+g for g in GUNS_}|{'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Map','Markings','Window_Mesh','Window_Mesh_In'}|{m.name for m in bpy.data.materials if m.name.startswith(('Sign_','Plate_Digit'))}; NC,NR=8,4
+KEEPUV={'Gun_'+g for g in GUNS_}|{'Interior_Panels','Screen_Rear','Screen_Thermal','Screen_Weapon','Screen_BMS','Markings','Window_Mesh','Window_Mesh_In'}|{m.name for m in bpy.data.materials if m.name.startswith(('Sign_','Plate_Digit'))}; NC,NR=8,4
 def _bsdf(m): n=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'); return [round(v,4) for v in n.inputs['Base Color'].default_value[:3]]+[round(n.inputs['Roughness'].default_value,3),round(n.inputs['Metallic'].default_value,3)]
 json.dump({'grid':[NC,NR],'swatches':{n:_bsdf(bpy.data.materials[n]) for n in PALETTE}},open(os.path.join(H,'palette.json'),'w'),indent=1)
 PARTS=bpy.data.materials.new('Vehicle_Parts'); CLEAN=bpy.data.materials.new('Vehicle_Parts_Clean'); LENSES=bpy.data.materials.new('Vehicle_Lens')      # clean: weapon stations and sensors, lens: no dust at all
@@ -130,6 +131,10 @@ def cabin(me):
     a=me.attributes.get('cabin')
     if a is None: return
     v=[d.value for d in a.data]; me.attributes.remove(a)
+    q=me.materials.find('Vehicle_Parts'); F=[p for p in me.polygons if v[p.index] and p.material_index==q and p.normal.z>.6 and p.center.z<.56] if q>=0 else []      # what boots stand on: more mud
+    if F:
+        me.materials.append(bpy.data.materials.get('Vehicle_Parts_Floor') or bpy.data.materials.new('Vehicle_Parts_Floor'))
+        for p in F: p.material_index=len(me.materials)-1
     for m in ('Vehicle_Parts','Paint_Exterior'):
         q=me.materials.find(m); F=[p for p in me.polygons if v[p.index] and p.material_index==q] if q>=0 else []
         if not F: continue
@@ -144,7 +149,7 @@ def lod(name,objs,inv,arm,k,col):
     dg=bpy.context.evaluated_depsgraph_get(); dg.update(); new=[]
     for o in objs:
         if k and o.name in INSIDE and (diag[o.name]<.16 or o.name.startswith(FINE)): continue      # small interior parts are only seen from the seats
-        if k and (diag[o.name]<drop or (k>1 and o.name.startswith(('Nuts','Bolt'))) or (k==3 and o.name.startswith('Tread'))): continue
+        if k and (diag[o.name]<drop or (k>1 and o.name.startswith(('Nuts','Bolt'))) or (k==3 and o.name.startswith('Tread')) or o.name.startswith('Tyre_Text')): continue
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg),preserve_all_data_layers=False,depsgraph=dg); me.transform(inv@o.matrix_world)
         if (inv@o.matrix_world).determinant()<0: me.flip_normals()
         scheme(o,me); g_=o.name.split('_')[0]
@@ -241,7 +246,7 @@ collider('UTM_FG_Hull',tri(grab(['Hull'],I)),C,A,'v_body','FireGeo')
 for t,b in(('L','v_door_l01'),('R','v_door_r01')): collider('UCX_FG_Door_'+t,hullof(grab(['Door_Leaf_'+t],I)),C,A,b,'FireGeo')
 for t,b in(('Driver','v_hatch_driver'),('Left','v_hatch_left')): collider('UCX_FG_Hatch_'+t,hullof(grab(['Hatch_Lid_'+t],I)),C,A,b,'FireGeo')
 for n,c,s,g in(('Engine',(0,-1.75,.98),(.75,1.0,.70),'engine_0B9EB7B9C8DCC6A5'),('Gearbox',(0,-1.05,.80),(.50,.32,.45),'differential_427C6C77966E41CB'),('Radiator',(.62,-1.70,1.42),(.62,1.2,.16),ARMOUR),('FuelTank',(-.55,-1.85,.95),(.26,.70,.45),'fuel_tank_2E934203697527B6'),('Battery',(-.55,-1.20,.95),(.22,.35,.24),'vehicle_battery_5D38201F93B9DE65'),('DriveShaft',(0,.2,.37),(.09,2.0,.045),'driveshaft_BAD01E74E21D5031'),('Differential',(0,1.44,.42),(.30,.26,.05),'differential_427C6C77966E41CB')): ubx('UCX_FG_'+n,c,s,C,A,'v_body','FireGeo',g)   # names the damage zones look up
-ubx('BOXVOL_Cabin',(0,.55,1.11),(2.44,2.40,1.38),C,A,'v_body','Interior'); del O['BOXVOL_Cabin']['usage']; O['BOXVOL_Cabin'].data.materials.clear()      # tells the engine where the cabin is: without it the light probe does nothing
+ubx('BOXVOL_Cabin',(0,.445,1.13),(2.44,2.61,1.54),C,A,'v_body','Interior'); del O['BOXVOL_Cabin']['usage']; O['BOXVOL_Cabin'].data.materials.clear()      # tells the engine where the cabin is: without it the light probe does nothing. Must hold floor (.40), rear wall (-.82) and the undersides of the hatches, or they get the blue light of the sky
 for n,x,y in(('l01',-1.06,1.44),('r01',1.06,1.44),('l02',-1.06,-1.44),('r02',1.06,-1.44)): ubx('UCX_MT_wheel_'+n,(x,y,.51),(.33,.70,1.0),C,A,'v_body','MineTrigger','rubber_tire_8F1BCCA995D7FA4B')
 for n,p,r in EXTRA: e=O.new(n,None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(p)@Matrix.Rotation(math.radians(r),4,'Z'); link(e,C,A,'v_body')
 sockets(C,A,I,'Body'); save(C,'Fennek_Body'); rename(C)
@@ -307,6 +312,7 @@ for k,r in enumerate((1,.5,.25,.12)):
     b=bmesh.new(); b.from_mesh(o.data); bmesh.ops.triangulate(b,faces=b.faces); bmesh.ops.delete(b,geom=[f for f in b.faces if f.calc_area()<3e-7],context='FACES'); b.to_mesh(o.data); b.free(); uvbox(o.data); palette(o.data,True); uv2(o.data)
     print('LOD',o.name,'tris',len(o.data.polygons),'mats',[m.name for m in o.data.materials])
 save(C,'Fennek_Window_Covers')
+C=coll('Fennek_BMS_Screen'); me=O['Screen_BMS_View'].data.copy(); me.transform(O['Screen_BMS_View'].matrix_world); o=O.new('Fennek_BMS_Screen_LOD0',me); C.objects.link(o); me.name=o.name; uv2(me); save(C,'Fennek_BMS_Screen')
 C=coll('Fennek_Wheel'); inv=W('Wheel_FR').inverted()
 for k in range(4): lod('Fennek_Wheel',by['Wheel'],inv,None,k,C)
 TY='rubber_tire_4mm_min_C2BF4F9689827271'; collider('UCX_VC_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'VehicleComplex',TY); collider('UCX_FG_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'FireGeo',TY); save(C,'Fennek_Wheel')
@@ -337,6 +343,6 @@ for n,src in LIGHTS.items():
     e=O.new('interaction_point',None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(c); C.objects.link(e); save(C,'Lights/Fennek_Light_'+n)
 # keep only the export collections in the working file
 for o in list(O):
-    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Window','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
+    if not any(c.name.startswith(('Fennek_Body','Fennek_Turret','Fennek_GMW','Fennek_Wheel','Fennek_Light','Fennek_MG3','Fennek_MG5','Fennek_M2','Fennek_Mast','Fennek_JFST','Fennek_PI','Fennek_Cover','Fennek_Window','Fennek_BMS','Fennek_Wreck','Fennek_Sensor','Fennek_Tripod','Fennek_Cable','Fennek_Hook','Fennek_FLW','Fennek_A1_Kit','Fennek_A2_Kit')) for c in o.users_collection): O.remove(o)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'fennek_export.blend'))

@@ -4,8 +4,8 @@ from mathutils.bvhtree import BVHTree
 from collections import defaultdict
 O = bpy.data.objects; bpy.context.scene.frame_set(1); dg = bpy.context.evaluated_depsgraph_get()
 def group(n):
-    for k in ('CDet', 'Foot_Net', 'Headset_Tray', 'Headset_Rear', 'Visor_', 'Loom', 'Overhead_Plug', 'Overhead_Lead', 'Seat_Driver', 'Seat_Left', 'Seat_Right', 'Console', 'Screen_Map', 'Screen_Thermal', 'Dash', 'Screen_Rear', 'Selector', 'Steering', 'Pedal', 'Radio', 'Overhead_Box_0', 'Overhead_Box_1'):
-        if n.startswith(k): return {'CDet': 'Console', 'Screen_Map': 'Console', 'Screen_Thermal': 'Console', 'Screen_Rear': 'Dash'}.get(k, k)
+    for k in ('CDet', 'Foot_Net', 'Headset_Tray', 'Headset_Rear', 'Visor_', 'Loom', 'Overhead_Plug', 'Overhead_Lead', 'Seat_Driver', 'Seat_Left', 'Seat_Right', 'Console', 'Screen_Weapon', 'Screen_BMS', 'Screen_Thermal', 'Dash', 'Screen_Rear', 'Selector', 'Steering', 'Pedal', 'Radio', 'Overhead_Box_0', 'Overhead_Box_1'):
+        if n.startswith(k): return {'CDet': 'Console', 'Screen_Weapon': 'Console', 'Screen_BMS': 'Console', 'Screen_Thermal': 'Console', 'Screen_Rear': 'Dash'}.get(k, k)
     return re.sub(r'(_\d+)+$', '', n)
 G = {}
 for o in list(bpy.data.collections['Interior'].objects) + [O['Hull'], O['Door_Leaf_L'], O['Door_Leaf_R']]:

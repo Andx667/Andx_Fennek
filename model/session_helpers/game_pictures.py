@@ -21,8 +21,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import workbench as wb
 
 OUT = Path(sys.argv[1]).resolve()
+ONLY = {x[1:] for x in sys.argv[2:] if x[0] == "="}      # "=name": only this picture of guide, variants or extras
 RAW = OUT / "raw"
 FIELD, HILL = "2960 1640", "2950 1560"
+LAKE, ROAD = "1878.7 1511.7 207", "1704.3 3145.8 142"
 FRONT = "4.8 1.7 7.3 0 1.5 0.2 35"
 TARGET = "{33AB44A084BAA0CD}Prefabs/Vehicles/Wheeled/M998/M1025_base.et"
 
@@ -52,6 +54,8 @@ def shot(name):
             t("shot", file.stem, 1)      # sometimes a picture is lost
         size = now
     image = Image.open(file).convert("RGB")
+    w = min(image.width, image.height * 2639 // 2119)      # the angle counts for the height: the same section whatever shape the window has
+    image = image.crop(((image.width - w) // 2, 0, (image.width - w) // 2 + w, image.height))
     image.save(RAW / f"{name}.png")
     file.unlink()
     return image
@@ -72,75 +76,197 @@ def save(image, name, w=1920, h=1080, y=0.5):
     image.crop((x0, y0, x0 + a, y0 + b)).resize((w, h), Image.LANCZOS).save(OUT / f"{name}.jpg", quality=88, optimize=True, progressive=True)
 
 
-def put(variant, place):
+def put(variant, place, camera=FRONT):
+    """The world only moves near the camera and only while the Game Master is open or the player has a soldier"""
     prefab = f"Prefabs/Vehicles/Wheeled/Fennek/{variant}.et"
     guid = re.search(r"\{[0-9A-F]{16}\}", (ROOT / f"{prefab}.meta").read_text()).group(0)
-    t("spawn", f"{guid}{prefab} {place}", 0.5)
+    t("cam", camera)
+    t("spawn", f"{guid}{prefab} {place}", 0.3)
+    t("user", "-60 0 -60")      # no soldier in the picture
+    t("cam", camera, 1)
     t("drive", "1 0 0 1", 2)      # wakes the physics, otherwise the vehicle hovers
 
 
-def sit(place, seat):
-    """The player sits in a 1A2. The Game Master opens again whenever the player's old soldier is deleted, so close it"""
-    put("Fennek_1A2", place)
-    t("crew", str(seat), 3)
-    t("me")
-    for _ in range(5):
-        time.sleep(2.5)
-        if "SCR_ManualCamera" not in t("me"):
+def control():
+    """The player takes over the test soldier. Do not call "me" again: that opens the Game Master once more"""
+    t("me", "", 2)
+    for _ in range(8):
+        if "opened false" in t("gm", "close", 2):
             return
-        t("press", "EditorToggle 1", 0.4)
-        t("press")
     sys.exit("the Game Master does not close")
 
 
+def sit(place, seat):
+    """The player sits in a 1A2"""
+    put("Fennek_1A2", place)
+    t("crew", str(seat), 3)
+    control()
+
+
 def outside(variant, place, camera, wait=0.0):
-    put(variant, place)
+    put(variant, place, camera)
     if wait:
         t("signal", "Fennek_Mast_Lift 1", wait)
-    t("cam", camera, 4)      # the brightness adapts slowly after a view from inside
+    t("cam", camera, 1.5)
 
 
-def nato():
-    outside("Fennek_1A1", f"{FIELD} 160", FRONT)
-    image = shot("nato")
-    save(image, "01_nato", y=0.42)
-    save(image, "preview", y=0.42)
+def act(name, wait=1.0):
+    """Performs the first action whose line contains the name"""
+    found = [x for x in t("actions").splitlines() if name in x and "allowed true" in x]
+    print("  ", name, t("act", found[0].split()[0]) if found else "not found", flush=True)
+    time.sleep(wait)
+
+
+def lens(position, target, mm):
+    """Camera of the Blender pictures (x right, y forward, z up, focal length) -> game (x right, y up, z forward, vertical angle)"""
+    (x, y, z), (a, b, c) = position, target
+    return f"{x} {z} {y} {a} {c} {b} {2 * math.degrees(math.atan(18 / mm * 2119 / 2639)):.1f}"
+
+
+HERO = "-5.2 1.75 7.4 -0.1 1.15 0.1 30"
+WEAPON = lens((-1.7, 3.9, 2.85), (.45, .75, 2.18), 62)
+# picture of the guide: variant, camera, signals, seconds to wait for them
+GUIDE = {
+    "mast": ("Fennek_1A1", lens((-7.6, 4.6, 1.9), (-.35, -.35, 1.75), 42), "Fennek_Mast_Lift 1", 7),
+    "hatches": ("Fennek_1A1", lens((-3.9, 5.7, 4.0), (-.10, .75, 1.35), 40), "Fennek_Hatch_Driver 1 Fennek_Hatch_Left 1 Fennek_Hatch_Gunner 1", 2.5),
+    "doors": ("Fennek_1A1", lens((-4.4, -2.9, 1.75), (-.8, .75, 1.0), 40), "Fennek_Door_L 1", 2),
+    "reel": ("Fennek_1A1", lens((-2.0, -4.7, 1.5), (-.72, -2.4, .72), 45), "Fennek_Reel_Flap 1", 2.5),
+    "sign": ("Fennek_1A1", lens((-1.35, 5.1, 1.35), (-.22, 2.75, .93), 60), "", 0),
+    "weapon-gmw": ("Fennek_1A1", lens((-1.5, 3.2, 2.65), (.36, .45, 2.0), 66), "", 0),
+    "weapon-mg3": ("Fennek_1A1_MG3", lens((-1.5, 3.2, 2.65), (.36, .45, 2.0), 66), "", 0),
+    "weapon-m2": ("Fennek_1A2", WEAPON, "", 0),
+    "weapon-mg5": ("Fennek_1A2_MG5", WEAPON, "", 0),
+    "a2-front": ("Fennek_1A2", lens((-4.6, 8.2, 1.9), (-.05, .35, 1.25), 46), "", 0),
+    "a2-rear": ("Fennek_1A2", lens((3.9, -7.4, 2.5), (.05, -.5, 1.25), 44), "", 0),
+    "jfst": ("Fennek_JFST", lens((-6.6, 7.2, 1.9), (-.2, .1, 1.75), 40), "Fennek_Mast_Lift 1", 7),
+    "jfst-rear": ("Fennek_JFST", lens((2.6, -7.0, 2.2), (0, -1.0, 1.45), 42), "", 0),
+    "pionier-roof": ("Fennek_Pionier", lens((-3.9, -4.3, 3.7), (-.45, -.9, 1.7), 44), "", 0),
+}
+
+
+def guide():
+    for name, (variant, camera, signals, wait) in GUIDE.items():
+        if ONLY and name not in ONLY:
+            continue
+        rear = float(camera.split()[2]) < 0
+        t("time", "9.5" if name == "doors" or not rear else "17")      # the sun behind the camera
+        put(variant, LAKE, camera)
+        if signals:
+            t("signal", signals, wait)
+        t("cam", camera, 1.5)
+        image = shot(name)
+        save(image, name, 1400, 875)
+        if name == "weapon-m2":
+            save(image, "05_weapon_station_m2")
+        print("  ", name, flush=True)
+
+
+def variants():
+    """Every variant from the same place: guide pictures and the Game Master previews (.tif)"""
+    t("time", "9.5")
+    guide_names = {"1A1": "paint-nato", "1A1_green": "paint-green", "1A1_sand": "paint-sand", "1A1_winter": "paint-winter", "1A1_cover": "cover", "Pionier_1A2": "pionier-1a2"}
+    for meta in sorted((ROOT / "Prefabs/Vehicles/Wheeled/Fennek").glob("Fennek_*.et.meta")):
+        name = meta.name[:-8]
+        short = name[7:]
+        if short == "Base" or ONLY and name not in ONLY:
+            continue
+        outside(name, LAKE, HERO)
+        image = shot(name)
+        save(image, short + "_preview", 1024, 576)
+        image = image.crop((0, (image.height - image.width * 9 // 16) // 2, image.width, (image.height + image.width * 9 // 16) // 2))
+        image.resize((1024, 576), Image.LANCZOS).save(OUT / f"{name}.tif", compression="tiff_lzw")
+        (OUT / (short + "_preview.jpg")).unlink()
+        image = Image.open(RAW / f"{name}.png")
+        if short in guide_names:
+            save(image, guide_names[short], 1400, 875)
+        if short in ("1A1_leaves", "1A1_conifer"):
+            save(image, "game-" + short[4:], 1040, 656)
+        if short == "1A1":
+            save(image, "hero", 1800, 1012)
+            save(image, "01_nato")
+            save(image, "preview")
+        print("  ", name, flush=True)
+
+
+def extras():
+    """Window covers, winch, tripod, ground sensor: set up by a soldier as in the game"""
+    if not ONLY or "window-covers" in ONLY:
+        t("time", "9.5")
+        put("Fennek_1A2", LAKE, HERO)
+        t("user", "-1.6 0 0.3", 0.5)
+        act("Attach window covers", 2)
+        t("user", "-60 0 -60")
+        t("cam", "-3.9 1.9 6.1 -0.1 1.25 0.8 34", 2)
+        save(shot("window-covers"), "window-covers", 1600, 900)
+    if not ONLY or "tripod" in ONLY:
+        t("time", "12")
+        camera = lens((-2.3, -13.0, 1.9), (-2.0, -3.6, .95), 45)
+        put("Fennek_1A1", f"{FIELD} 0", camera)      # the soldier looks north and sets it up in front
+        t("user", "-1.6 0 -3.2", 0.5)
+        act("ReelFlapAction", 3)
+        act("Set up sensor", 3)
+        t("user", "-1.6 0 -4.5", 0.5)
+        act("Carry tripod", 1)
+        t("user", "-3.6 0 -6.9", 1.5)
+        act("Put tripod down", 2)
+        t("user", "-60 0 -60")
+        t("cam", camera, 2)
+        image = shot("tripod")
+        save(image, "tripod", 1400, 875)
+        save(image, "03_tripod")
+    if not ONLY or "ground-sensor" in ONLY:
+        t("time", "17")
+        put("Fennek_1A1", ROAD, "2.4 0.9 -6.4 4.0 0.35 -7.55 45")
+        t("user", "1.0 0 -3.6", 1)
+        act("GroundSensorStoreAction", 1.5)
+        t("user", "4 0 -8", 1)
+        act("GroundSensorAction", 2)
+        t("user", "-60 0 -60")
+        t("cam", "5.3 1.0 -10.6 3.6 0.42 -7.4 36", 2)
+        save(shot("ground-sensor"), "ground-sensor", 1400, 875)
+
+
+def winch():
+    """The hook hangs on a second vehicle; soldiers of the test tool look north, so everything stands in that direction"""
+    t("time", "9.5")
+    camera = lens((-2.3, 7.3, 1.45), (.25, 3.3, .78), 48)
+    put("Fennek_1A1", f"{FIELD} 0", camera)
+    t("other", f"{TARGET} 0.7 11.5", 2)
+    t("user", "0.3 0 3.9", 1)
+    act("Take winch hook", 1)
+    t("user", "0.7 0 8.0", 1)
+    act("Attach hook", 1.5)
+    t("user", "-60 0 -60")
+    t("cam", camera, 2)
+    save(shot("winch"), "winch", 1400, 875)
 
 
 def mast():
+    t("time", "14")
     outside("Fennek_1A1", f"{FIELD} 60", "5.2 2.4 -6.8 0 2.05 0 40", 7)
     save(shot("mast"), "02_mast", y=0.55)
 
 
 def cover():
+    t("time", "14")
     outside("Fennek_1A1_cover", f"{HILL} 200", FRONT)
     save(shot("cover"), "09_camouflage_cover", y=0.4)
 
 
-def foliage():
-    """Guide pictures, and the Game Master previews (.tif) of the versions with leaves or conifer: the branches only exist in the game"""
-    for kind in ("leaves", "conifer"):
-        for version in ("1A1", "1A2", "JFST", "Pionier", "Pionier_1A2"):
-            name = f"Fennek_{version}_{kind}"
-            outside(name, f"{FIELD} 180", "-4.6 1.9 7.0 -0.1 1.25 0 38" if "1A2" in version else "-4.6 1.9 7.0 -0.1 1.15 0 36")
-            image = shot(name)
-            top = int((image.height - image.width * 9 // 16) * 0.5)
-            image.crop((0, top, image.width, top + image.width * 9 // 16)).resize((1024, 576), Image.LANCZOS).save(OUT / f"{name}.tif", compression="tiff_lzw")
-            if version == "1A1":
-                save(image, f"game-{kind}", 1040, 656)
-
-
 def sand():
+    t("time", "14")
     outside("Fennek_1A1_sand", f"{HILL} 240", "-4.8 1.7 7.3 0 1.5 0.2 35")
     save(shot("sand"), "10_sand", y=0.45)
 
 
 def terrain():
+    t("time", "14")
     outside("Fennek_1A2", "3000 1600 180", FRONT)
     save(shot("terrain"), "game-terrain", 1040, 656, 0.4)
 
 
 def smoke():
+    t("time", "14")
     outside("Fennek_1A1", f"{FIELD} 160", "-13 5 -19 2 2.5 12 45")
     t("crew", "2", 3)
     t("gun", "select 0", 1.5)
@@ -154,15 +280,32 @@ def smoke():
 
 
 def console():
-    put("Fennek_1A2", f"{FIELD} 200")
-    t("crew", "1", 5)
-    t("cam", "0 1.6 -0.35 -0.42 1.05 0.5 60", 3)
-    save(shot("console"), "08_console", y=0.15)
+    """Views into the cabin"""
+    t("time", "11")
+    put("Fennek_1A2", f"{FIELD} 200", "0 1.6 -0.35 -0.42 1.05 0.5 60")
+    for name, camera in {"console-gunner": "0.44 1.44 -0.14 0.42 1.24 0.6 75", "driver": "0 1.47 0.74 0.03 1.13 1.7 74"}.items():
+        t("cam", camera, 3)
+        save(shot(name), name, 1199, 658)
+
+
+def commander():
+    """The map screen only shows the map to a player on the seat"""
+    t("time", "11")
+    sit(f"{FIELD} 200", 1)
+    act("BMSPowerUserAction", 5)
+    t("gm", "Nothing", 3)      # its camera can be moved, the player's cannot
+    for name, camera in {"console": "-0.36 1.5 0.05 -0.33 1.17 0.6 82", "console-map": "-0.12 1.46 0.05 0.02 1.32 0.6 70"}.items():
+        t("cam", camera, 3)
+        image = shot(name)
+        save(image, name, 1199, 658)
+        if name == "console-map":
+            save(image, "08_console")
 
 
 def master():
     t("gm", "Fennek", 3)
-    window().save(OUT / "game-master_window.png")      # cut the bar out by hand
+    t("cam", HERO, 1)
+    window().save(OUT / "game-master_window.png")      # cut the bar out by hand; import new previews first
 
 
 def driver():
@@ -173,6 +316,15 @@ def driver():
     t("speed", "-9", 0.5)
     save(shot("reverse"), "game-driver", 1040, 656, 0.8)
     t("drive", "1 0 0 1")
+
+
+def camouflage():
+    """The action menu is only visible in the window"""
+    t("time", "14")
+    put("Fennek_1A1", f"{FIELD} 90")
+    t("user", "2.0 0 -1.9", 1)
+    control()
+    window().save(OUT / "game-camouflage_window.png")      # cut out by hand
 
 
 def sensor():
@@ -202,11 +354,11 @@ def sensor():
     save(shot("hatch"), "game-hatch", 1040, 656, 0.9)
 
 
-PICTURES = (nato, mast, cover, foliage, sand, terrain, smoke, console, master, driver, sensor)
+PICTURES = (guide, variants, extras, winch, mast, cover, sand, terrain, console, commander, driver, sensor, camouflage, smoke, master)
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
-    wanted = sys.argv[2:] or [p.__name__ for p in PICTURES]
+    wanted = [x for x in sys.argv[2:] if x[0] != "="] or [p.__name__ for p in PICTURES]
     if "no editor manager" in t("gm", "Nothing"):
         t("open", "worlds/GameMaster/GM_Arland.ent", 3)
         ps("size.ps1", 3000, 1800)

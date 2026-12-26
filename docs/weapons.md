@@ -1,6 +1,6 @@
 # Weapon station
 
-The commander operates the remote-controlled weapon station from the rear right seat and stays under armour. The 1A1 has the KMW 1530 with GMW or MG3, the 1A2 has the FLW 200 with M2, GMW, MG3 or MG5. The JFST uses the station of the 1A1, the Pionier exists with either one. Both are used in the same way.
+The gunner operates the remote-controlled weapon station from the rear right seat and stays under armour. The 1A1 has the KMW 1530 with GMW or MG3, the 1A2 has the FLW 200 with M2, GMW, MG3 or MG5. The JFST uses the station of the 1A1, the Pionier exists with either one. Both are used in the same way.
 
 <div class="shots" markdown>
 

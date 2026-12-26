@@ -16,9 +16,9 @@ GenericEntity {
     Hierarchy "{35BBD65B59A1FD68}" {
     }
    }
-   coords -0.016 0.055 -0.094
-   angles -0.7 62.6 27.6
-   scale 0.266
+   coords 0.038 0.199 -0.37
+   angles 10.5 98.5 -76.8
+   scale 0.195
   }
   GenericEntity {
    ID "CFAC1E7F6D3AF482"
@@ -29,9 +29,9 @@ GenericEntity {
     Hierarchy "{D26307A1F8ECB0A0}" {
     }
    }
-   coords -0.021 0.019 -0.077
-   angles -9.1 78.9 83.5
-   scale 0.151
+   coords 0.007 0.246 -0.288
+   angles 1.2 83 83.8
+   scale 0.123
   }
   GenericEntity {
    ID "CDA64017900CF437"
@@ -42,9 +42,9 @@ GenericEntity {
     Hierarchy "{83B001F8033B8AC0}" {
     }
    }
-   coords 0.01 -0.179 -0.574
-   angles -15.6 89.9 84.4
-   scale 0.194
+   coords 0.031 0.346 -0.12
+   angles 5.3 82 75.5
+   scale 0.196
   }
   GenericEntity {
    ID "921413863108A34B"
@@ -55,61 +55,61 @@ GenericEntity {
     Hierarchy "{2DF0D29189EA9DEA}" {
     }
    }
-   coords 0.026 0.05 -0.209
-   angles -11.4 86 -4.4
-   scale 0.194
+   coords 0.004 -0.193 -0.19
+   angles -15.6 78.1 1.6
+   scale 0.139
   }
   GenericEntity {
    ID "7E1D75A0DB58707C"
    components {
     MeshObject "{3149F045B0CB4031}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
     }
     Hierarchy "{DB1EB1C46B447647}" {
     }
    }
-   coords 0.009 0.371 -0.181
-   angles 3.8 85.5 -177.1
-   scale 0.244
+   coords -0.037 -0.324 -0.367
+   angles -10.4 96.5 -32.1
+   scale 0.117
   }
   GenericEntity {
    ID "D8C705FFAD687AAB"
    components {
     MeshObject "{FC470AAD12999928}" {
-     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{D1AB582DB7E5FB32}" {
     }
    }
-   coords -0.049 -0.128 -0.06
-   angles -9.3 73 79.6
-   scale 0.156
+   coords 0.037 0.346 -0.087
+   angles 8.3 65.4 -164.3
+   scale 0.131
   }
   GenericEntity {
    ID "C47D9C4430EF1248"
    components {
     MeshObject "{428839FDB228D331}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
     }
     Hierarchy "{3915355D82DDDCFE}" {
     }
    }
-   coords 0 -0.286 -0.288
-   angles -8.6 92.3 18.2
-   scale 0.228
+   coords 0.001 0.362 -0.489
+   angles 10.5 78 142.4
+   scale 0.086
   }
   GenericEntity {
    ID "50F06A9645D6CCF9"
    components {
     MeshObject "{6F7198ED5C6B5B18}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
     }
     Hierarchy "{60AE0712E6C231DB}" {
     }
    }
-   coords 0.005 -0.17 -0.176
-   angles -3 81.8 81.6
-   scale 0.243
+   coords 0.058 -0.272 -0.131
+   angles -7.1 82.3 44.9
+   scale 0.197
   }
   GenericEntity {
    ID "D9B4169B617C3B2C"
@@ -120,48 +120,48 @@ GenericEntity {
     Hierarchy "{9EE63A5A4D2E0D8E}" {
     }
    }
-   coords -0.023 -0.275 -0.062
-   angles -5.8 64.7 80.1
-   scale 0.196
+   coords 0.005 0.12 -0.246
+   angles 1.4 77.9 42.8
+   scale 0.133
   }
   GenericEntity {
    ID "43E5B06D686E7F4B"
    components {
     MeshObject "{7B6F883D07FF9EA1}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{79FD4B1F0EE2D5B2}" {
     }
    }
-   coords 0.061 0.106 0.014
-   angles -4.5 45.8 -139.8
-   scale 0.442
+   coords 0.031 0.339 -0.581
+   angles -8.5 74.6 77.1
+   scale 0.17
   }
   GenericEntity {
    ID "99F58BE9575981E8"
    components {
     MeshObject "{54A73CB27F482568}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
     }
     Hierarchy "{6215FACD59968A25}" {
     }
    }
-   coords -0.019 0.406 -0.056
-   angles 7 84.6 79.8
-   scale 0.155
+   coords 0.036 -0.126 -0.475
+   angles 2.6 90.2 160.7
+   scale 0.294
   }
   GenericEntity {
    ID "171039F20E4EFCFE"
    components {
     MeshObject "{3F91FC666D9BAF8A}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
     }
     Hierarchy "{F3EAD2BA70FB7A10}" {
     }
    }
-   coords -0.024 -0.22 -0.113
-   angles -10.6 73.5 -16.6
-   scale 0.156
+   coords -0.006 0.216 -0.127
+   angles -13.8 87.9 -1.6
+   scale 0.094
   }
   GenericEntity {
    ID "82A1215561758F7B"
@@ -172,22 +172,22 @@ GenericEntity {
     Hierarchy "{BAB6A0929E6536BC}" {
     }
    }
-   coords 0.036 0.337 -0.247
-   angles 0.2 96 37.9
-   scale 0.16
+   coords -0.007 -0.201 -0.056
+   angles -21.5 58.5 -5.7
+   scale 0.136
   }
   GenericEntity {
    ID "078B798FC7E790A6"
    components {
     MeshObject "{A19350E6C3B17FEB}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
     }
     Hierarchy "{2F5775D770F01636}" {
     }
    }
-   coords -0.03 -0.244 -0.541
-   angles -6.5 87.2 84.7
-   scale 0.136
+   coords -0.037 0.449 -0.714
+   angles 19.3 91.8 145.1
+   scale 0.133
   }
   GenericEntity {
    ID "026044683B570BA6"
@@ -198,9 +198,9 @@ GenericEntity {
     Hierarchy "{71083DDFD2A03EDB}" {
     }
    }
-   coords 0.048 0.322 -0.376
-   angles 10.8 105.7 10.7
-   scale 0.152
+   coords 0.005 0.418 -0.583
+   angles 34.7 76.9 76.7
+   scale 0.15
   }
   GenericEntity {
    ID "5465FD279AE83FF1"
@@ -211,9 +211,9 @@ GenericEntity {
     Hierarchy "{E77D655A557191C2}" {
     }
    }
-   coords 0.005 0.33 -0.603
-   angles -11.8 87.2 -52.2
-   scale 0.165
+   coords -0.017 -0.211 -0.699
+   angles -11.1 86.3 81.9
+   scale 0.149
   }
   GenericEntity {
    ID "565360F09B723885"
@@ -224,9 +224,9 @@ GenericEntity {
     Hierarchy "{F661A82CA322F5C9}" {
     }
    }
-   coords 0.035 0.347 -0.071
-   angles 10.7 65.7 -157.2
-   scale 0.168
+   coords 0.039 0.321 -0.396
+   angles 3.2 89.7 8.8
+   scale 0.158
   }
   GenericEntity {
    ID "C6140DD0B3A76067"
@@ -237,9 +237,9 @@ GenericEntity {
     Hierarchy "{0001F45B206310EE}" {
     }
    }
-   coords 0.01 0.334 -0.383
-   angles 10 97 17.4
-   scale 0.131
+   coords 0.012 0.398 -0.667
+   angles 10 99.1 -61.6
+   scale 0.146
   }
   GenericEntity {
    ID "9B847017AEF99E7F"
@@ -250,22 +250,22 @@ GenericEntity {
     Hierarchy "{E87898212AA9F875}" {
     }
    }
-   coords 0.003 0.358 -0.329
-   angles 15.8 84.2 -3.8
-   scale 0.134
+   coords 0.002 -0.167 -0.43
+   angles 3.6 79 126.7
+   scale 0.147
   }
   GenericEntity {
    ID "4ADB2A9EDB6AE56C"
    components {
     MeshObject "{60AE90B1CB992451}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
     }
     Hierarchy "{DDAAFDDAC48D3D6F}" {
     }
    }
-   coords 0.053 -0.031 -0.212
-   angles 7.2 80.9 61.2
-   scale 0.285
+   coords -0.031 0.027 0.002
+   angles 18.3 82.3 131.2
+   scale 0.056
   }
   GenericEntity {
    ID "662DB4F4D0485EFB"
@@ -276,9 +276,9 @@ GenericEntity {
     Hierarchy "{0977D95FF50EA96A}" {
     }
    }
-   coords 0.025 0.352 -0.687
-   angles -6.7 105.6 22.3
-   scale 0.129
+   coords -0.028 -0.284 -0.249
+   angles -11.7 82 24.4
+   scale 0.101
   }
   GenericEntity {
    ID "16A75FB815B70283"
@@ -289,9 +289,9 @@ GenericEntity {
     Hierarchy "{096D21991903F712}" {
     }
    }
-   coords 0.036 0.329 -0.312
-   angles 4.2 72.7 133
-   scale 0.144
+   coords -0.031 0.44 -0.258
+   angles 24.3 84.2 78.9
+   scale 0.096
   }
   GenericEntity {
    ID "D4E1D993B5A3A4CA"
@@ -302,9 +302,9 @@ GenericEntity {
     Hierarchy "{6AE0ABC0DD88E9E8}" {
     }
    }
-   coords 0.004 -0.257 -0.225
-   angles -8 87 23.4
-   scale 0.169
+   coords 0.001 0.044 -0.217
+   angles -14.2 102.8 21.6
+   scale 0.105
   }
   GenericEntity {
    ID "11FF4328CAC3F16C"
@@ -315,35 +315,35 @@ GenericEntity {
     Hierarchy "{62294AC61EF34D9A}" {
     }
    }
-   coords -0.063 0.111 -0.818
-   angles 20.8 -165.8 80.4
-   scale 0.151
+   coords 0.011 -0.142 -0.65
+   angles -7.6 71.1 175.7
+   scale 0.127
   }
   GenericEntity {
    ID "203882CE82693B13"
    components {
     MeshObject "{1CE71769C2725E70}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
     }
     Hierarchy "{9EE47387742858BE}" {
     }
    }
-   coords -0.028 0.423 -0.711
-   angles 14.7 92.9 -71.8
-   scale 0.13
+   coords -0.035 -0.249 -0.378
+   angles -6.7 75.4 82.5
+   scale 0.074
   }
   GenericEntity {
    ID "06AD0CE223D2E66F"
    components {
     MeshObject "{6679AEDEE0ACD880}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{7FE482374C5C471A}" {
     }
    }
-   coords 0.038 -0.076 -0.191
-   angles -4.5 96.4 -74.9
-   scale 0.306
+   coords -0.041 -0.287 -0.055
+   angles -14.8 81.4 56.4
+   scale 0.08
   }
   GenericEntity {
    ID "AB1703E754829599"
@@ -354,87 +354,87 @@ GenericEntity {
     Hierarchy "{7141209B66E47227}" {
     }
    }
-   coords -0.01 -0.32 -0.038
-   angles -4.3 20.7 -65.5
-   scale 0.153
+   coords -0.001 -0.234 -0.351
+   angles -11.3 84.9 46.9
+   scale 0.179
   }
   GenericEntity {
    ID "1EA202948DD8CBE7"
    components {
     MeshObject "{BDF88A0BEA539E9F}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
     }
     Hierarchy "{67A0A9B07AC7ED59}" {
     }
    }
-   coords -0.028 0.456 -0.748
-   angles 45.1 121.9 166.2
-   scale 0.215
+   coords 0.017 0.455 -0.684
+   angles 18.9 94.5 -27.2
+   scale 0.152
   }
   GenericEntity {
    ID "F6ED357FA89E0F84"
    components {
     MeshObject "{D12359CF7B683970}" {
-     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
+     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
     }
     Hierarchy "{95284E9976FE76D5}" {
     }
    }
-   coords 0.001 -0.311 -0.383
-   angles -6.3 87.9 41.4
-   scale 0.113
+   coords -0.01 0.259 -0.015
+   angles -12.4 81.2 27.4
+   scale 0.152
   }
   GenericEntity {
    ID "BD556FB4EF3BF829"
    components {
     MeshObject "{BB8E3818F6129016}" {
-     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{BC10FA32A00A5FF6}" {
     }
    }
-   coords -0.101 -0.133 -0.024
-   angles -6.7 -56 4.5
-   scale 0.053
+   coords -0.004 -0.01 -0.206
+   angles -8.4 95.6 -76
+   scale 0.085
   }
   GenericEntity {
    ID "E955B9BBEAF3B5D2"
    components {
     MeshObject "{4C4AD906107F96D3}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
     }
     Hierarchy "{E73C632972100188}" {
     }
    }
-   coords -0.004 -0.163 -0.377
-   angles -10.5 71 41.8
-   scale 0.165
+   coords -0.009 0.255 -0.735
+   angles 1.3 81.2 63.3
+   scale 0.075
   }
   GenericEntity {
    ID "6FA6A05A888E4E4E"
    components {
     MeshObject "{ABAAA066D99C4B3F}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
     }
     Hierarchy "{68FFAAFDD8F04CE9}" {
     }
    }
-   coords 0.006 -0.121 -0.365
-   angles -6.3 116 -27.6
-   scale 0.157
+   coords -0.018 0.171 -0.028
+   angles 8.3 94.6 -179.9
+   scale 0.048
   }
   GenericEntity {
    ID "946C7B0A1497D970"
    components {
     MeshObject "{3BB461F1B2585A7C}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{37F33F4C8FC7E312}" {
     }
    }
-   coords 0.034 0.179 -0.295
-   angles 19.9 103.9 132.9
-   scale 0.167
+   coords -0.037 -0.3 -0.517
+   angles -24 106.8 9.4
+   scale 0.08
   }
   GenericEntity {
    ID "DD93F693F089D6BB"
@@ -445,9 +445,9 @@ GenericEntity {
     Hierarchy "{67818A4D301EE70C}" {
     }
    }
-   coords -0.015 -0.021 -0.068
-   angles -15.7 68 -17.8
-   scale 0.098
+   coords -0.016 -0.131 -0.204
+   angles 7.6 83 -149.1
+   scale 0.089
   }
   GenericEntity {
    ID "910374A511C80329"
@@ -458,152 +458,61 @@ GenericEntity {
     Hierarchy "{A13C4EDBB7B6A269}" {
     }
    }
-   coords -0.015 -0.073 -0.224
-   angles -16.9 71.8 46.6
-   scale 0.076
+   coords -0.01 0.376 -0.219
+   angles 4.4 78.3 -12.2
+   scale 0.11
   }
   GenericEntity {
    ID "D8C59658B2DDD812"
    components {
     MeshObject "{144200E0931A998F}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
+     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
     }
     Hierarchy "{09A5B32AD0D540DD}" {
     }
    }
-   coords 0.012 -0.32 -0.375
-   angles -5.3 73.9 78
-   scale 0.247
+   coords 0.033 -0.186 -0.638
+   angles -17 88.9 2.7
+   scale 0.134
   }
   GenericEntity {
    ID "10BC2C0962E9D0B2"
    components {
     MeshObject "{5E1BB36B45C04BCD}" {
-     Object "{D748834B49391924}Assets/Vegetation/Cuttings/Carpinus_betulus_large_01.xob"
+     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
     }
     Hierarchy "{E2205C494F9B3E7C}" {
     }
    }
-   coords -0.017 -0.124 -0.722
-   angles -28.2 83.2 128.6
-   scale 0.053
+   coords -0.035 0.437 -0.119
+   angles 19.9 72.7 73.9
+   scale 0.085
   }
   GenericEntity {
    ID "C3BBCE475A48670C"
    components {
     MeshObject "{C8759AA55AE26E10}" {
-     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
+     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
     }
     Hierarchy "{C6DC14A6F9D087B2}" {
     }
    }
-   coords 0.025 -0.337 -0.302
-   angles -32 104.9 39
-   scale 0.13
+   coords -0.013 0.384 -0.442
+   angles 31.7 73.3 72.1
+   scale 0.07
   }
   GenericEntity {
    ID "59167F8386C013BD"
    components {
     MeshObject "{931A22E60E12F20B}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
+     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
     }
     Hierarchy "{28EBEAC281951EC3}" {
     }
    }
-   coords -0.085 0.252 -0.77
-   angles -3.2 -173.9 -45.8
-   scale 0.092
-  }
-  GenericEntity {
-   ID "BA6BE7C2E220276F"
-   components {
-    MeshObject "{E8407E2169B56305}" {
-     Object "{C25749C79A91AAA1}Assets/Clutter/Vegetation/Plant/Coppice/c_coppice_deciduous_small_01.xob"
-    }
-    Hierarchy "{B81DE5317179A82E}" {
-    }
-   }
-   coords 0.005 -0.35 -0.546
-   angles -6.5 81.1 137.7
-   scale 0.124
-  }
-  GenericEntity {
-   ID "2A053548F9E30141"
-   components {
-    MeshObject "{232E3EBAB5582B99}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
-    }
-    Hierarchy "{8B29ACB021C4E419}" {
-    }
-   }
-   coords 0.016 -0.033 -0.358
-   angles -3.6 106.7 -10.1
-   scale 0.179
-  }
-  GenericEntity {
-   ID "0C73E5BCB4840B4A"
-   components {
-    MeshObject "{B9E7089D35B15702}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
-    }
-    Hierarchy "{430EC3C3FA531606}" {
-    }
-   }
-   coords -0.041 -0.218 -0.003
-   angles -14.9 58 -2.2
-   scale 0.218
-  }
-  GenericEntity {
-   ID "680831096A51A62C"
-   components {
-    MeshObject "{CE8F22DA2F0D7514}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
-    }
-    Hierarchy "{FE749EE849DAD0A2}" {
-    }
-   }
-   coords -0.088 0.171 -0.056
-   angles -0.9 -89.3 72.6
-   scale 0.154
-  }
-  GenericEntity {
-   ID "BA7C47CF637E064F"
-   components {
-    MeshObject "{4C91BF0807421AAA}" {
-     Object "{549AE1FD8EE85080}Assets/Clutter/Vegetation/Plant/Pteridium_aquilinum/c_Pteridium_aquilinum_01.xob"
-    }
-    Hierarchy "{A77482F593DB37DF}" {
-    }
-   }
-   coords -0.017 0.458 -0.147
-   angles 12.9 80.3 7.8
-   scale 0.16
-  }
-  GenericEntity {
-   ID "6974092351B2E855"
-   components {
-    MeshObject "{3174A63E4CDB6427}" {
-     Object "{882D75D7C3B41886}Assets/Vegetation/Cuttings/Salix_cinerea_medium_01.xob"
-    }
-    Hierarchy "{A8B27DFAF9301398}" {
-    }
-   }
-   coords -0.047 0.444 -0.139
-   angles 25.9 62.5 72.6
-   scale 0.067
-  }
-  GenericEntity {
-   ID "0F664E22BFBAB98F"
-   components {
-    MeshObject "{4680D3E71864DBC9}" {
-     Object "{23019D56BAE0F496}Assets/Vegetation/Cuttings/Corylus_avellana_small_01.xob"
-    }
-    Hierarchy "{7718A0E940DA69CA}" {
-    }
-   }
-   coords -0.075 0.224 -0.02
-   angles 5.6 -28.4 19.6
-   scale 0.081
+   coords 0.014 0.086 -0.104
+   angles -13.2 70.4 50.3
+   scale 0.171
   }
  }
 }

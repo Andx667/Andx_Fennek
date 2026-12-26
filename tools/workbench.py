@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS = Path(os.environ.get("REFORGER_TOOLS", r"C:\Program Files (x86)\Steam\steamapps\common\Arma Reforger Tools"))
 EXE = TOOLS / "Workbench" / "ArmaReforgerWorkbenchSteamDiag.exe"
 GAME = Path(os.environ.get("REFORGER_GAME", TOOLS.parent / "Arma Reforger"))
+MODS = Path(os.environ.get("REFORGER_MODS", Path.home() / "Documents" / "My Games" / "ArmaReforger" / "addons"))      # where the game keeps Workshop mods: Bundeswehr Mod is a dependency
 PROFILE = Path(os.environ.get("REFORGER_PROFILE", Path.home() / "Documents" / "My Games" / "ArmaReforgerWorkbench"))
 ADDRESS = ("127.0.0.1", 5775)
 
@@ -71,7 +72,7 @@ def start(wait=900):
     if status()[0] != "Ok":
         PROFILE.mkdir(parents=True, exist_ok=True)      # Workbench stores its window layout in the settings file: give it a copy
         settings = Path(shutil.copy(ROOT / "tools" / "workbench.ini", PROFILE / "TTT_Fennek_workbench.ini"))
-        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{ROOT.parent}", "-noThrow",
+        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{MODS},{ROOT.parent}", "-noThrow",
                           "-forcesettings", str(settings)],      # own settings file: only switches the NET API on
                          cwd=EXE.parent, creationflags=0x01000208, close_fds=True)      # detached, survives this script
     end = time.time() + wait

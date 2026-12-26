@@ -1,7 +1,7 @@
 """Fennek exterior, exterior detail all round. Metres, +Y forward, +X vehicle right, ground at Z=0, origin midway between axles.
 Measured from refs/01 (side), 26 (front), 12 (rear), 07 (roof). Run: blender -b --factory-startup -P build_fennek_detail.py"""
 import bpy, math, os
-from mathutils import Vector
+from mathutils import Vector, Matrix
 HERE=os.path.dirname(os.path.abspath(__file__))
 bpy.ops.wm.read_homefile(use_empty=True)
 sc=bpy.context.scene; sc.unit_settings.system='METRIC'
@@ -157,7 +157,7 @@ _wheel=[]
 def wheel_parts():
     """335/80 R20 with chunky off-road tread; meshes are shared by all four wheels, +X is the outer face"""
     if _wheel: return _wheel
-    half=[(.268,.118),(.285,.140),(.32,.158),(.37,.1665),(.415,.1675),(.440,.165),(.443,.168),(.449,.1675),(.452,.163),(.470,.153),(.484,.138),(.487,.06)]
+    half=[(.268,.118),(.285,.140),(.32,.158),(.337,.1615),(.340,.1645),(.346,.1645),(.349,.1625),(.37,.1665),(.399,.1672),(.402,.1700),(.408,.1700),(.411,.1674),(.415,.1675),(.440,.165),(.443,.168),(.449,.1675),(.452,.163),(.470,.153),(.484,.138),(.487,.06)]
     tyre=lathe('Tyre',[(a,-b) for a,b in half if a in(.268,.32,.415,.470,.484)]+[(a,b) for a,b in reversed(half) if a not in(.443,.415)],'x',(0,0,0),BLACK,40,caps=False)
     n=32; v=[]; f=[]; st=2*math.pi/n
     def block(poly,r0,r1,tp=.90):
@@ -197,7 +197,16 @@ def wheel_parts():
     for i in range(12):
         a=2*math.pi*i/12; nut(.058*math.cos(a),.058*math.sin(a),.0055,.136,.141,5)
     nuts=mesh('Nuts',nv,nf,DARK)
-    for o in(tyre,tread,rim,nuts): _wheel.append((o.name,o.data)); bpy.data.objects.remove(o)
+    text=[]                                                # size and load index, raised by a millimetre
+    for start,words in((-52,'335/80 R20'),(18,'149 K'),(52,'TUBELESS'),(128,'335/80 R20'),(198,'149 K'),(232,'TUBELESS')):
+        for i,c in enumerate(words):
+            if c==' ': continue
+            cu=bpy.data.curves.new('c','FONT'); cu.body=c; cu.size=.034; cu.resolution_u=2; cu.extrude=.0011; cu.align_x='CENTER'; q=bpy.data.objects.new('c',cu); bpy.context.scene.collection.objects.link(q)
+            a=math.radians(start+i*3.6); s_,c_=math.sin(a),math.cos(a); R_=.364; q.matrix_world=Matrix(((0,0,1,.1664),(c_,s_,0,R_*s_),(-s_,c_,0,R_*c_),(0,0,0,1))); text.append(q)
+    bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT')
+    for q in text: q.select_set(True)
+    bpy.context.view_layer.objects.active=text[0]; bpy.ops.object.convert(target='MESH'); text=[q for q in bpy.context.selected_objects]; bpy.context.view_layer.objects.active=text[0]; bpy.ops.object.join(); text=bpy.context.view_layer.objects.active; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); text.data.materials.clear(); text.data.materials.append(BLACK); text.name='Tyre_Text'
+    for o in(tyre,tread,rim,nuts,text): _wheel.append((o.name,o.data)); bpy.data.objects.remove(o)
     return _wheel
 mA=(-A[0],A[1],A[2]); mB=(-B[0],B[1],B[2])
 window('Windscreen',[mA,A,B,mB],[(.012,.04),(.988,.04),(.985,.975),(.015,.975)],[(.085,.20),(.915,.20),(.925,.87),(.075,.87)],nb=(12,4),gasket=.005)

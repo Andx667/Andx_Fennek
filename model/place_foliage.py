@@ -5,8 +5,8 @@ import bpy, json, math, os, random, sys
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import fennek_modes
-OUT = os.path.join(H, '..', 'TTT_Fennek', 'tools', 'foliage.json')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import fennek_modes, check_foliage
+OUT = os.environ.get('FOLIAGE_OUT') or os.path.join(H, '..', 'TTT_Fennek', 'tools', 'foliage.json')
 C, G = 'Assets/Vegetation/Cuttings/', 'Assets/Clutter/Vegetation/Plant/'
 # model of the game: bounds (its x, y = along the stem, z), measured in the Workbench
 PLANT = {'{23019D56BAE0F496}' + C + 'Corylus_avellana_small_01.xob': ((-.69, -.55, -.27), (.66, 1.31, .77)), '{D748834B49391924}' + C + 'Carpinus_betulus_large_01.xob': ((-1.39, -.43, -.39), (1.51, 2.77, 1.62)),
@@ -30,7 +30,7 @@ for part in ('Body', 'Door_L', 'Door_R'):
     o = O['Cover_' + part]; o.data.calc_loop_triangles(); v = np.array([o.matrix_world @ x.co for x in o.data.vertices]); SURF[part] = v, np.array([t.vertices for t in o.data.loop_triangles])
 _v, _f, _k = [], [], 0
 for v, f in SURF.values(): _v += [Vector(x) for x in v]; _f += [tuple(int(i) + _k for i in t) for t in f]; _k = len(_v)
-SKIN = BVHTree.FromPolygons(_v, _f)
+SKIN = BVHTree.FromPolygons(_v, _f); WALL = check_foliage.wall()
 
 def samples(rn, part, density):
     v, f = SURF[part]; a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; m = np.cross(b - a, c - a); A = np.linalg.norm(m, axis=1) / 2; ok = A > 1e-7; cum = np.cumsum(np.where(ok, A, 0)); r = np.random.default_rng(rn.randrange(1 << 30))
@@ -75,12 +75,12 @@ class Keep:
         if s.eye is not None:      # the sensor looks a little downwards in every direction
             if (p[:, 2] > s.eye[2] - .09 - .11 * np.hypot(p[:, 0] - s.eye[0], p[:, 1] - s.eye[1])).any(): return True
         if (p[:, 2] > 2.05).any(): return True
-        for q in box[(box[:, 1] > -1.05) & (box[:, 1] < 1.98) & (box[:, 2] < 1.80)]:      # nothing grows into the cabin
+        for q in box[(box[:, 1] > -1.05) & (box[:, 1] < 1.98) & (box[:, 2] < 1.80) & (np.abs(box[:, 0]) < 1.25)]:      # nothing grows into the cabin
             near, m, _, _ = SKIN.find_nearest(Vector(q))
-            if (Vector(q) - near).dot(m) < -deep and abs(q[0]) < 1.25: return True
-        return False
+            if (Vector(q) - near).dot(m) < -(min(deep, .045) if abs(m[0]) > .6 else deep): return True      # doors and side walls are thin, whatever the sprig grows on
+        return check_foliage.inside(WALL, box, .02) > 0
 
-BALL = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)], float); BOX = BALL.copy(); BALL /= np.maximum(np.linalg.norm(BALL, axis=1), 1)[:, None]
+BALL = np.array([(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)], float); BOX = np.array([(x, y, z) for x in np.linspace(-1, 1, 5) for y in np.linspace(-1, 1, 9) for z in np.linspace(-1, 1, 5)]); BALL /= np.maximum(np.linalg.norm(BALL, axis=1), 1)[:, None]
 def grow(rn, keep, kind, part, passes):
     pts, nor = samples(rn, part, 260); bare = np.ones(len(pts), bool); done = []
     for count, small, large in passes:
@@ -99,7 +99,7 @@ def grow(rn, keep, kind, part, passes):
                 x = np.cross(d, f); base = p + m * rn.choice((0, .03, .06, .09) if part != 'Body' or (abs(p[0]) > .85 and -1.25 < p[1] < 1.1) else (-.03, -.05, -.09) if kind == 'leaves' else (-.06, -.02, .03, .07, .11)) - d * size * .3 - d * min(lo[1], 0) * s * .5
                 M = np.stack([x, d, f], 1)          # columns: the plant's x, y (stem), z in vehicle axes
                 q = base + (mid + BALL * half * .88) @ M.T; door = part != 'Body' or (abs(p[0]) > .85 and -1.25 < p[1] < 1.1)          # the doors and the walls beside them are thin: stricter there
-                if keep.hits(q, base + (mid + BOX * half * .95) @ M.T if door else q, .045 if door else .075): continue
+                if keep.hits(q, base + (mid + BOX * half * (1 if door else .95)) @ M.T, .045 if door else .075): continue
                 rel = (pts - base) @ M - mid; new = (((rel / (half * .62 + .02)) ** 2).sum(1) < 1) & bare
                 if best is None or new.sum() > best[0]: best = new.sum(), new, name, base, M, s
             if best and best[0] > 0: bare &= ~best[1]; done.append(best[2:]); k += 1

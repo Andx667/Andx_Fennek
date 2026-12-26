@@ -54,10 +54,6 @@ MetaFileClass {
      SourceMaterial "Plate_Digit6"
      AssignedMaterial "{EDC8CC5994ECA894}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Plate_6.emat"
     }
-    MaterialAssignClass "{8842008CC3AB67EE}" {
-     SourceMaterial "Screen_Map"
-     AssignedMaterial "{36C60E96C6EB9683}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Map.emat"
-    }
     MaterialAssignClass "{79D14BDC7CF5A2DB}" {
      SourceMaterial "Screen_Rear"
      AssignedMaterial "{AEC1227158EC28D3}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Rear.emat"
@@ -65,6 +61,10 @@ MetaFileClass {
     MaterialAssignClass "{AF4142E86467C786}" {
      SourceMaterial "Screen_Thermal"
      AssignedMaterial "{3C8503796EE85659}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Thermal.emat"
+    }
+    MaterialAssignClass "{34283AEF3630E4D1}" {
+     SourceMaterial "Screen_Weapon"
+     AssignedMaterial "{780AE7771220376C}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Weapon.emat"
     }
     MaterialAssignClass "{8EDBF5CCF9B5066F}" {
      SourceMaterial "Sign_Echelon"
@@ -101,6 +101,10 @@ MetaFileClass {
     MaterialAssignClass "{20B105C10DF9AC5A}" {
      SourceMaterial "Vehicle_Parts"
      AssignedMaterial "{890A93BEB5E89A7C}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts.emat"
+    }
+    MaterialAssignClass "{708A14DD66065DAA}" {
+     SourceMaterial "Vehicle_Parts_Floor"
+     AssignedMaterial "{515474744D474F73}Assets/Vehicles/Wheeled/Fennek/Data/Vehicle_Parts_Floor.emat"
     }
     MaterialAssignClass "{29EB4284C8A688F3}" {
      SourceMaterial "Vehicle_Parts_Int"

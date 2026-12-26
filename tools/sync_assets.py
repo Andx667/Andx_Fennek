@@ -39,6 +39,7 @@ FILES = {
     "Fennek_BoSA.fbx": "Sensor",
     "Fennek_BoSA_Packed.fbx": "Sensor",
     "Fennek_Hook.fbx": "Winch",
+    "Fennek_BMS_Screen.fbx": "VehParts",
     "Fennek_Wheel.fbx": "VehParts/Wheels",
 }
 FOLDERS = {"Lights": ("*.fbx", "Lights"), "Textures": ("*.tif", "Data"), "Textures/Signs": ("*.tif", "Data/Signs")}

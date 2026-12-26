@@ -6,7 +6,6 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 
 - Several players on a server, especially the winch, the tripod, the ground sensors, the hatches and attaching camouflage or window covers
 - Consoles (Xbox, PlayStation)
-- The new vehicle sounds by ear
 - Balance of armour and damage
 
 ## Missing
@@ -24,6 +23,8 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 ## By design
 
 - You cannot fire from the hatches.
+- The commander's map screen shows map markers and drawings, but does not track friendly units. The Bundeswehr Mod does not offer that yet.
+- Bushes that the vehicle stands in can reach into the cabin. Tall grass does so only where the vehicle was placed, until it drives off: moving flattens the grass.
 - The sensor on the tripod works up to 40 m from the vehicle.
 - A saved game keeps camouflage, window covers and ground sensors. A sensor on the tripod is back on the mast after loading.
 - The Fennek is not offered in Conflict.

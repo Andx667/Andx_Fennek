@@ -80,6 +80,7 @@ class TTT_FennekTool : NetApiHandler
 				GetGame().GetCallqueue().Remove(CameraStep);
 				GetGame().GetCallqueue().Remove(PressStep);
 				GetGame().GetCallqueue().Remove(ConvoyStep);
+				GetGame().GetCallqueue().Remove(WatchStep);
 				s_aConvoy.Clear();
 				s_mPressed.Clear();
 			}
@@ -101,12 +102,20 @@ class TTT_FennekTool : NetApiHandler
 		}
 		if (cmd == "spawn")
 			return Spawn(arg);
+		if (cmd == "place")
+			return Place(arg);
+		if (cmd == "pick")
+			return Pick(arg);
 		if (cmd == "report")
 			return Report();
+		if (cmd == "road")
+			return NearestRoad(arg);
 		if (cmd == "drive")
 			return Drive(arg);
 		if (cmd == "signal")
 			return Signal(arg);
+		if (cmd == "fill")
+			return Fill();
 		if (cmd == "crew")
 			return Crew(arg);
 		if (cmd == "user")
@@ -158,6 +167,16 @@ class TTT_FennekTool : NetApiHandler
 			return Me();
 		if (cmd == "gun")
 			return Gun(arg);
+		if (cmd == "dampening")
+		{
+			// how much the seat of the player muffles sounds from outside
+			const string variables = "{A60F08955792B575}Sounds/_SharedData/Variables/GlobalVariables.conf";
+			return "coverage " + AudioSystem.GetVariableValue("GCurrVehicleCoverage", variables) + " interior " + AudioSystem.GetVariableValue("GVehicleInterior", variables);
+		}
+		if (cmd == "watch")
+			return Watch(arg);
+		if (cmd == "connect")
+			return Connect(arg);
 		if (cmd == "bones")
 			return Bones(arg);
 		if (cmd == "actions")
@@ -230,12 +249,17 @@ class TTT_FennekTool : NetApiHandler
 		return width.ToString() + " x " + height.ToString();
 	}
 
-	//! Opens the Game Master and lists the vehicles it offers whose path contains the text
+	//! "close" closes the Game Master; other text opens it and lists the vehicles it offers whose path contains the text
 	protected string GameMaster(string part)
 	{
 		SCR_EditorManagerEntity manager = SCR_EditorManagerEntity.GetInstance();
 		if (!manager)
 			return "no editor manager";
+		if (part == "close")
+		{
+			manager.Close();
+			return "opened " + manager.IsOpened() + " camera " + GetGame().GetCameraManager().CurrentCamera();
+		}
 		if (!manager.IsOpened())
 			manager.Open();
 		SCR_PlacingEditorComponentClass data = SCR_PlacingEditorComponentClass.Cast(SCR_PlacingEditorComponentClass.GetInstance(SCR_PlacingEditorComponent, true));
@@ -290,9 +314,14 @@ class TTT_FennekTool : NetApiHandler
 		BaseWorld world = GetGame().GetWorld();
 		if (!world)
 			return "no world";
+		// a vehicle spawned into a world that still loads never starts its scripts
+		if (!GetGame().InPlayMode())
+			return "not playing yet";
 		Resource resource = Resource.Load(words[0]);
 		if (!resource.IsValid())
 			return "prefab not found";
+		if (s_Other)
+			SCR_EntityHelper.DeleteEntityAndChildren(s_Other);
 		if (s_Vehicle)
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
 		EntitySpawnParams params = new EntitySpawnParams();
@@ -306,6 +335,66 @@ class TTT_FennekTool : NetApiHandler
 		if (!s_Vehicle)
 			return "not spawned";
 		return "spawned at " + position.ToString();
+	}
+
+	//! "prefab x z" while editing: a vehicle that belongs to the world, as in a mission. Never save the world afterwards.
+	protected string Place(string arg)
+	{
+		if (GetGame().InPlayMode())
+			return "stop first";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		WorldEditor editor = Workbench.GetModule(WorldEditor);
+		WorldEditorAPI api = editor.GetApi();
+		if (!api || !api.GetWorld())
+			return "no world";
+		vector position = Vector(words[1].ToFloat(), 0, words[2].ToFloat());
+		position[1] = api.GetTerrainSurfaceY(position[0], position[2]) + 0.3;
+		api.BeginEntityAction("Fennek test");
+		IEntitySource source = api.CreateEntity(words[0], "", api.GetCurrentEntityLayerId(), null, position, vector.Zero);
+		api.EndEntityAction();
+		return "placed " + (source != null) + " at " + position;
+	}
+
+	//! "x z" in the game: takes the vehicle that stands there for the other commands
+	protected string Pick(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		BaseWorld world = GetGame().GetWorld();
+		if (!world)
+			return "no world";
+		s_aNear = {};
+		world.QueryEntitiesBySphere(Vector(words[0].ToFloat(), world.GetSurfaceY(words[0].ToFloat(), words[1].ToFloat()), words[1].ToFloat()), 15, AddNear);
+		foreach (IEntity entity : s_aNear)
+		{
+			if (!Vehicle.Cast(entity))
+				continue;
+			s_Vehicle = entity;
+			return "picked " + entity.GetPrefabData().GetPrefabName();
+		}
+		return "none";
+	}
+
+	//! "x z": the closest road with its points
+	protected string NearestRoad(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		SCR_AIWorld aiWorld = SCR_AIWorld.Cast(GetGame().GetAIWorld());
+		if (!aiWorld || !aiWorld.GetRoadNetworkManager())
+			return "no road network";
+		BaseRoad road;
+		float distance;
+		aiWorld.GetRoadNetworkManager().GetClosestRoad(Vector(words[0].ToFloat(), 0, words[1].ToFloat()), road, distance);
+		if (!road)
+			return "none";
+		array<vector> points = {};
+		road.GetPoints(points);
+		string text = "width " + road.GetWidth() + " distance " + distance;
+		foreach (vector point : points)
+			text += " | " + point[0] + " " + point[1] + " " + point[2];
+		return text;
 	}
 
 	protected static bool s_bAuto;
@@ -327,6 +416,9 @@ class TTT_FennekTool : NetApiHandler
 		Physics physics = s_Vehicle.GetPhysics();
 		if (physics)
 			physics.SetActive(ActiveState.ALWAYS_ACTIVE);
+		CarControllerComponent controller = CarControllerComponent.Cast(s_Vehicle.FindComponent(CarControllerComponent));
+		if (controller)
+			controller.SetPersistentHandBrake(false);
 		s_bAuto = words[0] == "a";
 		if (s_bAuto)
 			s_iGear = Math.Max(simulation.GetGear(), 2);
@@ -385,6 +477,10 @@ class TTT_FennekTool : NetApiHandler
 		string text;
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
+			// the doors follow the game's own door state every frame: leave them to this signal
+			TTT_FennekDoorComponent doors = TTT_FennekDoorComponent.Cast(s_Vehicle.FindComponent(TTT_FennekDoorComponent));
+			if (doors && words[i].Contains("_Door_"))
+				doors.ClearEventMask(s_Vehicle, EntityEvent.FRAME);
 			int index = signals.FindSignal(words[i]);
 			if (index >= 0)
 				signals.SetSignalValue(index, words[i + 1].ToFloat());
@@ -416,6 +512,17 @@ class TTT_FennekTool : NetApiHandler
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = position;
 		return GetGame().SpawnEntityPrefab(Resource.Load("{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"), GetGame().GetWorld(), params);
+	}
+
+	//! Default crew in every seat, like "fill" in the Game Master
+	protected string Fill()
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+
+		SCR_BaseCompartmentManagerComponent manager = SCR_BaseCompartmentManagerComponent.Cast(s_Vehicle.FindComponent(SCR_BaseCompartmentManagerComponent));
+		array<ECompartmentType> types = {ECompartmentType.PILOT, ECompartmentType.TURRET, ECompartmentType.CARGO};
+		return manager.SpawnDefaultOccupants(types).ToString();
 	}
 
 	//! "seat [door]": lists the seats without a number; puts a new soldier into a seat, through a door if one is given
@@ -733,6 +840,80 @@ class TTT_FennekTool : NetApiHandler
 			text += "\n";
 		}
 		return text;
+	}
+
+	//! "mask": connects the soldier's seat to its turret again with these input contexts (1 general, 2 aiming, 4 optics, 8 weapon, 16 weapon aiming);
+	//! without arguments: which input contexts are active
+	protected string Connect(string arg)
+	{
+		string text;
+		CompartmentAccessComponent access = CompartmentAccessComponent.Cast(s_User.FindComponent(CompartmentAccessComponent));
+		BaseCompartmentSlot seat = access.GetCompartment();
+		if (seat && seat.GetAttachedTurret())
+		{
+			TurretControllerComponent turret = seat.GetAttachedTurret();
+			if (arg != "")
+			{
+				seat.DetachTurret();
+				seat.AttachTurret(turret, arg.ToInt());
+			}
+			text = "mask " + turret.GetContextIDs() + " optics " + ETurretContextID.TURRET_OPSCONTEXT + " ";
+		}
+		array<string> names = {"TurretContext", "TurretMovementContext", "TurretOpticsContext", "TurretWeaponContext", "TurretWeaponAimContext", "VehicleContext", "CharacterMovementContext"};
+		foreach (string name : names)
+			text += name + "=" + GetGame().GetInputManager().IsContextActive(name) + " ";
+		return text;
+	}
+
+	protected static ref array<string> s_aWatched = {};
+	protected static string s_sWatchLast;
+
+	//! "1": records camera, head and state of the soldier every frame, only when something changes; without arguments: stops and returns the record
+	protected string Watch(string arg)
+	{
+		GetGame().GetCallqueue().Remove(WatchStep);
+		if (arg != "")
+		{
+			s_aWatched.Clear();
+			s_sWatchLast = "";
+			GetGame().GetCallqueue().CallLater(WatchStep, 0, true);
+			return "recording";
+		}
+		string text;
+		foreach (string line : s_aWatched)
+			text += line + "\n";
+		return text;
+	}
+
+	protected static string Short(vector v)
+	{
+		return v[0].ToString(-1, 2) + " " + v[1].ToString(-1, 2) + " " + v[2].ToString(-1, 2);
+	}
+
+	protected static void WatchStep()
+	{
+		if (!s_User || !s_Vehicle || s_aWatched.Count() > 400)
+			return;
+		vector camera[4], head[4];
+		GetGame().GetWorld().GetCurrentCamera(camera);
+		Animation animation = s_User.GetAnimation();
+		animation.GetBoneMatrix(animation.GetBoneIndex("Head"), head);
+		CompartmentAccessComponent access = CompartmentAccessComponent.Cast(s_User.FindComponent(CompartmentAccessComponent));
+		BaseCompartmentSlot seat = access.GetCompartment();
+		string state = "camera " + Short(s_Vehicle.CoordToLocal(camera[3])) + " head " + Short(s_Vehicle.CoordToLocal(s_User.CoordToParent(head[3])));
+		if (seat)
+		{
+			state += " out " + seat.IsOccupantTurnedOut() + " hatch " + seat.GetManager().IsDoorOpen(seat.GetTurnOutDoorIndex());
+			TurretControllerComponent turret = TurretControllerComponent.Cast(seat.GetController());
+			if (!turret)
+				turret = seat.GetAttachedTurret();
+			if (turret)
+				state += " sight " + turret.IsWeaponADS();
+		}
+		if (state == s_sWatchLast)
+			return;
+		s_sWatchLast = state;
+		s_aWatched.Insert(System.GetTickCount().ToString() + " " + state);
 	}
 
 	protected static IEntity s_Other;

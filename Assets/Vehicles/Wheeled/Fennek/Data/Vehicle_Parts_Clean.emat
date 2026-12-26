@@ -1,7 +1,7 @@
 MatPBRBasic {
  DisablePriorityProbes 1
- Color 0.6 0.6 0.6 1
- BCRMap "{CABF4D0457A4D252}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_BCR.edds"
- NMOMap "{EA3E7625F2E4EADC}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Parts_NMO.edds"
+ Color 0.8 0.8 0.8 1
+ BCRMap "{F9ECF321EEBBEFC3}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Ext_BCR.edds"
+ NMOMap "{C9568B80C4B4B4AC}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Ext_NMO.edds"
  RoughnessScale 1.1
 }

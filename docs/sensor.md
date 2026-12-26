@@ -6,7 +6,7 @@ The JFST carries a newer sensor head that looks different but works the same. Th
 
 ## Look through the sensor
 
-Take the **observer seat** (rear left) and aim as with a weapon.
+Take the **commander's seat** (rear left) and aim as with a weapon.
 
 ![Sensor picture with direction, distance and grid of the target](images/game-sensor.jpg)
 
@@ -25,7 +25,7 @@ The night sight amplifies light. A real thermal picture is not possible with the
 
 ![Mast raised above the roof](images/mast.jpg)
 
-At the observer's console, use **Raise sensor mast**. The mast rises by 0.88 m in about six seconds, so the vehicle can stay behind a hedge or a slope. Use **Lower sensor mast** before you drive.
+At the commander's console, use **Raise sensor mast**. The mast rises by 0.88 m in about six seconds, so the vehicle can stay behind a hedge or a slope. Use **Lower sensor mast** before you drive.
 
 ## Set the sensor up on its tripod
 
@@ -36,7 +36,7 @@ At the observer's console, use **Raise sensor mast**. The mast rises by 0.88 m i
 3. Use **Set up sensor on tripod**. The tripod appears behind the vehicle with the sensor on it.
 4. At the tripod, use **Carry tripod** and walk to your observation point. You can only carry one thing at a time: tripod, ground sensor or winch hook.
 5. Use **Put tripod down**. The cable follows you along the ground.
-6. Back in the observer seat, the picture now comes from the tripod.
+6. Back in the commander's seat, the picture now comes from the tripod.
 
 ![Sensor on its tripod, connected to the vehicle by cable](images/tripod.jpg)
 

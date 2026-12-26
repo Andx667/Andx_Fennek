@@ -14,7 +14,7 @@ FIGHT IF YOU HAVE TO
 A VEHICLE TO LIVE IN
 - Detailed interior with instruments, radios and console
 - Live reversing camera for the driver
-- Observer and commander can look out of their roof hatches
+- Commander and gunner can look out of their roof hatches
 - Working winch: pull yourself out or tow another vehicle
 - Convoy marker at the rear with its own light for night drives
 - Attach or remove camouflage during the game: fabric cover, leaves or conifer branches
@@ -28,7 +28,7 @@ VARIANTS
 - All of them also camouflaged with cut branches: leaves or conifer
 
 HOW TO GET ONE
-Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the US faction.
+Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the Bundeswehr faction of the Bundeswehr Mod.
 
 FOR MISSION MAKERS
 Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component TTT_FennekMarkingsComponent. The paint can be replaced there too.
@@ -46,7 +46,8 @@ KNOWN LIMITS
 - The driver cannot look out of the hatch
 - The night sight amplifies light, it is not a thermal picture
 
-No other mods needed.
+REQUIRED MOD
+Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
 
 CREDITS
 Made by the Tactical Training Team (TTT). The model is our own. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger. Landscape in the rendered pictures: Poly Haven (CC0).

@@ -1,0 +1,26 @@
+GenericEntity {
+ ID "443CD7D22966F049"
+ components {
+  BWAR_BMSScreenComponent "{4C4B23852FF132E6}" {
+   m_aViewerCompartments {
+    "Observer"
+   }
+   m_fMapPhysicalWidth 0.2
+   m_iDayEmissive 110
+   m_iNightEmissive 1
+  }
+  MeshObject "{D643E93A378826B6}" {
+   Object "{81D1204F77520AD1}Assets/Vehicles/Wheeled/Fennek/VehParts/Fennek_BMS_Screen.xob"
+   Materials {
+    MaterialAssignClass "{26FAF74545174931}" {
+     SourceMaterial "Screen_BMS"
+     AssignedMaterial "{3C7A9E15B2D84F60}Assets/Vehicles/Wheeled/Boxer/Modules/ModuleParts/Data/BWAR_Boxer_BMS_Screen.emat"
+    }
+   }
+  }
+  Hierarchy "{45E0167C913E2770}" {
+  }
+  ParametricMaterialInstanceComponent "{0C085B523DE15C0C}" {
+  }
+ }
+}

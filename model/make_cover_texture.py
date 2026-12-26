@@ -24,4 +24,4 @@ C = lambda *c: np.array(c, float)[None, None]; col = C(70, 84, 60) * (1 + .05 * 
 weave = nz(8, 300, 900); col *= (1 - .30 * sh + .30 * li + .05 * weave)[..., None]; col *= (1 - .75 * ho)[..., None]
 alpha = 255 * (1 - np.clip(ho * 1.6 - .55, 0, 1) * (nz(7, 2, 12) > .2)); Image.fromarray(np.dstack([col.clip(0, 255), alpha]).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_BCA.tif', compression='tiff_lzw')
 h = 1.0 * li - 1.4 * ho - .3 * sh + .03 * weave; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 1.6; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 1.6; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
-Image.fromarray((np.dstack([-dx * z * .5 + .5, dy * z * .5 + .5, np.zeros((N, N)), 1 - .5 * sh]) * 255).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_NMO.tif', compression='tiff_lzw')
+Image.fromarray((np.dstack([-dx * z * .5 + .5, -dy * z * .5 + .5, np.zeros((N, N)), 1 - .5 * sh]) * 255).clip(0, 255).astype('uint8'), 'RGBA').save(f'{OUT}/Fennek_Cover_NMO.tif', compression='tiff_lzw')
