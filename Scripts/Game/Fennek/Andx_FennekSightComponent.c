@@ -1,6 +1,11 @@
 [EntityEditorProps(category: "Andx/Fennek", description: "Sight of the weapon station with range setting and laser rangefinder")]
 class Andx_FennekSightComponentClass : SCR_NV2DSightsComponentClass
 {
+	//------------------------------------------------------------------------------------------------
+	ResourceName GetGrainMaterial()
+	{
+		return m_rScopeGrainMaterial;
+	}
 }
 
 //! Sight of the weapon station and of the sensor head, by day, by night (with the night materials set) or as a thermal picture (with the thermal material set). The game has no range setting for turrets, so this one tilts the picture against the
@@ -48,6 +53,12 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 
 	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Thermal camera: material of the effect", params: "emat")]
 	protected ResourceName m_sThermalMaterial;
+
+	[Attribute("", UIWidgets.ResourceNamePicker, desc: "Periscope: thermal material for the console, whose screen cannot show the view through the glass", params: "emat")]
+	protected ResourceName m_sConsoleMaterial;
+
+	[Attribute("", UIWidgets.EditBox, desc: "Periscope: name of the camera on the console")]
+	protected string m_sConsoleCamera;
 
 	[Attribute("0", UIWidgets.CheckBox, desc: "Sensor head: shows direction and target grid, and looks from the tripod while the sensor is deployed")]
 	protected bool m_bObserver;
@@ -347,29 +358,171 @@ class Andx_FennekSightComponent : SCR_NV2DSightsComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Has the soldier just switched to a sight the vehicle does not have?
-	static bool IsMissing(IEntity soldier)
+	//! \return selected sight of the station or the sensor the soldier operates, null if there is none
+	static Andx_FennekSightComponent FindUsed(IEntity soldier)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(soldier);
 		if (!character || !character.GetCompartmentAccessComponent())
-			return false;
+			return null;
 
 		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
 		if (!seat)
-			return false;
+			return null;
 
 		TurretControllerComponent controller = TurretControllerComponent.Cast(seat.GetController());
 		if (!controller)
 			controller = seat.GetAttachedTurret();
 		if (!controller || !controller.GetTurretComponent())
-			return false;
+			return null;
 
-		Andx_FennekSightComponent sight = Andx_FennekSightComponent.Cast(controller.GetTurretComponent().GetSights());
+		return Andx_FennekSightComponent.Cast(controller.GetTurretComponent().GetSights());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Has the soldier just switched to a sight the vehicle does not have?
+	static bool IsMissing(IEntity soldier)
+	{
+		Andx_FennekSightComponent sight = FindUsed(soldier);
 		if (!sight || !sight.m_bOptionalSight)
 			return false;
 
 		Andx_FennekOptionsComponent options = Andx_FennekOptionsComponent.Find(sight.GetOwner());
 		return !options || !options.HasNightVision();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	// For the picture on the console, see Andx_FennekConsoleScreenComponent
+	bool IsObserver()
+	{
+		return m_bObserver;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetCameraName()
+	{
+		if (!m_sConsoleCamera.IsEmpty())
+			return m_sConsoleCamera;
+
+		return m_sCamera;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected ResourceName GetConsoleThermal()
+	{
+		if (!m_sConsoleMaterial.IsEmpty())
+			return m_sConsoleMaterial;
+
+		return m_sThermalMaterial;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every night sight is an option of the vehicle
+	bool IsNightSight()
+	{
+		return m_bOptionalSight;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsThermalOnConsole()
+	{
+		return !GetConsoleThermal().IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Gives the camera of the console the effects of this sight: thermal, black and white or night sight. Those of the sight before are removed
+	void SetConsoleEffects(BaseWorld world, int camera, ResourceName night)
+	{
+		// exposure like the game's own camera, only the thermal picture is paler with it
+		ResourceName exposure = SCR_NV2DSightsComponentClass.DEFAULT_HDR_EFFECT_MATERIAL;
+		if (IsThermalOnConsole())
+			exposure = "";
+		else if (m_bOptionalSight)
+			exposure = night; // the material of the sight overexposes the small picture
+
+		ResourceName grain;
+		Andx_FennekSightComponentClass data = Andx_FennekSightComponentClass.Cast(GetComponentData(GetOwner()));
+		if (data)
+			grain = data.GetGrainMaterial();
+
+		world.SetCameraPostProcessEffect(camera, THERMAL_PRIORITY, PostProcessEffectType.ThermalImaging, GetConsoleThermal());
+		world.SetCameraPostProcessEffect(camera, COLOR_PRIORITY, PostProcessEffectType.Colors, m_sColorMaterial);
+		world.SetCameraPostProcessEffect(camera, SCR_NV2DSightsComponentClass.HDR_PRIORITY, PostProcessEffectType.HDR, exposure);
+		world.SetCameraPostProcessEffect(camera, SCR_NV2DSightsComponentClass.FILM_GRAIN_PRIORITY, PostProcessEffectType.FilmGrain, grain);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \return entity that carries the lens, on the mast or on the tripod
+	IEntity GetLens()
+	{
+		return FindLens(GetOwner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetLensBone()
+	{
+		return m_sMountBone;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool HasSignal()
+	{
+		return !m_bNoSignal;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Place of the lens on its bone, tilted for the range that is set
+	void GetLensMount(out vector mount[4])
+	{
+		vector straight[4], tilt[3];
+		if (m_bMountStored)
+			straight = m_aMount;
+		else if (GetPositionPointInfo())
+			GetPositionPointInfo().GetLocalTransform(straight);
+		else
+			Math3D.MatrixIdentity4(straight);
+
+		Math3D.AnglesToMatrix(Vector(0, -AngleForRange(GetSelectedRange()), 0), tilt);
+		Math3D.MatrixMultiply3(straight, tilt, mount);
+		mount[3] = straight[3];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Range that is set, also while nobody looks through the sight. A new station begins with the third step
+	float GetSelectedRange()
+	{
+		if (!m_aRanges || m_aRanges.IsEmpty())
+			return 0;
+
+		if (s_LastOwner == GetOwner())
+			return Math.Clamp(s_fLastRange, m_aRanges[0], m_aRanges[m_aRanges.Count() - 1]);
+
+		if (m_fRange > 0)
+			return m_fRange;
+
+		return m_aRanges[Math.Min(2, m_aRanges.Count() - 1)];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Zoom that is set, also while nobody looks through the sight
+	float GetSelectedZoom()
+	{
+		SCR_SightsZoomFOVInfo info = SCR_SightsZoomFOVInfo.Cast(GetFOVInfo());
+		if (!info)
+			return 1;
+
+		array<float> zooms = info.ZoomsToArray();
+		if (s_ZoomOwner == GetOwner() && zooms.IsIndexValid(s_iLastZoom))
+			return zooms[s_iLastZoom];
+
+		// not the base zoom: that is 1 until somebody has looked through the sight
+		return zooms[0];
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Vertical field of view of the picture on the screen, which does not fill the height of the monitor
+	float GetPictureFov()
+	{
+		return 2 * Math.RAD2DEG * Math.Atan2(Math.Tan(CalculateZoomFOV(GetSelectedZoom()) * 0.5 * Math.DEG2RAD) * SCREEN_HEIGHT, 1);
 	}
 
 	//------------------------------------------------------------------------------------------------

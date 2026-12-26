@@ -3,7 +3,7 @@ Der Fennek ist der leichte, gepanzerte Spähwagen der Bundeswehr. Er hat drei Ma
 Diese Mod ist zu großen Teilen mit KI entstanden. Mehr dazu unten unter „Mit KI erstellt“.
 
 SEHEN, OHNE GESEHEN ZU WERDEN
-- Der Sensormast fährt 0,88 m über das Dach aus
+- Der Sensormast fährt bis zu 0,88 m über das Dach aus und hält auf jeder Höhe
 - Sensor mit Tagkamera, Wärmebild, vier Zoomstufen bis 20-fach (JFST 28-fach) und Laser-Entfernungsmesser. Er zeigt Richtung, Entfernung und Kartenkoordinate des Ziels
 - Der Sensor lässt sich bis zu 40 m vom Fahrzeug entfernt auf ein Stativ setzen. Das Bild seht ihr weiter im Fahrzeug
 - Zwei Bodensensoren überwachen für euch eine Straße und melden Anzahl, Typ, Geschwindigkeit und Richtung vorbeifahrender Fahrzeuge (1A1 und 1A2)
@@ -14,7 +14,7 @@ KÄMPFEN, WENN ES SEIN MUSS
 - Sechs Nebelwerfer
 
 INNENRAUM UND TECHNIK
-- Detaillierter Innenraum mit Instrumenten, Funkgeräten und Konsole
+- Detaillierter Innenraum mit Instrumenten, Funkgeräten und Livebild von Sensor und Waffenvisier auf den Konsolen
 - Rückfahrkamera mit Livebild für den Fahrer, beim JFST als Wärmebild mit Linien für die Fahrzeugbreite
 - Kommandant und Richtschütze können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen

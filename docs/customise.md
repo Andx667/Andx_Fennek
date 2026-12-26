@@ -47,7 +47,7 @@ Two functions are off by default, because no source mentions them for the real v
 
 | Setting | Effect |
 | --- | --- |
-| **Night Vision** | Sensor and weapon sights get a green night sight as a third camera |
+| **Night Vision** | Sensor and weapon sights get a green night sight as a third camera, also on the console screens |
 | **Rangefinder 1530** | The KMW 1530 weapon station gets a laser rangefinder |
 
 ![Night sight](images/game-night.jpg)

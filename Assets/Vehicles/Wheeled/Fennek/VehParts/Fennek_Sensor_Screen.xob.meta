@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{ED2A075B35C580FD}Assets/Vehicles/Wheeled/Fennek/VehParts/Fennek_Sensor_Screen.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Sensor_Screen.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{5ED1898C0189AA5B}" {
+     SourceMaterial "Screen_Rear"
+     AssignedMaterial "{AEC1227158EC28D3}Assets/Vehicles/Wheeled/Fennek/Data/Screen_Rear.emat"
+    }
+   }
+   Common TXOCommonClass "{BE331069B461F269}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{376FE225CEAF1B32}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{85B7E16AD6753BA4}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{AF19CD8E7269303B}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{3A8C9D9620FC43CC}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

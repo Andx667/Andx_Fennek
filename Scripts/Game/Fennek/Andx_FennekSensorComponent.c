@@ -219,17 +219,6 @@ class Andx_FennekReelFlapAction : Andx_FennekSignalAction
 	}
 }
 
-//! Raises and lowers the mast. Vehicles without a sensor (Pionier) do not offer it.
-class Andx_FennekMastAction : Andx_FennekSignalAction
-{
-	//------------------------------------------------------------------------------------------------
-	override bool CanBeShownScript(IEntity user)
-	{
-		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(GetOwner().FindComponent(Andx_FennekSensorComponent));
-		return sensor && sensor.GetMastSensor();
-	}
-}
-
 //! Action at the open rear flap: take the sensor off the mast or put it back.
 class Andx_FennekSensorAction : ScriptedUserAction
 {
@@ -265,7 +254,7 @@ class Andx_FennekSensorAction : ScriptedUserAction
 		if (!m_Sensor)
 			return false;
 
-		if (!m_Sensor.IsDeployed() && IsOpen("Fennek_Mast_Lift"))
+		if (!m_Sensor.IsDeployed() && !Andx_FennekMastAction.IsLowered(m_Signals))
 		{
 			SetCannotPerformReason("Lower the mast first");
 			return false;

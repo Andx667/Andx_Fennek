@@ -81,6 +81,7 @@ class Andx_FennekTool : NetApiHandler
 				GetGame().GetCallqueue().Remove(PressStep);
 				GetGame().GetCallqueue().Remove(ConvoyStep);
 				GetGame().GetCallqueue().Remove(WatchStep);
+				GetGame().GetCallqueue().Remove(MastStep);
 				s_aConvoy.Clear();
 				s_mPressed.Clear();
 			}
@@ -114,6 +115,16 @@ class Andx_FennekTool : NetApiHandler
 			return Drive(arg);
 		if (cmd == "signal")
 			return Signal(arg);
+		if (cmd == "console")
+		{
+			// zoom, field of view and range the console shows
+			Andx_FennekSightComponent used = Andx_FennekSightComponent.FindUsed(SCR_PlayerController.GetLocalControlledEntity());
+			if (!used)
+				return "no sight";
+			return used.GetCameraName() + " zoom " + used.GetSelectedZoom() + " fov " + used.GetPictureFov() + " range " + used.GetSelectedRange() + " info " + used.GetFOVInfo();
+		}
+		if (cmd == "mast")
+			return Mast(arg);
 		if (cmd == "fill")
 			return Fill();
 		if (cmd == "crew")
@@ -507,6 +518,40 @@ class Andx_FennekTool : NetApiHandler
 				text += "unknown signal " + words[i] + "\n";
 		}
 		return text + "ok";
+	}
+
+	protected static ref array<float> s_aMast;
+
+	//! "start" records the height of the sensor in every frame, without text: the record as "signal height" per frame
+	protected string Mast(string arg)
+	{
+		GetGame().GetCallqueue().Remove(MastStep);
+		if (arg == "start")
+		{
+			s_aMast = {};
+			GetGame().GetCallqueue().CallLater(MastStep, 0, true);
+			return "ok";
+		}
+
+		string text;
+		for (int i = 0; s_aMast && i + 2 < s_aMast.Count(); i += 3)
+			text += string.Format("%1 %2 %3\n", s_aMast[i], s_aMast[i + 1], s_aMast[i + 2]);
+		return text;
+	}
+
+	protected static void MastStep()
+	{
+		if (!s_Vehicle)
+			return;
+
+		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(s_Vehicle.FindComponent(Andx_FennekSensorComponent));
+		SignalsManagerComponent signals = SignalsManagerComponent.Cast(s_Vehicle.FindComponent(SignalsManagerComponent));
+		if (!sensor || !sensor.GetMastSensor() || !signals)
+			return;
+
+		s_aMast.Insert(GetGame().GetWorld().GetWorldTime() / 1000);
+		s_aMast.Insert(signals.GetSignalValue(signals.FindSignal("Fennek_Mast_Lift")));
+		s_aMast.Insert(s_Vehicle.CoordToLocal(sensor.GetMastSensor().GetOrigin())[1]);
 	}
 
 	//! The gunner's lid belongs to the weapon station

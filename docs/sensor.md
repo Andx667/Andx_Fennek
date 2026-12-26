@@ -39,13 +39,15 @@ A green night sight that amplifies light is available as an [option for mission 
 
 ![Mast raised above the roof](images/mast.jpg)
 
-At the commander's console, use **Raise sensor mast**. The mast rises by 0.88 m in about six seconds, so the vehicle can stay behind a hedge or a slope. Use **Lower sensor mast** before you drive.
+At the commander's console, **hold** the key for **Raise sensor mast** or **Lower sensor mast**. The mast moves as long as you hold it and stops at any height. That way only the sensor looks over a hedge or a slope while the vehicle stays hidden. The number in brackets shows how far the mast is raised.
+
+The whole way is 0.88 m and takes about six seconds. Lower the mast completely before you drive.
 
 ## Set the sensor up on its tripod
 
 ![Rear flap open with the cable reel](images/reel.jpg)
 
-1. **Lower the mast.** The sensor can only be taken off a lowered mast.
+1. **Lower the mast completely**, until it shows 0%. Only then can the sensor be taken off.
 2. Go to the **left rear of the vehicle** and use **Open cable reel flap**. The flap with the number plate folds down and shows the cable reel.
 3. Use **Set up sensor on tripod**. The tripod appears behind the vehicle with the sensor on it.
 4. At the tripod, use **Carry tripod** and walk to your observation point. You can only carry one thing at a time: tripod, ground sensor or winch hook.
