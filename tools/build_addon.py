@@ -61,8 +61,9 @@ for tif in sorted((ROOT / A / "Data").rglob("*.tif")):
     pp = {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/{conf}.conf"' for p, g in table.items()}
     meta(tif.with_suffix(".edds").relative_to(ROOT).as_posix(), "TIFFResourceClass", f'   SourceFile "{tif.name}"', pp)
 PREVIEWS = "UI/Textures/EditorPreviews/Fennek"          # in-game pictures for the Game Master menu
+PREVIEW = {"PC": "865CD89AB649BDB4", "XBOX_ONE": "695C2F012C2F4577", "XBOX_SERIES": "95AF36FCAEB55435", "PS4": "6A6C8AB20CB27BA5", "PS5": "59E8F4BEF772ED8F", "HEADLESS": "EFB15B79EE1CA4D1"}      # the game's settings for these pictures: sRGB, otherwise the menu shows them too bright. It draws them 4:3
 for tif in sorted((ROOT / PREVIEWS).glob("*.tif")):
-    meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"')
+    meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"', {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureEntityPreview.conf"' for p, g in PREVIEW.items()})
 
 
 FACTION = "BWAR"      # Bundeswehr of the Bundeswehr Mod (dependency), which brings flag, label, soldiers and radio settings

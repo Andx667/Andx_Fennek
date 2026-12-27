@@ -50,6 +50,9 @@ BEKANNTE GRENZEN
 - Der Fahrer kann nicht aus der Luke schauen
 - Im Wärmebild sind Menschen und Motoren nur so warm wie ihre Umgebung, weil das Spiel ihnen noch keine Wärme gibt
 
+QUELLTEXT UND FEHLER MELDEN
+GitHub: https://github.com/Andx667/Andx_Fennek
+
 BENÖTIGTE MOD
 Bundeswehr Mod (etwa 4 GB). Der Kartenbildschirm des Kommandanten nutzt deren Führungssystem.
 

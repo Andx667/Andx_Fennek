@@ -50,6 +50,9 @@ KNOWN LIMITS
 - The driver cannot look out of the hatch
 - In the thermal picture people and engines look as warm as their surroundings, because the game gives them no heat yet
 
+SOURCE AND BUG REPORTS
+GitHub: https://github.com/Andx667/Andx_Fennek
+
 REQUIRED MOD
 Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
 

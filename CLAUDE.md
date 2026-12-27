@@ -7,6 +7,11 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 - **Docs**: `docs/technical.md` (how the vehicle works), `model/HANDOVER.md` (model pipeline, open points), `CONTRIBUTING.md` (folders, test commands), `docs/known-limits.md` (what is untested)
 - **Never tested**: a server with several players, consoles, the options in mission header and server configuration
 
+## Goals (Andx, for all of their mods)
+
+- Highest possible quality in textures, models and features, without forgetting user experience and actual playability.
+- Where feasible, choose the server authoritative solution: the server decides and simulates, clients send inputs and show the result.
+
 ## Rules
 
 1. **Never edit generated files.** Prefabs, `.emat`, animations and `.meta` come from `tools/build_addon.py`. Change the generator and run it.
