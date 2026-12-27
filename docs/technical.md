@@ -62,9 +62,11 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
 - **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, tape on the number plates, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these three entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
+- **Conflict:** `BWAR_Vehicles_EntityCatalog.conf` adds the vehicles to the catalogue of the Bundeswehr Mod. `DEPOT` in `tools/build_addon.py` lists the six that depots offer. `Andx_FennekDepotSlot.c` keeps parts without physics out of the game's check for a free parking slot. A scenario needs a `SCR_CampaignFaction` that uses this catalogue; the factions of the Bundeswehr Mod itself are not made for Conflict.
 
 ## Estimates
 
+- Prices in Conflict: 725 lies between the Dingo with weapon station (500) and the Boxer (1200). The Pionier has no sensor and costs as much as the Dingo.
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
 - The day sight of the KMW 1530 is a periscope on the real vehicle. In the game it shows its picture on a screen like the other sights.

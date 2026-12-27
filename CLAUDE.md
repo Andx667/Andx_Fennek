@@ -108,6 +108,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 
 **Game Master**
 - Vehicles appear through a registry added to `EditorModeEdit.et` (override with the game's own ID). A faction catalogue entry with editor data lists them a second time.
+- Conflict: entries in `BWAR_Vehicles_EntityCatalog.conf` with spawner data only (`DEPOT`). Heavy depots take `TRAIT_ARMOR`, light ones cars and trucks; each has 20 places for all mods. Price: `m_EntityBudgetCost` under the game's ID `{5EDC86E4AF8908B6}`, a new ID counts as props. `Andx_FennekDepotSlot.c`: the game's check of a parking slot otherwise raises a slow script error for every part without physics.
 
 ## Testing in Workbench
 

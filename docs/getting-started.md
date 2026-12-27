@@ -106,6 +106,17 @@ Two more vehicles serve other branches. Their equipment follows [photos of the r
 
 </div>
 
+## Order one in Conflict
+
+Heavy vehicle depots offer the Fennek in every Conflict scenario in which the Bundeswehr is a side with the vehicle list of the Bundeswehr Mod. Neither mod brings such a scenario.
+
+| Fennek | Supplies |
+| --- | --- |
+| 1A1, 1A2, 1A2 (GMW), JFST | 725 |
+| Pionier, Pionier 1A2 | 500 |
+
+Any rank may order them. The other variants are left out, because a depot has only 20 places for the vehicles of all mods. Leaves, conifer branches and the fabric cover can be [attached in the game](customise.md).
+
 ## Find it as Game Master
 
 ![Fennek variants in the Game Master bar](images/game-master.jpg)

@@ -473,7 +473,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      FACTION_BWAR SIZE_M
     }
     m_EntityBudgetCost {
-     SCR_EntityBudgetValue "{38DB4C2C47446B33}" {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
       m_Value 725
      }
     }

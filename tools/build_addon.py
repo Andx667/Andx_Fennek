@@ -2153,7 +2153,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
      FACTION_BWAR SIZE_M
     }}
     m_EntityBudgetCost {{
-     SCR_EntityBudgetValue {I("budget")} {{
+     SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
       m_Value 725
      }}
     }}
@@ -2506,12 +2506,20 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
     Name "{title}"
     m_Image {ref(f"{PREVIEWS}/{name}.edds")}
-{labels}   }}
+{labels}{PIONIER_PRICE if role in ("PI", "PIA2") else ""}   }}
   }}
 {role_block}{slots_block} }}
 }}''')
 
 
+# Supplies for a vehicle depot in Conflict, under the game's own ID (Vehicle_Base.et): a new ID without a type counts as props in the Game Master.
+# Estimates: 725 lies between the Dingo with weapon station (500) and the Boxer (1200) of the Bundeswehr Mod; without the sensor as much as the Dingo
+PIONIER_PRICE = """    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 500
+     }
+    }
+"""
 VARIANTS = [variant("Fennek_1A1", "Fennek 1A1"), variant("Fennek_1A1_MG3", "Fennek 1A1 (MG3)", gun="MG3"), variant("Fennek_1A1_green", "Fennek 1A1 (green)", "Green"),
             variant("Fennek_1A1_tropentarn", "Fennek 1A1 (Tropentarn)", "Tropentarn"), variant("Fennek_1A1_winter", "Fennek 1A1 (winter)", "Winter"), variant("Fennek_1A1_cover", "Fennek 1A1 (camouflage cover)", camo="Fabric"),
             *(variant("Fennek_1A2" + n, "Fennek 1A2" + t, paint, gun="FLW_" + g, role="A2") for n, t, paint, g in (
@@ -2546,6 +2554,28 @@ write(MODE, f'''SCR_EditorModeEntity : "{{E56F54E533ACE527}}Prefabs/Editor/Modes
 }}''')
 meta(MODE, "EntityTemplateResourceClass")
 (ROOT / (MODE + ".meta")).write_text((ROOT / (MODE + ".meta")).read_text(encoding="utf-8").replace(guid(MODE), "59EF8ECAE1DCD417"), encoding="utf-8", newline="\n")
+
+# Conflict: vehicle depots offer what the catalogue of a faction lists. Ours are added to that of the Bundeswehr Mod (same path and ID = override).
+# A heavy depot has 20 places and the Bundeswehr Mod fills 14 of them: only six, camouflage can be attached in the game. The others are listed without a depot slot, or the game cannot salvage them.
+# Never add editor data, or the Game Master lists the vehicle twice
+DEPOT = ["Fennek_1A1", "Fennek_1A2", "Fennek_1A2_GMW", "Fennek_JFST", "Fennek_Pionier", "Fennek_Pionier_1A2"]
+CATALOGUE = "Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf"
+
+
+def catalogue_entry(path):
+    name = Path(path).stem
+    slot = f"""   m_aEntityDataList {{
+    SCR_EntityCatalogSpawnerData {I("depotslot" + name)} {{
+     m_eSlotTypes VEHICLE_MEDIUM
+    }}
+   }}
+""" if name in DEPOT else ""
+    return f"  SCR_EntityCatalogEntry {I('depot' + name)} {{\n   m_sEntityPrefab {ref(path)}\n{slot}  }}"
+
+
+write(CATALOGUE, "SCR_EntityCatalog {\n m_aEntityEntryList {\n" + nl.join(map(catalogue_entry, VARIANTS)) + "\n }\n}")
+meta(CATALOGUE, "CONFResourceClass")
+(ROOT / (CATALOGUE + ".meta")).write_text((ROOT / (CATALOGUE + ".meta")).read_text(encoding="utf-8").replace(guid(CATALOGUE), "4C76B16758D08561"), encoding="utf-8", newline="\n")
 
 # Saved games: one more line in the game's list for cars. Vehicles without these components skip it
 SAVE = "Configs/Systems/Persistence/Configuration/Vehicle/Car.conf"
