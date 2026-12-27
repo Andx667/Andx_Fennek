@@ -183,8 +183,9 @@ def variants():
         outside(name, LAKE, HERO)
         image = shot(name)
         save(image, short + "_preview", 1024, 576)
-        image = image.crop((0, (image.height - image.width * 9 // 16) // 2, image.width, (image.height + image.width * 9 // 16) // 2))
-        image.resize((1024, 576), Image.LANCZOS).save(OUT / f"{name}.tif", compression="tiff_lzw")
+        k = min(image.width / 4, image.height / 3)      # the menu draws them 4:3
+        x, y = int((image.width - 4 * k) / 2), int((image.height - 3 * k) / 2)
+        image.crop((x, y, x + int(4 * k), y + int(3 * k))).resize((800, 600), Image.LANCZOS).save(OUT / f"{name}.tif", compression="tiff_lzw")
         (OUT / (short + "_preview.jpg")).unlink()
         image = Image.open(RAW / f"{name}.png")
         if short in guide_names:
@@ -196,6 +197,16 @@ def variants():
             save(image, "01_flecktarn")
             save(image, "preview")
         print("  ", name, flush=True)
+
+
+def thumbnail():
+    """Square picture for the project list of the Workbench launcher: belongs next to addon.gproj"""
+    t("time", "9.5")
+    outside("Fennek_1A1", LAKE, "-5.2 1.75 7.4 -0.1 1.15 0.1 38")
+    image = shot("thumbnail")
+    k = min(image.size)
+    x, y = (image.width - k) // 2, (image.height - k) // 2
+    image.crop((x, y, x + k, y + k)).resize((512, 512), Image.LANCZOS).save(OUT / "thumbnail.png", optimize=True)
 
 
 def extras():
@@ -392,7 +403,7 @@ def gunsight():
     t("press", wait=1)
 
 
-PICTURES = (guide, variants, extras, winch, mast, cover, tropentarn, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
+PICTURES = (guide, variants, thumbnail, extras, winch, mast, cover, tropentarn, terrain, console, commander, driver, sensor, gunsight, camouflage, smoke, master)
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
