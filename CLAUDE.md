@@ -21,7 +21,7 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 5. **Use real names and real differences.** Flecktarn, not NATO; Tropentarn, not desert; no branches on Tropentarn. Look up what each version really carries. Mark every guess in `docs/technical.md` under Estimates.
 6. **Say what was tested and how.** "Compiles" is not "works in the game", and Workbench is not a server.
 7. Commit, push, merge or publish only when asked. Work on a branch, one topic per pull request. The guide goes online only through the workflow `docs.yml`, started by hand.
-8. A change players notice also needs `docs/` and the texts in `workshop/`, English and German. The changelog is English only.
+8. A change players notice also needs `docs/` and the texts in `workshop/`, all in English only.
 
 ## Workflow
 
