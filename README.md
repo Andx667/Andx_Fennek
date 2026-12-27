@@ -13,6 +13,8 @@ Bundeswehr Fennek reconnaissance vehicle for Arma Reforger, by the [Andx](https:
 
 All have a crew of three, a winch, smoke launchers, a reversing camera, four paint schemes and changeable plates and signs. All but the Pionier carry a sensor mast; the sensor also works on a tripod.
 
+**Get it:** [Workshop page](https://modiscover.eu/mod/1C5C9F3FEE5F81AF), or search for it in the Workshop of the game.
+
 **Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). The commander's map screen is its battle management system.
 
 **Status:** works in Workbench and on a local dedicated server with one player. Not tested with several players. See the [known limits](docs/known-limits.md).
@@ -26,7 +28,7 @@ All have a crew of three, a winch, smoke launchers, a reversing camera, four pai
 
 ## More
 
-- [User guide](docs/index.md): crew, sensor, weapons, winch, paint and signs
+- [User guide](https://andx667.github.io/Andx_Fennek/): all vehicles, and separate parts for players, Game Masters and mission makers
 - [Contributing](CONTRIBUTING.md): tools, folders and rules
 - [Origin](ORIGIN.md): how the model was made by an AI, and its sources
 - [Technical notes](docs/technical.md): bones, weapons, components

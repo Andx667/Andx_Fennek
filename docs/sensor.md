@@ -31,8 +31,6 @@ The zoom has four fixed steps. It stays as it is when you switch the camera.
 
 The thermal camera shows temperatures, brighter means warmer. It needs no light. In the sun, walls, fences and vehicles heat up more than grass and bushes.
 
-A green night sight that amplifies light is available as an [option for mission makers](customise.md#night-sight-and-laser-of-the-1530). It is off by default, because the real vehicle has thermal cameras instead.
-
 !!! note
     The game does not give people and engines any heat of their own yet. They look as warm as their surroundings.
 
