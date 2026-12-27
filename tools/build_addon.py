@@ -133,6 +133,8 @@ for p in ("", "_Tropentarn", "_Winter"):      # the cuts are the same in all thr
     emat(f"Camo_Cover{p}", BCRMap=tex(f"Fennek_Cover{p}_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
+emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_FennekMirrorsComponent
+emat("Mirror_View", "HDREffect", TargetBrightness=0.18, SpeedDarkToBright=20, SpeedBrightToDark=20, ToneMapping="Linear", HDR=0, BloomIntensity=0, Vignette=0)      # leaves the picture unexposed: the driver's own view exposes it together with everything else
 # Thermal camera of sensor and weapon sight. Without SimOverrideValues the engine has no temperatures at all and the picture stays one grey
 emat("Thermal_WhiteHot", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=30)
 # older cameras: first sensor head (OPHELIOS) and reversing camera of the JFST
@@ -182,7 +184,7 @@ class Andx_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Floor", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Screen_Weapon", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Floor", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Mirror", "Screen_Weapon", "Screen_Thermal", "Glass")}
 MATERIAL["Screen_BMS"] = f"{A}/Data/Screen_Off.emat"      # the prefab puts the live picture of the Bundeswehr Mod on it
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
@@ -228,7 +230,8 @@ def model(name, folder="", lamp=None):
 
 XOB = {n: model("Fennek_" + n, f) for n, f in {"Body": "", "Turret": "Turret", "GMW": "Weapons", "MG3": "Weapons", "M2": "Weapons", "FLW": "Turret", "A1_Kit": "Kits", "A2_Kit": "Kits", "JFST_Kit": "Kits", "PI_Kit": "Kits", "MG5": "Weapons",
                                              "Wreck": "Dst", "Wreck_A2": "Dst", "Wreck_JFST": "Dst", "Wreck_PI": "Dst", "Wreck_PIA2": "Dst", "Mast": "Sensor", "Sensor_BAA2": "Sensor",
-                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "BMS_Screen": "VehParts", "Sensor_Screen": "VehParts", "Weapon_Screen": "VehParts", "Wheel": "VehParts/Wheels"}.items()}
+                                             "Cover": "Cover", "Cover_Door_L": "Cover", "Cover_Door_R": "Cover", "Window_Covers": "Cover", "Sensor": "Sensor", "Tripod": "Sensor", "Cable": "Sensor", "BoSA": "Sensor", "BoSA_Packed": "Sensor", "Hook": "Winch", "BMS_Screen": "VehParts", "Sensor_Screen": "VehParts", "Weapon_Screen": "VehParts", "Wheel": "VehParts/Wheels",
+                                             **{f"Mirror_{n}_{s}": "Mirrors" for n in ("Main", "Low") for s in "LR"}}.items()}
 LIGHTS = {n[len("Fennek_Light_"):]: model(n, "Lights", "Lamp_Amber" if "Indicator" in n else "Lamp_Red" if re.search("Rear|Fog", n) else "Lamp_White")
           for n in MAN if n.startswith("Fennek_Light_")}
 
@@ -576,6 +579,38 @@ CONSOLE_SCREEN = {n: prefab(f"Fennek_{n}_Screen", "VehParts", f'''GenericEntity 
   }}
  }}
 }}''') for n in ("Sensor", "Weapon")}
+# mirrors: outwards and downwards in degrees, vertical field of view, height of the picture in pixels, pictures per second, range of view in metres. Estimates, set by eye from the driver's seat.
+# The lower ones are wide-angle mirrors that show the ground beside the vehicle, so their picture ends below the horizon. Four mirrors at 30 pictures and 600 m cost about 40 % of the frame rate
+MIRRORS = {"Main": (3, 5, 34, 512, 25, 400), "Low": (12, 32, 60, 256, 15, 100)}
+
+
+def mirror(n, s):
+    m = MAN[f"Fennek_Mirror_{n}_{s}"]; out, down, fov, high, fps, view = MIRRORS[n]; bone = {"L": "v_mirror_left", "R": "v_mirror_right"}[s]; xyz = lambda v: " ".join(f"{round(q, 4):g}" for q in (v[0], v[2], v[1]))
+    pane = prefab(f"Fennek_mirror_{n}_{s}", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("mirrormesh")} {{
+   Object {ref(XOB[f"Mirror_{n}_{s}"])}
+  }}
+  Hierarchy {I("mirrorhierarchy")} {{
+  }}
+ }}
+}}''')
+    return f'''Andx_FennekMirror {I("mirror" + n + s)} {{
+ m_sPane {ref(pane)}
+ m_sBone "{bone}"
+ m_vPosition {xyz([a - b for a, b in zip(m["centre"], MAN["Fennek_Body"]["bones"][bone]["pos"])])}
+ m_vFace {xyz(m["face"])}
+ m_vAim {180 + out * (1 if s == "L" else -1)} {-down} 0
+ m_fFov {fov}
+ m_vPixels {round(high * m["size"][0] / m["size"][1])} {high} 0
+ m_fDistance 1.7
+ m_iFps {fps}
+ m_fView {view}
+}}'''
+
+
+MIRROR_SLOTS = "\n".join(mirror(n, s) for n in MIRRORS for s in "LR")
 BMS = f'''  BWAR_BMSComponent {I("bms")} {{
    m_aUserCompartments {{
     "Observer"
@@ -2232,6 +2267,12 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
+  }}
+  Andx_FennekMirrorsComponent {I("mirrors")} {{
+   m_sExposure {ref(f"{A}/Data/Mirror_View.emat")}
+   m_aMirrors {{
+{indent(MIRROR_SLOTS, 4)}
+   }}
   }}
   Andx_FennekConsoleScreenComponent {I("consolescreen")} {{
    m_sNightMaterial {ref(f"{A}/Data/Camera_Night_Console.emat")}

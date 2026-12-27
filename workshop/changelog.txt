@@ -1,3 +1,9 @@
+Next version
+- All four side mirrors show a live picture to the players inside
+
+Nächste Version (Deutsch)
+- Alle vier Außenspiegel zeigen den Spielern im Fahrzeug ein Livebild
+
 1.0.1
 Fixes from the first playtests.
 - The commander can turn the sensor with the mouse

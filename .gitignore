@@ -13,3 +13,6 @@ site/
 *.xob
 *.txo
 *.edds
+
+# working folder of the model scripts with reference photos, never in git (model/ is the copy that is)
+/fennek/

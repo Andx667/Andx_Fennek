@@ -32,6 +32,12 @@ The JFST has a **thermal reversing camera** that also works in the dark. Two lin
 
 ![Thermal picture of the JFST's reversing camera with the two lines](images/game-reverse-jfst.jpg)
 
+## Mirrors
+
+All four side mirrors show a **live picture**. The upper ones look back along the vehicle, the lower ones show the ground beside it. Fold a mirror in and its pictures switch off.
+
+Only a player inside sees the live picture, and only in mirrors in front of them. Everyone else sees plain glass, which saves computing power. In our test all four together cost the driver about 15 % of the frame rate.
+
 ## Consoles
 
 ![The commander's console with sensor screen, camera panel and joystick](images/console.jpg)

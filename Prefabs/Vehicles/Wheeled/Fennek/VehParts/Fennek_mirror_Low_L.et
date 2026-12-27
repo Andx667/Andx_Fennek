@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "18D6DFE58A8AB12A"
+ components {
+  MeshObject "{4CCCC96DF35EAE48}" {
+   Object "{90F81A13EEE686F7}Assets/Vehicles/Wheeled/Fennek/Mirrors/Fennek_Mirror_Low_L.xob"
+  }
+  Hierarchy "{AD70115790198AA2}" {
+  }
+ }
+}

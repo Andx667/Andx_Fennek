@@ -16,6 +16,7 @@ KÄMPFEN, WENN ES SEIN MUSS
 INNENRAUM UND TECHNIK
 - Detaillierter Innenraum mit Instrumenten, Funkgeräten und Livebild von Sensor und Waffenvisier auf den Konsolen
 - Rückfahrkamera mit Livebild für den Fahrer, beim JFST als Wärmebild mit Linien für die Fahrzeugbreite
+- Livebild in allen vier Außenspiegeln
 - Kommandant und Richtschütze können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten

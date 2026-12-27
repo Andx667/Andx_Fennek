@@ -16,6 +16,7 @@ FIGHT IF YOU HAVE TO
 A VEHICLE TO LIVE IN
 - Detailed interior with instruments, radios and live pictures of sensor and weapon sight on the consoles
 - Live reversing camera for the driver, on the JFST a thermal one with lines for the width of the vehicle
+- Live picture in all four side mirrors
 - Commander and gunner can look out of their roof hatches
 - Working winch: pull yourself out or tow another vehicle
 - Convoy marker at the rear with its own light for night drives

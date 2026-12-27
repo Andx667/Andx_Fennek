@@ -43,6 +43,7 @@ FILES = {
     "Fennek_Sensor_Screen.fbx": "VehParts",
     "Fennek_Weapon_Screen.fbx": "VehParts",
     "Fennek_Wheel.fbx": "VehParts/Wheels",
+    **{f"Fennek_Mirror_{n}_{s}.fbx": "Mirrors" for n in ("Main", "Low") for s in "LR"},
 }
 FOLDERS = {"Lights": ("*.fbx", "Lights"), "Textures": ("*.tif", "Data"), "Textures/Signs": ("*.tif", "Data/Signs")}
 
