@@ -951,6 +951,59 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition 0.070 1.535 -2.689
   }
+  Andx_FennekMirrorsComponent "{EBDA1A6CAED18214}" {
+   m_sExposure "{E606FBC117C0556C}Assets/Vehicles/Wheeled/Fennek/Data/Mirror_View.emat"
+   m_aMirrors {
+    Andx_FennekMirror "{8C2E84B76B3799E7}" {
+     m_sPane "{0AE83730D2D5AEC4}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Main_L.et"
+     m_sBone "v_mirror_left"
+     m_vPosition -0.315 0.215 -0.021
+     m_vFace 0 0 -1
+     m_vAim 183 -5 0
+     m_fFov 34
+     m_vPixels 283 512 0
+     m_fDistance 1.7
+     m_iFps 25
+     m_fView 400
+    }
+    Andx_FennekMirror "{21ABF074CF2EC002}" {
+     m_sPane "{4FD902E89D20B6A1}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Main_R.et"
+     m_sBone "v_mirror_right"
+     m_vPosition 0.315 0.215 -0.021
+     m_vFace 0 0 -1
+     m_vAim 177 -5 0
+     m_fFov 34
+     m_vPixels 283 512 0
+     m_fDistance 1.7
+     m_iFps 25
+     m_fView 400
+    }
+    Andx_FennekMirror "{23C4FDA1C5673389}" {
+     m_sPane "{18D6DFE58A8AB12A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Low_L.et"
+     m_sBone "v_mirror_left"
+     m_vPosition -0.33 -0.02 -0.021
+     m_vFace 0 0 -1
+     m_vAim 192 -32 0
+     m_fFov 60
+     m_vPixels 352 256 0
+     m_fDistance 1.7
+     m_iFps 15
+     m_fView 100
+    }
+    Andx_FennekMirror "{597D9B86DD1B7AFA}" {
+     m_sPane "{CA95DE155602846E}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Low_R.et"
+     m_sBone "v_mirror_right"
+     m_vPosition 0.33 -0.02 -0.021
+     m_vFace 0 0 -1
+     m_vAim 168 -32 0
+     m_fFov 60
+     m_vPixels 352 256 0
+     m_fDistance 1.7
+     m_iFps 15
+     m_fView 100
+    }
+   }
+  }
   Andx_FennekConsoleScreenComponent "{695A520ACFCC4FF5}" {
    m_sNightMaterial "{3D110FE58DF9B519}Assets/Vehicles/Wheeled/Fennek/Data/Camera_Night_Console.emat"
    m_sSensorScreen "{68DC0A1EDBD96C0E}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_Sensor_Screen.et"
@@ -960,6 +1013,8 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   Andx_FennekHatchComponent "{3F683B44094DA691}" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
+  }
+  Andx_FennekSignalsComponent "{CE6501B011F9A64D}" {
   }
   Andx_FennekDoorComponent "{112B5A74657D38A1}" {
    m_aSignals {

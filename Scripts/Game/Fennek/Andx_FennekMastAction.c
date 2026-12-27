@@ -3,7 +3,7 @@ class Andx_FennekMastAction : ScriptedUserAction
 {
 	protected static const string SIGNAL = "Fennek_Mast_Lift"; // 0 lowered, 1 fully raised
 	protected static const float DOWN = 0.01; // counts as fully lowered
-	protected static const float SIGNAL_STEP = 0.001; // the engine ignores smaller changes, so this has to be less than the way of one frame
+	protected static const float PACE = 0.25; // per second, between two messages. A little faster than the mast travels, so it does not lag behind
 	protected static const float SEND_STEP = 0.005; // of the messages to the server
 
 	[Attribute(defvalue: "1", uiwidget: UIWidgets.CheckBox, desc: "Raises the mast. Off: lowers it")]
@@ -18,10 +18,9 @@ class Andx_FennekMastAction : ScriptedUserAction
 	protected float m_fSent;
 
 	//------------------------------------------------------------------------------------------------
-	//! Between two values from the network the other players' machines move the mast a little faster than it travels, so it does not lag behind
 	protected static int FindSignal(SignalsManagerComponent signals)
 	{
-		return signals.AddOrFindMPSignal(SIGNAL, SIGNAL_STEP, 0.25);
+		return signals.AddOrFindSignal(SIGNAL);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -48,11 +47,10 @@ class Andx_FennekMastAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Only on the server, the signal itself is replicated to all players
+	//! Only on the server, Andx_FennekSignalsComponent shows it to all players
 	protected void SetHeight(float height)
 	{
-		if (m_Signals && Replication.IsServer())
-			m_Signals.SetSignalValue(FindSignal(m_Signals), Math.Clamp(height, 0, 1));
+		Andx_FennekSignalsComponent.Set(GetOwner(), SIGNAL, Math.Clamp(height, 0, 1), PACE);
 	}
 
 	//------------------------------------------------------------------------------------------------

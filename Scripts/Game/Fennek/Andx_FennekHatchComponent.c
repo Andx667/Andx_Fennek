@@ -23,8 +23,10 @@ class Andx_FennekHatchComponent : ScriptComponent
 	{
 		super.OnPostInit(owner);
 
-		if (GetGame().InPlayMode())
-			GetGame().GetCallqueue().CallLater(Check, INTERVAL, true, owner);
+		if (!GetGame().InPlayMode())
+			return;
+
+		GetGame().GetCallqueue().CallLater(Check, INTERVAL, true, owner);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -71,16 +73,13 @@ class Andx_FennekHatchComponent : ScriptComponent
 		m_bOut = outside;
 		m_bOpen = open;
 
-		// the server sets the signals, they are replicated to all players
-		if (RplSession.Mode() == RplMode.Client)
-			return;
-
+		// the game replicates door and occupant, so every computer moves its own lid. The turret belongs to the gunner's computer: signals set by the server would not get through
 		SignalsManagerComponent signals = SignalsManagerComponent.Cast(owner.FindComponent(SignalsManagerComponent));
 		if (!signals)
 			return;
 
-		signals.SetSignalValue(signals.AddOrFindMPSignal(m_sSignalName, 0.1, 100), open);
-		signals.SetSignalValue(signals.AddOrFindMPSignal(m_sSeatSignalName, 0.1, 100), outside);
+		signals.SetSignalValue(signals.AddOrFindSignal(m_sSignalName), open);
+		signals.SetSignalValue(signals.AddOrFindSignal(m_sSeatSignalName), outside);
 	}
 
 	//------------------------------------------------------------------------------------------------

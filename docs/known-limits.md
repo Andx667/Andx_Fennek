@@ -1,10 +1,11 @@
 # Known limits
 
-The functions were tested in the Arma Reforger Workbench by a single player. This list will change with every version.
+The functions were tested in the Arma Reforger Workbench and on a local dedicated server with one connected player, who joined after the vehicles were in use. This list will change with every version.
 
 ## Not tested
 
-- Several players on a server, especially the sensor mast, the winch, the tripod, the ground sensors, the hatches and attaching camouflage, window covers or tape on the number plates
+- Several players at the same time, and a bad connection
+- Firing the smoke launchers, the map screen, refuelling and rearming on a server
 - Consoles (Xbox, PlayStation)
 - The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage
@@ -24,6 +25,7 @@ The functions were tested in the Arma Reforger Workbench by a single player. Thi
 ## By design
 
 - You cannot fire from the hatches.
+- The mirrors show a wider view than flat glass, and only 400 m (upper) or 100 m (lower) far. The upper ones draw 25 pictures per second, the lower ones 15. This keeps the frame rate up.
 - The crew gets in and out with the movements of the game's Humvee. They were not made for the Fennek, so an arm or the backpack can briefly pass through the door frame.
 - The commander's map screen shows map markers and drawings, but does not track friendly units. The Bundeswehr Mod does not offer that yet.
 - Bushes that the vehicle stands in can reach into the cabin. Tall grass does so only where the vehicle was placed, until it drives off: moving flattens the grass.
@@ -41,6 +43,7 @@ No reliable public figures were available for these, so they may change:
 
 - zoom steps of sensor and weapon sights, laser range of the sensors
 - gear ratios, engine torque and suspension
+- direction and field of view of the mirrors
 - thickness of armour (14 mm steel) and windows (15 mm armoured glass)
 - pull, speed and cable length of the winch
 - detection range of the ground sensors (150 m) and their number per vehicle (two)

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{E606FBC117C0556C}Assets/Vehicles/Wheeled/Fennek/Data/Mirror_View.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

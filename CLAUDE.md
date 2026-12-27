@@ -5,7 +5,12 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 - **Prefix**: `Andx_Fennek`. Own project of Andx, not a TTT release
 - **Hard dependency**: Bundeswehr Mod (BWmod, `59673B087BFF710C`) for faction, crew and map screen. Refer to its files, never copy them
 - **Docs**: `docs/technical.md` (how the vehicle works), `model/HANDOVER.md` (model pipeline, open points), `CONTRIBUTING.md` (folders, test commands), `docs/known-limits.md` (what is untested)
-- **Never tested**: a server with several players, consoles, the options in mission header and server configuration
+- **Never tested**: several players at once, a bad connection, consoles, the options in mission header and server configuration
+
+## Goals (Andx, for all of their mods)
+
+- Highest possible quality in textures, models and features, without forgetting user experience and actual playability.
+- Where feasible, choose the server authoritative solution: the server decides and simulates, clients send inputs and show the result.
 
 ## Rules
 
@@ -78,7 +83,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 **Actions**
 - Inside a vehicle an action is only found if the line of sight enters its sphere from outside. Keep the radius smaller than the distance to the eye.
 - Use the action IDs of the game's seat configs, or name, icon and duration are lost.
-- A held action runs about 30 times per second. A replicated signal ignores steps below its threshold, so set the threshold below one step.
+- A held action runs about 30 times per second. Send steps to the server, not every frame.
 - Vehicles carry an `InventoryItemComponent` too: test for `Vehicle` first.
 
 **Sights and screens**
@@ -91,9 +96,15 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - An ammunition vehicle only hands out items it has in stock, never magazines of the mod.
 - The engine refuses replicated grenades in automatic weapons.
 
-**Multiplayer (built this way, not yet tested on a server)**
+**Multiplayer (tested on a local dedicated server with one client, 2026-12-27)**
 - The server decides. Replicate the state (`RplProp`), not the parts: each machine creates attached parts itself, and late joiners get the same result.
 - Saved games: a `ScriptedComponentSerializer` per component, entered in an override of `Car.conf`. Read values in the order they were written. Another mod overriding that file may conflict.
+- Test everything that moves or acts on a server with a client: Workbench is both at once and hides the faults. Packed addon, start files and test helper: `../fennek_testserver` (never publish the helper `FN_NetTest`).
+- Clients never get `EOnFrame` or `EOnFixedFrame` for vehicles they do not simulate. Move visible things with `CallLater(Tick, 0, true, owner)` and remove it in `OnDelete`. Turrets are the exception that works: the gunner's computer owns the turret.
+- The server keeps simulating a vehicle that a client drives and corrects the client. Forces and brakes must work on both: `IsOwner() || Replication.IsServer()`.
+- The game brakes a car that stands still, also with a driver. `GetPersistentHandBrake` is what the driver has set.
+- Do not use replicated signals (`AddOrFindMPSignal`). They take their value from the owner of the vehicle: while a player sits at the wheel (turret: at the gun), the server's changes are lost, without an error message. A signal registered only at its first use also loses the first change. Keep values in `Andx_FennekSignalsComponent.Set(vehicle, signal, value, pace)`, server only.
+- `animation(..., secs)`: for a part whose signal changes in every frame use 0. The smoother starts again with every change, the part stands still and jumps at the end. Measure the bone, not the signal: both looked right at the end.
 
 **Game Master**
 - Vehicles appear through a registry added to `EditorModeEdit.et` (override with the game's own ID). A faction catalogue entry with editor data lists them a second time.
@@ -121,7 +132,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 4. **Get it driving early.** Rough model with the right bones, then into Workbench: axles, seats, doors, collision. Only then details, interior and weapons.
 5. **Plan surfaces before detailing:** second UV set, one sheet outside, one for the cabin. This was retrofitted here and meant renewing every picture.
 6. **Take pictures in the game,** not in Blender: rendered ones had to be replaced.
-7. **Play with several people on a server early.** It is the largest open risk of the Fennek.
+7. **Play with several people on a server early.** For the Fennek a local server with one client already found four faults that Workbench had hidden.
 
 What can be carried over:
 

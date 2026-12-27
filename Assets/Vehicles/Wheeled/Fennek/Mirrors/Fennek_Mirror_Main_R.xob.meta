@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{45D9D6AF9586BA41}Assets/Vehicles/Wheeled/Fennek/Mirrors/Fennek_Mirror_Main_R.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Fennek_Mirror_Main_R.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{D5A214C1473197E3}" {
+     SourceMaterial "Mirror"
+     AssignedMaterial "{75A9417EA5C4A4F8}Assets/Vehicles/Wheeled/Fennek/Data/Mirror.emat"
+    }
+   }
+   Common TXOCommonClass "{F0E90BB42310F4B0}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{EFC48D5D33ACB063}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{811B16A7499F73C0}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{0DA9692EA0B533D9}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{01D65487D1221110}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

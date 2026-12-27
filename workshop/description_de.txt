@@ -16,6 +16,7 @@ KÄMPFEN, WENN ES SEIN MUSS
 INNENRAUM UND TECHNIK
 - Detaillierter Innenraum mit Instrumenten, Funkgeräten und Livebild von Sensor und Waffenvisier auf den Konsolen
 - Rückfahrkamera mit Livebild für den Fahrer, beim JFST als Wärmebild mit Linien für die Fahrzeugbreite
+- Livebild in allen vier Außenspiegeln
 - Kommandant und Richtschütze können aus ihren Dachluken schauen
 - Funktionierende Winde: sich selbst befreien oder ein anderes Fahrzeug ziehen
 - Beleuchtetes Leitkreuz am Heck für Nachtfahrten
@@ -45,9 +46,12 @@ TASTEN (STANDARD)
 Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
 
 BEKANNTE GRENZEN
-- Frühe Version. Bisher nur von einem einzelnen Spieler getestet, noch nicht auf einem Server
+- Frühe Version. Auf einem lokalen Server mit einem Spieler getestet, noch nicht mit mehreren Spielern
 - Der Fahrer kann nicht aus der Luke schauen
 - Im Wärmebild sind Menschen und Motoren nur so warm wie ihre Umgebung, weil das Spiel ihnen noch keine Wärme gibt
+
+QUELLTEXT UND FEHLER MELDEN
+GitHub: https://github.com/Andx667/Andx_Fennek
 
 BENÖTIGTE MOD
 Bundeswehr Mod (etwa 4 GB). Der Kartenbildschirm des Kommandanten nutzt deren Führungssystem.

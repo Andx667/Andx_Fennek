@@ -228,6 +228,8 @@ class Andx_FennekTool : NetApiHandler
 		}
 		if (cmd == "widgets")
 			return Widgets(GetGame().GetWorkspace().FindAnyWidget(arg), "");
+		if (cmd == "mirrors")
+			return Mirrors();
 		if (cmd == "dampening")
 		{
 			// how much the seat of the player muffles sounds from outside
@@ -1320,6 +1322,19 @@ class Andx_FennekTool : NetApiHandler
 			text += " | " + Math.Atan2(to[0], to[2]) * Math.RAD2DEG + " " + Math.Atan2(to[1], to[2]) * Math.RAD2DEG + " " + to.Length();
 		}
 		return text;
+	}
+
+	//! State of the mirrors, pictures per second and the player's eye in vehicle space
+	protected string Mirrors()
+	{
+		if (!s_Vehicle)
+			return "no vehicle";
+		Andx_FennekMirrorsComponent mirrors = Andx_FennekMirrorsComponent.Cast(s_Vehicle.FindComponent(Andx_FennekMirrorsComponent));
+		if (!mirrors)
+			return "no mirrors";
+		vector camera[4];
+		GetGame().GetWorld().GetCurrentCamera(camera);
+		return mirrors.CountOn().ToString() + " on, fps " + System.GetFPS() + " eye " + s_Vehicle.CoordToLocal(camera[3]) + " looks " + s_Vehicle.VectorToLocal(camera[2]);
 	}
 
 	protected static ref array<float> s_aCamera;

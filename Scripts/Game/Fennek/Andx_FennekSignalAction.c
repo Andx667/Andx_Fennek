@@ -23,7 +23,7 @@ class Andx_FennekSignalAction : ScriptedUserAction
 	protected bool FindSignal()
 	{
 		if (m_iSignal < 0 && m_Signals)
-			m_iSignal = m_Signals.AddOrFindMPSignal(m_sSignalName, 0.1, 100);
+			m_iSignal = m_Signals.AddOrFindSignal(m_sSignalName);
 
 		return m_iSignal >= 0;
 	}
@@ -48,16 +48,13 @@ class Andx_FennekSignalAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The server sets the value, the signal itself is replicated to all players
+	//! The server decides, Andx_FennekSignalsComponent shows it to all players
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		if (!FindSignal() || RplSession.Mode() == RplMode.Client)
 			return;
 
-		if (IsOpen())
-			m_Signals.SetSignalValue(m_iSignal, 0);
-		else
-			m_Signals.SetSignalValue(m_iSignal, 1);
+		Andx_FennekSignalsComponent.Set(pOwnerEntity, m_sSignalName, !IsOpen());
 	}
 
 	//------------------------------------------------------------------------------------------------
