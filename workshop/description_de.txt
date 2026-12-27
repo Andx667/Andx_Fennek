@@ -46,7 +46,7 @@ TASTEN (STANDARD)
 Alles andere geht über die Aktionen, die am Fahrzeug erscheinen.
 
 BEKANNTE GRENZEN
-- Frühe Version. Bisher nur von einem einzelnen Spieler getestet, noch nicht auf einem Server
+- Frühe Version. Auf einem lokalen Server mit einem Spieler getestet, noch nicht mit mehreren Spielern
 - Der Fahrer kann nicht aus der Luke schauen
 - Im Wärmebild sind Menschen und Motoren nur so warm wie ihre Umgebung, weil das Spiel ihnen noch keine Wärme gibt
 

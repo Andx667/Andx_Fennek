@@ -15,7 +15,7 @@ All have a crew of three, a winch, smoke launchers, a reversing camera, four pai
 
 **Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). The commander's map screen is its battle management system.
 
-**Status:** works in Workbench with one player. Not tested on a server. See the [known limits](docs/known-limits.md).
+**Status:** works in Workbench and on a local dedicated server with one player. Not tested with several players. See the [known limits](docs/known-limits.md).
 
 ## Quick start
 

@@ -238,7 +238,7 @@ class Andx_FennekSensorAction : ScriptedUserAction
 		if (!m_Signals)
 			return false;
 
-		int index = m_Signals.AddOrFindMPSignal(signal, 0.1, 100);
+		int index = m_Signals.AddOrFindSignal(signal);
 		return index >= 0 && m_Signals.GetSignalValue(index) > 0.5;
 	}
 

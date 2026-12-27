@@ -152,14 +152,16 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	override void EOnFrame(IEntity owner, float timeSlice)
+	override protected void Tick(IEntity owner)
 	{
-		super.EOnFrame(owner, timeSlice);
+		super.Tick(owner);
+		if (!owner)
+			return;
 
 		if (!Replication.IsServer())
 			return;
 
-		m_fTimer += timeSlice;
+		m_fTimer += owner.GetWorld().GetTimeSlice();
 		if (m_fTimer < INTERVAL)
 			return;
 

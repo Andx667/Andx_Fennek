@@ -117,9 +117,11 @@ class Andx_FennekHookComponent : Andx_FennekCarriedComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	override void EOnFrame(IEntity owner, float timeSlice)
+	override protected void Tick(IEntity owner)
 	{
-		super.EOnFrame(owner, timeSlice);
+		super.Tick(owner);
+		if (!owner)
+			return;
 
 		IEntity target = GetTarget();
 		if (m_bAttached && target)

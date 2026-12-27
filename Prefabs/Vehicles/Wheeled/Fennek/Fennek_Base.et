@@ -1014,6 +1014,8 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
   }
+  Andx_FennekSignalsComponent "{CE6501B011F9A64D}" {
+  }
   Andx_FennekDoorComponent "{112B5A74657D38A1}" {
    m_aSignals {
     "Fennek_Door_L" "Fennek_Door_R"

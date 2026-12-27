@@ -46,7 +46,7 @@ KEYS (DEFAULT)
 Everything else works through the actions you see at the vehicle.
 
 KNOWN LIMITS
-- Early version. Tested by a single player only, not yet on a server
+- Early version. Tested on a local server with one player, not yet with several players
 - The driver cannot look out of the hatch
 - In the thermal picture people and engines look as warm as their surroundings, because the game gives them no heat yet
 

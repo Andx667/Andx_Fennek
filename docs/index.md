@@ -6,7 +6,7 @@ The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. This 
 
 !!! warning "Not released yet"
 
-    The addon is in development. It has been tested by one person in the Arma Reforger Workbench, but not yet on a server with several players. [Known limits](known-limits.md) lists what is missing.
+    The addon is in development. It has been tested in the Arma Reforger Workbench and on a local dedicated server with one player, but not yet with several players. [Known limits](known-limits.md) lists what is missing.
 
 ![Fennek driving down a slope in the game](images/game-terrain.jpg)
 

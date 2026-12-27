@@ -1,10 +1,11 @@
 # Known limits
 
-The functions were tested in the Arma Reforger Workbench by a single player. This list will change with every version.
+The functions were tested in the Arma Reforger Workbench and on a local dedicated server with one connected player, who joined after the vehicles were in use. This list will change with every version.
 
 ## Not tested
 
-- Several players on a server, especially the sensor mast, the winch, the tripod, the ground sensors, the hatches and attaching camouflage, window covers or tape on the number plates
+- Several players at the same time, and a bad connection
+- Firing the smoke launchers, the map screen, refuelling and rearming on a server
 - Consoles (Xbox, PlayStation)
 - The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage
