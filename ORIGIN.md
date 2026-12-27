@@ -4,7 +4,7 @@
 
 **The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real vehicle. The AI wrote Python scripts that build the vehicle, its weapons and its textures in Blender. No existing 3D model was used or converted. People set the requirements and reviewed the results.
 
-The Blender scripts are in [`model`](model/HANDOVER.md). The reference images are not part of this repository; [`model/refs`](model/refs/ATTRIBUTION.md) lists them with their sources.
+The Blender scripts are in [`model`](model/README.md). The reference images are not part of this repository; [`model/refs`](model/refs/ATTRIBUTION.md) lists them with their sources.
 
 ## Material from others
 
