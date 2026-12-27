@@ -1,11 +1,11 @@
 # Model of the Fennek
 
-Blender scripts, the two main Blender files and the test helpers. How the mod works is in [technical.md](../docs/technical.md), what is untested in [known-limits.md](../docs/known-limits.md), working rules and lessons in [CLAUDE.md](../CLAUDE.md).
+Blender scripts, the two main Blender files and the checks. How the mod works is in [technical.md](../docs/technical.md), what is untested in [known-limits.md](../docs/known-limits.md), working rules and lessons in [CLAUDE.md](../CLAUDE.md).
 
 ## Setting up on another machine
 1. Copy this folder to `fennek` next to `Andx_Fennek`: the scripts expect the two side by side. Copy changes back here before committing.
 2. Install Blender 5.3, Python with Pillow, and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game: the addon depends on it.
-3. Not included: reference photos (`refs`, sources listed there), render backgrounds (`render_assets`, see `SOURCES.txt`; only needed for pictures), `export` and `renders` (created by the scripts).
+3. Not included: reference photos (`refs`, sources listed there), `export` and `renders` (created by the scripts).
 4. The addon's `.xob` and `.edds` files are not in git either. Create them with `tools/workbench.py import .edds .emat .xob .et .conf`.
 
 ## Pipeline
@@ -33,10 +33,10 @@ Blender scripts, the two main Blender files and the test helpers. How the mod wo
 `place_foliage.py` (about 1 minute) writes `Andx_Fennek/tools/foliage.json`, then run `tools/build_addon.py`. Run it again when the hull, cover, hatches or roof equipment change. `check_foliage.py` then has to report 0 branches in the cabin: it tests against the inner wall, because the distance from the cover alone misses the door edges. The angles are in the engine's order: yaw, then pitch and roll with the opposite sign of the usual matrices.
 
 ## Pictures
-All pictures (guide, `workshop`, Game Master previews `.tif`, launcher picture) come from the game. `session_helpers/game_pictures.py OUT_FOLDER [scene ...] [=picture ...]` takes them on Arland; copy the results by name. Only the Game Master bar and the camouflage menu are cut out of the window pictures by hand. Import new previews before the `master` scene. The Blender renderings (`render_guide.sh`, `render_hq.py`) are no longer used and do not show the new surfaces.
+All pictures (guide, `workshop`, Game Master previews `.tif`, launcher picture) come from the game. `session_helpers/game_pictures.py OUT_FOLDER [scene ...] [=picture ...]` takes them on Arland; copy the results by name. Only the Game Master bar and the camouflage menu are cut out of the window pictures by hand. Import new previews before the `master` scene. `win.ps1` and `size.ps1` beside it photograph and resize the window.
 
-## Test helpers
-`session_helpers` holds the test scripts. Set `FENNEK_TMP` (a temporary folder with the Python environment in `pv`) and `FENNEK_WS` (the folder that holds `fennek` and `Andx_Fennek`) first. They were written for one machine, so check the paths inside.
+## Checks and quick looks
+`rebuild.sh` runs `check_motion.py` and `verify_export.py`. By hand: `check_traverse.py` (gun against open lids), `check_clipping.py`, `check_console.py`, `check_foliage.py`. `render_roles.py` and `preview_guns.py` give quick pictures of a version or a weapon without starting the game.
 
 ## Rights
 Reference photos in `refs` are not to be published, `refs/37` in particular.
