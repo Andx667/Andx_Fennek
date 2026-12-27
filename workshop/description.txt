@@ -1,5 +1,8 @@
 The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. It carries a crew of three, a sensor that looks over cover and a remote weapon station.
 
+USER GUIDE: https://andx667.github.io/Andx_Fennek/
+All vehicles, how to use them, and separate parts for players, Game Masters and mission makers.
+
 This mod was made with major contributions from AI. See "Made with AI" below.
 
 SEE WITHOUT BEING SEEN

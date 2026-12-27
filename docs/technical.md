@@ -1,6 +1,8 @@
 # Technical notes
 
-For people who change the addon.
+!!! info "You do not need this page to play, to run a game or to build a mission"
+
+    It is for people who want to change the mod or build on it, and for those who want to know how close it is to the real vehicle.
 
 ## Weapons
 
@@ -64,14 +66,36 @@ The models are our own, because the game's weapons are built for hand operation.
 - **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, tape on the number plates, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these three entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
 - **Conflict:** `BWAR_Vehicles_EntityCatalog.conf` adds the vehicles to the catalogue of the Bundeswehr Mod. `DEPOT` in `tools/build_addon.py` lists the six that depots offer. `Andx_FennekDepotSlot.c` keeps parts without physics out of the game's check for a free parking slot. A scenario needs a `SCR_CampaignFaction` that uses this catalogue; the factions of the Bundeswehr Mod itself are not made for Conflict.
 
+## Multiplayer
+
+- **Server:** the server decides and keeps the values of mast, flap, mirrors and driver's hatch in `Andx_FennekSignalsComponent`; every computer sets its own signals from them. The engine's replicated signals (`AddOrFindMPSignal`) are not used: they take their value from the owner of the vehicle, the driver's computer. Doors and crew hatches follow the state that the game replicates. Carried parts and doors move by timer, because `EOnFrame` is not called on players' computers for vehicles they do not simulate.
+- The winch acts on the server and on the driver's computer. It opens the brakes of the vehicle that has to move and closes them afterwards.
+
+## Frame rate
+
+- Live pictures run only for the player who sees them, everyone else sees plain glass or a fixed picture.
+- All four mirrors together cost the driver about 15 %. The upper ones draw 25 pictures per second, the lower ones 15.
+- The live picture of a console lowered the rate from about 60 to just under 50 for the player sitting there.
+
+## Differences from the real vehicle
+
+- The day sight of the KMW 1530 is a periscope on the real vehicle. In the game it shows its picture on a screen like the other sights.
+- The real Fennek has one console with both screens, which slides between the two rear seats. In the game each seat has a fixed one with the half it needs.
+- The 1A1 has a reversing camera too, although the real one only came with the 1A2.
+- The green night sight and the laser of the KMW 1530 are off by default, because no source mentions them.
+- The mirrors show a wider view than flat glass.
+- The crew gets in and out with the movements of the game's Humvee, which were not made for the Fennek.
+- The branches of the versions with leaves are hazel, hornbeam, willow and fern, those with conifer spruce and pine. The roof is only thinly covered, so that the views stay free.
+
 ## Estimates
+
+No reliable public figures were available for these, so they may change:
 
 - Prices in Conflict: 725 lies between the Dingo with weapon station (500) and the Boxer (1200). The Pionier has no sensor and costs as much as the Dingo.
 - Engine torque, gear ratios, springs and dampers are estimates.
 - Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
-- The day sight of the KMW 1530 is a periscope on the real vehicle. In the game it shows its picture on a screen like the other sights.
 - Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
-- **Server:** the server decides and keeps the values of mast, flap, mirrors and driver's hatch in `Andx_FennekSignalsComponent`; every computer sets its own signals from them. The engine's replicated signals (`AddOrFindMPSignal`) are not used: they take their value from the owner of the vehicle, the driver's computer. Doors and crew hatches follow the state that the game replicates. Carried parts and doors move by timer, because `EOnFrame` is not called on players' computers for vehicles they do not simulate.
-- The winch acts on the server and on the driver's computer. It opens the brakes of the vehicle that has to move and closes them afterwards.
 - Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.
+- Zoom steps of sensor and weapon sights, laser range of the sensors.
+- Direction and field of view of the mirrors.

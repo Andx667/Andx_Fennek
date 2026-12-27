@@ -36,7 +36,7 @@ The JFST has a **thermal reversing camera** that also works in the dark. Two lin
 
 All four side mirrors show a **live picture**. The upper ones look back along the vehicle, the lower ones show the ground beside it. Fold a mirror in and its pictures switch off.
 
-Only a player inside sees the live picture, and only in mirrors in front of them. Everyone else sees plain glass, which saves computing power. In our test all four together cost the driver about 15 % of the frame rate.
+Only a player inside sees the live picture, and only in mirrors in front of them. Everyone else sees plain glass.
 
 ## Consoles
 
@@ -49,7 +49,7 @@ Each rear seat has its own console:
 
 The screens show a **live picture** of the sensor or the weapon station, with the camera and zoom you last used in the sight. On the commander's screen you can watch the view change while the mast rises.
 
-Only the player at the console sees the live picture. Everyone else sees a fixed one, which saves computing power. The live picture costs that player some frames per second: in our test the rate fell from about 60 to just under 50.
+Only the player at the console sees the live picture. Everyone else sees a fixed one.
 
 ### Map screen of the commander
 
@@ -73,8 +73,6 @@ Only the commander can use the screen and see its picture. It does not show frie
 Both consoles let you read the reports of the [ground sensors](ground-sensors.md).
 
 ![The gunner's console with weapon screen, keypad and handle](images/console-gunner.jpg)
-
-The real Fennek has one console with both screens, which slides between the two seats. In the game the commander aims the sensor and the gunner the weapon, so each seat has the half it needs.
 
 ## Hatches
 

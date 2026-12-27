@@ -9,20 +9,23 @@ repo_name = "Andx667/Andx_Fennek"
 
 nav = [
   { "Overview" = "index.md" },
-  { "Getting started" = "getting-started.md" },
-  { "Using the vehicle" = [
+  { "Vehicles" = "vehicles.md" },
+  { "For players" = [
+    { "Getting started" = "getting-started.md" },
     { "Crew and hatches" = "crew.md" },
     { "Sensor mast and tripod" = "sensor.md" },
     { "Ground sensors" = "ground-sensors.md" },
     { "Weapon station" = "weapons.md" },
     { "Winch" = "winch.md" },
+    { "Camouflage and covers" = "customise.md" },
   ] },
-  { "For mission makers" = [
-    { "Paint, signs and options" = "customise.md" },
-  ] },
+  { "For Game Masters" = "game-master.md" },
+  { "For mission makers" = "mission-makers.md" },
   { "Known limits" = "known-limits.md" },
-  { "Technical notes" = "technical.md" },
-  { "Credits" = "credits.md" },
+  { "Behind the scenes" = [
+    { "Technical notes" = "technical.md" },
+    { "Credits" = "credits.md" },
+  ] },
 ]
 
 extra_css = ["stylesheets/extra.css"]
