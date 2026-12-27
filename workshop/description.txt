@@ -36,6 +36,7 @@ Game Master: open the entity browser and filter for vehicles and modded content.
 
 FOR MISSION MAKERS
 Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component Andx_FennekMarkingsComponent. The paint can be replaced there too. A green night sight and a laser rangefinder for the KMW 1530 can be switched on: component Andx_FennekOptionsComponent.
+Conflict: heavy vehicle depots offer six variants when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 KEYS (DEFAULT)
 - Page Up / Page Down: range

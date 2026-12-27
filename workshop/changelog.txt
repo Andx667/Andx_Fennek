@@ -1,3 +1,6 @@
+1.2.0
+- Conflict: heavy vehicle depots offer six variants when the Bundeswehr is a side
+
 1.1.0
 - All four side mirrors show a live picture to the players inside
 

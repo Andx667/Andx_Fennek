@@ -9,6 +9,11 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
     Name "Fennek Pionier 1A2"
     m_Image "{D13A743751D59E2F}UI/Textures/EditorPreviews/Fennek/Fennek_Pionier_1A2.edds"
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 500
+     }
+    }
    }
   }
   SCR_VehicleDamageManagerComponent "{141326E9FD94FE40}" {

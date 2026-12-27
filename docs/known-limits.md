@@ -6,6 +6,7 @@ The functions were tested in the Arma Reforger Workbench and on a local dedicate
 
 - Several players at the same time, and a bad connection
 - Firing the smoke launchers, the map screen, refuelling and rearming on a server
+- A whole match of Conflict: only ordering the vehicles at a depot was tested
 - Consoles (Xbox, PlayStation)
 - The settings for night sight and laser through mission header or server configuration
 - Balance of armour and damage
@@ -31,7 +32,7 @@ The functions were tested in the Arma Reforger Workbench and on a local dedicate
 - Bushes that the vehicle stands in can reach into the cabin. Tall grass does so only where the vehicle was placed, until it drives off: moving flattens the grass.
 - The sensor on the tripod works up to 40 m from the vehicle.
 - A saved game keeps camouflage, window covers, tape on the number plates and ground sensors. A sensor on the tripod is back on the mast after loading.
-- The Fennek is not offered in Conflict.
+- There is no Conflict scenario with this mod. Heavy vehicle depots offer the Fennek in scenarios in which the Bundeswehr is a side ([prices](getting-started.md#order-one-in-conflict)).
 - The ground sensors do not tell friend from foe and cannot be destroyed.
 - Each rear seat has a fixed console of its own. The real vehicle has one that slides between the seats.
 - The 1A1, 1A2 and JFST have different sensors, as the real ones do. The green night sight and the laser of the KMW 1530 are off by default, see [options](customise.md#night-sight-and-laser-of-the-1530).
