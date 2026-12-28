@@ -24,7 +24,6 @@ for i,w in enumerate(('FL','FR','RL','RR'),1):
 TUR=[('v_root',None,W('Pivot_WS_Yaw')),('v_turret_base','v_root',W('Pivot_WS_Yaw')),('v_hatch_gunner','v_turret_base',W('Pivot_Hatch_Gunner')),('v_seat_gunner','v_root',Matrix.Translation(O['Seat_Right'].matrix_world.translation)),('v_turret_gun','v_turret_base',W('Pivot_WS_Elevation')),('v_weapon_slot','v_turret_gun',W('Mount_Weapon'))]
 SEN=[('v_root',None,W('Pivot_Sensor_Yaw')),('v_sensor_yaw','v_root',W('Pivot_Sensor_Yaw')),('v_sensor_tilt','v_sensor_yaw',W('Pivot_Sensor_Tilt'))]      # comes off the mast
 FLW=[('v_root',None,W('Pivot_WS_Yaw')),('v_turret_base','v_root',W('Pivot_FLW_Yaw')),('v_hatch_gunner','v_root',W('Pivot_FLW_Hatch')),('v_seat_gunner','v_root',Matrix.Translation(O['Seat_Right'].matrix_world.translation)),('v_turret_gun','v_turret_base',W('Pivot_FLW_Elevation')),('v_weapon_slot','v_turret_gun',W('Mount_FLW'))]      # 1A2: hatch fixed to the roof
-GUN=[('w_root',None,W('Mount_Weapon'))]
 P2B={'Pivot_FLW_Yaw':'v_turret_base','Pivot_FLW_Elevation':'v_turret_gun','Mount_FLW':'v_weapon_slot','Pivot_FLW_Hatch':'v_hatch_gunner','Pivot_Door_L':'v_door_l01','Pivot_Door_R':'v_door_r01','Pivot_Hatch_Driver':'v_hatch_driver','Pivot_Hatch_Left':'v_hatch_left','Pivot_Mirror_L':'v_mirror_left','Pivot_Mirror_R':'v_mirror_right','Pivot_Steering_Wheel':'v_steering_wheel','Pivot_Mast_Lift':'v_mast_lift','Pivot_Sensor_Yaw':'v_sensor_yaw','Pivot_Sensor_Tilt':'v_sensor_tilt','Pivot_WS_Yaw':'v_turret_base','Pivot_Hatch_Gunner':'v_hatch_gunner','Pivot_WS_Elevation':'v_turret_gun','Mount_Weapon':'w_root','Pivot_Console':'v_console','Pivot_Reel_Flap':'v_reel_flap','Pivot_Tripod':'t_tripod','Pivot_CableSeg':'t_cable','Pivot_WinchHook':'t_hook','Fennek_ROOT':'v_body'}
 sys.path.insert(0,H); from fennek_modes import MAST
 A1KIT=('Smoke_','Barrel_Rest','Rear_Camera')               # only on the 1A1
@@ -143,7 +142,7 @@ def cabin(me):
         for p in F: p.material_index=i
 def lod(name,objs,inv,arm,k,col):
     """one joined mesh per detail level, every part weighted 100 % to its bone"""
-    drop=(0,.045,.16,.40)[k] if name not in('Fennek_MG3','Fennek_M2','Fennek_GMW','Fennek_MG5') else (0,.045,.10,.20)[k]; drop=min(drop,.22) if name.endswith('_Kit') else drop; ratio=((1,.5,.22,.10) if name in('Fennek_MG3','Fennek_M2','Fennek_GMW','Fennek_MG5') else (1,.5,.22,.30) if name=='Fennek_Wheel' else (1,1,.55,.45))[k]
+    drop=(0,.045,.16,.40)[k]; drop=min(drop,.22) if name.endswith('_Kit') else drop; ratio=((1,.5,.22,.30) if name=='Fennek_Wheel' else (1,1,.55,.45))[k]
     if k:
         for o in objs:
             for m in o.modifiers: m.show_viewport=False
@@ -216,7 +215,6 @@ EXTRA=[('driver_getin',(-1.75,.55,0),-90),('v_light_FL',(-.80,2.61,.985),0),('v_
 def sockets(col,arm,inv,which):
     for p in PT:
         b=bone(p); a='GMW' if b=='w_root' else 'Turret' if b in tset else {'v_sensor_yaw':'Sensor','v_sensor_tilt':'Sensor','t_tripod':'Tripod','t_cable':'Cable','t_hook':'Hook'}.get(b,'Body')
-        if p.name.startswith('Muzzle_') and b=='w_root': a={'Muzzle_Weapon':'GMW','Muzzle_MG3':'MG3','Muzzle_M2':'M2','Muzzle_MG5':'MG5'}[p.name]
         if p.name.startswith('FLW_'): a='FLW'
         if p.name.startswith('A2_'): a='A2_Kit'
         if a!=which: continue
@@ -260,15 +258,7 @@ C=coll('Fennek_Turret'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_Tu
 for k in range(4): lod('Fennek_Turret',by['Turret'],inv,A,k,C)
 for n,src,b in(('Turntable',['WS_Turntable'],'v_turret_base'),('Column',['WS_Column'],'v_turret_base'),('Sight',['WS_Sight'],'v_turret_gun'),('Ammo_Box',['WS_Ammo_Box'],'v_turret_gun'),('Hatch_Gunner',['Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo',ARMOUR if n in('Turntable','Hatch_Gunner') else SHEET)
 sockets(C,A,inv,'Turret'); save(C,'Fennek_Turret'); rename(C)
-C=coll('Fennek_GMW'); inv=W('Mount_Weapon').inverted(); A=armature('Fennek_GMW',GUN,inv,C)
-for k in range(4): lod('Fennek_GMW',by['GMW'],inv,A,k,C)
-for n,src in(('Receiver',['GMW_Receiver']),('Barrel',['GMW_Barrel'])): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,'w_root','FireGeo')
-sockets(C,A,inv,'GMW'); save(C,'Fennek_GMW'); rename(C)
-for w in('MG3','M2','MG5'):
-    C=coll('Fennek_'+w); A=armature('Fennek_'+w,GUN,inv,C)
-    for k in range(4): lod('Fennek_'+w,by[w],inv,A,k,C)
-    for n,src in(('Receiver',[w+'_Receiver']),('Barrel',[w+'_Barrel'])): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,'w_root','FireGeo')
-    sockets(C,A,inv,w); save(C,'Fennek_'+w); rename(C)
+# the guns are models of their own: build_guns.py
 # 1A2: FLW 200 with six smoke launchers; what only one version carries hangs on the body as a kit
 C=coll('Fennek_FLW'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_FLW',FLW,inv,C)
 for k in range(4): lod('Fennek_FLW',by['FLW'],inv,A,k,C)

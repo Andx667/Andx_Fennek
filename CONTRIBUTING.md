@@ -14,7 +14,7 @@ Name the version (for example 1A2 with MG5), what you did, what happened, and wh
 4. Test in Workbench: `python tools/workbench.py import` must finish without errors, then drive and fire the version you changed.
 5. Update the guide in `docs` if players will notice the change.
 
-The scripts that build the model in Blender are in [`model`](model/HANDOVER.md). For changes to the shape of the vehicle, open an issue first.
+The scripts that build the model in Blender are in [`model`](model/README.md). For changes to the shape of the vehicle, open an issue first.
 
 Only contribute work you made yourself or may pass on. List material from others in [ORIGIN.md](ORIGIN.md). Contributions are published under the [Arma Public License](LICENSE). Do not add files from the game or from other mods.
 

@@ -2,15 +2,19 @@
 
 ## The model
 
-**The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real vehicle. The AI wrote Python scripts that build the vehicle, its weapons and its textures in Blender. No existing 3D model was used or converted. People set the requirements and reviewed the results.
+**The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real vehicle. The AI wrote Python scripts that build the vehicle, its weapon stations and the textures in Blender. The only exceptions are the four guns: they are based on models by other artists, listed below. People set the requirements and reviewed the results.
 
-The Blender scripts are in [`model`](model/HANDOVER.md). The reference images are not part of this repository; [`model/refs`](model/refs/ATTRIBUTION.md) lists them with their sources.
+The Blender scripts are in [`model`](model/README.md). The reference images are not part of this repository; [`model/refs`](model/refs/ATTRIBUTION.md) lists them with their sources.
 
 ## Material from others
 
 | Material | Source | License |
 | --- | --- | --- |
 | Vehicle layout, prefabs and animation files, modified | Bohemia Interactive, [SampleMod_NewCar](https://github.com/BohemiaInteractive/Arma-Reforger-Samples/tree/main/SampleMod_NewCar) | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
+| MG3, modified | [Mg3 Machine Gun](https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2) by kingstonlee96 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [note](model/third_party/mg3_kingstonlee96/LICENSE.md) |
+| MG5, modified | [low-poly HK MG5](https://sketchfab.com/3d-models/low-poly-hk-mg5-ca249a577a5744b8bc7e16ff063a6e5e) by DU1701 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [note](model/third_party/mg5_DU1701/LICENSE.md) |
+| M2, modified | [M2 Browning .50 Cal Machine Gun](https://sketchfab.com/3d-models/m2-browning-50-cal-machine-gun-5006cff7b57249fbb2ac7cc64cb9af72) by haoliu95 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [note](model/third_party/m2_haoliu95/LICENSE.md) |
+| GMW, modified | [H&K 40mm Grenade Launcher (low-poly)](https://sketchfab.com/3d-models/hk-40mm-grenade-launcher-low-poly-e17e812355b44412ab92b78fae667ad3) by ScurvyWoof | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [note](model/third_party/gmg_ScurvyWoof/LICENSE.md) |
 
 Weapon functions, ammunition, sounds and effects belong to Arma Reforger. The addon refers to them and contains no files from the game.
 

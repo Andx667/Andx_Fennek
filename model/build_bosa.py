@@ -128,7 +128,7 @@ if not A or A[0]=='uv':
         me.uv_layers.new(name='UVMap'); o.select_set(True)
     bpy.context.view_layer.objects.active=M[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=D(60),island_margin=0,area_weight=0,correct_aspect=True,scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True,margin_method='FRACTION',margin=.0015); bpy.ops.object.mode_set(mode='OBJECT')
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(H,'fennek_bosa.blend')); print('BOSA SAVED'); sys.exit()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(H,'fennek_bosa.blend')); sys.path.insert(0,H); import no_user_name; no_user_name.clean(os.path.join(H,'fennek_bosa.blend')); print('BOSA SAVED'); sys.exit()
 box('Ground',(0,.1,-.005),(6,6,.01),mat('Floor',(.18,.17,.14)),0); dg=bpy.context.evaluated_depsgraph_get(); t=0
 for o in O:
     if o.type=='MESH' and o.name!='Ground': me=o.evaluated_get(dg).data; me.calc_loop_triangles(); t+=len(me.loop_triangles)

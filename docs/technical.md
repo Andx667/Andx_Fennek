@@ -6,7 +6,7 @@
 
 ## Weapons
 
-The models are our own, because the game's weapons are built for hand operation. Everything else refers to prefabs of the game, so no other mod is needed:
+The models are not those of the game, because its weapons are built for hand operation. They are based on models by other artists ([credits](credits.md)). Everything else refers to prefabs of the game, so no other mod is needed:
 
 | Weapon | Based on |
 | --- | --- |
@@ -16,6 +16,7 @@ The models are our own, because the game's weapons are built for hand operation.
 | Smoke | Launcher of the LAV-25 |
 
 - `Andx_FennekLoaderComponent` loads the gun. The game's own reloading needs a gunner with hands on the weapon. Emptied spare magazines stay on board, so that they can be refilled.
+- `Andx_FennekGunComponent` on the gun moves belt, cover, bolt, handle and barrel. Every computer does this for itself, from the rounds in the gun and the loading state that the server passes on. The same gun fits both stations: the loader on the turret holds the way of the belt (`m_sBeltPath`). Nothing moves beyond 80 m.
 - An ammunition vehicle only hands out items it has in stock, never the magazines of this addon. `build_addon.py` therefore names the matching item of the game for each weapon. There are no 40 mm belts in stock, so the GMW uses the box of the M2.
 - `Andx_FennekSightComponent` adds range setting and laser, and shows the picture on a 4:3 screen. For that it hides the round eyepiece in the game's layout for sights and gives it back afterwards.
 - **Zoom keys:** the game activates `TurretWeaponMagnificationContext` only for its own turret controllers. `Andx_FennekSightComponent` does it itself while somebody looks through the sight.
@@ -97,5 +98,6 @@ No reliable public figures were available for these, so they may change:
 - Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
 - Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.
+- Recoil of the guns on the station and the times of the loading animation.
 - Zoom steps of sensor and weapon sights, laser range of the sensors.
 - Direction and field of view of the mirrors.

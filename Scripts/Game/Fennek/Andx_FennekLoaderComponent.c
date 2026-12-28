@@ -13,6 +13,9 @@ class Andx_FennekLoaderComponent : ScriptComponent
 	[Attribute("0", UIWidgets.EditBox, desc: "Weapon slot index of the gun")]
 	protected int m_iGunSlot;
 
+	[Attribute("", UIWidgets.EditBox, desc: "Way of the belt on this station, seen from the gun: x y z x y z ... (the game reads lists of points in prefabs wrongly)")]
+	protected string m_sBeltPath;
+
 	[RplProp()]
 	protected bool m_bLoading;
 
@@ -22,6 +25,18 @@ class Andx_FennekLoaderComponent : ScriptComponent
 	bool IsLoading()
 	{
 		return m_bLoading;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float GetLoadingTime()
+	{
+		return m_fLoadingTime;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetBeltPath()
+	{
+		return m_sBeltPath;
 	}
 
 	//------------------------------------------------------------------------------------------------

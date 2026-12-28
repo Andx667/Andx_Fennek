@@ -1,6 +1,18 @@
 GenericEntity : "{9CF19D872D4D1C00}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.et" {
  ID "2A4A4CF514B64C6C"
  components {
+  Andx_FennekGunComponent "{496540EC47811D94}" {
+   m_iRounds 18
+   m_fRoundPitch 0.0245
+   m_fFirstRound 0.022
+   m_sBeltPath "0.022 0.117 0.115 0.0114 0.117 0.115 0.0005 0.1171 0.115 -0.0102 0.1171 0.115 -0.0205 0.1171 0.115 -0.03 0.117 0.115 -0.0366 0.1178 0.115 -0.0406 0.1196 0.115 -0.045 0.1208 0.115 -0.0531 0.1198 0.115 -0.0681 0.115 0.115 -0.0936 0.1048 0.115 -0.1275 0.0902 0.115 -0.1643 0.0737 0.115 -0.1985 0.0578 0.115 -0.2247 0.0451 0.115 -0.2408 0.0363 0.115 -0.2503 0.0299 0.115 -0.2565 0.0245 0.115 -0.2627 0.0188 0.115 -0.272 0.0115 0.115 -0.2846 0.0026 0.115 -0.2983 -0.0072 0.115 -0.3131 -0.0176 0.115 -0.3288 -0.0288 0.115 -0.3454 -0.0406 0.115 -0.3634 -0.0534 0.115 -0.3828 -0.0671 0.115 -0.403 -0.0814 0.115 -0.4233 -0.0959 0.115 -0.4433 -0.11 0.115 -0.4628 -0.1239 0.115 -0.4824 -0.1378 0.115 -0.502 -0.1517 0.115 -0.5215 -0.1656 0.115 -0.5411 -0.1795 0.115"
+   m_fSlide 0.02
+   m_fBarrelTravel 0.028
+   m_fBoltTravel 0
+   m_fHandleTravel 0.16
+   m_fCoverAngle 0
+   m_fShotTime 0.09
+  }
   MeshObject "{CFBAA4B701F95D69}" {
    Object "{5937C8A0D5A0F63A}Assets/Vehicles/Wheeled/Fennek/Weapons/Fennek_M2.xob"
   }
@@ -28,19 +40,19 @@ GenericEntity : "{9CF19D872D4D1C00}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.
       CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
        EffectPosition EntitySlotInfo "{513A938439231378}" {
         PivotID ""
-        Offset 0.05 0.085 0
+        Offset 0.05 0.085 0.05
        }
       }
       SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
        EffectPosition EntitySlotInfo "{C9B3271BB85B5D32}" {
         PivotID ""
-        Offset 0 0.085 1.27
+        Offset 0 0.085 1.1978
        }
       }
       CaseEjectingEffectComponent "{52D4A6D19FE1F420}" {
        EffectPosition EntitySlotInfo "{52D4A6D19A301391}" {
         PivotID ""
-        Offset 0 0.085 1.27
+        Offset 0 0.085 1.1978
        }
       }
       CaseEjectingEffectComponent "{56D2FD459B34A0B8}" {
@@ -53,13 +65,13 @@ GenericEntity : "{9CF19D872D4D1C00}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.
      MuzzleEndPositions {
       PointInfo "{B80A64F4B6CFB9BF}" {
        PivotID ""
-       Offset 0 0.085 1.27
+       Offset 0 0.085 1.1978
       }
      }
      ProjectileSpawnPositions {
       PointInfo "{50F64C476EC435CA}" {
        PivotID ""
-       Offset 0 0.085 1.27
+       Offset 0 0.085 1.1978
       }
      }
      MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {

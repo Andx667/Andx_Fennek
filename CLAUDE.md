@@ -3,8 +3,9 @@
 Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants. Everything is made by scripts: Blender scripts build the model, a Python generator writes the prefabs. This file holds the working rules and what was learned, also as a starting point for the next vehicle.
 
 - **Prefix**: `Andx_Fennek`. Own project of Andx, not a TTT release
-- **Hard dependency**: Bundeswehr Mod (BWmod, `59673B087BFF710C`) for faction, crew and map screen. Refer to its files, never copy them
-- **Docs**: `docs/technical.md` (how the vehicle works), `model/HANDOVER.md` (model pipeline, open points), `CONTRIBUTING.md` (folders, test commands), `docs/known-limits.md` (what is untested)
+- **Hard dependency**: Bundeswehr Mod (BWmod, `59673B087BFF710C`) for faction, crew and map screen. Refer to its files, never copy them. The BWmod team agreed on 2026-12-26: naming them is optional, the licence of this addon is free to choose
+- **Docs**: `docs/technical.md` (how the vehicle works), `model/README.md` (model pipeline), `CONTRIBUTING.md` (folders, test commands), `docs/known-limits.md` (what is untested)
+- **Two working copies**: `../Andx_Fennek` stays on `main`, releases are uploaded from there. Work happens in `../fennek_dev`, a git worktree of the same repository
 - **Never tested**: several players at once, a bad connection, consoles, the options in mission header and server configuration
 
 ## Goals (Andx, for all of their mods)
@@ -16,7 +17,7 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 
 1. **Never edit generated files.** Prefabs, `.emat`, animations and `.meta` come from `tools/build_addon.py`. Change the generator and run it.
 2. **Keep IDs stable.** `guid()` hashes a fixed seed (`TTT_Fennek:`, keep it despite the rename) and the path. Renaming a path changes its ID, so don't rename after the first Workshop release.
-3. **The model scripts exist twice.** Work happens in `../fennek` (no git), `model/` is the copy in git. Copy changes over before a commit, after checking which side is newer. Keep the line endings (some files are CRLF).
+3. **The model scripts exist twice.** Work happens in `../fennek` (no git), `model/` is the copy in git. Copy changes over before a commit, after checking which side is newer. Keep the line endings (some files are CRLF). Texts (`README.md`) exist only in git.
 4. **Reuse the game by reference**: sounds, effects, ammunition, detail textures, plants, crew poses. Copy no files from the game or other mods. Reference photos are never published.
 5. **Use real names and real differences.** Flecktarn, not NATO; Tropentarn, not desert; no branches on Tropentarn. Look up what each version really carries. Mark every guess in `docs/technical.md` under Estimates.
 6. **Say what was tested and how.** "Compiles" is not "works in the game", and Workbench is not a server.
@@ -78,7 +79,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - An AI driver's path begins at the seat. With the game's look-ahead of 2 to 4 m it rocked back and forth; 4 to 6 m works.
 - Take the engine sound from a vehicle with a similar rev range and engine position.
 - When the vehicle is destroyed only the hull is swapped. Attached parts must hide themselves (`Andx_FennekPartComponent`), and actions must check for a wreck.
-- Thick vests reach through the backrest: seat the crew a little further forward.
+- Thick vests reach through the backrest: the rear crew sits 12 cm ahead of the seat points (`REAR_SEAT` in `tools/build_addon.py`), and turning out moves them that much less (`Seat_Left`, `Seat_Gunner`).
 
 **Actions**
 - Inside a vehicle an action is only found if the line of sight enters its sphere from outside. Keep the radius smaller than the distance to the eye.
@@ -95,6 +96,9 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - The game's reloading needs hands on the gun; a remote station needs its own loader (`Andx_FennekLoaderComponent`).
 - An ammunition vehicle only hands out items it has in stock, never magazines of the mod.
 - The engine refuses replicated grenades in automatic weapons.
+- The guns are built apart from the vehicle: `model/build_guns.sh`, a minute for all four. They are models by other artists (CC BY 4.0, `model/third_party`): name them wherever the mod is published.
+- Belts run through `belt_path()` in `model/fennek_guns.py`, one way per station. The model lies in the pose of the FLW 200, `Andx_FennekGunComponent` puts it on the way of the 1530. Muzzle points come from the manifest, so change only the model.
+- The loader empties the gun as soon as it starts. Whatever shows the ammunition has to keep the old belt until it is taken out.
 
 **Multiplayer (tested on a local dedicated server with one client, 2026-12-27)**
 - The server decides. Replicate the state (`RplProp`), not the parts: each machine creates attached parts itself, and late joiners get the same result.
@@ -121,9 +125,10 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - `drive` keeps holding brakes and engine: don't use it in tests of AI drivers or the engine switch.
 - Move the test soldier away before blowing something up, and use a fresh one if they died.
 - A soldier facing away or an untouched texture right after loading (chrome look) is not a bug of the mod.
-- Saved games need a world with `SCR_PersistenceSystem`: add it with a temporary `ChimeraSystemsConfig.conf` and remove that afterwards. Don't test with JSON: it hides a wrong reading order and `DeserializeSpawn` crashes.
+- Saved games need a world with `SCR_PersistenceSystem`: add it with a temporary `ChimeraSystemsConfig.conf` and remove that afterwards. Don't test with JSON: it hides a wrong reading order and `DeserializeSpawn` crashes. Use `PersistenceSystem.Save` and `RequestSpawn` (collection "Vehicle").
 - Test the real key press as well as the command, and look at the picture. Check every variant after a change to shared parts.
-- Never save a world after `place`.
+- `place` puts a vehicle into the world as in a mission, `pick` takes it over in the game. Never save a world after `place`.
+- Every vehicle at a spot flattens the grass for the next one: test grass in the cabin on a fresh spot after a restart.
 
 ## Starting the next vehicle
 
@@ -142,10 +147,10 @@ What can be carried over:
 | Generator helpers (`guid`, `meta`, `emat`, `surface`, `context`, `light`, `door`, `axle`) and link check | `tools/build_addon.py`; one long file, split helpers from vehicle data when reusing it |
 | Workbench control and import | `tools/workbench.py`, `Andx_FennekNetApi.c` |
 | Export, baking, textures, camouflage pattern, checks for collisions of moving parts | `model/` |
-| FLW 200, MG3, MG5, M2, GMW with sight and loader | `Turret`, `Weapons`, `Andx_FennekSightComponent`, `Andx_FennekLoaderComponent` |
+| FLW 200, MG3, MG5, M2, GMW with sight, loader and moving parts | `Turret`, `Weapons`, `Andx_FennekSightComponent`, `Andx_FennekLoaderComponent`, `Andx_FennekGunComponent`; the guns are CC BY 4.0 |
 | Plates, tactical signs, tape, camouflage, winch, reversing camera, convoy marker | components in `Scripts/Game/Fennek` |
 
 These scripts have the Fennek's names, bones and sizes built in. Two mods with the same class names clash, so rename them in a copy; with a third vehicle a shared base mod would be worth considering.
 
 - **Protected car (Eagle):** close to the Fennek. Most of the table applies, without mast, tripod and ground sensors.
-- **Truck (MAN):** weapons and sights mostly drop out. New ground: more than two axles, a cargo bed with many seats, supplies and loads, swapping bodies. Try three or four axles first, since only two were ever built here.
+- **Truck:** done as `Andx_KAT1`. More than two axles, cargo bed, supplies, cabins and trailer: see `../Andx_KAT1/CLAUDE.md`.

@@ -1,3 +1,0 @@
-cd ${FENNEK_WS}/fennek; S=${FENNEK_TMP}; B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"; L=export/logs
-"$B" -b fennek_functional.blend -P export_fennek.py > $L/export.txt 2>&1; date +%T; grep -E "Error|line [0-9]+,|LOD Fennek_(FLW|M2|MG3|MG5|GMW|Turret|Body|Wreck)_LOD" $L/export.txt
-"$B" -b export/fennek_export.blend -P write_manifest.py > $L/manifest.txt 2>&1; ($S/pv/Scripts/python.exe make_palette_texture.py export/Textures & "$B" -b --factory-startup -P verify_export.py > $L/verify.txt 2>&1 & wait); grep -E "Error|wrong weights" $L/manifest.txt $L/verify.txt; grep -c "^==" $L/verify.txt; date +%T; echo EXPORTED

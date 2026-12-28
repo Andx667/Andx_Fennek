@@ -10,13 +10,9 @@ MetaFileClass {
      SourceMaterial "Gun_MG5"
      AssignedMaterial "{015F68F43427D195}Assets/Vehicles/Wheeled/Fennek/Data/Gun_MG5.emat"
     }
-    MaterialAssignClass "{9FD4EAF6D23DE35F}" {
-     SourceMaterial "Paint_Exterior"
-     AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
-    }
    }
    GeometryParams {
-    GeometryParam UCX_FG_Barrel {
+    GeometryParam UCX_FG_Receiver {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
@@ -24,7 +20,7 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
-    GeometryParam UCX_FG_Receiver {
+    GeometryParam UCX_FG_Barrel {
      LayerPreset "FireGeo"
      SurfaceProperties {
       "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"

@@ -969,6 +969,11 @@ class Andx_FennekTool : NetApiHandler
 				text += " rounds " + slot.GetCurrentMuzzle().GetAmmoCount() + "/" + slot.GetCurrentMuzzle().GetMaxAmmoCount();
 			if (slot == weapons.GetCurrentSlot())
 				text += " (selected)";
+			Andx_FennekGunComponent parts;
+			if (slot.GetWeaponEntity())
+				parts = Andx_FennekGunComponent.Cast(slot.GetWeaponEntity().FindComponent(Andx_FennekGunComponent));
+			if (parts)
+				text += " " + parts.Describe();
 			text += "\n";
 		}
 		return text;
