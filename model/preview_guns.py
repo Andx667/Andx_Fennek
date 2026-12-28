@@ -4,7 +4,7 @@ H=os.path.dirname(os.path.abspath(__file__)); A=sys.argv[sys.argv.index('--')+1:
 exec(compile(open(os.path.join(H,'build_fennek_detail.py'),encoding='utf-8').read().split('# ---- hull ----')[0],'d','exec'))
 _s=open(os.path.join(H,'build_fennek_detail.py'),encoding='utf-8').read(); exec(_s[_s.index('def prof('):].split('\n',2)[0]+'\n'+_s[_s.index('def prof('):].split('\n',2)[1])
 import bmesh; O=bpy.data.objects
-tx,ty,TT=.50,.14,1.805; GZ=2.165; y0=ty+.28; GUNSET=('M2','MG3','MG5','GMW')
+tx,ty,TT=.50,.14,1.805; GZ=2.165; y0=ty+.28; GUNSET=('M2','MG3','MG5','GMW'); STATION='1530' if 'WS' in A[0] else 'FLW'
 exec(compile(open(os.path.join(H,'fennek_guns.py'),encoding='utf-8').read(),'fennek_guns.py','exec'))
 if 'WS' in A[0]:                                           # 1530 with a gun, e.g. WS+GMW
     LENS=mat('Lens_Glass',(.02,.035,.04),.12); _w=A[0].split('+')[1]

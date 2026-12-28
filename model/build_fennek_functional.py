@@ -219,7 +219,7 @@ attach(wel,'WS_Sight*','WS_Lens*','WS_Cross_Tube','WS_Cradle*','WS_Ammo_*'); att
 attach(wyaw,'WS_Turntable','WS_Rod_*','WS_Foot','WS_Column*','Bolt_WS_*','WS_Bellows','WS_Peri_*','WS_Trunnion_*','WS_Arm_*','WS_Cable*','WS_Socket_*','Hatch_Ring_Gunner','Hatch_Spring_Gunner')
 _g=O['Pivot_Hatch_Gunner']; _w=_g.matrix_world.copy(); _g.parent=wyaw; _g.location=wyaw.matrix_world.inverted()@_w.translation
 L90=(math.radians(-90),0,0)                             # arrow (+Z) pointing forward
-point('Muzzle_Weapon',(tx,ty+.96,GZ),mount,L90); point('Camera_WS',(SX-.01,ty+.43,2.13),wel,L90); point('Camera_Sensor',(hx,hy+.21,2.21+H),tilt,L90)
+point('Muzzle_Weapon',(tx,y0+.709,GZ),mount,L90); point('Camera_WS',(SX-.01,ty+.43,2.13),wel,L90); point('Camera_Sensor',(hx,hy+.21,2.21+H),tilt,L90)
 
 # ---- interior, reversing camera, markings ----
 n0=set(O)
@@ -256,7 +256,6 @@ sc.frame_set(1); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsg
 for o in O:
     if o.type!='MESH' or not o.users_collection: continue
     e=o.evaluated_get(dg); me=e.to_mesh(); me.calc_loop_triangles(); tri+=len(me.loop_triangles); ti+=len(me.loop_triangles) if INT in o.users_collection else 0
-exec(compile(open(os.path.join(_h,'fennek_gun_uv.py'),encoding='utf-8').read(),'fennek_gun_uv.py','exec'))
 for c in(WPN,COV,A2C,ROLE):
     for o in c.objects: o.hide_set(True)
 print('TRIS',tri,'interior',ti,'objects',len(O),'pivots',len(PIV.objects))

@@ -1,4 +1,4 @@
-"""Looks for edges and recesses of one gun. blender -b fennek_functional.blend -P bake_guns.py -- M2|MG3|MG5|GMW   (fennek_bosa.blend: BoSA)   -> export/gun_<name>.png: red = recess, green = edge, blue = number of the material / 10"""
+"""Looks for edges and recesses of one gun. blender -b export/gun_M2.blend -P bake_guns.py -- M2|MG3|MG5|GMW   (fennek_bosa.blend: BoSA)   -> export/gun_<name>.png: red = recess, green = edge, blue = number of the material / 10"""
 import bpy, os, sys
 g = sys.argv[-1]; H = os.path.dirname(os.path.abspath(__file__)); sc = bpy.context.scene; SIZE = 2048
 MATS = ['Gun_Black', 'Gun_Steel', 'Gun_Polymer', 'Gun_Tan', 'Gun_Brass', 'Gun_Copper', 'Gun_Round', 'Paint_Green', 'Lens_Glass']

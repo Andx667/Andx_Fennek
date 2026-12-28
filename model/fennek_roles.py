@@ -101,6 +101,6 @@ _n=sorted((o for o in set(O)-_e3 if o.type=='MESH'),key=lambda o:o.name)
 for o in _n:
     if o.name.startswith('Bolt_BAA2'): o.name='BAA2_'+o.name
 attach(yaw,*[o.name for o in _n if o.name.startswith(('BAA2_Turn','BAA2_Foot','BAA2_Arm','BAA2_Bolt'))]); attach(tilt,*[o.name for o in _n if o.name.startswith('BAA2_') and not o.name.startswith(('BAA2_Turn','BAA2_Foot','BAA2_Arm','BAA2_Bolt'))])
-attach(mount,*[o.name for o in _n if o.name.startswith('MG5_')]); point('Muzzle_MG5',(tx,y0+.79,Z0),mount,L90)
+attach(mount,*[o.name for o in _n if o.name.startswith('MG5_')]); point('Muzzle_MG5',(tx,y0+.741,Z0),mount,L90)
 for o in _n: col.objects.unlink(o); ROLE.objects.link(o)
 bpy.context.view_layer.update()

@@ -37,4 +37,6 @@ All have a crew of three, a winch, smoke launchers, a reversing camera, four pai
 
 [Arma Public License](LICENSE): non-commercial use in Arma games only, with attribution.
 
+Exception: the four guns are based on models by kingstonlee96, DU1701, haoliu95 and ScurvyWoof and stay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [Origin](ORIGIN.md#material-from-others).
+
 A fan project, not affiliated with or endorsed by Bohemia Interactive, KNDS or the Bundeswehr.

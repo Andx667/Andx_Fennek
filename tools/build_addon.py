@@ -1077,12 +1077,12 @@ ProjectileSpawnPositions {{
 }}'''
 
 
-def effects(z, up, flash=None, case=None):
+def effects(z, up, flash=None, case=None, port=0.05):
     return f'''components {{
  CaseEjectingEffectComponent "{{5122AAD190FCA21D}}" {{
 {f"  ParticleEffect {case}{nl}" if case else ""}  EffectPosition EntitySlotInfo "{{513A938439231378}}" {{
    PivotID ""
-   Offset 0.05 {up} 0
+   Offset 0.05 {up} {port}
   }}
  }}
  SCR_MuzzleEffectComponent "{{C9B3271BB22CDB68}}" {{
@@ -1170,8 +1170,48 @@ GMW_MAG = prefab("Magazine_Fennek_40x53_32rnd", "Weapons", f'''GenericEntity : "
 }}''')
 
 
+def belt_path(n, station):
+    """way of the belt as the model has it (model/fennek_guns.py), in the axes of the game"""
+    belt = MAN["Fennek_" + n]["belt"]
+    return " ".join(f"{x} {z} {belt['y']}" for x, z in belt[station])
+
+
+# way of gun, barrel, bolt and handle in metres, degrees the cover opens (the M2 is loaded with a closed one), seconds of a shot
+MOVES = {"MG3": (0.014, 0.012, 0.05, 0.13, 82, 0.045), "MG5": (0.014, 0, 0.09, 0.1, 80, 0.07), "M2": (0.02, 0.028, 0, 0.16, 0, 0.09), "GMW": (0.022, 0, 0, 0, 70, 0.13)}
+# degrees by which one shot can turn the gun: left and right, up and down, then the bias that lets the muzzle climb. Less than on a mount held by hand
+KICK = {"MG3": ("0.03 0.06 0", "0 0.1 0"), "MG5": ("0.035 0.07 0", "0 0.1 0"), "GMW": ("0.05 0.14 0", "0 0.12 0")}
+
+
+def end(n):
+    """muzzle: forward, up"""
+    return tuple(MAN["Fennek_" + n]["points"]["socket_muzzle_weapon"][1:])
+
+
+def kick(n):
+    return f'''WeaponAimModifiers {{
+ SCR_RecoilForceAimModifier {I("kick" + n)} : "{{B6B1CBED54821D6D}}Prefabs/Weapons/Core/Configs/AimModifiers/RecoilForceAimModifier_MountedM60.conf" {{
+  m_vRotationOffset {KICK[n][0]}
+  m_vDirectionBias {KICK[n][1]}
+ }}
+}}'''
+
+
 def weapon_mesh(n):
-    return f'''  MeshObject "{{CFBAA4B701F95D69}}" {{
+    belt = MAN["Fennek_" + n]["belt"]
+    slide, barrel, bolt, handle, cover, shot = MOVES[n]
+    return f'''  Andx_FennekGunComponent {I("gunparts" + n)} {{
+   m_iRounds {belt["count"]}
+   m_fRoundPitch {belt["round"]}
+   m_fFirstRound {belt["first"]}
+   m_sBeltPath "{belt_path(n, "FLW")}"
+   m_fSlide {slide}
+   m_fBarrelTravel {barrel}
+   m_fBoltTravel {bolt}
+   m_fHandleTravel {handle}
+   m_fCoverAngle {cover}
+   m_fShotTime {shot}
+  }}
+  MeshObject "{{CFBAA4B701F95D69}}" {{
    Object {ref(XOB[n])}
   }}
 '''
@@ -1205,18 +1245,18 @@ M2_MAG = prefab("Magazine_Fennek_M2_100rnd", "Weapons", '''GenericEntity : "{CC7
  }
 }''')        # without the game's ammunition box: the weapon model has its own
 _t = '"{5222CB07E1D123E9}"', "M2", "12.7 mm heavy machine gun"
-M2_SMOKE = ''' CaseEjectingEffectComponent "{52D4A6D19FE1F420}" {
-  EffectPosition EntitySlotInfo "{52D4A6D19A301391}" {
+M2_SMOKE = f''' CaseEjectingEffectComponent "{{52D4A6D19FE1F420}}" {{
+  EffectPosition EntitySlotInfo "{{52D4A6D19A301391}}" {{
    PivotID ""
-   Offset 0 0.085 1.27
-  }
- }
- CaseEjectingEffectComponent "{56D2FD459B34A0B8}" {
-  EffectPosition EntitySlotInfo casing_holder {
+   Offset 0 {end("M2")[1]} {end("M2")[0]}
+  }}
+ }}
+ CaseEjectingEffectComponent "{{56D2FD459B34A0B8}}" {{
+  EffectPosition EntitySlotInfo casing_holder {{
    PivotID ""
    Offset 0.05 0.085 0
-  }
- }
+  }}
+ }}
 '''
 M2 = prefab("Fennek_M2", "Weapons", f'''GenericEntity : "{{9CF19D872D4D1C00}}Prefabs/Weapons/HeavyWeapons/HMG_M2HB_pintle.et" {{
  ID "@ID@"
@@ -1233,8 +1273,8 @@ M2 = prefab("Fennek_M2", "Weapons", f'''GenericEntity : "{{9CF19D872D4D1C00}}Pre
      Enabled 0
     }}
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
-{indent(effects(1.27, 0.085).rstrip("}") + M2_SMOKE + "}", 5)}
-{indent(muzzle(1.27, 0.085), 5)}
+{indent(effects(*end("M2")).rstrip("}") + M2_SMOKE + "}", 5)}
+{indent(muzzle(*end("M2")), 5)}
 {indent(MAG, 5)}
      MagazineTemplate {ref(M2_MAG)}
     }}
@@ -1252,9 +1292,10 @@ MG3 = prefab("Fennek_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
 {weapon_mesh("MG3")}{NAME(_t)}  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
    components {{
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
-{indent(effects(0.79, 0.085), 5)}
-{indent(muzzle(0.79, 0.085), 5)}
+{indent(effects(*end("MG3")), 5)}
+{indent(muzzle(*end("MG3")), 5)}
 {indent(MAG, 5)}
+{indent(kick("MG3"), 5)}
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" {{
        RoundsPerMinute 1200
@@ -1273,9 +1314,10 @@ MG5 = prefab("Fennek_MG5", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
 {weapon_mesh("MG5")}{NAME(_t)}  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
    components {{
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
-{indent(effects(0.79, 0.085), 5)}
-{indent(muzzle(0.79, 0.085), 5)}
+{indent(effects(*end("MG5")), 5)}
+{indent(muzzle(*end("MG5")), 5)}
 {indent(MAG, 5)}
+{indent(kick("MG5"), 5)}
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" {{
        RoundsPerMinute 700
@@ -1302,8 +1344,8 @@ GMW = prefab("Fennek_GMW", "Weapons", f'''GenericEntity : "{{EFC76BFD1984F44D}}P
      Enabled 0
     }}
     MuzzleComponent "{{50F64C4591CD7AA6}}" {{
-{indent(effects(0.68, 0.08), 5)}
-{indent(muzzle(0.68, 0.08), 5)}
+{indent(effects(*end("GMW")), 5)}
+{indent(muzzle(*end("GMW")), 5)}
      ChamberedAmmo 0
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" : "{{A512F292D96BCB9F}}Prefabs/Weapons/Core/Configs/FireModes/FireMode_Auto.conf" {{
@@ -1321,6 +1363,7 @@ GMW = prefab("Fennek_GMW", "Weapons", f'''GenericEntity : "{{EFC76BFD1984F44D}}P
      ReloadDuration 15
      AllowWeaponDeployment 0
 {indent(MAG, 5)}
+{indent(kick("GMW"), 5)}
      MagazineTemplate {ref(GMW_MAG)}
     }}
     WeaponAnimationComponent "{{60B4EA76EB15F6E0}}" {{
@@ -1656,6 +1699,7 @@ def turret(name, gun, mag, count, *ballistics, flw=False):
   }}
   Andx_FennekLoaderComponent {I("loader")} {{
    m_fLoadingTime 10
+   m_sBeltPath "{belt_path(name.rsplit("_", 1)[1], "FLW" if flw else "1530")}"
   }}
   SCR_UniversalInventoryStorageComponent {I("turretstore")} {{
    MultiSlots {{

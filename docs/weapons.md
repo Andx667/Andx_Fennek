@@ -35,7 +35,7 @@ The gunner operates the remote-controlled weapon station from the rear right sea
 | MG5 | 200 rounds | 5 belts | 200 to 1200 m |
 | M2 | 100 rounds | 4 belts | 200 to 1800 m |
 
-An empty gun loads by itself, which takes 10 seconds. The fullest spare magazine goes in first, and rounds left in the gun are kept.
+An empty gun loads by itself, which takes 10 seconds. The fullest spare magazine goes in first, and rounds left in the gun are kept. You can watch it from outside: the cover opens, the old belt goes back, the new one comes up and the gun is cocked. The M2 is loaded with its cover closed and cocked twice. The visible belt gets shorter with the last rounds.
 
 To load earlier:
 

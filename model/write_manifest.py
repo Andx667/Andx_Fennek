@@ -30,8 +30,8 @@ for col in bpy.data.collections:
                 m["materials"] = sorted(set(m["materials"]) | set(mats))
     out[col.name] = m
 F = os.path.join(os.path.dirname(bpy.data.filepath), "manifest.json")
-if os.path.isfile(F):      # written by export_bosa.py
-    out.update({k: v for k, v in json.load(open(F)).items() if k.startswith("Fennek_BoSA")})
+if os.path.isfile(F):      # written by export_bosa.py and merge_guns.py
+    out.update({k: v for k, v in json.load(open(F)).items() if k.startswith("Fennek_BoSA") or k in ("Fennek_M2", "Fennek_MG3", "Fennek_MG5", "Fennek_GMW")})
 with open(F, "w") as f:
     json.dump(out, f, indent=1)
 print("MANIFEST", len(out))

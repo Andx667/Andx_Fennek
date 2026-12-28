@@ -14,6 +14,7 @@ Blender scripts, the two main Blender files and the checks. How the mod works is
 
 | Part | Scripts |
 | --- | --- |
+| Guns | `build_guns.sh <blender> <python> [M2 MG3 MG5 GMW]`: about a minute, the vehicle stays as it is. Parts and belt paths in `fennek_guns.py`, bones and export in `build_guns.py`. The models of other artists are in `third_party`, prepared by `prepare_guns.py` |
 | Ground sensors | `build_bosa.py`, `bake_guns.py -- BoSA`, `make_gun_textures.py export/Textures BoSA`, `export_bosa.py` |
 | Window covers | `Cover_Windows` in `fennek_extras.py`, texture from `make_mesh_texture.py export/Textures` |
 | Tape on the number plates | only a second material for `Number_Plate`, texture from `make_tape_texture.py export/Textures`; `Andx_FennekMarkingsComponent` swaps it |

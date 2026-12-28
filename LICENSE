@@ -4,6 +4,13 @@ Copyright (c) 2026 Andx
 Licensed under the Arma Public License (APL).
 Parts are adapted from Bohemia Interactive's SampleMod_NewCar (APL) and have been modified. See ORIGIN.md.
 
+Not covered: the four guns. They are based on these models, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and modified:
+- MG3: "Mg3 Machine Gun" by kingstonlee96 (https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2)
+- MG5: "low-poly HK MG5" by DU1701 (https://sketchfab.com/3d-models/low-poly-hk-mg5-ca249a577a5744b8bc7e16ff063a6e5e)
+- M2: "M2 Browning .50 Cal Machine Gun" by haoliu95 (https://sketchfab.com/3d-models/m2-browning-50-cal-machine-gun-5006cff7b57249fbb2ac7cc64cb9af72)
+- GMW: "H&K 40mm Grenade Launcher (low-poly)" by ScurvyWoof (https://sketchfab.com/3d-models/hk-40mm-grenade-launcher-low-poly-e17e812355b44412ab92b78fae667ad3)
+See the notes in model/third_party.
+
 --------------------------------------------------------------------------------
 
 Arma Public License (APL)

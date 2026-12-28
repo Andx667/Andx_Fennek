@@ -14,7 +14,7 @@ bpy.context.view_layer.update()
 # same order every time: the textures of the guns depend on it
 _w=sorted((o for o in set(O)-_e0 if o.type=='MESH'),key=lambda o:o.name); attach(mount,*[o.name for o in _w])
 for o in _w: col.objects.unlink(o); WPN.objects.link(o)
-point('Muzzle_MG3',(tx,y0+.79,Z0),mount,L90); point('Muzzle_M2',(tx,y0+1.27,Z0),mount,L90)
+point('Muzzle_MG3',(tx,y0+.79,Z0),mount,L90); point('Muzzle_M2',(tx,y0+1.198,Z0),mount,L90)
 # fitted camouflage cover: hull skin lifted 4 cm, open around everything that must stay free
 COVER=mat('Camo_Cover',(.08,.11,.05),.95); bpy.context.view_layer.update()
 def aabb(pats,g):

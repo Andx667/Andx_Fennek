@@ -6,6 +6,18 @@ GenericEntity : "{EFC76BFD1984F44D}Prefabs/Weapons/Core/Cannon_base.et" {
     "{1A619AD876DD71BE}Sounds/Weapons/Attachments/Underbarrel/M203/Weapons_Attch_Underbarrel_M203_Shot.acp" "{310B4870AE881477}Sounds/Weapons/HeavyWeapons/M242/Weapons_HeavyWeapons_M242_Handling.acp"
    }
   }
+  Andx_FennekGunComponent "{52E4E7C22EE3824C}" {
+   m_iRounds 10
+   m_fRoundPitch 0.0455
+   m_fFirstRound 0.02
+   m_sBeltPath "0.022 0.083 0.12 0.0115 0.083 0.12 0.0009 0.0831 0.12 -0.0097 0.0831 0.12 -0.0201 0.0831 0.12 -0.03 0.083 0.12 -0.0377 0.0831 0.12 -0.0431 0.0835 0.12 -0.0493 0.0837 0.12 -0.0589 0.083 0.12 -0.0749 0.081 0.12 -0.1008 0.0773 0.12 -0.1347 0.0724 0.12 -0.1712 0.0667 0.12 -0.2052 0.0605 0.12 -0.2313 0.0543 0.12 -0.2473 0.0483 0.12 -0.2568 0.0422 0.12 -0.263 0.0358 0.12 -0.2692 0.0287 0.12 -0.2786 0.0207 0.12 -0.2912 0.0118 0.12 -0.3049 0.0021 0.12 -0.3196 -0.0084 0.12 -0.3353 -0.0195 0.12 -0.352 -0.0314 0.12 -0.37 -0.0441 0.12 -0.3893 -0.0579 0.12 -0.4095 -0.0722 0.12 -0.4298 -0.0867 0.12 -0.4498 -0.1008 0.12 -0.4694 -0.1147 0.12 -0.4889 -0.1286 0.12 -0.5085 -0.1425 0.12 -0.5281 -0.1564 0.12 -0.5477 -0.1703 0.12"
+   m_fSlide 0.022
+   m_fBarrelTravel 0
+   m_fBoltTravel 0
+   m_fHandleTravel 0
+   m_fCoverAngle 70
+   m_fShotTime 0.13
+  }
   MeshObject "{CFBAA4B701F95D69}" {
    Object "{EAD8E1501CF28923}Assets/Vehicles/Wheeled/Fennek/Weapons/Fennek_GMW.xob"
   }
@@ -27,26 +39,26 @@ GenericEntity : "{EFC76BFD1984F44D}Prefabs/Weapons/Core/Cannon_base.et" {
       CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
        EffectPosition EntitySlotInfo "{513A938439231378}" {
         PivotID ""
-        Offset 0.05 0.08 0
+        Offset 0.05 0.08 0.05
        }
       }
       SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
        EffectPosition EntitySlotInfo "{C9B3271BB85B5D32}" {
         PivotID ""
-        Offset 0 0.08 0.68
+        Offset 0 0.08 0.709
        }
       }
      }
      MuzzleEndPositions {
       PointInfo "{B80A64F4B6CFB9BF}" {
        PivotID ""
-       Offset 0 0.08 0.68
+       Offset 0 0.08 0.709
       }
      }
      ProjectileSpawnPositions {
       PointInfo "{50F64C476EC435CA}" {
        PivotID ""
-       Offset 0 0.08 0.68
+       Offset 0 0.08 0.709
       }
      }
      ChamberedAmmo 0
@@ -68,6 +80,12 @@ GenericEntity : "{EFC76BFD1984F44D}Prefabs/Weapons/Core/Cannon_base.et" {
      MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
       PivotID ""
       Enabled 1
+     }
+     WeaponAimModifiers {
+      SCR_RecoilForceAimModifier "{99E6BEBEE83CCCF0}" : "{B6B1CBED54821D6D}Prefabs/Weapons/Core/Configs/AimModifiers/RecoilForceAimModifier_MountedM60.conf" {
+       m_vRotationOffset 0.05 0.14 0
+       m_vDirectionBias 0 0.12 0
+      }
      }
      MagazineTemplate "{DA2CAAD9E28946A1}Prefabs/Vehicles/Wheeled/Fennek/Weapons/Magazine_Fennek_40x53_32rnd.et"
     }

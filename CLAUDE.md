@@ -96,6 +96,9 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - The game's reloading needs hands on the gun; a remote station needs its own loader (`Andx_FennekLoaderComponent`).
 - An ammunition vehicle only hands out items it has in stock, never magazines of the mod.
 - The engine refuses replicated grenades in automatic weapons.
+- The guns are built apart from the vehicle: `model/build_guns.sh`, a minute for all four. They are models by other artists (CC BY 4.0, `model/third_party`): name them wherever the mod is published.
+- Belts run through `belt_path()` in `model/fennek_guns.py`, one way per station. The model lies in the pose of the FLW 200, `Andx_FennekGunComponent` puts it on the way of the 1530. Muzzle points come from the manifest, so change only the model.
+- The loader empties the gun as soon as it starts. Whatever shows the ammunition has to keep the old belt until it is taken out.
 
 **Multiplayer (tested on a local dedicated server with one client, 2026-12-27)**
 - The server decides. Replicate the state (`RplProp`), not the parts: each machine creates attached parts itself, and late joiners get the same result.
@@ -144,7 +147,7 @@ What can be carried over:
 | Generator helpers (`guid`, `meta`, `emat`, `surface`, `context`, `light`, `door`, `axle`) and link check | `tools/build_addon.py`; one long file, split helpers from vehicle data when reusing it |
 | Workbench control and import | `tools/workbench.py`, `Andx_FennekNetApi.c` |
 | Export, baking, textures, camouflage pattern, checks for collisions of moving parts | `model/` |
-| FLW 200, MG3, MG5, M2, GMW with sight and loader | `Turret`, `Weapons`, `Andx_FennekSightComponent`, `Andx_FennekLoaderComponent` |
+| FLW 200, MG3, MG5, M2, GMW with sight, loader and moving parts | `Turret`, `Weapons`, `Andx_FennekSightComponent`, `Andx_FennekLoaderComponent`, `Andx_FennekGunComponent`; the guns are CC BY 4.0 |
 | Plates, tactical signs, tape, camouflage, winch, reversing camera, convoy marker | components in `Scripts/Game/Fennek` |
 
 These scripts have the Fennek's names, bones and sizes built in. Two mods with the same class names clash, so rename them in a copy; with a third vehicle a shared base mod would be worth considering.

@@ -12,7 +12,7 @@ SEE WITHOUT BEING SEEN
 - Two ground sensors that watch a road for you and report number, category, speed and direction of passing vehicles (1A1 and 1A2)
 
 FIGHT IF YOU HAVE TO
-- Remote weapon station with 40 mm grenade launcher (GMW), MG3, MG5 or M2
+- Remote weapon station with 40 mm grenade launcher (GMW), MG3, MG5 or M2. The belt moves with every shot, and loading is animated
 - Sight with range setting and thermal camera. Laser rangefinder on the FLW 200
 - Six smoke launchers
 
@@ -61,12 +61,18 @@ REQUIRED MOD
 Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
 
 MADE WITH AI
-Most of this mod was made by an AI, Claude by Anthropic: the 3D model, the textures, the scripts and the texts. It built the model from scratch, following reference photos of the real vehicle. No existing 3D model was used. Andx directed the work, made the decisions and tested it in the game.
+Most of this mod was made by an AI, Claude by Anthropic: the 3D model, the textures, the scripts and the texts. It built the model from scratch, following reference photos of the real vehicle. Only the four guns are based on models by other artists, see Credits. Andx directed the work, made the decisions and tested it in the game.
 
 THANKS TO THE BUNDESWEHR MOD
 Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Fennek its faction, its crew and the commander's map screen. The Fennek uses these parts from their mod and contains none of its files.
 
 CREDITS
-Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger.
+Project by Andx. Guns based on these models, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and changed:
+- MG3: "Mg3 Machine Gun" by kingstonlee96, https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2
+- MG5: "low-poly HK MG5" by DU1701, https://sketchfab.com/3d-models/low-poly-hk-mg5-ca249a577a5744b8bc7e16ff063a6e5e
+- M2: "M2 Browning .50 Cal Machine Gun" by haoliu95, https://sketchfab.com/3d-models/m2-browning-50-cal-machine-gun-5006cff7b57249fbb2ac7cc64cb9af72
+- GMW: "H&K 40mm Grenade Launcher (low-poly)" by ScurvyWoof, https://sketchfab.com/3d-models/hk-40mm-grenade-launcher-low-poly-e17e812355b44412ab92b78fae667ad3
+
+Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Weapon functions, sounds and effects come from Arma Reforger.
 
 Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, KNDS or the Bundeswehr.
