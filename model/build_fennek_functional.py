@@ -260,3 +260,4 @@ for c in(WPN,COV,A2C,ROLE):
     for o in c.objects: o.hide_set(True)
 print('TRIS',tri,'interior',ti,'objects',len(O),'pivots',len(PIV.objects))
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(_h,'fennek_functional.blend'))
+import sys; sys.path.insert(0,_h); import no_user_name; no_user_name.clean(os.path.join(_h,'fennek_functional.blend'))

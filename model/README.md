@@ -21,6 +21,8 @@ Blender scripts, the two main Blender files and the checks. How the mod works is
 | Mirrors | `mirror_panes.py` adds the panes to the manifest |
 | Plain colours | `make_palette_texture.py export/Textures` after every export, before the other textures |
 
+Blender writes the path of the documents folder, and with it the Windows user name, into every file it saves. The builds of the two `.blend` files in git take it out with `no_user_name.py`. After saving one of them by hand, run that script on it before committing.
+
 ## Surfaces
 `bake_surface.py` runs after every export. It gives every part its own place on one of two 4096 sheets and writes the `.fbx` files again.
 
