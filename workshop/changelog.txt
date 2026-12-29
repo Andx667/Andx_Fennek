@@ -1,3 +1,6 @@
+1.5.0
+- New tactical sign to choose in the World Editor: FDGO Ultras
+
 1.4.0
 - The vehicle looks better up close on all versions: new headlamps, mirrors, door hinges and handles, wipers, window rubber, winch, towing and lifting eyes, bins, smoke dischargers, wheel nuts and tyre tread
 - Sharper paint on the whole outside

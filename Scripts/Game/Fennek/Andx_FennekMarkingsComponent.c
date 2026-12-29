@@ -13,7 +13,8 @@ enum Andx_EFennekSymbol
 	Signals,
 	Medical,
 	Supply,
-	Headquarters
+	Headquarters,
+	FDGOUltras
 }
 
 enum Andx_EFennekEchelon

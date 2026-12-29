@@ -79,6 +79,7 @@ class Andx_FennekSignTable
 		s_mMaterials.Insert("Symbol_ArmouredRecon", "{A7E1CE5FB1B536F6}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_ArmouredRecon.emat");
 		s_mMaterials.Insert("Symbol_Artillery", "{97FAA6723451D51D}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Artillery.emat");
 		s_mMaterials.Insert("Symbol_Engineers", "{144412E3AD6CCA73}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Engineers.emat");
+		s_mMaterials.Insert("Symbol_FDGOUltras", "{FD636F4825DF486F}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_FDGOUltras.emat");
 		s_mMaterials.Insert("Symbol_Frame", "{25242B04A1537FAF}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Frame.emat");
 		s_mMaterials.Insert("Symbol_Headquarters", "{46E776C37D933F1D}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Headquarters.emat");
 		s_mMaterials.Insert("Symbol_Infantry", "{E93B35D1C4A64BC3}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Infantry.emat");
@@ -135,6 +136,7 @@ class Andx_FennekSignTable
 		s_mMaterials.Insert("Symbol_ArmouredRecon_Dark", "{814B03B491F65485}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_ArmouredRecon_Dark.emat");
 		s_mMaterials.Insert("Symbol_Artillery_Dark", "{E4917E64B7D00E92}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Artillery_Dark.emat");
 		s_mMaterials.Insert("Symbol_Engineers_Dark", "{C4E00A4601280406}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Engineers_Dark.emat");
+		s_mMaterials.Insert("Symbol_FDGOUltras_Dark", "{06E2ED30016B36F2}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_FDGOUltras_Dark.emat");
 		s_mMaterials.Insert("Symbol_Frame_Dark", "{019DF29DA43B7E82}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Frame_Dark.emat");
 		s_mMaterials.Insert("Symbol_Headquarters_Dark", "{1CF7AB832997676C}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Headquarters_Dark.emat");
 		s_mMaterials.Insert("Symbol_Infantry_Dark", "{D62D65AA3CB11858}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_Infantry_Dark.emat");
