@@ -1,15 +1,14 @@
 The Fennek is the light armoured reconnaissance vehicle of the Bundeswehr. It carries a crew of three, a sensor that looks over cover and a remote weapon station.
 
 USER GUIDE: https://andx667.github.io/Andx_Fennek/
-All vehicles, how to use them, and separate parts for players, Game Masters and mission makers.
 
-This mod was made with major contributions from AI. See "Made with AI" below.
+Made with major contributions from AI, see below.
 
 SEE WITHOUT BEING SEEN
 - Sensor mast rises up to 0.88 m above the roof and stops at any height
-- Sensor with day camera, thermal camera, four zoom steps up to 20x (JFST 28x) and laser rangefinder. It shows direction, distance and map grid of the target
+- Sensor with day and thermal camera, zoom up to 20x (JFST 28x) and laser rangefinder. It shows direction, distance and map grid of the target
 - Set the sensor up on a tripod up to 40 m from the vehicle and watch its picture from inside
-- Two ground sensors that watch a road for you and report number, category, speed and direction of passing vehicles (1A1 and 1A2)
+- Two ground sensors report number, category, speed and direction of passing vehicles (1A1 and 1A2)
 
 FIGHT IF YOU HAVE TO
 - Remote weapon station with 40 mm grenade launcher (GMW), MG3, MG5 or M2. The belt moves with every shot, and loading is animated
@@ -18,13 +17,11 @@ FIGHT IF YOU HAVE TO
 
 A VEHICLE TO LIVE IN
 - Detailed interior with instruments, radios and live pictures of sensor and weapon sight on the consoles
-- Live reversing camera for the driver, on the JFST a thermal one with lines for the width of the vehicle
-- Live picture in all four side mirrors
+- Live reversing camera (JFST: thermal) and live picture in all four side mirrors
 - Commander and gunner can look out of their roof hatches
 - Working winch: pull yourself out or tow another vehicle
-- Convoy marker at the rear with its own light for night drives
-- Attach or remove camouflage during the game: fabric cover, leaves or conifer branches (Tropentarn: fabric cover only)
-- Mesh covers against reflections on the windows, also to attach and remove
+- Lit convoy marker at the rear for night drives
+- Attach or remove during the game: fabric cover, leaves or conifer branches (Tropentarn: fabric cover only), mesh covers against reflections on the windows
 - Olive tape to cover the white number plates
 
 VARIANTS
@@ -35,11 +32,11 @@ VARIANTS
 - All of them also camouflaged with cut branches: leaves or conifer
 
 HOW TO GET ONE
-Game Master: open the entity browser and filter for vehicles and modded content. The text search does not find the Fennek. It is listed under the Bundeswehr faction of the Bundeswehr Mod.
+Game Master: filter the entity browser for vehicles and modded content, faction Bundeswehr. The text search does not find the Fennek.
 
 FOR MISSION MAKERS
 Number plate and tactical sign (symbol, unit size, text) can be changed for each vehicle in the World Editor: component Andx_FennekMarkingsComponent. The paint can be replaced there too. A green night sight and a laser rangefinder for the KMW 1530 can be switched on: component Andx_FennekOptionsComponent.
-Conflict: heavy vehicle depots offer six variants when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+Conflict: heavy vehicle depots offer six variants when the Bundeswehr is a side in the scenario. This mod brings no scenario of its own.
 
 KEYS (DEFAULT)
 - Page Up / Page Down: range
@@ -58,13 +55,13 @@ SOURCE AND BUG REPORTS
 GitHub: https://github.com/Andx667/Andx_Fennek
 
 REQUIRED MOD
-Bundeswehr Mod (about 4 GB). The commander's map screen uses its battle management system.
+Bundeswehr Mod (about 4 GB)
 
 MADE WITH AI
-Most of this mod was made by an AI, Claude by Anthropic: the 3D model, the textures, the scripts and the texts. It built the model from scratch, following reference photos of the real vehicle. Only the four guns are based on models by other artists, see Credits. Andx directed the work, made the decisions and tested it in the game.
+Most of this mod was made by an AI, Claude by Anthropic: 3D model, textures, scripts and texts, following reference photos of the real vehicle. Only the four guns are based on models by other artists, see Credits. Andx directed the work, made the decisions and tested it in the game.
 
 THANKS TO THE BUNDESWEHR MOD
-Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Fennek its faction, its crew and the commander's map screen. The Fennek uses these parts from their mod and contains none of its files.
+Many thanks to the BWmod team. Their mod gives the Fennek its faction, its crew and the commander's map screen. The Fennek contains none of its files.
 
 CREDITS
 Project by Andx. Guns based on these models, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and changed:
