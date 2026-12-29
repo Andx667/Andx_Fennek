@@ -1,0 +1,7 @@
+MatPBRBasic {
+ BCRMap "{A2A935D051FEC81B}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_FDGOUltras_BCA.edds"
+ OpacityMap "{0218D72003585400}Assets/Vehicles/Wheeled/Fennek/Data/Signs/Symbol_FDGOUltras_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

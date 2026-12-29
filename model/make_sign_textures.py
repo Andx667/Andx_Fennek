@@ -34,6 +34,13 @@ sym('None', None); sym('Frame', lambda d: None); sym('Recon', slash); sym('Armou
 sym('Artillery', lambda d: d.ellipse((*p(-17, 17), *p(17, -17)), fill=255)); sym('Engineers', lambda d: (line(d, (-45, 22), (45, 22)), line(d, (-45, 25), (-45, -25)), line(d, (0, 22), (0, -25)), line(d, (45, 25), (45, -25))))
 sym('AirDefence', lambda d: d.arc((*p(-87, 5), *p(87, -130)), 180, 360, fill=255, width=L)); sym('Signals', lambda d: line(d, (-87, 62), (0, -20), (0, 20), (87, -62)))
 sym('Medical', lambda d: (line(d, (-87, 0), (87, 0)), line(d, (0, 62), (0, -62)))); sym('Supply', lambda d: line(d, (-87, -38), (87, -38))); sym('Headquarters', lambda d: line(d, (-87, 38), (87, 38)))
+def fdgo(d):
+    """'FDGO Ultras': bar on the left, double lines, two lines of text. Its mark on top is the unit size Company"""
+    d.rectangle((*p(-100, 75), *p(100, -75)), fill=0); d.rectangle((*p(-90, 65), *p(90, -65)), outline=255, width=5 * P); d.rectangle((*p(-90, 65), *p(-75, -65)), fill=255)
+    for y in (52, -47): d.rectangle((*p(-75, y), *p(90, y - 5)), fill=255)
+    f = ImageFont.truetype('bahnschrift.ttf', 40 * P); f.set_variation_by_name('Bold')
+    for t, y in (('FDGO', 20), ('Ultras', -20)): d.text(p(7.5, y), t, font=f, fill=255, anchor='mm')
+sym('FDGOUltras', fdgo)
 def ech(name, dots=0, bars=0):
     im = Image.new('L', (100 * P, 30 * P)); d = ImageDraw.Draw(im); n = dots or bars
     for i in range(n):

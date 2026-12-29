@@ -74,6 +74,8 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 
 `None` removes the sign completely if you also set the echelon to `None` and clear both texts.
 
+`FDGOUltras` is the sign of the FDGO Ultras. The mark on top of it is the unit size `Company`. With both texts empty it looks like the original.
+
 ### Echelons
 
 ![All unit sizes](images/echelons.png)
