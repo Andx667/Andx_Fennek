@@ -1,6 +1,6 @@
 """Copy exported models, lamp surfaces and textures into the addon.
 
-Usage: python tools/sync_assets.py [export folder]   (default: ../fennek/export next to this repo)
+Usage: python tools/sync_assets.py [export folder]   (default: model/export)
 """
 import filecmp
 import shutil
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "fennek" / "export"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "model" / "export"
 DST = ROOT / "Assets" / "Vehicles" / "Wheeled" / "Fennek"
 FILES = {
     "Fennek_Body.fbx": "",

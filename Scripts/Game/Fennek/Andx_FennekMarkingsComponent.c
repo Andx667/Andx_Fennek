@@ -59,8 +59,11 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "0", uiwidget: UIWidgets.CheckBox, desc: "Black instead of white, for light paint", category: "Tactical sign")]
 	protected bool m_bDarkSign;
 
-	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of this vehicle, empty = standard", params: "emat", category: "Paint")]
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of wheels, weapon station, kits and sensor, empty = standard", params: "emat", category: "Paint")]
 	protected ResourceName m_sPaint;
+
+	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of the hull, empty = standard. It has a texture sheet of its own", params: "emat", category: "Paint")]
+	protected ResourceName m_sHullPaint;
 
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Paint of the wheel rims, empty = like the vehicle. Only used together with Paint", params: "emat", category: "Paint")]
 	protected ResourceName m_sWheelPaint;
@@ -181,8 +184,8 @@ class Andx_FennekMarkingsComponent : ScriptComponent
 		if (m_bPlateTaped && !m_sTape.IsEmpty())
 			remap += string.Format("$remap 'Number_Plate' '%1';", m_sTape);
 
-		if (!m_sPaint.IsEmpty())
-			remap += string.Format("$remap 'Paint_Exterior' '%1';", m_sPaint);
+		if (!m_sHullPaint.IsEmpty())
+			remap += string.Format("$remap 'Paint_Hull' '%1';", m_sHullPaint);
 
 		if (!m_sSensorScreen.IsEmpty())
 			remap += string.Format("$remap 'Screen_Thermal' '%1';", m_sSensorScreen);

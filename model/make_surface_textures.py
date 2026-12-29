@@ -1,5 +1,5 @@
 """Surfaces of the whole vehicle from the maps of bake_surface.py: worn paint, scuffed plastic, rubber, cloth, dirt in recesses, rounded edges.
-Usage: python make_surface_textures.py <output folder> [Ext] [Int]
+Usage: python make_surface_textures.py <output folder> [Hull] [Ext] [Int]
 <sheet>_BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading of everything, _MCR tint for painted parts (grey = no change),
 _MASK red = bare metal (Int: also felt and lining), green = leather, blue = cloth (Int) or rubber (Ext), _VFX where dust and mud may lie."""
 import sys, os, json
@@ -27,7 +27,7 @@ WHAT = {'Rubber_Black': 'rubber', 'Dark_Steel': 'coat', 'Steel': 'metal', 'Scree
 COLOUR = {'Interior_Green': (.040, .054, .030), 'Interior_Paint': (.36, .385, .345), 'Interior_Liner': (.22, .225, .215), 'Hose_Blue': (.012, .045, .20), 'Rubber_Black': (.017, .017, .0175)}      # the plain swatches were too bright and pure
 srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.clip(c, 1e-6, 1) ** (1 / 2.4) - .055)
 def put(name, *ch): Image.fromarray((np.dstack(ch) * 255).round().clip(0, 255).astype('uint8'), 'RGBA' if sum(c.shape[2] if c.ndim == 3 else 1 for c in ch) == 4 else 'RGB').save(os.path.join(OUT, 'Fennek_%s.tif' % name), compression='tiff_lzw')
-for S in [a for a in sys.argv[2:]] or ['Ext', 'Int']:
+for S in [a for a in sys.argv[2:]] or ['Hull', 'Ext', 'Int']:
     G = 4096 if S == 'Int' else 2048      # the cabin is seen from half a metre: masks and tint in full size, or chips and dirt have steps
     A, B, Q = (Image.open(os.path.join(H, 'export', 'surf_%s_%s.png' % (S, k))).convert('RGB') for k in 'ABN'); blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r)); ch = lambda im, i: np.asarray(im.getchannel(i), F) / 255
     As = blur(A, .8); dent, edge, wide = ch(As, 0), ch(As, 1), ch(blur(A, 2.5), 2); soft = ch(blur(A, 4), 1); ident = np.asarray(B.getchannel(0).filter(ImageFilter.ModeFilter(5)), F); ident = np.floor(ident / 255 * 50).astype(int); hgt, up = ch(B, 1) * 2.2, ch(B, 2) * 2 - 1
@@ -46,12 +46,13 @@ for S in [a for a in sys.argv[2:]] or ['Ext', 'Int']:
     d = dirt[..., None]; col = col * (1 - d) + np.array([.026, .022, .016], F) * d; rough = rough * (1 - dirt) + .90 * dirt; metal = metal * (1 - dirt)
     u = (dust * np.where(K('gloss'), .15, np.where(K('felt', 'wall'), .55, .8)))[..., None] * (.55 if inside else .7); col = col * (1 - u) + np.array([.155, .130, .095], F) * u; rough = rough * (1 - u[..., 0]) + .93 * u[..., 0]; metal = metal * (1 - u[..., 0])
     col = col * (1 - .35 * wide[..., None])
-    put(S + '_BCR', srgb(col), np.clip(rough, .05, 1))
+    if S != 'Hull': put(S + '_BCR', srgb(col), np.clip(rough, .05, 1))
     # normals (the game reads green downwards): rounded edges from the bake, grain by kind of surface, chips are dents
     q = np.asarray(Q, F) / 255 * 2 - 1; g_ = np.where(paint, .16, L(11)); h = fine * .5 * g_ + grit * .35 * g_ - worn * .55; h = h.astype(F); dy, dx = np.gradient(h); nz = np.maximum(q[..., 2], .25); nx, ny = q[..., 0] / nz - dx * .5, q[..., 1] / nz + dy * .5; ln = np.sqrt(nx * nx + ny * ny + 1)
     empty = np.asarray(B.convert('L'), F) == 0; nx[empty] = ny[empty] = 0; occl = np.clip(1 - .55 * dent - .75 * wide, .12, 1)
     put(S + '_NMO', nx / ln * .5 + .5, -ny / ln * .5 + .5, np.where(paint, 0, np.clip(metal, 0, 1)), occl)
-    flat = np.ones((N, N), F); put(S + '_Metal_NMO', flat * .5, flat * .5, np.where(paint, 0, np.clip(metal, 0, 1)), flat); f_ = os.path.join(OUT, 'Fennek_%s_Metal_NMO.tif' % S); Image.open(f_).resize((1024, 1024), Image.BOX).save(f_, compression='tiff_lzw')      # layer 1 only needs the metal, the rest is global
+    flat = np.ones((N, N), F)      # only for plain-colour parts, the hull has none on its sheet
+    if S != 'Hull': put(S + '_Metal_NMO', flat * .5, flat * .5, np.where(paint, 0, np.clip(metal, 0, 1)), flat); f_ = os.path.join(OUT, 'Fennek_%s_Metal_NMO.tif' % S); Image.open(f_).resize((1024, 1024), Image.BOX).save(f_, compression='tiff_lzw')      # layer 1 only needs the metal, the rest is global
     # painted parts: tint around the middle grey
     m = np.ones((N, N, 3), F) * .5; m += (.010 * cloud + .008 * blot + .006 * grit)[..., None]; m += (soft * .055)[..., None]; k = (dirt * .55)[..., None]; m = m * (1 - k) + np.array([.27, .26, .245], F) * k; k = (dust * .55)[..., None]; m = m * (1 - k) + np.array([.565, .55, .525], F) * k      # the game multiplies strongly: small steps
     Image.fromarray((np.dstack([m, np.clip(.5 + .22 * dust + .12 * dirt - .10 * worn, 0, 1)]) * 255).round().clip(0, 255).astype('uint8'), 'RGBA').resize((G, G), Image.BOX).save(os.path.join(OUT, 'Fennek_%s_MCR.tif' % S), compression='tiff_lzw')

@@ -1,6 +1,6 @@
 """Write import settings, materials, animations and prefabs of the addon.
 
-Usage: python tools/build_addon.py [export folder]   (default: ../fennek/export next to this repo)
+Usage: python tools/build_addon.py [export folder]   (default: model/export)
 Reads manifest.json from the export folder. Every ID is derived from the file path, so a rerun never changes one.
 Structure follows Bohemia's SampleMod_NewCar (Arma Public License, see ORIGIN.md).
 """
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "fennek" / "export"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "model" / "export"
 MAN = json.loads((SRC / "manifest.json").read_text())
 A = "Assets/Vehicles/Wheeled/Fennek"
 P = "Prefabs/Vehicles/Wheeled/Fennek"
@@ -81,9 +81,9 @@ def emat(name, cls="MatPBRBasic", folder="Data", **props):
     return path
 
 
-# Every part has its own place on one of two sheets, the second UV set (see model/bake_surface.py): Ext outside, Int in the cabin.
-SHEET_METRES = {"Ext": 14.8, "Int": 6.95}      # 4096 / pixels per metre ("others") in export/logs/surface.txt
-SOFT_METRES = 11.7      # the same for "soft parts": felt, cloth and leather, which get less room
+# Every part has its own place on one of three sheets, the second UV set (see model/bake_surface.py): Hull the painted parts of the body, Ext everything else outside, Int the cabin.
+SHEET_METRES = {"Hull": 9.14, "Ext": 10.27, "Int": 7.01}      # 4096 / pixels per metre ("others") in export/logs/surface.txt
+SOFT_METRES = 11.80      # the same for "soft parts": felt, cloth and leather, which get less room
 SHARED = {"steel": ("{FA742FE6A11B2766}Assets/_SharedData/Metal/ST_Steel_Base_01_BCR.edds", "{C2AC9474786C75F8}Assets/_SharedData/Metal/ST_Steel_Base_01_NMO.edds"),
           "leather": ("{2C2411924177AC7B}Assets/_SharedData/Fabric/ST_Leather_01_BCR.edds", "{D6F07D5F999E24BB}Assets/_SharedData/Fabric/ST_Leather_01_N.edds"),
           "cloth": ("{83D6368ED58C1925}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_BCR.edds", "{BB0E8D1C0CFB4BBB}Assets/_SharedData/Fabric/ST_Fabric_SyntheticGrid01_1m_NMO.edds"),
@@ -111,7 +111,8 @@ def surface(sheet, seed, base, dirt, mud, rough, over=None, shade=1.0, tint=True
 
 PAINTS = ("Flecktarn", "Green", "Tropentarn", "Winter")
 for p in PAINTS:
-    emat("Paint_Exterior" if p == "Flecktarn" else f"Paint_{p}", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "paint" + p, (f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO"), 0.11, 0.2, 1.3, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
+    for sheet, name, seed in (("Ext", "Paint_Exterior" if p == "Flecktarn" else f"Paint_{p}", "paint"), ("Hull", "Paint_Hull" if p == "Flecktarn" else f"Paint_Hull_{p}", "hull")):
+        emat(name, "MatPBRMulti", DisablePriorityProbes=1, **surface(sheet, seed + p, (f"Fennek_Paint_{p}_BCR", "Fennek_Paint_NMO"), 0.11, 0.2, 1.3, {2: ("steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5)}))
 RUBBER = {4: ("rubber", "0.045 0.045 0.045", 2 * SHEET_METRES["Ext"], 1.2, 0, 0.25)}
 emat("Vehicle_Parts", "MatPBRMulti", DisablePriorityProbes=1, **surface("Ext", "parts", ("Fennek_Ext_BCR", "Fennek_Ext_Metal_NMO"), 0.2, 0.25, 1.1, RUBBER, tint=False))
 # no dust on glass, mirrors, guns and the plain-colour parts of weapon stations and sensors: the layer turns black parts brown
@@ -152,9 +153,10 @@ for s in ("Weapon", "Thermal"):
 for n, a, z in (("Window_Mesh", 1, 10), ("Window_Mesh_In", 0.42, -10)):
     emat(n, BCRMap=tex("Fennek_Window_Mesh_BCA"), OpacityMap=tex("Fennek_Window_Mesh_A"), Sort="translucent", BlendMode="AlphaBlend", SortBias=z, AlphaMul=a, ZWrite=0, CastShadow=0, SpecularMul=0.2)
 emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
+emat("Lamp_Glass", "MatPBRBasicGlass", Color="0.85 0.88 0.88 1", ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=0.12, BlendMode="AlphaBlend", RoughnessScale=0.1, DielectricReflectance=0.05, FresnelPower=2.5, FresnelBias=0.05)      # clear glass of the headlamps, only close up
 LAMPS = {"Lamp_White": "1 0.95 0.86 0", "Lamp_Red": "1 0.05 0.04 0", "Lamp_Amber": "1 0.35 0.04 0"}
 for n, c in LAMPS.items():
-    emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=2.5, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
+    emat(n, folder="Lights/Data", Color=c[:-1] + "1", Emissive=c, EmissiveLV=2.5, EmissiveAbsoluteLV=0, RoughnessScale=0.2, **(dict(Sort="translucent", BlendMode="AlphaBlend", AlphaMul=0.12, CastShadow=0) if n == "Lamp_White" else {}))      # white: the lamp behind it shows while it is off
 # signs: one material per character or symbol; the vehicle's sign component assigns them
 SIGN = {t.stem[:-4]: emat(t.stem[:-4], folder="Data/Signs", BCRMap=tex(f"Signs/{t.stem}"), OpacityMap=tex(f"Signs/{t.stem[:-4]}_A"), Sort="translucent", BlendMode="AlphaBlend", RoughnessScale=0.8)
         for t in sorted((ROOT / A / "Data/Signs").glob("*_BCA.tif"))}
@@ -185,7 +187,7 @@ class Andx_FennekSignTable
 	{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Floor", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Mirror", "Screen_Weapon", "Screen_Thermal", "Glass")}
+MATERIAL = {m: f"{A}/Data/{m}.emat" for m in ("Paint_Exterior", "Paint_Hull", "Lamp_Glass", "Paint_Exterior_Int", "Vehicle_Parts", "Vehicle_Parts_Int", "Vehicle_Parts_Floor", "Vehicle_Parts_Clean", "Vehicle_Lens", *(f"Gun_{g}" for g in GUNS), "Number_Plate", "Wreck_Burnt", "Markings", "Camo_Cover", "Window_Mesh", "Window_Mesh_In", "Interior_Panels", "Screen_Rear", "Mirror", "Screen_Weapon", "Screen_Thermal", "Glass")}
 MATERIAL["Screen_BMS"] = f"{A}/Data/Screen_Off.emat"      # the prefab puts the live picture of the Bundeswehr Mod on it
 MATERIAL.update({"Sign_Symbol": SIGN["Symbol_Recon"], "Sign_Echelon": SIGN["Echelon_Company"], "Sign_Left1": SIGN["Sign_Blank"], "Sign_Left2": SIGN["Sign_4"],
                  "Sign_Right1": SIGN["Sign_L"], "Sign_Right2": SIGN["Sign_3"], "Sign_Right3": SIGN["Sign_Blank"], **{f"Plate_Digit{i}": SIGN[f"Plate_{i}"] for i in range(1, 7)}})
@@ -2501,13 +2503,13 @@ def variant(name, title, paint=None, gun=None, role=None, camo=None):
     paint_block = f'''  MeshObject "{{51DAA09FEFBFC0E7}}" {{
    Materials {{
     MaterialAssignClass {I("variant" + name)} {{
-     SourceMaterial "Paint_Exterior"
-     AssignedMaterial {ref(f"{A}/Data/Paint_{paint}.emat")}
+     SourceMaterial "Paint_Hull"
+     AssignedMaterial {ref(f"{A}/Data/Paint_Hull_{paint}.emat")}
     }}
    }}
   }}
 ''' if paint else ""
-    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_bDarkSign {int(paint in ("Tropentarn", "Winter"))}'] if paint else []) + (
+    marks = ([f'm_sPaint {ref(f"{A}/Data/Paint_{paint}.emat")}', f'm_sHullPaint {ref(f"{A}/Data/Paint_Hull_{paint}.emat")}', f'm_bDarkSign {int(paint in ("Tropentarn", "Winter"))}'] if paint else []) + (
         [f'm_sWheelPaint {ref(f"{A}/Data/Paint_Green.emat")}'] if paint == "Winter" else []) + (      # nobody paints rims white
         [f"m_eSymbol {SYMBOLS[role]}"] if role in SYMBOLS else []) + (
         [f'm_sSensorScreen {ref(f"{A}/Data/Screen_Off.emat")}'] if role in ("PI", "PIA2") else [])      # no sensor, no thermal picture

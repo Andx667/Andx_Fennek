@@ -4,7 +4,7 @@
 
 Start the Workbench freshly first (tools/workbench.py start); set REFORGER_TOOLS and REFORGER_GAME if it is not in the
 default Steam folder. Opening the world a second time in the same session crashes the Workbench, so the script only opens it
-if no game is running. Needs Pillow and pwsh, and finds Andx_Fennek next to the folder "fennek".
+if no game is running. Needs Pillow and pwsh.
 """
 import math
 import re
@@ -16,7 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent / "Andx_Fennek"
+ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import workbench as wb
 
@@ -139,7 +139,7 @@ WEAPON = lens((-1.7, 3.9, 2.85), (.45, .75, 2.18), 62)
 GUIDE = {
     "mast": ("Fennek_1A1", lens((-7.6, 4.6, 1.9), (-.35, -.35, 1.75), 42), "Fennek_Mast_Lift 1", 7),
     "hatches": ("Fennek_1A1", lens((-3.9, 5.7, 4.0), (-.10, .75, 1.35), 40), "Fennek_Hatch_Driver 1 Fennek_Hatch_Left 1 Fennek_Hatch_Gunner 1", 2.5),
-    "doors": ("Fennek_1A1", lens((-4.4, -2.9, 1.75), (-.8, .75, 1.0), 40), "Fennek_Door_L 1", 2),
+    "doors": ("Fennek_1A1", lens((-4.4, -2.9, 1.75), (-.8, .75, 1.0), 40), "", 0),
     "reel": ("Fennek_1A1", lens((-2.0, -4.7, 1.5), (-.72, -2.4, .72), 45), "Fennek_Reel_Flap 1", 2.5),
     "sign": ("Fennek_1A1", lens((-1.35, 5.1, 1.35), (-.22, 2.75, .93), 60), "", 0),
     "weapon-gmw": ("Fennek_1A1", lens((-1.5, 3.2, 2.65), (.36, .45, 2.0), 66), "", 0),
@@ -163,6 +163,10 @@ def guide():
         put(variant, LAKE, camera)
         if signals:
             t("signal", signals, wait)
+        if name == "doors":      # the signal belongs to the server's door state
+            t("user", "-1.9 0 0.6", 1.5)
+            act("OpenVehicleDoor", 2.5)
+            t("user", "-60 0 -60")
         t("cam", camera, 1.5)
         image = shot(name)
         save(image, name, 1400, 875)
@@ -229,6 +233,7 @@ def extras():
         t("user", "-1.6 0 -4.5", 0.5)
         act("Carry tripod", 1)
         t("user", "-3.6 0 -6.9", 1.5)
+        act("Carry tripod", 1)      # "user" brings a new soldier, the one before has dropped it
         act("Put tripod down", 2)
         t("user", "-60 0 -60")
         t("cam", camera, 2)
@@ -256,6 +261,7 @@ def winch():
     t("user", "0.3 0 3.9", 1)
     act("Take winch hook", 1)
     t("user", "0.7 0 8.0", 1)
+    act("Take hook", 1)      # "user" brings a new soldier, the one before has dropped it
     act("Attach hook", 1.5)
     t("user", "-60 0 -60")
     t("cam", camera, 2)

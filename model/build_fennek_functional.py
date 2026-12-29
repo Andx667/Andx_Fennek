@@ -245,6 +245,9 @@ exec(compile(open(os.path.join(_h,'fennek_a2.py'),encoding='utf-8').read(),'fenn
 # ---- JFST, Pionier, MG5 ----
 exec(compile(open(os.path.join(_h,'fennek_roles.py'),encoding='utf-8').read(),'fennek_roles.py','exec'))
 
+# ---- close-up parts, only in the nearest detail level ----
+exec(compile(open(os.path.join(_h,'fennek_closeup.py'),encoding='utf-8').read(),'fennek_closeup.py','exec'),dict(globals()))
+
 # ---- timeline demo: frame 1 closed, 50 everything open, 100 closed ----
 sc.frame_start,sc.frame_end=1,100
 def demo(e,idx,val,path='rotation_euler'):

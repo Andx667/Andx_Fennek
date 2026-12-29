@@ -29,8 +29,8 @@ MatPBRMulti {
  DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
  DirtMaskMap "{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"
  DirtUVTransform MatUVTransform "{674CB193638FEEC3}" {
-  TilingU 10.36
-  TilingV 10.36
+  TilingU 7.19
+  TilingV 7.19
  }
  UVSrcMud "UV set 2"
  MudOpacity 0.2
@@ -41,7 +41,7 @@ MatPBRMulti {
  MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
  MudMaskMap "{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"
  MudUVTransform MatUVTransform "{602E112FADCDCB13}" {
-  TilingU 11.84
-  TilingV 11.84
+  TilingU 8.22
+  TilingV 8.22
  }
 }

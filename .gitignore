@@ -16,3 +16,10 @@ site/
 
 # working folder of the model scripts with reference photos, never in git (model/ is the copy that is)
 /fennek/
+
+# made by the model scripts, reference photos stay on this machine
+/model/export/
+/model/renders/
+/model/refs/*/
+/model/refs/*.jpg
+/model/refs/*.png
