@@ -1,4 +1,4 @@
-"""Places the game's cut branches on the hull: writes Andx_Fennek/tools/foliage.json, which build_addon.py turns into prefabs.
+"""Places the game's cut branches on the hull: writes tools/foliage.json, which build_addon.py turns into prefabs.
 Run: blender -b fennek_functional.blend -P place_foliage.py [-- A1 A2 ...]      (without versions: all)
 Positions follow the fitted cover, which already leaves windows, lamps and hatches free. Same result on every run."""
 import bpy, json, math, os, random, sys
@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import fennek_modes, check_foliage
-OUT = os.environ.get('FOLIAGE_OUT') or os.path.join(H, '..', 'Andx_Fennek', 'tools', 'foliage.json')
+OUT = os.environ.get('FOLIAGE_OUT') or os.path.join(H, '..', 'tools', 'foliage.json')
 C, G = 'Assets/Vegetation/Cuttings/', 'Assets/Clutter/Vegetation/Plant/'
 # model of the game: bounds (its x, y = along the stem, z), measured in the Workbench
 PLANT = {'{23019D56BAE0F496}' + C + 'Corylus_avellana_small_01.xob': ((-.69, -.55, -.27), (.66, 1.31, .77)), '{D748834B49391924}' + C + 'Carpinus_betulus_large_01.xob': ((-1.39, -.43, -.39), (1.51, 2.77, 1.62)),
@@ -42,7 +42,7 @@ class Keep:
     """everything that must stay free on one version of the vehicle"""
     def __init__(s, role, gun):
         fennek_modes.show(role, gun); a2 = fennek_modes.flw(role); out = fennek_modes.OUT[role] + ('Cover_', 'Bolt', 'Mark_') + tuple(g for g in fennek_modes.GUNS if g != gun + '_')
-        see = [o for o in O if o.type == 'MESH' and o.users_collection and not o.name.startswith(out)]; yaw, el = O['Pivot_FLW_Yaw' if a2 else 'Pivot_WS_Yaw'], O['Pivot_FLW_Elevation' if a2 else 'Pivot_WS_Elevation']
+        see = [o for o in O if o.type == 'MESH' and o.users_collection and 'fine' not in o and not o.name.startswith(out)]; yaw, el = O['Pivot_FLW_Yaw' if a2 else 'Pivot_WS_Yaw'], O['Pivot_FLW_Elevation' if a2 else 'Pivot_WS_Elevation']
         lo_hi = boxes([o for o in see if o.name.startswith(FREE)], .04) + boxes([o for o in see if o.name.startswith(('Plate_Holder', 'Plate_Rear_Holder'))], .15) + boxes([o for o in see if o.name.startswith('Glass_')], .05)
         for n in ('Pivot_Hatch_Left', 'Pivot_Hatch_Driver', 'Pivot_FLW_Hatch' if a2 else 'Pivot_Hatch_Gunner', 'Pivot_Reel_Flap'):      # lids on their way
             p = O[n]; L = [o for o in see if p in up(o)]

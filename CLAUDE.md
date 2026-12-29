@@ -17,7 +17,7 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 
 1. **Never edit generated files.** Prefabs, `.emat`, animations and `.meta` come from `tools/build_addon.py`. Change the generator and run it.
 2. **Keep IDs stable.** `guid()` hashes a fixed seed (`TTT_Fennek:`, keep it despite the rename) and the path. Renaming a path changes its ID, so don't rename after the first Workshop release.
-3. **The model scripts exist twice.** Work happens in `../fennek` (no git), `model/` is the copy in git. Copy changes over before a commit, after checking which side is newer. Keep the line endings (some files are CRLF). Texts (`README.md`) exist only in git.
+3. **The model scripts exist once**, in `model/`, and run there; `model/export` stays out of git. The old folder `../fennek` only holds reference photos (`refs`) and outdated copies: never copy anything back from it. Keep the line endings (some files are CRLF).
 4. **Reuse the game by reference**: sounds, effects, ammunition, detail textures, plants, crew poses. Copy no files from the game or other mods. Reference photos are never published.
 5. **Use real names and real differences.** Flecktarn, not NATO; Tropentarn, not desert; no branches on Tropentarn. Look up what each version really carries. Mark every guess in `docs/technical.md` under Estimates.
 6. **Say what was tested and how.** "Compiles" is not "works in the game", and Workbench is not a server.
@@ -56,12 +56,15 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - An offset with a `PivotID` counts from that bone, not from the ground.
 - Colliders: `UCX_`, `UBX_`, `UTM_` with a `usage` property. `BOXVOL_Cabin` must enclose floor, rear wall and hatch undersides, or they get the blue light of the sky.
 - Every `_FG_` collider needs a real armour material: `metal_1mm` lets rifle rounds through both sides. Windows need colliders of their own. The engine silently drops thin `UCX_` shapes, so use `UTM_` there and check with the `trace` and `shoot` tool commands.
-- LOD 2 and 3 need their cabin materials assigned as well, or the cabin takes camouflage colours at a distance.
-- For scale: the body has 104,000 triangles at LOD 0, then 32,000, 16,000 and 6,000.
+- The two farthest LODs need their cabin materials assigned as well, or the cabin takes camouflage colours at a distance.
+- For scale: the body has 190,000 triangles at LOD 0, then 104,000, 32,000, 16,000 and 6,000; a wheel 27,000 and then 9,000.
+- The close-up parts (`model/fennek_closeup.py`) exist only in LOD 0. Measured on a graphics card with 4 GB, ten 1A1 of 1.3.0 against ten new ones in turns, flat test world: from about 10 m 0.7 to 0.8 ms more per frame (70 to 66 fps), at 25 and 70 m no difference. For some seconds the rate sometimes halves, with either model: repeat the rounds and look at the course, not at one value. Graphics memory was not compared.
+- The glowing disc of the headlamp (`Lamp_White`) is translucent, or it hides the bowl behind it while the lamp is off.
+- The tool command `user` brings a new soldier: the one before drops what they carried.
 
 **Materials**
 - Normal maps are DirectX style (green points down). Opacity is read from the red channel, so alpha needs its own `_A` texture.
-- `MatPBRMulti` with one baked sheet each for outside and cabin in the second UV set brought the surfaces up to the level of the game. The MCR overlay multiplies strongly: stay close to 0.5.
+- `MatPBRMulti` with baked sheets for hull, other outside parts and cabin in the second UV set brought the surfaces up to the level of the game. The MCR overlay multiplies strongly: stay close to 0.5.
 - The dust layer turns black parts and glass brown: give them a material without it.
 - See-through surfaces in front of each other need `SortBias`; `ZWrite` did not help.
 - Leave see-through panels (signs) out of bakes, and open every lid before baking what is behind it.

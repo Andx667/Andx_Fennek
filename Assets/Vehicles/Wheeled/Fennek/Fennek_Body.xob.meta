@@ -14,6 +14,10 @@ MetaFileClass {
      SourceMaterial "Interior_Panels"
      AssignedMaterial "{731F2371362EE321}Assets/Vehicles/Wheeled/Fennek/Data/Interior_Panels.emat"
     }
+    MaterialAssignClass "{4EE0EEA468205A0B}" {
+     SourceMaterial "Lamp_Glass"
+     AssignedMaterial "{A2A010E744E0172F}Assets/Vehicles/Wheeled/Fennek/Data/Lamp_Glass.emat"
+    }
     MaterialAssignClass "{615B20C1B7BC2ABD}" {
      SourceMaterial "Markings"
      AssignedMaterial "{FD2E30442A277E44}Assets/Vehicles/Wheeled/Fennek/Data/Markings.emat"
@@ -22,13 +26,13 @@ MetaFileClass {
      SourceMaterial "Number_Plate"
      AssignedMaterial "{8BA074525956AF19}Assets/Vehicles/Wheeled/Fennek/Data/Number_Plate.emat"
     }
-    MaterialAssignClass "{4FA2FBABA6FE5615}" {
-     SourceMaterial "Paint_Exterior"
-     AssignedMaterial "{72C39B62E107AF7F}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior.emat"
-    }
     MaterialAssignClass "{5590BE7621EA6521}" {
      SourceMaterial "Paint_Exterior_Int"
      AssignedMaterial "{1443ABDAAB7447BA}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Exterior_Int.emat"
+    }
+    MaterialAssignClass "{48F672C069B150D0}" {
+     SourceMaterial "Paint_Hull"
+     AssignedMaterial "{A0EB44194F479974}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Hull.emat"
     }
     MaterialAssignClass "{AC944301204041E6}" {
      SourceMaterial "Plate_Digit1"

@@ -1,5 +1,5 @@
 """Stage 4: gives every painted and plain-colour part of the exported models its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals.
-Two sheets: Ext (outside, weapon stations, kits, wheels) and Int (everything lit by the cabin's probe). make_surface_textures.py turns the maps into textures.
+Three sheets: Hull (painted parts of the body), Ext (everything else outside: plain-colour parts, weapon stations, kits, wheels) and Int (everything lit by the cabin's probe). make_surface_textures.py turns the maps into textures.
 Plain-colour parts use the sheet for their colour too (both UV sets), painted parts keep the camouflage sheet in the first set.
 Run after export_fennek.py: blender -b export/fennek_export.blend -P bake_surface.py [-- nobake]   -> export/surf_*.png, export/fennek_surface.blend, new .fbx files"""
 import bpy, bmesh, os, sys, re, math, json, time
@@ -8,8 +8,8 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 OUT = os.path.dirname(bpy.data.filepath); SIZE = 4096; O = bpy.data.objects; sc = bpy.context.scene; t0 = time.time(); NOBAKE = 'nobake' in sys.argv
 say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
-SHEET = {'Ext': ('Paint_Exterior', 'Vehicle_Parts', 'Vehicle_Parts_Clean'), 'Int': ('Vehicle_Parts_Int', 'Vehicle_Parts_Floor', 'Paint_Exterior_Int')}
-PAINT = {'Paint_Exterior', 'Paint_Exterior_Int'}; MAT2SHEET = {m: s for s, ms in SHEET.items() for m in ms}
+SHEET = {'Hull': ('Paint_Hull',), 'Ext': ('Paint_Exterior', 'Vehicle_Parts', 'Vehicle_Parts_Clean'), 'Int': ('Vehicle_Parts_Int', 'Vehicle_Parts_Floor', 'Paint_Exterior_Int')}
+PAINT = {'Paint_Hull', 'Paint_Exterior', 'Paint_Exterior_Int'}; MAT2SHEET = {m: s for s, ms in SHEET.items() for m in ms}
 P = json.load(open(os.path.join(OUT, '..', 'palette.json'))); NC, NR = P['grid']; NAMES = list(P['swatches'])
 DECAL = ('Sign_', 'Plate_Digit', 'Markings'); SKIP = ('Fennek_Wreck', 'Fennek_Light', 'Fennek_Cover', 'Fennek_BMS'); RX = re.compile(r'^(Fennek_\w+?)_LOD(\d)$')
 LODS = {}
@@ -37,7 +37,7 @@ rng = np.random.default_rng(1); D = rng.normal(size=(28, 3)); D /= np.linalg.nor
 EYES = [Vector((x, y, z)) for x in (-.95, -.46, 0, .46, .95) for y in (-.7, -.2, .3, .9, 1.4) for z in (.62, 1.0, 1.42)]
 def seen(name, me):
     v, lv, no, sh, mn = geometry(me); c = v[lv].mean(1); vis = np.ones(len(lv), bool)
-    solid = [i for i in range(len(lv)) if mn[i] != 'Glass' and not mn[i].startswith(DECAL)]; tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in lv[i]) for i in solid])
+    solid = [i for i in range(len(lv)) if mn[i] not in ('Glass', 'Lamp_Glass') and not mn[i].startswith(DECAL)]; tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in lv[i]) for i in solid])
     for i in range(len(lv)):
         if not sh[i]: continue
         n = Vector(no[i]); p = Vector(c[i]) + n * .003
@@ -81,7 +81,7 @@ def islands(lv, uv, sel):
     num = {}; out = np.full(len(lv), -1)
     for i in idx: out[i] = num.setdefault(find((int(lv[i, 0]), int(q[i, 0, 0]), int(q[i, 0, 1]))), len(num))
     return out, len(num)
-BOOST = {'Fennek_Wheel': 1.25}; ISL = {}; SOFT_SCALE = .6
+BOOST = {'Fennek_Wheel': 1.2, 'Fennek_Window_Covers': .5}; ISL = {}; SOFT_SCALE = .6
 SOFT = [NAMES.index(n) for n in ('Interior_Liner', 'Interior_Foam', 'Seat_Fabric', 'Seat_Leather', 'Canvas') if n in NAMES]      # their grain comes from the game's tiled textures: less room on the sheet, more for the rest
 for s in SHEET:
     G = [(n, o) for n, o in BASE.items() if any(m and m.name in SHEET[s] for m in o.data.materials)]
@@ -94,8 +94,9 @@ for s in SHEET:
         v, lv, no, sh, _ = geometry(o.data); uv = getuv(o.data, 'UV_Metres'); sel = sh == s; isl, cnt = islands(lv, uv, sel); f = isl >= 0
         ar = np.linalg.norm(np.cross(v[lv[:, 1]] - v[lv[:, 0]], v[lv[:, 2]] - v[lv[:, 0]]), axis=1) / 2; tot = np.bincount(isl[f], ar[f], cnt); vis = np.bincount(isl[f], (ar * VIS[n])[f], cnt) / np.maximum(tot, 1e-12)
         sw = np.empty(len(lv), 'i4'); o.data.attributes['swatch'].data.foreach_get('value', sw); mild = np.bincount(isl[f], (ar * np.isin(sw, SOFT))[f], cnt) / np.maximum(tot, 1e-12) > .5
-        k = np.where(vis > .02, 1., .22) * BOOST.get(n, 1) * np.where(mild & (s == 'Int'), SOFT_SCALE, 1); lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv); say(s, n, 'pieces', cnt, 'hidden', int((vis <= .02).sum()))
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method=os.environ.get('PACK', 'CONCAVE'), scale=True, margin_method='FRACTION', margin=.0006); bpy.ops.object.mode_set(mode='OBJECT')
+        under = np.bincount(isl[f], (ar * ((no[:, 2] < -.7) & (v[lv].mean(1)[:, 2] < .8)))[f], cnt) / np.maximum(tot, 1e-12) > .5      # the belly: seen only when the vehicle lies on its side
+        k = np.where(vis > .02, 1., .22) * np.where(under & (s == 'Hull'), .5, 1) * BOOST.get(n, 1) * np.where(mild & (s == 'Int'), SOFT_SCALE, 1); lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv); say(s, n, 'pieces', cnt, 'hidden', int((vis <= .02).sum()))
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method=os.environ.get('PACK', 'CONCAVE'), scale=True, margin_method='FRACTION', margin=.0006 if s == 'Int' else .0004); bpy.ops.object.mode_set(mode='OBJECT')
     ta = tu = 0
     for n, o in G:
         v, lv, no, sh, _ = geometry(o.data); uv = getuv(o.data, 'UV_Metres'); f = sh == s; e1, e2 = uv[f][:, 1] - uv[f][:, 0], uv[f][:, 2] - uv[f][:, 0]; tu += np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum() / 2
@@ -107,9 +108,9 @@ for s in SHEET:
 for n, d in LODS.items():
     v0, lv0, no0, sh0, mn0 = geometry(d[0].data); f = np.nonzero(sh0 != '')[0]; tree = BVHTree.FromPolygons([tuple(x) for x in v0], [tuple(int(k) for k in lv0[i]) for i in f])
     for k, o in d.items():
-        if k < 2: continue
+        if k < len(d) - 2: continue      # models with close-up parts have one level more
         me = o.data; v, lv, no, sh, mn = geometry(me); c = v[lv].mean(1); swap = 0
-        for i in np.nonzero(sh == 'Ext')[0]:
+        for i in np.nonzero(np.isin(sh, ('Ext', 'Hull')))[0]:
             j = f[tree.find_nearest(Vector(c[i]))[2]]
             if sh0[j] != 'Int' or (mn[i] in PAINT) != (mn0[j] in PAINT): continue
             q = me.materials.find(mn0[j])
@@ -163,7 +164,7 @@ if not NOBAKE:
     for m in {m for q in B for m in q.data.materials if m}:
         s = MAT2SHEET.get(m.name); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); N = T.nodes.new; L = T.links.new; out = N('ShaderNodeOutputMaterial'); t = N('ShaderNodeTexImage'); t.image = dummy; T.nodes.active = t
         if not s:
-            L(N('ShaderNodeBsdfTransparent' if m.name == 'Glass' else 'ShaderNodeBsdfDiffuse').outputs[0], out.inputs[0]); continue
+            L(N('ShaderNodeBsdfTransparent' if m.name in ('Glass', 'Lamp_Glass') else 'ShaderNodeBsdfDiffuse').outputs[0], out.inputs[0]); continue
         def math_(op, a, b=None, clamp=False):
             n_ = N('ShaderNodeMath'); n_.operation = op; n_.use_clamp = clamp
             for i, x in enumerate((a, b)):
@@ -179,7 +180,7 @@ if not NOBAKE:
         b = N('ShaderNodeCombineColor'); L(math_('DIVIDE', math_('ADD', at.outputs['Fac'], .5), 50), b.inputs[0]); L(math_('DIVIDE', math_('ADD', pz.outputs[2], .0 if True else 0), 2.2, True), b.inputs[1]); L(math_('ADD', math_('MULTIPLY', nz.outputs[2], .5), .5), b.inputs[2])
         em = N('ShaderNodeEmission'); pr = N('ShaderNodeBsdfDiffuse'); L(bev.outputs[0], pr.inputs['Normal']); NODE[m.name] = (T, t, s, a, b, em, pr, out)
     cp = bpy.context.preferences.addons['cycles'].preferences
-    for kind in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
+    for kind in () if 'cpu' in sys.argv else ('OPTIX', 'CUDA', 'HIP', 'ONEAPI'):      # -- cpu: slower, but leaves the graphics memory to an open Workbench
         try: cp.compute_device_type = kind; cp.get_devices()
         except Exception: continue
         if any(x.type == kind for x in cp.devices):

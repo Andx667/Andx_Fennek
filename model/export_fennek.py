@@ -72,7 +72,7 @@ def palette(me,clean=False):
     for i in reversed(range(len(me.materials))):
         if i not in used: me.materials.pop(index=i)
 sys.path.insert(0,H); import camo_pattern as CP
-PLAIN,LID=bpy.data.materials.new('Paint_Plain'),bpy.data.materials.new('Paint_Lid')      # helpers while joining: plain green parts and black hatch lids
+HULL=bpy.data.materials.new('Paint_Hull'); PLAIN,LID=bpy.data.materials.new('Paint_Plain'),bpy.data.materials.new('Paint_Lid')      # helpers while joining: plain green parts and black hatch lids
 def scheme(o,me):
     """wheels, weapon station, weapons and sensor are plain green, hatch lids black, the rest carries the pattern"""
     b=bone(o) if not o.name.startswith(('MG3_','M2_','MG5_')) else 'w_root'; k=me.materials.find('Paint_Exterior')
@@ -123,7 +123,7 @@ def uv2(me):
 def inner(o,me):
     """marks the faces seen from the seats: interior parts, lining, undersides of hatches, insides of doors"""
     lin={i for i,m in enumerate(me.materials) if m and m.name.startswith('Interior_')} if not o.name.startswith('Mast') else set(); pnt={i for i,m in enumerate(me.materials) if m and m.name.startswith('Paint')}
-    lid=o.name.startswith(('Hatch_Lid','Hatch_Ring','WS_Turntable','FLW_Ring','Roof_Liner')); door=o.name.startswith('Door_'); al=o.name in INSIDE
+    lid=o.name.startswith(('Hatch_Lid','Hatch_Ring','WS_Turntable','FLW_Ring','Roof_Liner')); door=o.name.startswith('Door_') and 'fine' not in o; al=o.name in INSIDE
     v=[int(al or p.material_index in lin or p.material_index in pnt and (lid and p.normal.z<-.3 or door and p.normal.x*p.center.x<0 and abs(p.normal.x)>.4)) for p in me.polygons]
     if any(v): me.attributes.new('cabin','INT','FACE').data.foreach_set('value',v)
 def cabin(me):
@@ -140,7 +140,7 @@ def cabin(me):
         if not F: continue
         me.materials.append(bpy.data.materials.get(m+'_Int') or bpy.data.materials.new(m+'_Int')); i=len(me.materials)-1
         for p in F: p.material_index=i
-def lod(name,objs,inv,arm,k,col):
+def lod(name,objs,inv,arm,k,col,as_=None):
     """one joined mesh per detail level, every part weighted 100 % to its bone"""
     drop=(0,.045,.16,.40)[k]; drop=min(drop,.22) if name.endswith('_Kit') else drop; ratio=((1,.5,.22,.30) if name=='Fennek_Wheel' else (1,1,.55,.45))[k]
     if k:
@@ -166,7 +166,7 @@ def lod(name,objs,inv,arm,k,col):
         for m in o.modifiers: m.show_viewport=True
     bpy.ops.object.select_all(action='DESELECT')
     for n in new: n.select_set(True)
-    bpy.context.view_layer.objects.active=new[0]; bpy.ops.object.join(); n=bpy.context.view_layer.objects.active; n.name='%s_LOD%d'%(name,k); n.data.name=n.name; me=n.data
+    bpy.context.view_layer.objects.active=new[0]; bpy.ops.object.join(); n=bpy.context.view_layer.objects.active; n.name='%s_LOD%d'%(name,k if as_ is None else as_); n.data.name=n.name; me=n.data
     b=bmesh.new(); b.from_mesh(me); bmesh.ops.dissolve_degenerate(b,dist=.0002,edges=b.edges); bmesh.ops.triangulate(b,faces=b.faces,ngon_method='EAR_CLIP'); b.to_mesh(me); b.free()
     if ratio<1:
         m=n.modifiers.new('d','DECIMATE'); m.ratio=ratio; bpy.ops.object.modifier_apply(modifier='d')
@@ -178,8 +178,15 @@ def lod(name,objs,inv,arm,k,col):
     uv2(me)
     if k<2:                                               # crisp edges, smooth curves
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35)); m=n.modifiers.new('wn','WEIGHTED_NORMAL'); m.keep_sharp=True; bpy.ops.object.modifier_apply(modifier='wn')
+    q=me.materials.find('Paint_Exterior')
+    if name=='Fennek_Body' and q>=0: me.materials[q]=HULL      # a sheet of its own, see bake_surface.py
     if arm: n.parent=arm; n.modifiers.new('Armature','ARMATURE').object=arm
     print('LOD',n.name,'tris',len(me.polygons),'mats',len(me.materials)); return n
+def levels(name,objs,inv,arm,col):
+    """all detail levels of a model. With close-up parts (fennek_closeup.py) a nearest level of its own comes before the usual four, which are made without them and stay as light as before"""
+    near=[o for o in objs if 'coarse' not in o]; far=[o for o in objs if 'fine' not in o]; e=int(len(near)<len(objs))
+    if e: lod(name,near,inv,arm,0,col)
+    for k in range(4): lod(name,far,inv,arm,k,col,k+e)
 def armature(name,bones,inv,col):
     a=O.new('Armature',bpy.data.armatures.new(name+'_Skeleton')); col.objects.link(a); bpy.context.view_layer.objects.active=a; bpy.ops.object.mode_set(mode='EDIT')
     for b,p,m in bones:
@@ -239,7 +246,7 @@ def rename(col):                                          # each file has its ow
         if o.type=='ARMATURE': o.name=col.name+'_Armature'
 # body
 C=coll('Fennek_Body'); A=armature('Fennek_Body',BODY,I,C)
-for k in range(4): lod('Fennek_Body',by['Body'],I,A,k,C)
+levels('Fennek_Body',by['Body'],I,A,C)
 for n,x,y,z in(('Cabin',9,(-.85,.79),(.3,1.8)),('Rear_Upper',9,(-3,-.85),(1.19,1.8)),('Rear_Lower',.67,(-3,-.85),(.3,1.21)),('Front_Upper',9,(.79,3),(1.13,1.8)),('Front_Lower',.67,(.79,3),(.3,1.15))): collider('UCX_'+n,hullof(grab(['Hull'],I),x,y,z),C,A,'v_body','Vehicle')
 collider('UTM_FG_Hull',tri(grab(['Hull'],I)),C,A,'v_body','FireGeo',ARMOUR)
 for t in('Windscreen','SideL','SideR','SlitL','SlitR'): collider('UTM_FG_Glass_'+t,hullof(grab(['Glass_'+t,'Gasket_'+t],I)),C,A,'v_body','FireGeo',GLASS)      # the hull has holes there. Triangle meshes: the engine drops such thin UCX shapes
@@ -251,30 +258,30 @@ for n,x,y in(('l01',-1.06,1.44),('r01',1.06,1.44),('l02',-1.06,-1.44),('r02',1.0
 for n,p,r in EXTRA: e=O.new(n,None); e.empty_display_size=.1; e.matrix_world=Matrix.Translation(p)@Matrix.Rotation(math.radians(r),4,'Z'); link(e,C,A,'v_body')
 sockets(C,A,I,'Body'); save(C,'Fennek_Body'); rename(C)
 C=coll('Fennek_Mast'); inv=W('Pivot_Mast_Lift').inverted()                    # box and tube, hang on the mast bone
-for k in range(4): lod('Fennek_Mast',by['Mast'],inv,None,k,C)
+levels('Fennek_Mast',by['Mast'],inv,None,C)
 collider('UCX_FG_Mast_Box',hullof(grab(['Mast_Box'],inv)),C,None,None,'FireGeo'); collider('UCX_FG_Mast_Tube',hullof(grab(['Mast_Tube_Inner'],inv)),C,None,None,'FireGeo'); save(C,'Fennek_Mast')
 # turret, weapon, wheel: origin at their own mounting point
 C=coll('Fennek_Turret'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_Turret',TUR,inv,C)
-for k in range(4): lod('Fennek_Turret',by['Turret'],inv,A,k,C)
+levels('Fennek_Turret',by['Turret'],inv,A,C)
 for n,src,b in(('Turntable',['WS_Turntable'],'v_turret_base'),('Column',['WS_Column'],'v_turret_base'),('Sight',['WS_Sight'],'v_turret_gun'),('Ammo_Box',['WS_Ammo_Box'],'v_turret_gun'),('Hatch_Gunner',['Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo',ARMOUR if n in('Turntable','Hatch_Gunner') else SHEET)
 sockets(C,A,inv,'Turret'); save(C,'Fennek_Turret'); rename(C)
 # the guns are models of their own: build_guns.py
 # 1A2: FLW 200 with six smoke launchers; what only one version carries hangs on the body as a kit
 C=coll('Fennek_FLW'); inv=W('Pivot_WS_Yaw').inverted(); A=armature('Fennek_FLW',FLW,inv,C)
-for k in range(4): lod('Fennek_FLW',by['FLW'],inv,A,k,C)
+levels('Fennek_FLW',by['FLW'],inv,A,C)
 for n,src,b in(('Base',['FLW_Base_Plate'],'v_root'),('Station',['FLW_Body','FLW_Ammo_Left','FLW_Drive_Right','FLW_Turn_Ring'],'v_turret_base'),('Sight',['FLW_Sight'],'v_turret_gun'),('Hatch_Gunner',['FLW_Hatch_Lid_Gunner'],'v_hatch_gunner')): collider('UCX_FG_'+n,hullof(grab(src,inv)),C,A,b,'FireGeo',ARMOUR if n in('Base','Hatch_Gunner') else SHEET)
 sockets(C,A,inv,'FLW'); save(C,'Fennek_FLW'); rename(C)
 for w in('A1_Kit','A2_Kit','JFST_Kit','PI_Kit'):
     C=coll('Fennek_'+w)
-    for k in range(4): lod('Fennek_'+w,by[w],I,None,k,C)
+    levels('Fennek_'+w,by[w],I,None,C)
     sockets(C,None,I,w); save(C,'Fennek_'+w)
 # sensor (on the mast or on the tripod), tripod, one metre of cable
 for w,h,y in(('Sensor','Sensor_Head','Sensor_Yoke'),('Sensor_BAA2','BAA2_Head','BAA2_Arm')):
     n='Fennek_'+w; C=coll(n); inv=W('Pivot_Sensor_Yaw').inverted(); A=armature(n,SEN,inv,C)
-    for k in range(4): lod(n,by[w],inv,A,k,C)
+    levels(n,by[w],inv,A,C)
     collider('UCX_FG_Sensor',hullof(grab([h],inv)),C,A,'v_sensor_tilt','FireGeo'); collider('UCX_FG_Yoke',hullof(grab([y],inv)),C,A,'v_sensor_yaw','FireGeo'); sockets(C,A,inv,w); save(C,n); rename(C)
 C=coll('Fennek_Tripod'); inv=W('Pivot_Tripod').inverted()
-for k in range(4): lod('Fennek_Tripod',by['Tripod'],inv,None,k,C)
+levels('Fennek_Tripod',by['Tripod'],inv,None,C)
 collider('UCX_FG_Tripod',hullof(grab(['Tripod_Leg_0','Tripod_Leg_1','Tripod_Leg_2','Tripod_Foot_0','Tripod_Foot_1','Tripod_Foot_2'],inv)),C,None,None,'FireGeo'); e=O.new('v_sensor_slot',None); e.empty_display_size=.1; e.matrix_world=inv@W('Mount_Tripod_Sensor'); C.objects.link(e); sockets(C,None,inv,'Tripod'); save(C,'Fennek_Tripod')
 C=coll('Fennek_Cable'); inv=W('Pivot_CableSeg').inverted()
 for k in range(2): lod('Fennek_Cable',by['Cable'],inv,None,k,C)
@@ -309,12 +316,12 @@ C=coll('Fennek_BMS_Screen'); me=O['Screen_BMS_View'].data.copy(); me.transform(O
 for n_,q in(('Sensor','Screen_Thermal_View'),('Weapon','Screen_Weapon_View')):
     C=coll('Fennek_%s_Screen'%n_); q=O[q]; me=q.data.copy(); me.transform(q.matrix_world@Matrix.Translation((0,-.0008,0))); me.materials.clear(); me.materials.append(bpy.data.materials['Screen_Rear']); o=O.new('Fennek_%s_Screen_LOD0'%n_,me); C.objects.link(o); me.name=o.name; uv2(me); save(C,'Fennek_%s_Screen'%n_)
 C=coll('Fennek_Wheel'); inv=W('Wheel_FR').inverted()
-for k in range(4): lod('Fennek_Wheel',by['Wheel'],inv,None,k,C)
+levels('Fennek_Wheel',by['Wheel'],inv,None,C)
 TY='rubber_tire_4mm_min_C2BF4F9689827271'; collider('UCX_VC_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'VehicleComplex',TY); collider('UCX_FG_Wheel',hullof(grab(['Tyre_FR'],inv)),C,None,None,'FireGeo',TY); save(C,'Fennek_Wheel')
 # burnt-out wreck: no glass, tyres, mirrors, antennas or soft parts; sits on its rims
 NOWRECK=os.environ.get('NO_WRECKS')      # look-only changes: the old wreck files stay
 WM=bpy.data.materials.new('Wreck_Burnt'); GONE=('Glass','Gasket','Mirror','Antenna','Tyre','Tread','Seat','Pouch','Door_Bag','Door_Foam','Net_Bag','Tray_','Air_Line','Console_Co','Radio_Cord','Wiper','Marker','Headlight_Lens','Lamp_','Side_Turn','Rear_Lens','Arch_Brush','Mudflap','Mark_','Chain_','Wire_Loop','Screen','Dash_Switch','Dash_Knob','Dash_Rocker','Bolt','Lens','Roof_Cable','JF_UHF_R','JF_UHF_S','JF_XWing','JF_Strap','PI_Strap','PI_Cushion','WS_Cable','WS_Bellows','Hose')
-WRECK=lambda *SETS:[o for o in SRC if asset(o) in('Body',*SETS) and not o.name.startswith(GONE) and diag[o.name]>.03]+[o for o in SRC if bone(o).startswith('Wheel_') and not o.name.startswith(GONE)]
+WRECK=lambda *SETS:[o for o in SRC if 'fine' not in o and asset(o) in('Body',*SETS) and not o.name.startswith(GONE) and diag[o.name]>.03]+[o for o in SRC if 'fine' not in o and bone(o).startswith('Wheel_') and not o.name.startswith(GONE)]
 for n,ax,a in(('Pivot_Door_L',2,-38),('Pivot_Hatch_Driver',0,70),('Pivot_Hatch_Left',0,95),('Pivot_WS_Yaw',2,-28),('Pivot_WS_Elevation',0,-8),('Pivot_FLW_Yaw',2,-28),('Pivot_FLW_Elevation',0,-8),('Pivot_Sensor_Yaw',2,65),('Pivot_Sensor_Tilt',0,18)): O[n].rotation_euler[ax]+=math.radians(a)
 bpy.context.view_layer.update(); DN=Matrix.Translation((0,0,-.235))@Matrix.Rotation(math.radians(1.6),4,'Y')
 for wn,WR in() if NOWRECK else (('Fennek_Wreck',WRECK('Turret','A1_Kit','Sensor','Mast')),('Fennek_Wreck_A2',WRECK('FLW','A2_Kit','Sensor','Mast')),('Fennek_Wreck_JFST',WRECK('Turret','A1_Kit','JFST_Kit','Sensor_BAA2','Mast')),('Fennek_Wreck_PI',WRECK('Turret','A1_Kit','PI_Kit')),('Fennek_Wreck_PIA2',WRECK('FLW','A2_Kit','PI_Kit'))):

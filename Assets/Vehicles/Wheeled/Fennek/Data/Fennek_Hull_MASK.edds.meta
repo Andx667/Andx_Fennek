@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{975C7B4AE3E8529A}Assets/Vehicles/Wheeled/Fennek/Data/Fennek_Hull_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Fennek_Hull_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

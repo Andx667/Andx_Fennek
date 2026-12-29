@@ -10,5 +10,5 @@ wait
 "$B" -b export/fennek_export.blend -P bake_surface.py > $L/surface.txt 2>&1   # gives every part its place on the two sheets and writes the .fbx files again
 "$P" make_palette_texture.py $T   # first: the others read palette.json
 "$P" make_textures.py $T & "$P" make_gun_textures.py $T BoSA & "$P" make_interior_textures.py $T & "$P" make_cover_texture.py $T &
-wait; "$P" make_mesh_texture.py $T & "$P" make_tape_texture.py $T & "$P" make_reticle.py & "$P" make_sign_textures.py $T & "$P" make_surface_textures.py $T Ext & "$P" make_surface_textures.py $T Int &
+wait; "$P" make_mesh_texture.py $T & "$P" make_tape_texture.py $T & "$P" make_reticle.py & "$P" make_sign_textures.py $T & "$P" make_surface_textures.py $T Hull & "$P" make_surface_textures.py $T Ext & "$P" make_surface_textures.py $T Int &
 wait; grep -nE "Error|Traceback" $L/{build,export,wear,manifest,panes,surface}.txt $L/gun_*.txt | grep -v HIP && exit 1; bash build_guns.sh "$B" "$P"; echo "done: now sync_assets.py, build_addon.py and workbench.py import in Andx_Fennek"

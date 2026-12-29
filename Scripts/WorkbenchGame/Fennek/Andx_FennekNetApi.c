@@ -101,6 +101,18 @@ class Andx_FennekTool : NetApiHandler
 				editor.SwitchToEditMode();
 			return "ok";
 		}
+		if (cmd == "fps")
+			return System.GetFPS().ToString();
+		if (cmd == "clear") // everything this tool has spawned with "keep"
+		{
+			foreach (IEntity spawned : s_aSpawned)
+			{
+				if (spawned)
+					SCR_EntityHelper.DeleteEntityAndChildren(spawned);
+			}
+			s_aSpawned.Clear();
+			return "ok";
+		}
 		if (cmd == "spawn")
 			return Spawn(arg);
 		if (cmd == "place")
@@ -376,8 +388,9 @@ class Andx_FennekTool : NetApiHandler
 	}
 
 	protected static IEntity s_Vehicle;
+	protected static ref array<IEntity> s_aSpawned = {};
 
-	//! "prefab x z [yaw]"
+	//! "prefab x z [yaw] [keep]": keep leaves the vehicle before it, for measuring with several
 	protected string Spawn(string arg)
 	{
 		array<string> words = {};
@@ -393,7 +406,7 @@ class Andx_FennekTool : NetApiHandler
 			return "prefab not found";
 		if (s_Other)
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Other);
-		if (s_Vehicle)
+		if (s_Vehicle && words.Count() < 5)
 			SCR_EntityHelper.DeleteEntityAndChildren(s_Vehicle);
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
@@ -405,6 +418,8 @@ class Andx_FennekTool : NetApiHandler
 		s_Vehicle = GetGame().SpawnEntityPrefab(resource, world, params);
 		if (!s_Vehicle)
 			return "not spawned";
+		if (words.Count() > 4)
+			s_aSpawned.Insert(s_Vehicle);
 		return "spawned at " + position.ToString();
 	}
 

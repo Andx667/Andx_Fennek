@@ -101,3 +101,4 @@ No reliable public figures were available for these, so they may change:
 - Recoil of the guns on the station and the times of the loading animation.
 - Zoom steps of sensor and weapon sights, laser range of the sensors.
 - Direction and field of view of the mirrors.
+- Close-up parts of the outside: shape of the inside of the door hinges, the back of the mirrors, the screws behind the mudflaps, the feet of the handles and aerials, the ribs of the stowage box and the buckles of its straps. The photos do not show them clearly.

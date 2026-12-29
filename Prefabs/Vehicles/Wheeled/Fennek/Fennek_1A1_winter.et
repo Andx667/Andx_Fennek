@@ -4,13 +4,14 @@ Vehicle : "{01276B24D4085690}Prefabs/Vehicles/Wheeled/Fennek/Fennek_Base.et" {
   MeshObject "{51DAA09FEFBFC0E7}" {
    Materials {
     MaterialAssignClass "{37D771B240E17F7E}" {
-     SourceMaterial "Paint_Exterior"
-     AssignedMaterial "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+     SourceMaterial "Paint_Hull"
+     AssignedMaterial "{54AD3718F8B94E7B}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Hull_Winter.emat"
     }
    }
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_sPaint "{C43A98B9EBEEC122}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Winter.emat"
+   m_sHullPaint "{54AD3718F8B94E7B}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Hull_Winter.emat"
    m_bDarkSign 1
    m_sWheelPaint "{D7323A059791FF88}Assets/Vehicles/Wheeled/Fennek/Data/Paint_Green.emat"
   }

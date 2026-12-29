@@ -7,7 +7,7 @@ PM = 4096 / CP.SHEET / 2                      # half the resolution of the sheet
 SKIP = ('Tyre', 'Tread', 'Rim', 'Nuts', 'Hub', 'WS_', 'FLW', 'MG', 'GMW', 'M2_', 'Mast', 'Sensor', 'A2_', 'JF_', 'PI_', 'BAA2', 'Cover', 'Mirror', 'Winch', 'Antenna', 'Tripod', 'Cable', 'Convoy', 'Smoke', 'Wheel', 'Shackle', 'Hook', 'Guard', 'Mark_')
 sc = bpy.context.scene; keep = {o.name for o in bpy.data.collections['Fennek'].all_objects}
 for o in bpy.data.objects:
-    if o.type in ('MESH', 'CURVE', 'FONT', 'LIGHT'): o.hide_render = o.name not in keep or o.name.startswith(SKIP) or o.type == 'LIGHT'; o.hide_viewport = False
+    if o.type in ('MESH', 'CURVE', 'FONT', 'LIGHT'): o.hide_render = o.name not in keep or o.name.startswith(SKIP) or 'fine' in o or o.type == 'LIGHT'; o.hide_viewport = False
 m = bpy.data.materials.new('Wear'); m.use_nodes = True; T = m.node_tree; T.nodes.clear(); N = T.nodes.new; L = T.links.new
 ao = N('ShaderNodeAmbientOcclusion'); ao.samples = 8; ao.inputs['Distance'].default_value = .16
 bev = N('ShaderNodeBevel'); bev.samples = 6; bev.inputs['Radius'].default_value = .014
