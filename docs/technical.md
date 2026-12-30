@@ -99,7 +99,7 @@ No reliable public figures were available for these, so they may change:
 - Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
 - Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
-- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.
+- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_CoreWinchComponent`.
 - Recoil of the guns on the station and the times of the loading animation.
 - Zoom steps of sensor and weapon sights, laser range of the sensors.
 - Direction and field of view of the mirrors.

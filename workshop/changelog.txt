@@ -1,5 +1,6 @@
 1.6.0
 - Needs the new small mod Andx Core, which the game downloads by itself
+- The winch hook also holds on things that are lower or higher than the chest, such as bumpers
 
 1.5.0
 - New tactical sign to choose in the World Editor: FDGO Ultras

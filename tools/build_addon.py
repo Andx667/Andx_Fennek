@@ -890,7 +890,7 @@ ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_dr
            signal_action("Mirror_Left", ["mirror_left"], "Fold mirror", "Unfold mirror"),
            signal_action("Mirror_Right", ["mirror_right"], "Fold mirror", "Unfold mirror"),
            signal_action("Reel_Flap", ["reel_flap"], "Open cable reel flap", "Close cable reel flap", "Andx_FennekReelFlapAction"),
-           *(f'Andx_FennekWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
+           *(f'Andx_CoreWinch{k}Action {I("actWinch" + k)} {{\n ParentContextList {{\n  "{c}"\n }}\n}}' for k, c in (("Hook", "winch"), ("Pull", "winch_panel"))),
            f'''Andx_FennekSensorAction {I("actSensor")} {{
  ParentContextList {{
   "reel_flap"
@@ -1899,14 +1899,14 @@ HOOK = part("Fennek_Hook", "Winch", XOB["Hook"], f'''  RplComponent {I("hookrpl"
 {indent(HOOK_CONTEXT, 4)}
    }}
    additionalActions {{
-    Andx_FennekHookAction {I("hookaction")} {{
+    Andx_CoreHookAction {I("hookaction")} {{
      ParentContextList {{
       "hook"
      }}
     }}
    }}
   }}
-  Andx_FennekHookComponent {I("hookscript")} {{
+  Andx_CoreHookComponent {I("hookscript")} {{
    m_sCablePrefab {ref(f"{P}/Sensor/Fennek_Cable.et")}
   }}
 ''')
@@ -2375,8 +2375,13 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
     "Fennek_Door_L" "Fennek_Door_R"
    }}
   }}
-{BMS}  Andx_FennekWinchComponent {I("winch")} {{
+{BMS}  Andx_CoreWinchComponent {I("winch")} {{
    m_sHookPrefab {ref(HOOK)}
+   m_vFrontEnd 0.19 0.8 2.82
+   m_fCableLength 30
+   m_fForceWound 80000
+   m_fForceUnwound 80000
+   m_fSpeed 0.4
   }}
   Andx_FennekSensorComponent {I("sensor")} {{
    m_sTripodPrefab {ref(TRIPODS[""])}

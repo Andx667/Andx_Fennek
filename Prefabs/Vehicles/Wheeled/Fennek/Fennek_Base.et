@@ -1034,8 +1034,13 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     "Loading map data" "Checking position" "Starting data link"
    }
   }
-  Andx_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
+  Andx_CoreWinchComponent "{FE62FC9AB2D67ED4}" {
    m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
+   m_vFrontEnd 0.19 0.8 2.82
+   m_fCableLength 30
+   m_fForceWound 80000
+   m_fForceUnwound 80000
+   m_fSpeed 0.4
   }
   Andx_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{C3158D74A23D7485}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.et"
@@ -1571,12 +1576,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open cable reel flap"
      m_sTextOff "Close cable reel flap"
     }
-    Andx_FennekWinchHookAction "{F981461AB67E8C0A}" {
+    Andx_CoreWinchHookAction "{F981461AB67E8C0A}" {
      ParentContextList {
       "winch"
      }
     }
-    Andx_FennekWinchPullAction "{4C89B8FBA78AC109}" {
+    Andx_CoreWinchPullAction "{4C89B8FBA78AC109}" {
      ParentContextList {
       "winch_panel"
      }

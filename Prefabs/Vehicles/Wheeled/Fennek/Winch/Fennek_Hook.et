@@ -20,14 +20,14 @@ GenericEntity {
     }
    }
    additionalActions {
-    Andx_FennekHookAction "{DBCEBF00213E3C00}" {
+    Andx_CoreHookAction "{DBCEBF00213E3C00}" {
      ParentContextList {
       "hook"
      }
     }
    }
   }
-  Andx_FennekHookComponent "{58BBF4D31D1FB823}" {
+  Andx_CoreHookComponent "{58BBF4D31D1FB823}" {
    m_sCablePrefab "{1096D671B7A91D8A}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Cable.et"
   }
  }
