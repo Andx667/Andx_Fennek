@@ -4,6 +4,7 @@ Arma Reforger mod: the Bundeswehr's Fennek reconnaissance vehicle in 25 variants
 
 - **Prefix**: `Andx_Fennek`. Own project of Andx, not a TTT release
 - **Hard dependency**: Bundeswehr Mod (BWmod, `59673B087BFF710C`) for faction, crew and map screen. Refer to its files, never copy them. The BWmod team agreed on 2026-12-26: naming them is optional, the licence of this addon is free to choose
+- **Andx Core** (`FF96AC6B3F21D326`, `../Andx_Core`): scripts shared with the other vehicle mods, called `Andx_Core...`. Change them there, and test the other mods as well. It has to be on the Workshop before a version of this mod that uses it is published
 - **Docs**: `docs/technical.md` (how the vehicle works), `model/README.md` (model pipeline), `CONTRIBUTING.md` (folders, test commands), `docs/known-limits.md` (what is untested)
 - **Two working copies**: `../Andx_Fennek` stays on `main`, releases are uploaded from there. Work happens in `../fennek_dev`, a git worktree of the same repository
 - **Never tested**: several players at once, a bad connection, consoles, the options in mission header and server configuration
@@ -81,7 +82,7 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - An action inherited from the game keeps its GUID (`"{60DA85DB5FFC6E4F}"` for pushing). With a new GUID it becomes a second action without a name. Search the output of `look` for `''`.
 - An AI driver's path begins at the seat. With the game's look-ahead of 2 to 4 m it rocked back and forth; 4 to 6 m works.
 - Take the engine sound from a vehicle with a similar rev range and engine position.
-- When the vehicle is destroyed only the hull is swapped. Attached parts must hide themselves (`Andx_FennekPartComponent`), and actions must check for a wreck.
+- When the vehicle is destroyed only the hull is swapped. Attached parts must hide themselves (`Andx_CorePartComponent`), and actions must check for a wreck.
 - Thick vests reach through the backrest: the rear crew sits 12 cm ahead of the seat points (`REAR_SEAT` in `tools/build_addon.py`), and turning out moves them that much less (`Seat_Left`, `Seat_Gunner`).
 
 **Actions**
@@ -110,12 +111,12 @@ Look at a comparable vehicle of the game before building anything. Most hard pro
 - Clients never get `EOnFrame` or `EOnFixedFrame` for vehicles they do not simulate. Move visible things with `CallLater(Tick, 0, true, owner)` and remove it in `OnDelete`. Turrets are the exception that works: the gunner's computer owns the turret.
 - The server keeps simulating a vehicle that a client drives and corrects the client. Forces and brakes must work on both: `IsOwner() || Replication.IsServer()`.
 - The game brakes a car that stands still, also with a driver. `GetPersistentHandBrake` is what the driver has set.
-- Do not use replicated signals (`AddOrFindMPSignal`). They take their value from the owner of the vehicle: while a player sits at the wheel (turret: at the gun), the server's changes are lost, without an error message. A signal registered only at its first use also loses the first change. Keep values in `Andx_FennekSignalsComponent.Set(vehicle, signal, value, pace)`, server only.
+- Do not use replicated signals (`AddOrFindMPSignal`). They take their value from the owner of the vehicle: while a player sits at the wheel (turret: at the gun), the server's changes are lost, without an error message. A signal registered only at its first use also loses the first change. Keep values in `Andx_CoreSignalsComponent.Set(vehicle, signal, value, pace)`, server only.
 - `animation(..., secs)`: for a part whose signal changes in every frame use 0. The smoother starts again with every change, the part stands still and jumps at the end. Measure the bone, not the signal: both looked right at the end.
 
 **Game Master**
 - Vehicles appear through a registry added to `EditorModeEdit.et` (override with the game's own ID). A faction catalogue entry with editor data lists them a second time.
-- Conflict: entries in `BWAR_Vehicles_EntityCatalog.conf` with spawner data only (`DEPOT`). Heavy depots take `TRAIT_ARMOR`, light ones cars and trucks; each has 20 places for all mods. Price: `m_EntityBudgetCost` under the game's ID `{5EDC86E4AF8908B6}`, a new ID counts as props. `Andx_FennekDepotSlot.c`: the game's check of a parking slot otherwise raises a slow script error for every part without physics.
+- Conflict: entries in `BWAR_Vehicles_EntityCatalog.conf` with spawner data only (`DEPOT`). Heavy depots take `TRAIT_ARMOR`, light ones cars and trucks; each has 20 places for all mods. Price: `m_EntityBudgetCost` under the game's ID `{5EDC86E4AF8908B6}`, a new ID counts as props. `Andx_CoreDepotSlot.c`: the game's check of a parking slot otherwise raises a slow script error for every part without physics.
 
 ## Testing in Workbench
 

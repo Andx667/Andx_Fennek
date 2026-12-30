@@ -299,7 +299,7 @@ class Andx_FennekPlateTapeAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!m_Markings || !character || character.IsInVehicle() || Andx_FennekPartComponent.IsWreck(GetOwner()))
+		if (!m_Markings || !character || character.IsInVehicle() || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		return m_Markings.IsPlateTaped() != m_bTape;
@@ -308,7 +308,7 @@ class Andx_FennekPlateTapeAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_FennekPartComponent.IsStanding(GetOwner()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");

@@ -47,17 +47,17 @@ class Andx_FennekMastAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Only on the server, Andx_FennekSignalsComponent shows it to all players
+	//! Only on the server, Andx_CoreSignalsComponent shows it to all players
 	protected void SetHeight(float height)
 	{
-		Andx_FennekSignalsComponent.Set(GetOwner(), SIGNAL, Math.Clamp(height, 0, 1), PACE);
+		Andx_CoreSignalsComponent.Set(GetOwner(), SIGNAL, Math.Clamp(height, 0, 1), PACE);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
 		Andx_FennekSensorComponent sensor = Andx_FennekSensorComponent.Cast(GetOwner().FindComponent(Andx_FennekSensorComponent));
-		if (!m_Signals || !sensor || !sensor.GetMastSensor() || Andx_FennekPartComponent.IsWreck(GetOwner()))
+		if (!m_Signals || !sensor || !sensor.GetMastSensor() || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		if (m_bRaise)

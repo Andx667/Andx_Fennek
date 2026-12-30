@@ -55,7 +55,7 @@ SOURCE AND BUG REPORTS
 GitHub: https://github.com/Andx667/Andx_Fennek
 
 REQUIRED MOD
-Bundeswehr Mod (about 4 GB)
+Bundeswehr Mod (about 4 GB) and Andx Core
 
 MADE WITH AI
 Most of this mod was made by an AI, Claude by Anthropic: 3D model, textures, scripts and texts, following reference photos of the real vehicle. Only the four guns are based on models by other artists, see Credits. Andx directed the work, made the decisions and tested it in the game.

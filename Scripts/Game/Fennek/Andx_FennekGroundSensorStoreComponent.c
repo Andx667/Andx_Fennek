@@ -104,7 +104,7 @@ class Andx_FennekGroundSensorStoreComponent : ScriptComponent
 	//! Server: gives the next station into the hands of the user
 	void TakeOut(IEntity user)
 	{
-		if (Andx_FennekCarriedComponent.IsCarrying(user))
+		if (Andx_CoreCarriedComponent.IsCarrying(user))
 			return;
 
 		for (int i = 0; i < m_iStations; i++)
@@ -307,7 +307,7 @@ class Andx_FennekGroundSensorStoreAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Store && m_Store.GetStationCount() > 0 && !Andx_FennekPartComponent.IsWreck(GetOwner());
+		return m_Store && m_Store.GetStationCount() > 0 && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -322,9 +322,9 @@ class Andx_FennekGroundSensorStoreAction : ScriptedUserAction
 			return false;
 		}
 
-		if (Andx_FennekCarriedComponent.IsCarrying(user))
+		if (Andx_CoreCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_CoreCarriedComponent.HANDS_FULL);
 			return false;
 		}
 
@@ -366,7 +366,7 @@ class Andx_FennekGroundSensorStowAction : ScriptedUserAction
 			return false;
 
 		Andx_FennekGroundSensorStoreComponent store = m_Station.GetStore();
-		return store && store.IsNear(m_Station.GetOwner()) && !Andx_FennekPartComponent.IsWreck(store.GetOwner());
+		return store && store.IsNear(m_Station.GetOwner()) && !Andx_CoreVehicle.IsWreck(store.GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

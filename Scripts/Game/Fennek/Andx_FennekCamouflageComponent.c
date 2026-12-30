@@ -80,13 +80,13 @@ class Andx_FennekCamouflageComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	bool IsStanding()
 	{
-		return Andx_FennekPartComponent.IsStanding(GetOwner());
+		return Andx_CoreVehicle.IsStanding(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
 	bool IsDestroyed()
 	{
-		return Andx_FennekPartComponent.IsWreck(GetOwner());
+		return Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -1,10 +1,10 @@
 [ComponentEditorProps(category: "Andx/Fennek", description: "Winch hook: is carried and attached to something solid")]
-class Andx_FennekHookComponentClass : Andx_FennekCarriedComponentClass
+class Andx_FennekHookComponentClass : Andx_CoreCarriedComponentClass
 {
 }
 
 //! Hook on the winch cable. Attached to terrain or buildings it keeps its place, attached to a vehicle it moves along.
-class Andx_FennekHookComponent : Andx_FennekCarriedComponent
+class Andx_FennekHookComponent : Andx_CoreCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "One metre of cable", params: "et")]
 	protected ResourceName m_sCablePrefab;
@@ -33,13 +33,13 @@ class Andx_FennekHookComponent : Andx_FennekCarriedComponent
 	//! Vehicle the hook is attached to, null for terrain and buildings
 	IEntity GetTarget()
 	{
-		return FromId(m_TargetId);
+		return Andx_CoreVehicle.FromId(m_TargetId);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	protected Andx_FennekWinchComponent GetWinch()
 	{
-		IEntity vehicle = FromId(m_VehicleId);
+		IEntity vehicle = Andx_CoreVehicle.FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
@@ -88,7 +88,7 @@ class Andx_FennekHookComponent : Andx_FennekCarriedComponent
 		if (target)
 			target = target.GetRootParent();
 
-		if (target && ToId(target) == m_VehicleId)
+		if (target && Andx_CoreVehicle.ToId(target) == m_VehicleId)
 			return false;
 
 		// what can be pushed away does not hold the cable, only vehicles are followed
@@ -103,7 +103,7 @@ class Andx_FennekHookComponent : Andx_FennekCarriedComponent
 		m_TargetId = RplId.Invalid();
 		if (isVehicle)
 		{
-			m_TargetId = ToId(target);
+			m_TargetId = Andx_CoreVehicle.ToId(target);
 			m_vTargetOffset = target.CoordToLocal(position);
 		}
 
@@ -212,9 +212,9 @@ class Andx_FennekHookAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Hook.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Hook.GetCarrier() && Andx_CoreCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_CoreCarriedComponent.HANDS_FULL);
 			return false;
 		}
 

@@ -135,7 +135,7 @@ for p in ("", "_Tropentarn", "_Winter"):      # the cuts are the same in all thr
     emat(f"Camo_Cover{p}", BCRMap=tex(f"Fennek_Cover{p}_BCA"), NMOMap=tex("Fennek_Cover_NMO"), OpacityMap=tex("Fennek_Cover_A"), AlphaTest=0.5, Cull="none")
 emat("Interior_Panels", **CABIN, BCRMap=tex("Fennek_Interior_Panels_BCR"), EmissiveMap=tex("Fennek_Interior_Panels_EM"), Emissive="1 1 1 1", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 emat("Screen_Rear", "MatCommon", Color="1 1 1 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=1, DisableEmptyRTRender=1)    # live picture, see Andx_FennekRearCameraComponent
-emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_FennekMirrorsComponent
+emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_CoreMirrorsComponent
 emat("Mirror_View", "HDREffect", TargetBrightness=0.18, SpeedDarkToBright=20, SpeedBrightToDark=20, ToneMapping="Linear", HDR=0, BloomIntensity=0, Vignette=0)      # leaves the picture unexposed: the driver's own view exposes it together with everything else
 # Thermal camera of sensor and weapon sight. Without SimOverrideValues the engine has no temperatures at all and the picture stays one grey
 emat("Thermal_WhiteHot", cls="ThermalImagingEffect", TempConversionTex=tex("Fennek_Thermal_UI"), TemperatureConversionMethod="AutomaticLowHighPL", SimOverrideValues=1, DegradeFPS=30)
@@ -576,7 +576,7 @@ def part(name, folder, xob, extra="", remap=None):
 }}''')
 
 
-HIDE = lambda n: f"  Andx_FennekPartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
+HIDE = lambda n: f"  Andx_CorePartComponent {I(n + 'hide')} {{\n  }}\n"      # gone on the wreck
 COVER = {n: part(f"Fennek_{n}", "VehParts", XOB[n], HIDE(n)) for n in ("Cover", "Cover_Door_L", "Cover_Door_R")}
 COVER_PAINT = {p: tuple(part(f"Fennek_{n}_{p}", "VehParts", XOB[n], HIDE(n), ("Camo_Cover", f"{A}/Data/Camo_Cover_{p}.emat")) for n in COVER) for p in ("Tropentarn", "Winter")}      # cover in the colours of the paint
 WINDOW_COVERS = part("Fennek_Window_Covers", "VehParts", XOB["Window_Covers"], HIDE("windowcovers"))
@@ -636,7 +636,7 @@ def mirror(n, s):
   }}
  }}
 }}''')
-    return f'''Andx_FennekMirror {I("mirror" + n + s)} {{
+    return f'''Andx_CoreMirror {I("mirror" + n + s)} {{
  m_sPane {ref(pane)}
  m_sBone "{bone}"
  m_vPosition {xyz([a - b for a, b in zip(m["centre"], MAN["Fennek_Body"]["bones"][bone]["pos"])])}
@@ -2352,7 +2352,7 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   Andx_FennekRearCameraComponent {I("rearcamera")} {{
    m_vPosition {(lambda p: f"{p[0]:.3f} {p[2]:.3f} {p[1]:.3f}")(MAN["Fennek_Body"]["points"]["socket_camera_rear"])}
   }}
-  Andx_FennekMirrorsComponent {I("mirrors")} {{
+  Andx_CoreMirrorsComponent {I("mirrors")} {{
    m_sExposure {ref(f"{A}/Data/Mirror_View.emat")}
    m_aMirrors {{
 {indent(MIRROR_SLOTS, 4)}
@@ -2368,9 +2368,9 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
   }}
-  Andx_FennekSignalsComponent {I("signalvalues")} {{
+  Andx_CoreSignalsComponent {I("signalvalues")} {{
   }}
-  Andx_FennekDoorComponent {I("doors")} {{
+  Andx_CoreDoorComponent {I("doors")} {{
    m_aSignals {{
     "Fennek_Door_L" "Fennek_Door_R"
    }}

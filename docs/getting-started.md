@@ -3,7 +3,7 @@
 ## Install
 
 1. Open the [Workshop page](https://modiscover.eu/mod/1C5C9F3FEE5F81AF), or open the **Workshop** in the main menu of Arma Reforger and search for **Andx Fennek**.
-2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB), which the game downloads together with it.
+2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB) and the small **Andx Core**. The game downloads both together with it.
 3. Enable the mod, or join a server that uses it.
 
 ## Get a Fennek

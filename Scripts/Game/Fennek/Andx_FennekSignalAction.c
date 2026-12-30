@@ -38,7 +38,7 @@ class Andx_FennekSignalAction : ScriptedUserAction
 	//! Nothing moves on a wreck
 	override bool CanBeShownScript(IEntity user)
 	{
-		return !Andx_FennekPartComponent.IsWreck(GetOwner());
+		return !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -48,13 +48,13 @@ class Andx_FennekSignalAction : ScriptedUserAction
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The server decides, Andx_FennekSignalsComponent shows it to all players
+	//! The server decides, Andx_CoreSignalsComponent shows it to all players
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		if (!FindSignal() || RplSession.Mode() == RplMode.Client)
 			return;
 
-		Andx_FennekSignalsComponent.Set(pOwnerEntity, m_sSignalName, !IsOpen());
+		Andx_CoreSignalsComponent.Set(pOwnerEntity, m_sSignalName, !IsOpen());
 	}
 
 	//------------------------------------------------------------------------------------------------

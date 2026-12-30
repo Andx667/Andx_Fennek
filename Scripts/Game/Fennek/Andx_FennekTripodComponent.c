@@ -1,10 +1,10 @@
 [ComponentEditorProps(category: "Andx/Fennek", description: "Tripod with the sensor: can be carried and is connected to the vehicle by cable")]
-class Andx_FennekTripodComponentClass : Andx_FennekCarriedComponentClass
+class Andx_FennekTripodComponentClass : Andx_CoreCarriedComponentClass
 {
 }
 
 //! Tripod with the sensor and the cable to its vehicle.
-class Andx_FennekTripodComponent : Andx_FennekCarriedComponent
+class Andx_FennekTripodComponent : Andx_CoreCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "One metre of cable", params: "et")]
 	protected ResourceName m_sCablePrefab;
@@ -25,7 +25,7 @@ class Andx_FennekTripodComponent : Andx_FennekCarriedComponent
 	//------------------------------------------------------------------------------------------------
 	protected Andx_FennekSensorComponent GetVehicleSensor()
 	{
-		IEntity vehicle = FromId(m_VehicleId);
+		IEntity vehicle = Andx_CoreVehicle.FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
@@ -219,9 +219,9 @@ class Andx_FennekTripodAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Tripod.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Tripod.GetCarrier() && Andx_CoreCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_CoreCarriedComponent.HANDS_FULL);
 			return false;
 		}
 
