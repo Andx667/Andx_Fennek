@@ -245,7 +245,7 @@ class Andx_FennekSensorAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Sensor && m_Sensor.GetMastSensor() && IsOpen("Fennek_Reel_Flap") && !Andx_FennekPartComponent.IsWreck(GetOwner());
+		return m_Sensor && m_Sensor.GetMastSensor() && IsOpen("Fennek_Reel_Flap") && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -13,7 +13,7 @@ class Andx_FennekConvoyLightAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Lights && Andx_FennekDriver.IsDriver(user, GetOwner());
+		return m_Lights && Andx_CoreVehicle.IsDriver(user, GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

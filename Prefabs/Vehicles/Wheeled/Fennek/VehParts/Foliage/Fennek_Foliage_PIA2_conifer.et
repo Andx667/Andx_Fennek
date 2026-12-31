@@ -3,7 +3,7 @@ GenericEntity {
  components {
   Hierarchy "{6A124B39BA246CC1}" {
   }
-  Andx_FennekPartComponent "{C888C78BB1295DE3}" {
+  Andx_CorePartComponent "{C888C78BB1295DE3}" {
   }
  }
  {

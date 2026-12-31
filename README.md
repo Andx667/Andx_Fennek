@@ -15,14 +15,14 @@ All have a crew of three, a winch, smoke launchers, a reversing camera, four pai
 
 **Get it:** [Workshop page](https://modiscover.eu/mod/1C5C9F3FEE5F81AF), or search for it in the Workshop of the game.
 
-**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). The commander's map screen is its battle management system.
+**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and Andx Core, the shared base of our vehicle mods. The commander's map screen is its battle management system.
 
 **Status:** works in Workbench and on a local dedicated server with one player. Not tested with several players. See the [known limits](docs/known-limits.md).
 
 ## Quick start
 
-1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop.
-2. In the Workbench launcher, add the existing project `addon.gproj` and open it.
+1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop. Put the repository `Andx_Core` next to this one.
+2. In the Workbench launcher, add the existing projects `Andx_Core/addon/addon.gproj` and `addon.gproj`, then open the second.
 3. Run `python tools/workbench.py import` to build the resources.
 4. Place a prefab from `Prefabs/Vehicles/Wheeled/Fennek`, or pick the Fennek in the Game Master.
 

@@ -1,1 +1,1 @@
-Bundeswehr reconnaissance vehicle with sensor mast and remote weapon station. Needs Bundeswehr Mod.
+Bundeswehr reconnaissance vehicle with sensor mast and remote weapon station. Needs Bundeswehr Mod and Andx Core.

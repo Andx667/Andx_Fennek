@@ -1,5 +1,5 @@
 [ComponentEditorProps(category: "Andx/Fennek", description: "Ground sensor station (BoSA): watches its surroundings and reports passing vehicles to its Fennek")]
-class Andx_FennekGroundSensorComponentClass : Andx_FennekCarriedComponentClass
+class Andx_FennekGroundSensorComponentClass : Andx_CoreCarriedComponentClass
 {
 }
 
@@ -13,7 +13,7 @@ class Andx_FennekTrack
 }
 
 //! Station on the ground. Folded while it is carried, watching while it stands. Only the server watches.
-class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
+class Andx_FennekGroundSensorComponent : Andx_CoreCarriedComponent
 {
 	[Attribute(defvalue: "", uiwidget: UIWidgets.ResourceNamePicker, desc: "Model while it stands", params: "xob")]
 	protected ResourceName m_sModel;
@@ -74,7 +74,7 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	//------------------------------------------------------------------------------------------------
 	Andx_FennekGroundSensorStoreComponent GetStore()
 	{
-		IEntity vehicle = FromId(m_VehicleId);
+		IEntity vehicle = Andx_CoreVehicle.FromId(m_VehicleId);
 		if (!vehicle)
 			return null;
 
@@ -177,7 +177,7 @@ class Andx_FennekGroundSensorComponent : Andx_FennekCarriedComponent
 	protected bool OnFound(IEntity entity)
 	{
 		Vehicle vehicle = Vehicle.Cast(entity);
-		if (vehicle && !m_aSeen.Contains(vehicle) && vehicle != FromId(m_VehicleId) && !vehicle.FindComponent(HelicopterControllerComponent))
+		if (vehicle && !m_aSeen.Contains(vehicle) && vehicle != Andx_CoreVehicle.FromId(m_VehicleId) && !vehicle.FindComponent(HelicopterControllerComponent))
 			m_aSeen.Insert(vehicle);
 
 		return true;
@@ -399,9 +399,9 @@ class Andx_FennekGroundSensorAction : ScriptedUserAction
 		if (!CanBeShownScript(user))
 			return false;
 
-		if (!m_Station.GetCarrier() && Andx_FennekCarriedComponent.IsCarrying(user))
+		if (!m_Station.GetCarrier() && Andx_CoreCarriedComponent.IsCarrying(user))
 		{
-			SetCannotPerformReason(Andx_FennekCarriedComponent.HANDS_FULL);
+			SetCannotPerformReason(Andx_CoreCarriedComponent.HANDS_FULL);
 			return false;
 		}
 

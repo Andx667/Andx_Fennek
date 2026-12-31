@@ -945,16 +945,18 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_sTape "{85DF27FE4D627B8F}Assets/Vehicles/Wheeled/Fennek/Data/Number_Plate_Taped.emat"
+   m_sLeft "4"
+   m_sRight "L3"
   }
   Andx_FennekOptionsComponent "{620D9C21F07645CC}" {
   }
   Andx_FennekRearCameraComponent "{CAF7C6A436943FBF}" {
    m_vPosition 0.070 1.535 -2.689
   }
-  Andx_FennekMirrorsComponent "{EBDA1A6CAED18214}" {
+  Andx_CoreMirrorsComponent "{EBDA1A6CAED18214}" {
    m_sExposure "{E606FBC117C0556C}Assets/Vehicles/Wheeled/Fennek/Data/Mirror_View.emat"
    m_aMirrors {
-    Andx_FennekMirror "{8C2E84B76B3799E7}" {
+    Andx_CoreMirror "{8C2E84B76B3799E7}" {
      m_sPane "{0AE83730D2D5AEC4}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Main_L.et"
      m_sBone "v_mirror_left"
      m_vPosition -0.315 0.215 -0.021
@@ -966,7 +968,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_iFps 25
      m_fView 400
     }
-    Andx_FennekMirror "{21ABF074CF2EC002}" {
+    Andx_CoreMirror "{21ABF074CF2EC002}" {
      m_sPane "{4FD902E89D20B6A1}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Main_R.et"
      m_sBone "v_mirror_right"
      m_vPosition 0.315 0.215 -0.021
@@ -978,7 +980,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_iFps 25
      m_fView 400
     }
-    Andx_FennekMirror "{23C4FDA1C5673389}" {
+    Andx_CoreMirror "{23C4FDA1C5673389}" {
      m_sPane "{18D6DFE58A8AB12A}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Low_L.et"
      m_sBone "v_mirror_left"
      m_vPosition -0.33 -0.02 -0.021
@@ -990,7 +992,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_iFps 15
      m_fView 100
     }
-    Andx_FennekMirror "{597D9B86DD1B7AFA}" {
+    Andx_CoreMirror "{597D9B86DD1B7AFA}" {
      m_sPane "{CA95DE155602846E}Prefabs/Vehicles/Wheeled/Fennek/VehParts/Fennek_mirror_Low_R.et"
      m_sBone "v_mirror_right"
      m_vPosition 0.33 -0.02 -0.021
@@ -1014,9 +1016,9 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
    m_sSignalName "Fennek_Hatch_Left"
    m_sSeatSignalName "Fennek_Seat_Left"
   }
-  Andx_FennekSignalsComponent "{CE6501B011F9A64D}" {
+  Andx_CoreSignalsComponent "{CE6501B011F9A64D}" {
   }
-  Andx_FennekDoorComponent "{112B5A74657D38A1}" {
+  Andx_CoreDoorComponent "{112B5A74657D38A1}" {
    m_aSignals {
     "Fennek_Door_L" "Fennek_Door_R"
    }
@@ -1034,8 +1036,13 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
     "Loading map data" "Checking position" "Starting data link"
    }
   }
-  Andx_FennekWinchComponent "{FE62FC9AB2D67ED4}" {
+  Andx_CoreWinchComponent "{FE62FC9AB2D67ED4}" {
    m_sHookPrefab "{56A22E142BEB6422}Prefabs/Vehicles/Wheeled/Fennek/Winch/Fennek_Hook.et"
+   m_vFrontEnd 0.19 0.8 2.82
+   m_fCableLength 30
+   m_fForceWound 80000
+   m_fForceUnwound 80000
+   m_fSpeed 0.4
   }
   Andx_FennekSensorComponent "{066EAF27697C4777}" {
    m_sTripodPrefab "{C3158D74A23D7485}Prefabs/Vehicles/Wheeled/Fennek/Sensor/Fennek_Tripod.et"
@@ -1571,12 +1578,12 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      m_sTextOn "Open cable reel flap"
      m_sTextOff "Close cable reel flap"
     }
-    Andx_FennekWinchHookAction "{F981461AB67E8C0A}" {
+    Andx_CoreWinchHookAction "{F981461AB67E8C0A}" {
      ParentContextList {
       "winch"
      }
     }
-    Andx_FennekWinchPullAction "{4C89B8FBA78AC109}" {
+    Andx_CoreWinchPullAction "{4C89B8FBA78AC109}" {
      ParentContextList {
       "winch_panel"
      }
@@ -1647,7 +1654,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Duration 4
      m_bAttach 1
     }
-    Andx_FennekPlateTapeAction "{A4A1E85D12CF66FD}" {
+    Andx_CorePlateTapeAction "{A4A1E85D12CF66FD}" {
      ParentContextList {
       "plate_front" "reel_flap"
      }
@@ -1655,7 +1662,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Duration 5
      m_bTape 0
     }
-    Andx_FennekPlateTapeAction "{5C0E7C3A070A9866}" {
+    Andx_CorePlateTapeAction "{5C0E7C3A070A9866}" {
      ParentContextList {
       "plate_front" "reel_flap"
      }

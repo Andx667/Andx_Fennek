@@ -4,6 +4,8 @@
 
     It is for people who want to change the mod or build on it, and for those who want to know how close it is to the real vehicle.
 
+Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of our vehicle mods.
+
 ## Weapons
 
 The models are not those of the game, because its weapons are built for hand operation. They are based on models by other artists ([credits](credits.md)). Everything else refers to prefabs of the game, so no other mod is needed:
@@ -42,7 +44,7 @@ The models are not those of the game, because its weapons are built for hand ope
 - The reversing camera looks out from `socket_camera_rear`. `Andx_FennekRearCameraComponent` shows its picture on `Screen_Rear`, the right-hand monitor on the dashboard. The lines of the JFST are `Fennek_Width_UI`, calculated by `make_reticle.py` from position and angle of the camera. Change both together. `Screen_Thermal` (commander) and `Screen_Weapon` (gunner) are the two console displays with a fixed picture. For the player at the console `Andx_FennekConsoleScreenComponent` puts a live one in front of it, on a model of its own (`Fennek_Sensor_Screen`, `Fennek_Weapon_Screen`). A render target always fills every surface with the material on the same entity, so it would otherwise appear on the driver's screen as well.
 - Mast (`Fennek_Mast`) and sensor (`Fennek_Sensor`, `Fennek_Sensor_BAA2`) are separate models on `v_mast_lift` and `v_sensor_slot`. The Pionier leaves both slots empty and carries `Fennek_PI_Kit` instead.
 - The ground sensor has two models, `Fennek_BoSA` and `Fennek_BoSA_Packed`. The script swaps them when the station is picked up.
-- **Mirrors:** `Andx_FennekMirrorsComponent` puts a pane (`Mirrors/Fennek_Mirror_...`, made by `model/mirror_panes.py`) in front of each glass and a camera at it, both on the bone of the mirror. A mirror runs only for a local player seated in the vehicle, near the glass and looking its way. It uses the cameras 11 to 14. `MIRRORS` in `build_addon.py` holds direction, field of view, size, pictures per second and range. Four mirrors at 30 pictures and 600 m cost about 40 % of the frame rate, the present settings about 15 % (Workbench, Arland, by day).
+- **Mirrors:** `Andx_CoreMirrorsComponent` puts a pane (`Mirrors/Fennek_Mirror_...`, made by `model/mirror_panes.py`) in front of each glass and a camera at it, both on the bone of the mirror. A mirror runs only for a local player seated in the vehicle, near the glass and looking its way. It uses the cameras 11 to 14. `MIRRORS` in `build_addon.py` holds direction, field of view, size, pictures per second and range. Four mirrors at 30 pictures and 600 m cost about 40 % of the frame rate, the present settings about 15 % (Workbench, Arland, by day).
 - **Exposure of a live picture:** the player's view exposes it once more. `Mirror_View.emat` therefore leaves the light as it is, and `Mirror.emat` has `DisablePrexposure 0`. Otherwise the picture is white by day.
 - **Bone numbers** from `GetBoneIndex` can be negative. Only -1 means that there is no such bone.
 - Each rear seat has a fixed console. `v_console` marks the commander's (left), `socket_console_commander` the gunner's (right). In the code the left seat is called `Observer`: the name is stored in saved games and stays.
@@ -64,12 +66,13 @@ The models are not those of the game, because its weapons are built for hand ope
 - **Ground and grass:** `Fennek_shadow.et` is the soft shadow under the hull that all vehicles of the game have. `BaseFlattenGrassComponent` presses the grass down while the vehicle moves. A vehicle placed in tall grass has stalks in the cabin until it drives. Bushes and trees are objects of their own and are not affected.
 - **Cabin light:** `BOXVOL_Cabin` in the model marks the cabin for the light probe. It has to enclose the floor and the rear wall.
 - **Light switches** only work inside `BaseLightManagerComponent`, not in the list with the other actions.
-- **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, tape on the number plates, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these three entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
-- **Conflict:** `BWAR_Vehicles_EntityCatalog.conf` adds the vehicles to the catalogue of the Bundeswehr Mod. `DEPOT` in `tools/build_addon.py` lists the six that depots offer. `Andx_FennekDepotSlot.c` keeps parts without physics out of the game's check for a free parking slot. A scenario needs a `SCR_CampaignFaction` that uses this catalogue; the factions of the Bundeswehr Mod itself are not made for Conflict.
+- **Number plate and tactical sign:** `Andx_FennekMarkingsComponent` builds on `Andx_CoreMarkingsComponent` of Andx Core; symbols and paint are its own.
+- **Saved games:** `Andx_FennekSerializers.c` stores camouflage, window covers, tape on the number plates, ground sensors that stand outside and their reports. `Car.conf` overrides the file of the same name in the game and adds these entries to the list for all cars. Another mod that overrides the same file may conflict. Read the values in the order in which they were written: the game's format has no names.
+- **Conflict:** `BWAR_Vehicles_EntityCatalog.conf` adds the vehicles to the catalogue of the Bundeswehr Mod. `DEPOT` in `tools/build_addon.py` lists the six that depots offer. `Andx_CoreDepotSlot.c` keeps parts without physics out of the game's check for a free parking slot. A scenario needs a `SCR_CampaignFaction` that uses this catalogue; the factions of the Bundeswehr Mod itself are not made for Conflict.
 
 ## Multiplayer
 
-- **Server:** the server decides and keeps the values of mast, flap, mirrors and driver's hatch in `Andx_FennekSignalsComponent`; every computer sets its own signals from them. The engine's replicated signals (`AddOrFindMPSignal`) are not used: they take their value from the owner of the vehicle, the driver's computer. Doors and crew hatches follow the state that the game replicates. Carried parts and doors move by timer, because `EOnFrame` is not called on players' computers for vehicles they do not simulate.
+- **Server:** the server decides and keeps the values of mast, flap, mirrors and driver's hatch in `Andx_CoreSignalsComponent`; every computer sets its own signals from them. The engine's replicated signals (`AddOrFindMPSignal`) are not used: they take their value from the owner of the vehicle, the driver's computer. Doors and crew hatches follow the state that the game replicates. Carried parts and doors move by timer, because `EOnFrame` is not called on players' computers for vehicles they do not simulate.
 - The winch acts on the server and on the driver's computer. It opens the brakes of the vehicle that has to move and closes them afterwards.
 
 ## Frame rate
@@ -97,7 +100,7 @@ No reliable public figures were available for these, so they may change:
 - Armour is 14 mm steel, windows are 15 mm armoured glass. In the test M855, M80, M61 and .50 ball stayed outside, .50 AP went through, M993 injured the crew.
 - Centre of mass and the positions of engine, fuel tank, fuel cap and exhaust are estimates.
 - Ground sensors: sources give the 10 km transmission range and what a report contains, but not the detection range or where the sets are stowed. Change `m_fRange` in `Andx_FennekGroundSensorComponent` and `m_iStations` in `Andx_FennekGroundSensorStoreComponent`.
-- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_FennekWinchComponent`.
+- Winch pull (80 kN), speed (0.4 m/s) and cable length can be changed in `Andx_CoreWinchComponent`.
 - Recoil of the guns on the station and the times of the loading animation.
 - Zoom steps of sensor and weapon sights, laser range of the sensors.
 - Direction and field of view of the mirrors.

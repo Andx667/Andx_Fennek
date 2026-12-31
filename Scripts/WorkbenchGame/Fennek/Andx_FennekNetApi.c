@@ -566,7 +566,7 @@ class Andx_FennekTool : NetApiHandler
 		for (int i = 0; i + 1 < words.Count(); i += 2)
 		{
 			// the doors follow the game's own door state every frame: leave them to this signal
-			Andx_FennekDoorComponent doors = Andx_FennekDoorComponent.Cast(s_Vehicle.FindComponent(Andx_FennekDoorComponent));
+			Andx_CoreDoorComponent doors = Andx_CoreDoorComponent.Cast(s_Vehicle.FindComponent(Andx_CoreDoorComponent));
 			if (doors && words[i].Contains("_Door_"))
 				doors.ClearEventMask(s_Vehicle, EntityEvent.FRAME);
 			int index = signals.FindSignal(words[i]);
@@ -1349,7 +1349,7 @@ class Andx_FennekTool : NetApiHandler
 	{
 		if (!s_Vehicle)
 			return "no vehicle";
-		Andx_FennekMirrorsComponent mirrors = Andx_FennekMirrorsComponent.Cast(s_Vehicle.FindComponent(Andx_FennekMirrorsComponent));
+		Andx_CoreMirrorsComponent mirrors = Andx_CoreMirrorsComponent.Cast(s_Vehicle.FindComponent(Andx_CoreMirrorsComponent));
 		if (!mirrors)
 			return "no mirrors";
 		vector camera[4];
