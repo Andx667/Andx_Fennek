@@ -20,9 +20,9 @@ The Fennek can be placed or filled with a crew. The soldiers are Bundeswehr crew
 
 ## Choose the look
 
-Paint and camouflage come with the vehicle you pick, for example **(Tropentarn)**, **(winter)** or **(leaves)**. The Fennek has no settings of its own in the properties window, only the usual ones of every vehicle.
+Paint and camouflage come with the vehicle you pick, for example **(Tropentarn)**, **(winter)** or **(leaves)**. In the properties of a placed Fennek, **Number plates taped** covers both plates with olive tape.
 
-Camouflage, window covers and tape on the number plates can be attached during the game by any soldier at the vehicle: [Camouflage and covers](customise.md). To do it yourself, take control of a soldier.
+Camouflage, window covers and tape can also be attached during the game by any soldier at the vehicle: [Camouflage and covers](customise.md). To do it yourself, take control of a soldier.
 
 !!! note "For looks only"
 

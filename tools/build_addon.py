@@ -926,7 +926,7 @@ ACTIONS = [*GAME_ACTIONS, *BMS_ACTIONS, signal_action("Hatch_Driver", ["hatch_dr
  Duration 4
  m_bAttach {k}
 }}''' for k in (0, 1)),
-           *(f'''Andx_FennekPlateTapeAction {I(f"actPlateTape{k}")} {{
+           *(f'''Andx_CorePlateTapeAction {I(f"actPlateTape{k}")} {{
  ParentContextList {{
   "plate_front" "reel_flap"
  }}
@@ -2346,6 +2346,8 @@ BASE = prefab("Fennek_Base", "", f'''Vehicle : "{{1F9BB80C3EC3C891}}Prefabs/Vehi
   }}
   Andx_FennekMarkingsComponent {I("markings")} {{
    m_sTape "{{{guid(f"{A}/Data/Number_Plate_Taped.emat")}}}{A}/Data/Number_Plate_Taped.emat"
+   m_sLeft "4"
+   m_sRight "L3"
   }}
   Andx_FennekOptionsComponent {I("options")} {{
   }}

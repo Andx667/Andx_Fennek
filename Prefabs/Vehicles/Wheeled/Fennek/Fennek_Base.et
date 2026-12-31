@@ -945,6 +945,8 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
   }
   Andx_FennekMarkingsComponent "{2F56F00B3475C29A}" {
    m_sTape "{85DF27FE4D627B8F}Assets/Vehicles/Wheeled/Fennek/Data/Number_Plate_Taped.emat"
+   m_sLeft "4"
+   m_sRight "L3"
   }
   Andx_FennekOptionsComponent "{620D9C21F07645CC}" {
   }
@@ -1652,7 +1654,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Duration 4
      m_bAttach 1
     }
-    Andx_FennekPlateTapeAction "{A4A1E85D12CF66FD}" {
+    Andx_CorePlateTapeAction "{A4A1E85D12CF66FD}" {
      ParentContextList {
       "plate_front" "reel_flap"
      }
@@ -1660,7 +1662,7 @@ Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
      Duration 5
      m_bTape 0
     }
-    Andx_FennekPlateTapeAction "{5C0E7C3A070A9866}" {
+    Andx_CorePlateTapeAction "{5C0E7C3A070A9866}" {
      ParentContextList {
       "plate_front" "reel_flap"
      }
